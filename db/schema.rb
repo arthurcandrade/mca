@@ -10,9 +10,25 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_10_28_212030) do
+ActiveRecord::Schema[8.1].define(version: 2025_10_28_214325) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "contracts", force: :cascade do |t|
+    t.string "contract_type"
+    t.datetime "created_at", null: false
+    t.date "end_date"
+    t.date "limit_date"
+    t.decimal "monthly_value"
+    t.string "notice_number"
+    t.string "object_name"
+    t.string "process"
+    t.date "start_date"
+    t.bigint "supplier_id", null: false
+    t.decimal "total_value"
+    t.datetime "updated_at", null: false
+    t.index ["supplier_id"], name: "index_contracts_on_supplier_id"
+  end
 
   create_table "suppliers", force: :cascade do |t|
     t.datetime "created_at", null: false
@@ -21,4 +37,6 @@ ActiveRecord::Schema[8.1].define(version: 2025_10_28_212030) do
     t.string "trade"
     t.datetime "updated_at", null: false
   end
+
+  add_foreign_key "contracts", "suppliers"
 end

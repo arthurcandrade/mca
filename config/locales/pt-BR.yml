@@ -2,8 +2,20 @@ pt-BR:
   activerecord:
     models:
       supplier: "Contratada"
+      contract: "Contrato"
     attributes:
       supplier:
         name: "Razão Social"
         trade: "Nome Fantasia"
         document_identifier: "CNPJ"
+      contract:
+        supplier: "Contratada"
+        start_date: "Início de Vigência"
+        end_date: "Fim de Vigência"
+        contract_type: "Tipo de Contrato"
+        object_name: "Objeto"
+        total_value: "Valor Total"
+        process: "Processo Interno"
+        notice_number: "Edital"
+        limit_date: "Limite Vigência"
+        monthly_value: "Valor Mensal"
