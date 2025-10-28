@@ -1,0 +1,9 @@
+pt-BR:
+  activerecord:
+    models:
+      supplier: "Contratada"
+    attributes:
+      supplier:
+        name: "Razão Social"
+        trade: "Nome Fantasia"
+        document_identifier: "CNPJ"
