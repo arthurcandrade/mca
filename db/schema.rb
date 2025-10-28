@@ -10,9 +10,23 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_10_28_214325) do
+ActiveRecord::Schema[8.1].define(version: 2025_10_28_215437) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "commitment_notes", force: :cascade do |t|
+    t.string "action_identifier"
+    t.decimal "commited_value"
+    t.string "compressed_allocation"
+    t.datetime "created_at", null: false
+    t.string "document_number"
+    t.string "expense_nature"
+    t.bigint "payment_id", null: false
+    t.string "reference"
+    t.string "source_number"
+    t.datetime "updated_at", null: false
+    t.index ["payment_id"], name: "index_commitment_notes_on_payment_id"
+  end
 
   create_table "contracts", force: :cascade do |t|
     t.string "contract_type"
@@ -30,6 +44,24 @@ ActiveRecord::Schema[8.1].define(version: 2025_10_28_214325) do
     t.index ["supplier_id"], name: "index_contracts_on_supplier_id"
   end
 
+  create_table "invoices", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.date "end_date"
+    t.integer "invoice_number"
+    t.decimal "paid_value"
+    t.bigint "payment_id", null: false
+    t.date "start_date"
+    t.datetime "updated_at", null: false
+    t.index ["payment_id"], name: "index_invoices_on_payment_id"
+  end
+
+  create_table "payments", force: :cascade do |t|
+    t.bigint "contract_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["contract_id"], name: "index_payments_on_contract_id"
+  end
+
   create_table "suppliers", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "document_identifier"
@@ -38,5 +70,8 @@ ActiveRecord::Schema[8.1].define(version: 2025_10_28_214325) do
     t.datetime "updated_at", null: false
   end
 
+  add_foreign_key "commitment_notes", "payments"
   add_foreign_key "contracts", "suppliers"
+  add_foreign_key "invoices", "payments"
+  add_foreign_key "payments", "contracts"
 end

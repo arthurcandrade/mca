@@ -3,6 +3,9 @@ pt-BR:
     models:
       supplier: "Contratada"
       contract: "Contrato"
+      payment: "Pagamento"
+      invoice: "Fatura"
+      commitment_note: "Nota de Empenho"
     attributes:
       supplier:
         name: "Razão Social"
@@ -19,3 +22,20 @@ pt-BR:
         notice_number: "Edital"
         limit_date: "Limite Vigência"
         monthly_value: "Valor Mensal"
+      payment:
+        contract: "Contrato"
+      invoice:
+        payment: "Pagamento"
+        invoice_number: "Identificação Fatura"
+        start_date: "Início Fatura"
+        end_date: "Fim Fatura"
+        paid_value: "Valor Pago"
+      commitment_note:
+        payment: "Pagamento"
+        source_number: "Fonte"
+        action_identifier: "Ação"
+        document_number: "Número de Documento"
+        reference: "Referência"
+        compressed_allocation: "Dotação Compactada"
+        commited_value: "Valor Empenhado"
+        expense_nature: "Natureza de Despesa"
