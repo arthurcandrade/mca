@@ -1,0 +1,57 @@
+class InvoicesController < ApplicationController
+  before_action :set_supplier_contract_and_payment
+  before_action :set_invoice, only: [:show, :edit, :update, :destroy]
+
+  def index
+    @invoices = @payment.invoices
+  end
+
+  def show
+  end
+
+  def new
+    @invoice = @payment.invoices.build
+  end
+
+  def create
+    @invoice = @payment.invoices.build(invoice_params)
+    
+    if @invoice.save
+      redirect_to [@supplier, @contract, @payment, @invoice], notice: 'Fatura criada com sucesso.'
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def edit
+  end
+
+  def update
+    if @invoice.update(invoice_params)
+      redirect_to [@supplier, @contract, @payment, @invoice], notice: 'Fatura atualizada com sucesso.'
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    @invoice.destroy
+    redirect_to [@supplier, @contract, @payment, :invoices], notice: 'Fatura removida com sucesso.'
+  end
+
+  private
+
+  def set_supplier_contract_and_payment
+    @supplier = Supplier.find(params[:supplier_id])
+    @contract = @supplier.contracts.find(params[:contract_id])
+    @payment = @contract.payments.find(params[:payment_id])
+  end
+
+  def set_invoice
+    @invoice = @payment.invoices.find(params[:id])
+  end
+
+  def invoice_params
+    params.require(:invoice).permit(:invoice_number, :start_date, :end_date, :paid_value)
+  end
+end

@@ -1,7 +1,7 @@
 pt-BR:
   activerecord:
     models:
-      supplier: "Contratada"
+      supplier: "Fornecedora"
       contract: "Contrato"
       payment: "Pagamento"
       invoice: "Fatura"
@@ -12,7 +12,7 @@ pt-BR:
         trade: "Nome Fantasia"
         document_identifier: "CNPJ"
       contract:
-        supplier: "Contratada"
+        supplier: "Fornecedora"
         start_date: "Início de Vigência"
         end_date: "Fim de Vigência"
         contract_type: "Tipo de Contrato"

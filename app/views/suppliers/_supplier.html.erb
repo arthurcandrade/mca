@@ -1,0 +1,24 @@
+<tr id="<%= dom_id(supplier) %>" class="hover:bg-gray-50">
+  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+    <%= supplier.name %>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+    <%= supplier.trade %>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+    <%= supplier.document_identifier %>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+    <%= link_to "Ver", supplier, class: "text-blue-600 hover:text-blue-900" %>
+    <%= link_to "Editar", edit_supplier_path(supplier),
+        class: "text-indigo-600 hover:text-indigo-900",
+        data: { turbo_frame: "modal" } %>
+    <%= link_to "Excluir", supplier,
+        method: :delete,
+        class: "text-red-600 hover:text-red-900",
+        data: {
+          confirm: "Tem certeza que deseja excluir este fornecedor?",
+          turbo_method: :delete
+        } %>
+  </td>
+</tr>

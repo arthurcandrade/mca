@@ -1,0 +1,56 @@
+class ContractsController < ApplicationController
+  before_action :set_supplier
+  before_action :set_contract, only: [:show, :edit, :update, :destroy]
+
+  def index
+    @contracts = @supplier.contracts
+  end
+
+  def show
+  end
+
+  def new
+    @contract = @supplier.contracts.build
+  end
+
+  def create
+    @contract = @supplier.contracts.build(contract_params)
+    
+    if @contract.save
+      redirect_to [@supplier, @contract], notice: 'Contrato criado com sucesso.'
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def edit
+  end
+
+  def update
+    if @contract.update(contract_params)
+      redirect_to [@supplier, @contract], notice: 'Contrato atualizado com sucesso.'
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    @contract.destroy
+    redirect_to [@supplier, :contracts], notice: 'Contrato removido com sucesso.'
+  end
+
+  private
+
+  def set_supplier
+    @supplier = Supplier.find(params[:supplier_id])
+  end
+
+  def set_contract
+    @contract = @supplier.contracts.find(params[:id])
+  end
+
+  def contract_params
+    params.require(:contract).permit(:start_date, :end_date, :contract_type, :object_name, 
+                                   :total_value, :process, :notice_number, :limit_date, :monthly_value)
+  end
+end

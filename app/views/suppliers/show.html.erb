@@ -1,0 +1,75 @@
+<div class="bg-white rounded-lg shadow-sm border border-gray-200">
+  <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+    <h1 class="text-2xl font-semibold text-gray-900">Detalhes do Fornecedor</h1>
+    <div class="space-x-2">
+      <%= link_to "Editar", edit_supplier_path(@supplier),
+          class: "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md font-medium transition-colors" %>
+      <%= link_to "Voltar", suppliers_path,
+          class: "bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md font-medium transition-colors" %>
+    </div>
+  </div>
+
+  <div class="px-6 py-6">
+    <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Razão Social</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= @supplier.name %></dd>
+      </div>
+
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Nome Fantasia</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= @supplier.trade %></dd>
+      </div>
+
+      <div>
+        <dt class="text-sm font-medium text-gray-500">CNPJ</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= @supplier.document_identifier %></dd>
+      </div>
+    </dl>
+  </div>
+</div>
+
+<div class="mt-8 bg-white rounded-lg shadow-sm border border-gray-200">
+  <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+    <h2 class="text-xl font-semibold text-gray-900">Contratos</h2>
+    <%= link_to "Novo Contrato", new_supplier_contract_path(@supplier),
+        class: "bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md font-medium transition-colors" %>
+  </div>
+
+  <div class="px-6 py-6">
+    <% if @supplier.contracts.any? %>
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Objeto</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vigência</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Valor Total</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-gray-200">
+            <% @supplier.contracts.each do |contract| %>
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                  <%= contract.object_name %>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <%= contract.start_date.strftime("%d/%m/%Y") %> - <%= contract.end_date.strftime("%d/%m/%Y") %>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <%= number_to_currency(contract.total_value) %>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                  <%= link_to "Ver", [@supplier, contract], class: "text-blue-600 hover:text-blue-900" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="text-gray-500 text-center py-8">Nenhum contrato cadastrado para este fornecedor.</p>
+    <% end %>
+  </div>
+</div>

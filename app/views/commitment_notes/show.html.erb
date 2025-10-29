@@ -1,0 +1,50 @@
+<div class="bg-white rounded-lg shadow-sm border border-gray-200">
+  <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+    <h1 class="text-2xl font-semibold text-gray-900">Detalhes da Nota de Empenho</h1>
+    <div class="space-x-2">
+      <%= link_to "Editar", edit_supplier_contract_payment_commitment_note_path(@supplier, @contract, @payment),
+          class: "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md font-medium transition-colors" %>
+      <%= link_to "Voltar", [@supplier, @contract, @payment],
+          class: "bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md font-medium transition-colors" %>
+    </div>
+  </div>
+
+  <div class="px-6 py-6">
+    <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Número de Documento</dt>
+        <dd class="mt-1 text-sm text-gray-900 font-mono"><%= @commitment_note.document_number %></dd>
+      </div>
+
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Valor Empenhado</dt>
+        <dd class="mt-1 text-sm font-semibold text-green-600"><%= number_to_currency(@commitment_note.commited_value) %></dd>
+      </div>
+
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Fonte</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= @commitment_note.source_number %></dd>
+      </div>
+
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Ação</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= @commitment_note.action_identifier %></dd>
+      </div>
+
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Natureza de Despesa</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= @commitment_note.expense_nature %></dd>
+      </div>
+
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Referência</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= @commitment_note.reference %></dd>
+      </div>
+
+      <div class="sm:col-span-2">
+        <dt class="text-sm font-medium text-gray-500">Dotação Compactada</dt>
+        <dd class="mt-1 text-sm text-gray-900 font-mono"><%= @commitment_note.compressed_allocation %></dd>
+      </div>
+    </dl>
+  </div>
+</div>

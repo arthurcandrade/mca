@@ -1,0 +1,90 @@
+<div class="bg-white rounded-lg shadow-sm border border-gray-200">
+  <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+    <h1 class="text-2xl font-semibold text-gray-900">Detalhes do Contrato</h1>
+    <div class="space-x-2">
+      <%= link_to "Editar", edit_supplier_contract_path(@supplier, @contract),
+          class: "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md font-medium transition-colors" %>
+      <%= link_to "Voltar", @supplier,
+          class: "bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md font-medium transition-colors" %>
+    </div>
+  </div>
+
+  <div class="px-6 py-6">
+    <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
+      <div class="sm:col-span-2">
+        <dt class="text-sm font-medium text-gray-500">Objeto</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= @contract.object_name %></dd>
+      </div>
+
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Tipo de Contrato</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= @contract.contract_type %></dd>
+      </div>
+
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Processo Interno</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= @contract.process %></dd>
+      </div>
+
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Início de Vigência</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= @contract.start_date.strftime("%d/%m/%Y") %></dd>
+      </div>
+
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Fim de Vigência</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= @contract.end_date.strftime("%d/%m/%Y") %></dd>
+      </div>
+
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Valor Total</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= number_to_currency(@contract.total_value) %></dd>
+      </div>
+
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Valor Mensal</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= number_to_currency(@contract.monthly_value) if @contract.monthly_value %></dd>
+      </div>
+
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Edital</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= @contract.notice_number %></dd>
+      </div>
+
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Limite Vigência</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= @contract.limit_date.strftime("%d/%m/%Y") if @contract.limit_date %></dd>
+      </div>
+    </dl>
+  </div>
+</div>
+
+<div class="mt-8 bg-white rounded-lg shadow-sm border border-gray-200">
+  <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+    <h2 class="text-xl font-semibold text-gray-900">Pagamentos</h2>
+    <%= link_to "Novo Pagamento", new_supplier_contract_payment_path(@supplier, @contract),
+        class: "bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md font-medium transition-colors" %>
+  </div>
+
+  <div class="px-6 py-6">
+    <% if @contract.payments.any? %>
+      <div class="space-y-4">
+        <% @contract.payments.each_with_index do |payment, index| %>
+          <div class="border border-gray-200 rounded-lg p-4 hover:bg-gray-50">
+            <div class="flex justify-between items-center">
+              <h3 class="font-medium text-gray-900">Pagamento #<%= index + 1 %></h3>
+              <%= link_to "Ver Detalhes", [@supplier, @contract, payment],
+                  class: "text-blue-600 hover:text-blue-900" %>
+            </div>
+            <div class="mt-2 text-sm text-gray-600">
+              <p>Faturas: <%= payment.invoices.count %></p>
+              <p>Nota de Empenho: <%= payment.commitment_note ? "Sim" : "Não" %></p>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-gray-500 text-center py-8">Nenhum pagamento cadastrado para este contrato.</p>
+    <% end %>
+  </div>
+</div>
