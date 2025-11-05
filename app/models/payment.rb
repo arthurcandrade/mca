@@ -1,5 +1,5 @@
 class Payment < ApplicationRecord
   belongs_to :contract
   has_many :invoices, dependent: :destroy
-  has_one :commitment_note, dependent: :destroy
+  belongs_to :commitment_note, optional: true
 end

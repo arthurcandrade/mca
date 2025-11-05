@@ -1,5 +1,5 @@
 class CommitmentNote < ApplicationRecord
-  belongs_to :payment
+  has_many :payments, dependent: :nullify
   
   validates :source_number, presence: true
   validates :action_identifier, presence: true

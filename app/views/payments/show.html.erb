@@ -61,7 +61,7 @@
         <%= link_to "Editar", edit_supplier_contract_payment_commitment_note_path(@supplier, @contract, @payment),
             class: "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md font-medium transition-colors" %>
       <% else %>
-        <%= link_to "Criar Nota", new_supplier_contract_payment_commitment_note_path(@supplier, @contract, @payment),
+        <%= link_to "Selecionar Nota", new_supplier_contract_payment_commitment_note_path(@supplier, @contract, @payment),
             class: "bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md font-medium transition-colors" %>
       <% end %>
     </div>

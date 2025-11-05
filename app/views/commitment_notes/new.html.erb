@@ -1,11 +1,18 @@
 <div class="bg-white rounded-lg shadow-sm border border-gray-200">
   <div class="px-6 py-4 border-b border-gray-200">
     <h1 class="text-2xl font-semibold text-gray-900">Nova Nota de Empenho</h1>
-    <p class="text-sm text-gray-600 mt-1">Pagamento do contrato: <%= @contract.object_name %></p>
+    <% if params[:supplier_id].present? && @contract %>
+      <p class="text-sm text-gray-600 mt-1">Pagamento do contrato: <%= @contract.object_name %></p>
+    <% end %>
   </div>
 
   <div class="px-6 py-6">
-    <%= form_with model: [@supplier, @contract, @payment, @commitment_note], url: supplier_contract_payment_commitment_note_path(@supplier, @contract, @payment), class: "space-y-6" do |form| %>
+    <% if params[:supplier_id].present? %>
+      <%= form_with model: [@supplier, @contract, @payment, @commitment_note], url: supplier_contract_payment_commitment_note_path(@supplier, @contract, @payment), class: "space-y-6" do |form| %>
+    <% else %>
+      <%= form_with model: @commitment_note, class: "space-y-6" do |form| %>
+
+    <% end %>
       <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
           <%= form.label :document_number, class: "block text-sm font-medium text-gray-700" %>
@@ -59,7 +66,11 @@
       </div>
 
       <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
-        <%= link_to "Cancelar", [@supplier, @contract, @payment], class: "px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 hover:bg-gray-300 rounded-md transition-colors" %>
+        <% if params[:supplier_id].present? %>
+          <%= link_to "Cancelar", [@supplier, @contract, @payment], class: "px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 hover:bg-gray-300 rounded-md transition-colors" %>
+        <% else %>
+          <%= link_to "Cancelar", commitment_notes_path, class: "px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 hover:bg-gray-300 rounded-md transition-colors" %>
+        <% end %>
         <%= form.submit "Criar Nota de Empenho", class: "px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md transition-colors" %>
       </div>
     <% end %>
