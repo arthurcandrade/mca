@@ -75,8 +75,8 @@
       </div>
       
       <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
-        <%= link_to "Cancelar", [@supplier, @contract], class: "px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 hover:bg-gray-300 rounded-md transition-colors" %>
-        <%= form.submit "Atualizar Contrato", class: "px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md transition-colors" %>
+        <%= link_to "Cancelar", [@supplier, @contract], class: "btn-back" %>
+        <%= form.submit "Atualizar Contrato", class: "btn-edit" %>
       </div>
     <% end %>
   </div>

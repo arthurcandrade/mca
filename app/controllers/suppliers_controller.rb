@@ -1,5 +1,5 @@
 class SuppliersController < ApplicationController
-  before_action :set_supplier, only: [:show, :edit, :update, :destroy]
+  before_action :set_supplier, only: [:show, :edit, :update]
 
   def index
     @suppliers = Supplier.all
@@ -33,10 +33,7 @@ class SuppliersController < ApplicationController
     end
   end
 
-  def destroy
-    @supplier.destroy
-    redirect_to suppliers_path, notice: 'Contratada removida com sucesso.'
-  end
+
 
   private
 

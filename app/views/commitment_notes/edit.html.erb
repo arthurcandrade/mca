@@ -10,7 +10,7 @@
     <% form_url = (params[:supplier_id].present? && @supplier && @contract && @payment && @commitment_note) ? [@supplier, @contract, @payment, @commitment_note] : @commitment_note %>
     <%= form_with model: form_url, class: "space-y-6" do |form| %>
 
-      
+
       <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
           <%= form.label :document_number, class: "block text-sm font-medium text-gray-700" %>
@@ -65,11 +65,11 @@
 
       <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
         <% if params[:supplier_id].present? %>
-          <%= link_to "Cancelar", [@supplier, @contract, @payment, :commitment_note], class: "px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 hover:bg-gray-300 rounded-md transition-colors" %>
+          <%= link_to "Cancelar", [@supplier, @contract, @payment, :commitment_note], class: "btn-back" %>
         <% else %>
-          <%= link_to "Cancelar", @commitment_note, class: "px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 hover:bg-gray-300 rounded-md transition-colors" %>
+          <%= link_to "Cancelar", @commitment_note, class: "btn-back" %>
         <% end %>
-        <%= form.submit "Atualizar Nota de Empenho", class: "px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md transition-colors" %>
+        <%= form.submit "Atualizar Nota de Empenho", class: "btn-edit" %>
       </div>
     <% end %>
   </div>

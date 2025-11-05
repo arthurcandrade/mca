@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   root "suppliers#index"
   
-  resources :suppliers do
+  resources :suppliers, except: [:destroy] do
     resources :contracts do
       resources :payments do
         resources :invoices

@@ -1,55 +1,27 @@
-<div class="bg-white rounded-lg shadow-sm border border-gray-200">
-  <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
-    <h1 class="text-2xl font-semibold text-gray-900">Detalhes do Pagamento</h1>
-    <div class="space-x-2">
-      <%= link_to "Voltar", [@supplier, @contract],
-          class: "bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md font-medium transition-colors" %>
-    </div>
-  </div>
-
-  <div class="px-6 py-6">
-    <p class="text-sm text-gray-600 mb-4">Contrato: <%= @contract.object_name %></p>
-    <p class="text-sm text-gray-600">Criado em: <%= @payment.created_at.strftime("%d/%m/%Y às %H:%M") %></p>
-  </div>
+<!-- Botão Voltar -->
+<div class="mb-6">
+  <%= link_to "Voltar", [@supplier, @contract],
+      class: "btn-back" %>
 </div>
 
-<div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
-  <!-- Faturas -->
+<!-- Seções superiores lado a lado -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+  <!-- Detalhes do Pagamento -->
   <div class="bg-white rounded-lg shadow-sm border border-gray-200">
-    <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
-      <h2 class="text-xl font-semibold text-gray-900">Faturas</h2>
-      <%= link_to "Nova Fatura", new_supplier_contract_payment_invoice_path(@supplier, @contract, @payment),
-          class: "bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md font-medium transition-colors" %>
+    <div class="px-6 py-4 border-b border-gray-200">
+      <h1 class="text-xl font-semibold text-gray-900">Detalhes do Pagamento</h1>
     </div>
-
     <div class="px-6 py-6">
-      <% if @payment.invoices.any? %>
-        <div class="space-y-4">
-          <% @payment.invoices.each do |invoice| %>
-            <div class="border border-gray-200 rounded-lg p-4 hover:bg-gray-50">
-              <div class="flex justify-between items-start">
-                <div>
-                  <h3 class="font-medium text-gray-900">Fatura #<%= invoice.invoice_number %></h3>
-                  <p class="text-sm text-gray-600 mt-1">
-                    Período: <%= invoice.start_date.strftime("%d/%m/%Y") %> - <%= invoice.end_date.strftime("%d/%m/%Y") %>
-                  </p>
-                  <p class="text-sm font-medium text-green-600 mt-1">
-                    Valor: <%= number_to_currency(invoice.paid_value) %>
-                  </p>
-                </div>
-                <div class="space-x-2">
-                  <%= link_to "Ver", [@supplier, @contract, @payment, invoice],
-                      class: "text-blue-600 hover:text-blue-900 text-sm" %>
-                  <%= link_to "Editar", edit_supplier_contract_payment_invoice_path(@supplier, @contract, @payment, invoice),
-                      class: "text-indigo-600 hover:text-indigo-900 text-sm" %>
-                </div>
-              </div>
-            </div>
-          <% end %>
+      <div class="space-y-3">
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Contrato</dt>
+          <dd class="text-sm text-gray-900"><%= @contract.object_name %></dd>
         </div>
-      <% else %>
-        <p class="text-gray-500 text-center py-8">Nenhuma fatura cadastrada.</p>
-      <% end %>
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Criado em</dt>
+          <dd class="text-sm text-gray-900"><%= @payment.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -57,18 +29,13 @@
   <div class="bg-white rounded-lg shadow-sm border border-gray-200">
     <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
       <h2 class="text-xl font-semibold text-gray-900">Nota de Empenho</h2>
-      <% if @payment.commitment_note %>
-        <%= link_to "Editar", edit_supplier_contract_payment_commitment_note_path(@supplier, @contract, @payment),
-            class: "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md font-medium transition-colors" %>
-      <% else %>
-        <%= link_to "Selecionar Nota", new_supplier_contract_payment_commitment_note_path(@supplier, @contract, @payment),
-            class: "bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md font-medium transition-colors" %>
-      <% end %>
+      <%= link_to "Selecionar Nota", new_supplier_contract_payment_commitment_note_path(@supplier, @contract, @payment),
+          class: "btn-edit",
+          data: { turbo_frame: "modal" } %>
     </div>
-
     <div class="px-6 py-6">
       <% if @payment.commitment_note %>
-        <div class="space-y-3">
+        <div class="grid grid-cols-2 gap-x-6 gap-y-3">
           <div>
             <dt class="text-sm font-medium text-gray-500">Documento</dt>
             <dd class="text-sm text-gray-900"><%= @payment.commitment_note.document_number %></dd>
@@ -81,8 +48,22 @@
             <dt class="text-sm font-medium text-gray-500">Fonte</dt>
             <dd class="text-sm text-gray-900"><%= @payment.commitment_note.source_number %></dd>
           </div>
-          <%= link_to "Ver Detalhes", [@supplier, @contract, @payment, :commitment_note],
-              class: "inline-block mt-4 text-blue-600 hover:text-blue-900 text-sm" %>
+          <div>
+            <dt class="text-sm font-medium text-gray-500">Referência</dt>
+            <dd class="text-sm text-gray-900"><%= @payment.commitment_note.reference %></dd>
+          </div>
+          <div>
+            <dt class="text-sm font-medium text-gray-500">Identificação da Ação</dt>
+            <dd class="text-sm text-gray-900"><%= @payment.commitment_note.action_identifier %></dd>
+          </div>
+          <div>
+            <dt class="text-sm font-medium text-gray-500">Dotação Comprimida</dt>
+            <dd class="text-sm text-gray-900"><%= @payment.commitment_note.compressed_allocation %></dd>
+          </div>
+          <div class="col-span-2">
+            <dt class="text-sm font-medium text-gray-500">Natureza da Despesa</dt>
+            <dd class="text-sm text-gray-900"><%= @payment.commitment_note.expense_nature %></dd>
+          </div>
         </div>
       <% else %>
         <p class="text-gray-500 text-center py-8">Nenhuma nota de empenho cadastrada.</p>
@@ -90,3 +71,47 @@
     </div>
   </div>
 </div>
+
+<!-- Faturas - Seção inferior ocupando toda largura -->
+<div class="mt-8 bg-white rounded-lg shadow-sm border border-gray-200">
+  <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+    <h2 class="text-xl font-semibold text-gray-900">Faturas</h2>
+    <%= link_to "Nova Fatura", new_supplier_contract_payment_invoice_path(@supplier, @contract, @payment),
+        class: "btn-success",
+        data: { turbo_frame: "modal" } %>
+  </div>
+  <div class="px-6 py-6">
+    <% if @payment.invoices.any? %>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% @payment.invoices.each do |invoice| %>
+          <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+            <div class="flex justify-between items-start mb-3">
+              <h3 class="font-medium text-gray-900">Fatura #<%= invoice.invoice_number %></h3>
+              <div class="flex space-x-2">
+                <%= link_to "Editar", edit_supplier_contract_payment_invoice_path(@supplier, @contract, @payment, invoice),
+                    class: "btn-edit",
+                    data: { turbo_frame: "modal" } %>
+                <a href="#" class="btn-delete" onclick="showDeleteModal('<%= supplier_contract_payment_invoice_path(@supplier, @contract, @payment, invoice) %>', 'a fatura #<%= invoice.invoice_number %>'); return false;">Excluir</a>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <p class="text-sm text-gray-600">
+                <span class="font-medium">Período:</span><br>
+                <%= invoice.start_date.strftime("%d/%m/%Y") %> - <%= invoice.end_date.strftime("%d/%m/%Y") %>
+              </p>
+              <p class="text-sm font-medium text-green-600">
+                <span class="text-gray-600 font-normal">Valor Pago:</span> <%= number_to_currency(invoice.paid_value) %>
+              </p>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-gray-500 text-center py-12">Nenhuma fatura cadastrada.</p>
+    <% end %>
+  </div>
+</div>
+
+
+
+<%= turbo_frame_tag "modal" %>

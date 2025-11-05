@@ -3,9 +3,9 @@
     <h1 class="text-2xl font-semibold text-gray-900">Detalhes da Fatura</h1>
     <div class="space-x-2">
       <%= link_to "Editar", edit_supplier_contract_payment_invoice_path(@supplier, @contract, @payment, @invoice),
-          class: "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md font-medium transition-colors" %>
+          class: "btn-edit" %>
       <%= link_to "Voltar", [@supplier, @contract, @payment],
-          class: "bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md font-medium transition-colors" %>
+          class: "btn-back" %>
     </div>
   </div>
 
@@ -15,7 +15,7 @@
       <p class="text-sm text-gray-600">Fornecedor: <span class="font-medium"><%= @supplier.name %></span></p>
       <p class="text-sm text-gray-600">Objeto: <span class="font-medium"><%= @contract.object_name %></span></p>
     </div>
-    
+
     <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
       <div>
         <dt class="text-sm font-medium text-gray-500">Número da Fatura</dt>
@@ -36,14 +36,14 @@
         <dt class="text-sm font-medium text-gray-500">Fim da Fatura</dt>
         <dd class="mt-1 text-sm text-gray-900"><%= @invoice.end_date.strftime("%d/%m/%Y") %></dd>
       </div>
-      
+
       <div>
         <dt class="text-sm font-medium text-gray-500">Período</dt>
         <dd class="mt-1 text-sm text-gray-900">
           <%= distance_of_time_in_words(@invoice.start_date, @invoice.end_date) %>
         </dd>
       </div>
-      
+
       <div>
         <dt class="text-sm font-medium text-gray-500">Criada em</dt>
         <dd class="mt-1 text-sm text-gray-900"><%= @invoice.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>

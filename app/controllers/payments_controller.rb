@@ -36,7 +36,7 @@ class PaymentsController < ApplicationController
 
   def destroy
     @payment.destroy
-    redirect_to [@supplier, @contract, :payments], notice: 'Pagamento removido com sucesso.'
+    redirect_to [@supplier, @contract], notice: 'Pagamento removido com sucesso.'
   end
 
   private

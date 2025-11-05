@@ -1,11 +1,15 @@
+<!-- Botão Voltar -->
+<div class="mb-6">
+  <%= link_to "Voltar", suppliers_path,
+      class: "btn-back" %>
+</div>
+
 <div class="bg-white rounded-lg shadow-sm border border-gray-200">
   <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
     <h1 class="text-2xl font-semibold text-gray-900">Detalhes do Fornecedor</h1>
     <div class="space-x-2">
       <%= link_to "Editar", edit_supplier_path(@supplier),
-          class: "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md font-medium transition-colors" %>
-      <%= link_to "Voltar", suppliers_path,
-          class: "bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md font-medium transition-colors" %>
+          class: "btn-edit" %>
     </div>
   </div>
 
@@ -33,7 +37,7 @@
   <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
     <h2 class="text-xl font-semibold text-gray-900">Contratos</h2>
     <%= link_to "Novo Contrato", new_supplier_contract_path(@supplier),
-        class: "bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md font-medium transition-colors" %>
+        class: "btn-success" %>
   </div>
 
   <div class="px-6 py-6">
@@ -61,7 +65,7 @@
                   <%= number_to_currency(contract.total_value) %>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                  <%= link_to "Ver", [@supplier, contract], class: "text-blue-600 hover:text-blue-900" %>
+                  <%= link_to "Visualizar", [@supplier, contract], class: "btn-view" %>
                 </td>
               </tr>
             <% end %>

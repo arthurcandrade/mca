@@ -17,7 +17,7 @@ class InvoicesController < ApplicationController
     @invoice = @payment.invoices.build(invoice_params)
     
     if @invoice.save
-      redirect_to [@supplier, @contract, @payment, @invoice], notice: 'Fatura criada com sucesso.'
+      redirect_to [@supplier, @contract, @payment], notice: 'Fatura criada com sucesso.'
     else
       render :new, status: :unprocessable_entity
     end
@@ -28,7 +28,7 @@ class InvoicesController < ApplicationController
 
   def update
     if @invoice.update(invoice_params)
-      redirect_to [@supplier, @contract, @payment, @invoice], notice: 'Fatura atualizada com sucesso.'
+      redirect_to [@supplier, @contract, @payment], notice: 'Fatura atualizada com sucesso.'
     else
       render :edit, status: :unprocessable_entity
     end
@@ -36,7 +36,7 @@ class InvoicesController < ApplicationController
 
   def destroy
     @invoice.destroy
-    redirect_to [@supplier, @contract, @payment, :invoices], notice: 'Fatura removida com sucesso.'
+    redirect_to [@supplier, @contract, @payment], notice: 'Fatura removida com sucesso.'
   end
 
   private
