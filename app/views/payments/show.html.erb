@@ -1,8 +1,9 @@
-<!-- Botão Voltar -->
-<div class="mb-6">
-  <%= link_to "Voltar", [@supplier, @contract],
-      class: "btn-back" %>
-</div>
+<%= render 'shared/breadcrumbs', breadcrumbs: [
+  { name: 'Fornecedores', url: suppliers_path },
+  { name: @supplier.name, url: @supplier },
+  { name: 'Contrato', url: [@supplier, @contract] },
+  { name: 'Pagamento' }
+] %>
 
 <!-- Seções superiores lado a lado -->
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -29,9 +30,14 @@
   <div class="bg-white rounded-lg shadow-sm border border-gray-200">
     <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
       <h2 class="text-xl font-semibold text-gray-900">Nota de Empenho</h2>
-      <%= link_to "Selecionar Nota", new_supplier_contract_payment_commitment_note_path(@supplier, @contract, @payment),
-          class: "btn-edit",
-          data: { turbo_frame: "modal" } %>
+      <div class="flex space-x-2">
+        <% if @payment.commitment_note %>
+          <%= link_to "Visualizar", @payment.commitment_note, class: "btn-view" %>
+        <% end %>
+        <%= link_to "Associar", new_supplier_contract_payment_commitment_note_path(@supplier, @contract, @payment),
+            class: "btn-edit",
+            data: { turbo_frame: "modal" } %>
+      </div>
     </div>
     <div class="px-6 py-6">
       <% if @payment.commitment_note %>
@@ -86,7 +92,7 @@
         <% @payment.invoices.each do |invoice| %>
           <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
             <div class="flex justify-between items-start mb-3">
-              <h3 class="font-medium text-gray-900">Fatura #<%= invoice.invoice_number %></h3>
+              <h3 class="font-medium text-gray-900"><%= invoice.invoice_number %></h3>
               <div class="flex space-x-2">
                 <%= link_to "Editar", edit_supplier_contract_payment_invoice_path(@supplier, @contract, @payment, invoice),
                     class: "btn-edit",

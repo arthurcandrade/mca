@@ -1,21 +1,22 @@
-<!-- Botão Voltar -->
-<div class="mb-6">
-  <%= link_to "Voltar", @supplier,
-      class: "btn-back" %>
-</div>
+<%= render 'shared/breadcrumbs', breadcrumbs: [
+  { name: 'Fornecedores', url: suppliers_path },
+  { name: @supplier.name, url: @supplier },
+  { name: 'Contrato' }
+] %>
 
 <div class="bg-white rounded-lg shadow-sm border border-gray-200">
   <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
     <h1 class="text-2xl font-semibold text-gray-900">Detalhes do Contrato</h1>
     <div class="space-x-2">
       <%= link_to "Editar", edit_supplier_contract_path(@supplier, @contract),
-          class: "btn-edit" %>
+          class: "btn-edit",
+          data: { turbo_frame: "modal" } %>
     </div>
   </div>
 
   <div class="px-6 py-6">
-    <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
-      <div class="sm:col-span-2">
+    <dl class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="lg:col-span-3">
         <dt class="text-sm font-medium text-gray-500">Objeto</dt>
         <dd class="mt-1 text-sm text-gray-900"><%= @contract.object_name %></dd>
       </div>
@@ -31,6 +32,11 @@
       </div>
 
       <div>
+        <dt class="text-sm font-medium text-gray-500">Edital</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= @contract.notice_number %></dd>
+      </div>
+
+      <div>
         <dt class="text-sm font-medium text-gray-500">Início de Vigência</dt>
         <dd class="mt-1 text-sm text-gray-900"><%= @contract.start_date.strftime("%d/%m/%Y") %></dd>
       </div>
@@ -41,8 +47,13 @@
       </div>
 
       <div>
+        <dt class="text-sm font-medium text-gray-500">Limite Vigência</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= @contract.limit_date.strftime("%d/%m/%Y") if @contract.limit_date %></dd>
+      </div>
+
+      <div>
         <dt class="text-sm font-medium text-gray-500">Valor Total</dt>
-        <dd class="mt-1 text-sm text-gray-900"><%= number_to_currency(@contract.total_value) %></dd>
+        <dd class="mt-1 text-sm font-semibold text-green-600"><%= number_to_currency(@contract.total_value) %></dd>
       </div>
 
       <div>
@@ -51,13 +62,8 @@
       </div>
 
       <div>
-        <dt class="text-sm font-medium text-gray-500">Edital</dt>
-        <dd class="mt-1 text-sm text-gray-900"><%= @contract.notice_number %></dd>
-      </div>
-
-      <div>
-        <dt class="text-sm font-medium text-gray-500">Limite Vigência</dt>
-        <dd class="mt-1 text-sm text-gray-900"><%= @contract.limit_date.strftime("%d/%m/%Y") if @contract.limit_date %></dd>
+        <dt class="text-sm font-medium text-gray-500">Criado em</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= @contract.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>
       </div>
     </dl>
   </div>
@@ -72,19 +78,24 @@
 
   <div class="px-6 py-6">
     <% if @contract.payments.any? %>
-      <div class="space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <% @contract.payments.each_with_index do |payment, index| %>
-          <div class="border border-gray-200 rounded-lg p-4 hover:bg-gray-50">
-            <div class="flex justify-between items-center">
+          <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+            <div class="flex justify-between items-start mb-3">
               <h3 class="font-medium text-gray-900">Pagamento #<%= index + 1 %></h3>
               <div class="flex space-x-2">
                 <%= link_to "Visualizar", [@supplier, @contract, payment], class: "btn-view" %>
                 <a href="#" class="btn-delete" onclick="showDeleteModal('<%= supplier_contract_payment_path(@supplier, @contract, payment) %>', 'o Pagamento #<%= index + 1 %>'); return false;">Excluir</a>
               </div>
             </div>
-            <div class="mt-2 text-sm text-gray-600">
-              <p>Faturas: <%= payment.invoices.count %></p>
-              <p>Nota de Empenho: <%= payment.commitment_note ? "Sim" : "Não" %></p>
+            <div class="space-y-2">
+              <p class="text-sm text-gray-600">
+                <span class="font-medium">Faturas:</span> <%= payment.invoices.count %>
+              </p>
+              <p class="text-sm text-gray-600">
+                <span class="font-medium">Nota de Empenho:</span> <%= payment.commitment_note ? "Sim" : "Não" %>
+              </p>
+
             </div>
           </div>
         <% end %>
@@ -95,4 +106,4 @@
   </div>
 </div>
 
-
+<%= turbo_frame_tag "modal" %>
