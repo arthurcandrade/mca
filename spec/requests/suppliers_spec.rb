@@ -1,51 +1,39 @@
 require 'rails_helper'
 
 RSpec.describe "Suppliers", type: :request do
-  describe "GET /index" do
+  let(:supplier) { create(:supplier) }
+
+  describe "GET /suppliers" do
     it "returns http success" do
-      get "/suppliers/index"
+      get suppliers_path
       expect(response).to have_http_status(:success)
     end
   end
 
-  describe "GET /show" do
+  describe "GET /suppliers/:id" do
     it "returns http success" do
-      get "/suppliers/show"
+      get supplier_path(supplier)
       expect(response).to have_http_status(:success)
     end
   end
 
-  describe "GET /new" do
+  describe "GET /suppliers/new" do
     it "returns http success" do
-      get "/suppliers/new"
+      get new_supplier_path
       expect(response).to have_http_status(:success)
     end
   end
 
-  describe "GET /create" do
-    it "returns http success" do
-      get "/suppliers/create"
-      expect(response).to have_http_status(:success)
+  describe "POST /suppliers" do
+    it "creates supplier" do
+      post suppliers_path, params: { supplier: { name: "Test", trade: "Test", document_identifier: "11222333000181" } }
+      expect(response).to have_http_status(:redirect)
     end
   end
 
-  describe "GET /edit" do
+  describe "GET /suppliers/:id/edit" do
     it "returns http success" do
-      get "/suppliers/edit"
-      expect(response).to have_http_status(:success)
-    end
-  end
-
-  describe "GET /update" do
-    it "returns http success" do
-      get "/suppliers/update"
-      expect(response).to have_http_status(:success)
-    end
-  end
-
-  describe "GET /destroy" do
-    it "returns http success" do
-      get "/suppliers/destroy"
+      get edit_supplier_path(supplier)
       expect(response).to have_http_status(:success)
     end
   end

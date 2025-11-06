@@ -1,52 +1,29 @@
 require 'rails_helper'
 
 RSpec.describe "Invoices", type: :request do
-  describe "GET /index" do
+  let(:supplier) { create(:supplier) }
+  let(:contract) { create(:contract, supplier: supplier) }
+  let(:payment) { create(:payment, contract: contract) }
+  let(:invoice) { create(:invoice, payment: payment) }
+
+  describe "GET /suppliers/:supplier_id/contracts/:contract_id/payments/:payment_id/invoices/:id" do
     it "returns http success" do
-      get "/invoices/index"
+      get supplier_contract_payment_invoice_path(supplier, contract, payment, invoice)
       expect(response).to have_http_status(:success)
     end
   end
 
-  describe "GET /show" do
+  describe "GET /suppliers/:supplier_id/contracts/:contract_id/payments/:payment_id/invoices/new" do
     it "returns http success" do
-      get "/invoices/show"
+      get new_supplier_contract_payment_invoice_path(supplier, contract, payment)
       expect(response).to have_http_status(:success)
     end
   end
 
-  describe "GET /new" do
-    it "returns http success" do
-      get "/invoices/new"
-      expect(response).to have_http_status(:success)
-    end
-  end
-
-  describe "GET /create" do
-    it "returns http success" do
-      get "/invoices/create"
-      expect(response).to have_http_status(:success)
-    end
-  end
-
-  describe "GET /edit" do
-    it "returns http success" do
-      get "/invoices/edit"
-      expect(response).to have_http_status(:success)
-    end
-  end
-
-  describe "GET /update" do
-    it "returns http success" do
-      get "/invoices/update"
-      expect(response).to have_http_status(:success)
-    end
-  end
-
-  describe "GET /destroy" do
-    it "returns http success" do
-      get "/invoices/destroy"
-      expect(response).to have_http_status(:success)
+  describe "POST /suppliers/:supplier_id/contracts/:contract_id/payments/:payment_id/invoices" do
+    it "creates invoice" do
+      post supplier_contract_payment_invoices_path(supplier, contract, payment), params: { invoice: { invoice_number: 123, start_date: Date.current, end_date: Date.current + 1.month, paid_value: 1000 } }
+      expect(response).to have_http_status(:redirect)
     end
   end
 

@@ -2,7 +2,7 @@ FactoryBot.define do
   factory :supplier do
     name { "Empresa Teste LTDA" }
     trade { "Empresa Teste" }
-    document_identifier { "12345678000199" }
+    document_identifier { "11222333000181" }
   end
 
   factory :contract do
@@ -31,7 +31,6 @@ FactoryBot.define do
   end
 
   factory :commitment_note do
-    payment
     source_number { "FONTE001" }
     action_identifier { "ACAO123" }
     document_number { "DOC456789" }

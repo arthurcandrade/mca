@@ -1,52 +1,28 @@
 require 'rails_helper'
 
 RSpec.describe "Payments", type: :request do
-  describe "GET /index" do
+  let(:supplier) { create(:supplier) }
+  let(:contract) { create(:contract, supplier: supplier) }
+  let(:payment) { create(:payment, contract: contract) }
+
+  describe "GET /suppliers/:supplier_id/contracts/:contract_id/payments/:id" do
     it "returns http success" do
-      get "/payments/index"
+      get supplier_contract_payment_path(supplier, contract, payment)
       expect(response).to have_http_status(:success)
     end
   end
 
-  describe "GET /show" do
+  describe "GET /suppliers/:supplier_id/contracts/:contract_id/payments/new" do
     it "returns http success" do
-      get "/payments/show"
+      get new_supplier_contract_payment_path(supplier, contract)
       expect(response).to have_http_status(:success)
     end
   end
 
-  describe "GET /new" do
-    it "returns http success" do
-      get "/payments/new"
-      expect(response).to have_http_status(:success)
-    end
-  end
-
-  describe "GET /create" do
-    it "returns http success" do
-      get "/payments/create"
-      expect(response).to have_http_status(:success)
-    end
-  end
-
-  describe "GET /edit" do
-    it "returns http success" do
-      get "/payments/edit"
-      expect(response).to have_http_status(:success)
-    end
-  end
-
-  describe "GET /update" do
-    it "returns http success" do
-      get "/payments/update"
-      expect(response).to have_http_status(:success)
-    end
-  end
-
-  describe "GET /destroy" do
-    it "returns http success" do
-      get "/payments/destroy"
-      expect(response).to have_http_status(:success)
+  describe "POST /suppliers/:supplier_id/contracts/:contract_id/payments" do
+    it "creates payment" do
+      post supplier_contract_payments_path(supplier, contract)
+      expect(response).to have_http_status(:redirect)
     end
   end
 

@@ -61,6 +61,7 @@ pt-BR:
         inclusion: "não está incluído na lista"
         exclusion: "não está disponível"
         required: "é obrigatório(a)"
+        record_invalid: "Validação falhou: %{errors}"
       models:
         supplier:
           attributes:

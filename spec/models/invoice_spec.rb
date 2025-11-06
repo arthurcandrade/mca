@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe Invoice, type: :model do
-  subject { build(:invoice) }
+  subject { build(:invoice, payment: create(:payment)) }
   
   describe 'associations' do
     it { should belong_to(:payment) }

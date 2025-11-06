@@ -4,7 +4,7 @@ RSpec.describe CommitmentNote, type: :model do
   subject { build(:commitment_note) }
   
   describe 'associations' do
-    it { should belong_to(:payment) }
+    it { should have_many(:payments) }
   end
   
   describe 'validations' do
