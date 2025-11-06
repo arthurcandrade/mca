@@ -2,11 +2,11 @@ require 'rails_helper'
 
 RSpec.describe CommitmentNote, type: :model do
   subject { build(:commitment_note) }
-  
+
   describe 'associations' do
     it { should have_many(:payments) }
   end
-  
+
   describe 'validations' do
     it { should validate_presence_of(:source_number) }
     it { should validate_presence_of(:action_identifier) }

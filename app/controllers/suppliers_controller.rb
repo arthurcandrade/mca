@@ -1,5 +1,5 @@
 class SuppliersController < ApplicationController
-  before_action :set_supplier, only: [:show, :edit, :update]
+  before_action :set_supplier, only: [ :show, :edit, :update ]
 
   def index
     @suppliers = Supplier.all
@@ -14,9 +14,9 @@ class SuppliersController < ApplicationController
 
   def create
     @supplier = Supplier.new(supplier_params)
-    
+
     if @supplier.save
-      redirect_to @supplier, notice: 'Fornecedor criado com sucesso.'
+      redirect_to @supplier, notice: "Fornecedor criado com sucesso."
     else
       render :new, status: :unprocessable_entity
     end
@@ -27,7 +27,7 @@ class SuppliersController < ApplicationController
 
   def update
     if @supplier.update(supplier_params)
-      redirect_to @supplier, notice: 'Contratada atualizada com sucesso.'
+      redirect_to @supplier, notice: "Contratada atualizada com sucesso."
     else
       render :edit, status: :unprocessable_entity
     end

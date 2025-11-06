@@ -5,7 +5,7 @@ RSpec.describe Contract, type: :model do
     it { should belong_to(:supplier) }
     it { should have_many(:payments).dependent(:destroy) }
   end
-  
+
   describe 'validations' do
     it { should validate_presence_of(:start_date) }
     it { should validate_presence_of(:end_date) }
@@ -18,7 +18,7 @@ RSpec.describe Contract, type: :model do
     it { should allow_value(100.50).for(:monthly_value) }
     it { should_not allow_value(0).for(:monthly_value) }
     it { should_not allow_value(-10).for(:monthly_value) }
-    
+
     it 'validates end_date is after start_date' do
       contract = Contract.new(
         start_date: Date.current,

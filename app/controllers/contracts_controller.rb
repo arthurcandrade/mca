@@ -1,6 +1,6 @@
 class ContractsController < ApplicationController
   before_action :set_supplier
-  before_action :set_contract, only: [:show, :edit, :update, :destroy]
+  before_action :set_contract, only: [ :show, :edit, :update, :destroy ]
 
   def index
     @contracts = @supplier.contracts
@@ -15,9 +15,9 @@ class ContractsController < ApplicationController
 
   def create
     @contract = @supplier.contracts.build(contract_params)
-    
+
     if @contract.save
-      redirect_to [@supplier, @contract], notice: 'Contrato criado com sucesso.'
+      redirect_to [ @supplier, @contract ], notice: "Contrato criado com sucesso."
     else
       render :new, status: :unprocessable_entity
     end
@@ -28,7 +28,7 @@ class ContractsController < ApplicationController
 
   def update
     if @contract.update(contract_params)
-      redirect_to [@supplier, @contract], notice: 'Contrato atualizado com sucesso.'
+      redirect_to [ @supplier, @contract ], notice: "Contrato atualizado com sucesso."
     else
       render :edit, status: :unprocessable_entity
     end
@@ -36,7 +36,7 @@ class ContractsController < ApplicationController
 
   def destroy
     @contract.destroy
-    redirect_to [@supplier, :contracts], notice: 'Contrato removido com sucesso.'
+    redirect_to [ @supplier, :contracts ], notice: "Contrato removido com sucesso."
   end
 
   private
@@ -50,7 +50,7 @@ class ContractsController < ApplicationController
   end
 
   def contract_params
-    params.require(:contract).permit(:start_date, :end_date, :contract_type, :object_name, 
+    params.require(:contract).permit(:start_date, :end_date, :contract_type, :object_name,
                                    :total_value, :process, :notice_number, :limit_date, :monthly_value)
   end
 end

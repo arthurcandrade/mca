@@ -1,7 +1,7 @@
 class Contract < ApplicationRecord
   belongs_to :supplier
   has_many :payments, dependent: :destroy
-  
+
   validates :start_date, presence: true
   validates :end_date, presence: true
   validates :contract_type, presence: true

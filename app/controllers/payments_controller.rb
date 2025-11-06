@@ -1,6 +1,6 @@
 class PaymentsController < ApplicationController
   before_action :set_supplier_and_contract
-  before_action :set_payment, only: [:show, :edit, :update, :destroy]
+  before_action :set_payment, only: [ :show, :edit, :update, :destroy ]
 
   def index
     @payments = @contract.payments
@@ -15,9 +15,9 @@ class PaymentsController < ApplicationController
 
   def create
     @payment = @contract.payments.build(payment_params)
-    
+
     if @payment.save
-      redirect_to [@supplier, @contract, @payment], notice: 'Pagamento criado com sucesso.'
+      redirect_to [ @supplier, @contract, @payment ], notice: "Pagamento criado com sucesso."
     else
       render :new, status: :unprocessable_entity
     end
@@ -28,7 +28,7 @@ class PaymentsController < ApplicationController
 
   def update
     if @payment.update(payment_params)
-      redirect_to [@supplier, @contract, @payment], notice: 'Pagamento atualizado com sucesso.'
+      redirect_to [ @supplier, @contract, @payment ], notice: "Pagamento atualizado com sucesso."
     else
       render :edit, status: :unprocessable_entity
     end
@@ -36,7 +36,7 @@ class PaymentsController < ApplicationController
 
   def destroy
     @payment.destroy
-    redirect_to [@supplier, @contract], notice: 'Pagamento removido com sucesso.'
+    redirect_to [ @supplier, @contract ], notice: "Pagamento removido com sucesso."
   end
 
   private
