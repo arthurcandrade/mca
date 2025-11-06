@@ -37,6 +37,63 @@ pt-BR:
         compressed_allocation: "Dotação Comprimida"
         commited_value: "Valor Empenhado"
         expense_nature: "Natureza da Despesa"
+    errors:
+      messages:
+        blank: "não pode ficar em branco"
+        empty: "não pode ficar vazio"
+        invalid: "não é válido"
+        confirmation: "não confere"
+        accepted: "deve ser aceito"
+        too_long: "é muito longo (máximo: %{count} caracteres)"
+        too_short: "é muito curto (mínimo: %{count} caracteres)"
+        wrong_length: "não possui o tamanho esperado (%{count} caracteres)"
+        not_a_number: "não é um número"
+        not_an_integer: "não é um número inteiro"
+        greater_than: "deve ser maior que %{count}"
+        greater_than_or_equal_to: "deve ser maior ou igual a %{count}"
+        equal_to: "deve ser igual a %{count}"
+        less_than: "deve ser menor que %{count}"
+        less_than_or_equal_to: "deve ser menor ou igual a %{count}"
+        other_than: "deve ser diferente de %{count}"
+        odd: "deve ser ímpar"
+        even: "deve ser par"
+        taken: "já está em uso"
+        inclusion: "não está incluído na lista"
+        exclusion: "não está disponível"
+        required: "é obrigatório(a)"
+      models:
+        supplier:
+          attributes:
+            name:
+              blank: "A razão social é obrigatória"
+            document_identifier:
+              blank: "O CNPJ é obrigatório"
+              invalid: "O CNPJ deve ter formato válido"
+        contract:
+          attributes:
+            object_name:
+              blank: "O objeto do contrato é obrigatório"
+            start_date:
+              blank: "A data de início é obrigatória"
+            end_date:
+              blank: "A data de fim é obrigatória"
+            total_value:
+              blank: "O valor total é obrigatório"
+              greater_than: "O valor total deve ser maior que zero"
+        commitment_note:
+          attributes:
+            document_number:
+              blank: "O número do documento é obrigatório"
+            commited_value:
+              blank: "O valor empenhado é obrigatório"
+              greater_than: "O valor empenhado deve ser maior que zero"
+        invoice:
+          attributes:
+            invoice_number:
+              blank: "O número da fatura é obrigatório"
+            paid_value:
+              blank: "O valor pago é obrigatório"
+              greater_than: "O valor pago deve ser maior que zero"
 
   # Configurações de formato brasileiro
   number:

@@ -6,7 +6,7 @@
         <%= link_to "×", suppliers_path, class: "text-gray-400 hover:text-gray-600 text-2xl font-bold" %>
       </div>
 
-      <%= form_with model: @supplier, local: false, class: "space-y-4", data: { turbo_frame: "_top" } do |form| %>
+      <%= form_with model: @supplier, local: false, class: "space-y-4" do |form| %>
         <div>
           <%= form.label :name, class: "block text-sm font-medium text-gray-700" %>
           <%= form.text_field :name, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
