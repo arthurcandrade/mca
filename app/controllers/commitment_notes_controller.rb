@@ -42,7 +42,7 @@ class CommitmentNotesController < ApplicationController
 
   def update
     if @commitment_note.update(commitment_note_params)
-      redirect_to commitment_notes_path, notice: "Nota de Empenho atualizada com sucesso."
+      redirect_with_turbo_flash commitment_notes_path, notice: "Nota de Empenho atualizada com sucesso."
     else
       render :edit, status: :unprocessable_entity
     end

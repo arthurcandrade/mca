@@ -27,7 +27,7 @@ class SuppliersController < ApplicationController
 
   def update
     if @supplier.update(supplier_params)
-      redirect_to suppliers_path, notice: "Fornecedor atualizado com sucesso."
+      redirect_with_turbo_flash suppliers_path, notice: "Fornecedor atualizado com sucesso."
     else
       render :edit, status: :unprocessable_entity
     end

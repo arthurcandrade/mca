@@ -28,7 +28,7 @@ class InvoicesController < ApplicationController
 
   def update
     if @invoice.update(invoice_params)
-      redirect_to [ @supplier, @contract, @payment ], notice: "Fatura atualizada com sucesso."
+      redirect_with_turbo_flash [ @supplier, @contract, @payment ], notice: "Fatura atualizada com sucesso."
     else
       render :edit, status: :unprocessable_entity
     end
