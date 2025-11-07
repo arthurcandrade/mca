@@ -1,0 +1,20 @@
+<div id="<%= dom_id(invoice) %>" class="bg-gray-50 border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+  <div class="flex justify-between items-start mb-3">
+    <h3 class="font-medium text-gray-900"><%= invoice.invoice_number %></h3>
+    <div class="flex space-x-2">
+      <%= link_to "Editar", edit_supplier_contract_payment_invoice_path(invoice.payment.contract.supplier, invoice.payment.contract, invoice.payment, invoice),
+          class: "btn-edit",
+          data: { turbo_frame: "modal" } %>
+      <a href="#" class="btn-delete" onclick="showDeleteModal('<%= supplier_contract_payment_invoice_path(invoice.payment.contract.supplier, invoice.payment.contract, invoice.payment, invoice) %>', 'a fatura #<%= invoice.invoice_number %>'); return false;">Excluir</a>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="text-sm text-gray-600">
+      <span class="font-medium">Período:</span><br>
+      <%= invoice.start_date.strftime("%d/%m/%Y") %> - <%= invoice.end_date.strftime("%d/%m/%Y") %>
+    </p>
+    <p class="text-sm font-medium text-green-600">
+      <span class="text-gray-600 font-normal">Valor Pago:</span> <%= number_to_currency(invoice.paid_value) %>
+    </p>
+  </div>
+</div>

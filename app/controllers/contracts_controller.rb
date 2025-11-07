@@ -31,7 +31,10 @@ class ContractsController < ApplicationController
 
   def update
     if @contract.update(contract_params)
-      redirect_with_turbo_flash [ @supplier, @contract ], notice: "Contrato atualizado com sucesso."
+      respond_to do |format|
+        format.html { redirect_to [ @supplier, @contract ], notice: "Contrato atualizado com sucesso." }
+        format.turbo_stream
+      end
     else
       render :edit, status: :unprocessable_entity
     end

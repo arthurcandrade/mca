@@ -1,0 +1,51 @@
+<dl class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="lg:col-span-4">
+    <dt class="text-sm font-medium text-gray-500">Objeto</dt>
+    <dd class="mt-1 text-sm text-gray-900"><%= contract.object_name %></dd>
+  </div>
+
+  <div>
+    <dt class="text-sm font-medium text-gray-500">Processo Interno</dt>
+    <dd class="mt-1 text-sm text-gray-900"><%= contract.process %></dd>
+  </div>
+
+  <div>
+    <dt class="text-sm font-medium text-gray-500">Tipo de Contrato</dt>
+    <dd class="mt-1 text-sm text-gray-900"><%= contract.contract_type %></dd>
+  </div>
+
+  <div>
+    <dt class="text-sm font-medium text-gray-500">Edital</dt>
+    <dd class="mt-1 text-sm text-gray-900"><%= contract.notice_number %></dd>
+  </div>
+
+  <div>
+    <dt class="text-sm font-medium text-gray-500">Início de Vigência</dt>
+    <dd class="mt-1 text-sm text-gray-900"><%= contract.start_date.strftime("%d/%m/%Y") %></dd>
+  </div>
+
+  <div>
+    <dt class="text-sm font-medium text-gray-500">Fim de Vigência</dt>
+    <dd class="mt-1 text-sm text-gray-900"><%= contract.end_date.strftime("%d/%m/%Y") %></dd>
+  </div>
+
+  <div>
+    <dt class="text-sm font-medium text-gray-500">Limite Vigência</dt>
+    <dd class="mt-1 text-sm text-gray-900"><%= contract.limit_date.strftime("%d/%m/%Y") if contract.limit_date %></dd>
+  </div>
+
+  <div>
+    <dt class="text-sm font-medium text-gray-500">Valor Total</dt>
+    <dd class="mt-1 text-sm font-semibold text-green-600"><%= number_to_currency(contract.total_value) %></dd>
+  </div>
+
+  <div>
+    <dt class="text-sm font-medium text-gray-500">Valor Mensal</dt>
+    <dd class="mt-1 text-sm text-gray-900"><%= number_to_currency(contract.monthly_value) if contract.monthly_value %></dd>
+  </div>
+
+  <div>
+    <dt class="text-sm font-medium text-gray-500">Criado em</dt>
+    <dd class="mt-1 text-sm text-gray-900"><%= contract.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>
+  </div>
+</dl>

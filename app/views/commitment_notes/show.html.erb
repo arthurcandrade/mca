@@ -46,52 +46,9 @@
         </div>
       <% end %>
 
-      <dl class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-      <div>
-        <dt class="text-sm font-medium text-gray-500">Número de Documento</dt>
-        <dd class="mt-1 text-sm text-gray-900 font-mono"><%= @commitment_note.document_number %></dd>
+      <div id="commitment-note-details">
+        <%= render "commitment_note_details", commitment_note: @commitment_note %>
       </div>
-
-      <div>
-        <dt class="text-sm font-medium text-gray-500">Valor Empenhado</dt>
-        <dd class="mt-1 text-sm font-semibold text-green-600"><%= number_to_currency(@commitment_note.commited_value) %></dd>
-      </div>
-
-      <div>
-        <dt class="text-sm font-medium text-gray-500">Valor Reservado</dt>
-        <dd class="mt-1 text-sm font-semibold text-red-600"><%= number_to_currency(@commitment_note.reserved_value) %></dd>
-      </div>
-
-      <div>
-        <dt class="text-sm font-medium text-gray-500">Fonte</dt>
-        <dd class="mt-1 text-sm text-gray-900"><%= @commitment_note.source_number %></dd>
-      </div>
-
-      <div>
-        <dt class="text-sm font-medium text-gray-500">Ação</dt>
-        <dd class="mt-1 text-sm text-gray-900"><%= @commitment_note.action_identifier %></dd>
-      </div>
-
-      <div>
-        <dt class="text-sm font-medium text-gray-500">Referência</dt>
-        <dd class="mt-1 text-sm text-gray-900"><%= @commitment_note.reference %></dd>
-      </div>
-
-      <div>
-        <dt class="text-sm font-medium text-gray-500">Natureza de Despesa</dt>
-        <dd class="mt-1 text-sm text-gray-900"><%= @commitment_note.expense_nature %></dd>
-      </div>
-
-      <div>
-        <dt class="text-sm font-medium text-gray-500">Dotação Compactada</dt>
-        <dd class="mt-1 text-sm text-gray-900 font-mono"><%= @commitment_note.compressed_allocation %></dd>
-      </div>
-
-      <div>
-        <dt class="text-sm font-medium text-gray-500">Criado em</dt>
-        <dd class="mt-1 text-sm text-gray-900"><%= @commitment_note.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>
-      </div>
-    </dl>
     <% end %>
   </div>
 </div>

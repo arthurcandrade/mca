@@ -17,7 +17,10 @@ class InvoicesController < ApplicationController
     @invoice = @payment.invoices.build(invoice_params)
 
     if @invoice.save
-      redirect_to [ @supplier, @contract, @payment ], notice: "Fatura criada com sucesso."
+      respond_to do |format|
+        format.html { redirect_to [ @supplier, @contract, @payment ], notice: "Fatura criada com sucesso." }
+        format.turbo_stream
+      end
     else
       render :new, status: :unprocessable_entity
     end
@@ -28,7 +31,10 @@ class InvoicesController < ApplicationController
 
   def update
     if @invoice.update(invoice_params)
-      redirect_with_turbo_flash [ @supplier, @contract, @payment ], notice: "Fatura atualizada com sucesso."
+      respond_to do |format|
+        format.html { redirect_to [ @supplier, @contract, @payment ], notice: "Fatura atualizada com sucesso." }
+        format.turbo_stream
+      end
     else
       render :edit, status: :unprocessable_entity
     end

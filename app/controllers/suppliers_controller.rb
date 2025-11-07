@@ -30,7 +30,10 @@ class SuppliersController < ApplicationController
 
   def update
     if @supplier.update(supplier_params)
-      redirect_with_turbo_flash suppliers_path, notice: "Fornecedor atualizado com sucesso."
+      respond_to do |format|
+        format.html { redirect_to suppliers_path, notice: "Fornecedor atualizado com sucesso." }
+        format.turbo_stream
+      end
     else
       render :edit, status: :unprocessable_entity
     end

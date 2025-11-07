@@ -1,0 +1,11 @@
+<% if @payment.invoices.count == 1 %>
+  <%= turbo_stream.update "invoices-container" do %>
+    <div id="invoices" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <%= render "invoice", invoice: @invoice %>
+    </div>
+  <% end %>
+<% else %>
+  <%= turbo_stream.append "invoices", partial: "invoice", locals: { invoice: @invoice } %>
+<% end %>
+<%= turbo_stream.update "modal", "" %>
+<%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Fatura criada com sucesso." } %>

@@ -1,0 +1,21 @@
+<dl class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
+  <div>
+    <dt class="text-sm font-medium text-gray-500">Razão Social</dt>
+    <dd class="mt-1 text-sm text-gray-900"><%= supplier.name %></dd>
+  </div>
+
+  <div>
+    <dt class="text-sm font-medium text-gray-500">Nome Fantasia</dt>
+    <dd class="mt-1 text-sm text-gray-900"><%= supplier.trade %></dd>
+  </div>
+
+  <div>
+    <dt class="text-sm font-medium text-gray-500">CNPJ</dt>
+    <dd class="mt-1 text-sm text-gray-900"><%= supplier.formatted_document_identifier %></dd>
+  </div>
+
+  <div>
+    <dt class="text-sm font-medium text-gray-500">Criado em</dt>
+    <dd class="mt-1 text-sm text-gray-900"><%= supplier.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>
+  </div>
+</dl>
