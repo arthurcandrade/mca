@@ -16,7 +16,10 @@ class SuppliersController < ApplicationController
     @supplier = Supplier.new(supplier_params)
 
     if @supplier.save
-      redirect_to @supplier, notice: "Fornecedor criado com sucesso."
+      respond_to do |format|
+        format.html { redirect_to @supplier, notice: "Fornecedor criado com sucesso." }
+        format.turbo_stream
+      end
     else
       render :new, status: :unprocessable_entity
     end

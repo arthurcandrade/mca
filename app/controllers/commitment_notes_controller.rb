@@ -31,7 +31,10 @@ class CommitmentNotesController < ApplicationController
     end
 
     if @commitment_note.save
-      redirect_to success_path, notice: "Nota de Empenho criada com sucesso."
+      respond_to do |format|
+        format.html { redirect_to success_path, notice: "Nota de Empenho criada com sucesso." }
+        format.turbo_stream
+      end
     else
       render :new, status: :unprocessable_entity
     end

@@ -17,7 +17,10 @@ class ContractsController < ApplicationController
     @contract = @supplier.contracts.build(contract_params)
 
     if @contract.save
-      redirect_to [ @supplier, @contract ], notice: "Contrato criado com sucesso."
+      respond_to do |format|
+        format.html { redirect_to [ @supplier, @contract ], notice: "Contrato criado com sucesso." }
+        format.turbo_stream
+      end
     else
       render :new, status: :unprocessable_entity
     end

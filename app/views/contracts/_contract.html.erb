@@ -1,0 +1,17 @@
+<tr class="hover:bg-gray-50">
+  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+    <%= contract.process %>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+    <%= contract.object_name %>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+    <%= contract.start_date.strftime("%d/%m/%Y") %> - <%= contract.end_date.strftime("%d/%m/%Y") %>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+    <%= number_to_currency(contract.total_value) %>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+    <%= link_to "Visualizar", [contract.supplier, contract], class: "btn-view" %>
+  </td>
+</tr>
