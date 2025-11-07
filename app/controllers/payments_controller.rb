@@ -17,7 +17,10 @@ class PaymentsController < ApplicationController
     @payment = @contract.payments.build(payment_params)
 
     if @payment.save
-      redirect_to [ @supplier, @contract, @payment ], notice: "Pagamento criado com sucesso."
+      respond_to do |format|
+        format.html { redirect_to [ @supplier, @contract, @payment ], notice: "Pagamento criado com sucesso." }
+        format.turbo_stream
+      end
     else
       render :new, status: :unprocessable_entity
     end
