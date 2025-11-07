@@ -55,6 +55,10 @@
             <dd class="text-sm text-gray-900"><%= @payment.commitment_note.source_number %></dd>
           </div>
           <div>
+            <dt class="text-sm font-medium text-gray-500">Valor Reservado</dt>
+            <dd class="text-sm font-medium text-red-600"><%= number_to_currency(@payment.commitment_note.reserved_value) %></dd>
+          </div>
+          <div>
             <dt class="text-sm font-medium text-gray-500">Referência</dt>
             <dd class="text-sm text-gray-900"><%= @payment.commitment_note.reference %></dd>
           </div>
@@ -66,7 +70,7 @@
             <dt class="text-sm font-medium text-gray-500">Dotação Comprimida</dt>
             <dd class="text-sm text-gray-900"><%= @payment.commitment_note.compressed_allocation %></dd>
           </div>
-          <div class="col-span-2">
+          <div>
             <dt class="text-sm font-medium text-gray-500">Natureza da Despesa</dt>
             <dd class="text-sm text-gray-900"><%= @payment.commitment_note.expense_nature %></dd>
           </div>

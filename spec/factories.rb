@@ -20,6 +20,7 @@ FactoryBot.define do
 
   factory :payment do
     contract
+    commitment_note
   end
 
   factory :invoice do

@@ -9,10 +9,10 @@
           <% end %>
         </div>
         <% if params[:supplier_id].present? %>
-          <%= link_to "×", [@supplier, @contract, @payment, :commitment_note], 
+          <%= link_to "×", [@supplier, @contract, @payment, :commitment_note],
               class: "text-gray-400 hover:text-gray-600 text-2xl font-bold" %>
         <% else %>
-          <%= link_to "×", @commitment_note, 
+          <%= link_to "×", @commitment_note,
               class: "text-gray-400 hover:text-gray-600 text-2xl font-bold" %>
         <% end %>
       </div>
@@ -74,11 +74,11 @@
 
           <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
             <% if params[:supplier_id].present? %>
-              <%= link_to "Cancelar", [@supplier, @contract, @payment, :commitment_note], 
+              <%= link_to "Cancelar", [@supplier, @contract, @payment, :commitment_note],
                   class: "btn-back",
                   data: { turbo_frame: "_top" } %>
             <% else %>
-              <%= link_to "Cancelar", @commitment_note, 
+              <%= link_to "Cancelar", @commitment_note,
                   class: "btn-back",
                   data: { turbo_frame: "_top" } %>
             <% end %>

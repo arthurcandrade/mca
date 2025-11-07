@@ -14,8 +14,12 @@
       </div>
 
       <%= form_with model: [@supplier, @contract, @payment], class: "space-y-6" do |form| %>
-        <div class="text-center py-8">
-          <p class="text-gray-600 mb-4">O pagamento será criado e você poderá adicionar faturas e nota de empenho em seguida.</p>
+        <div>
+          <%= form.label :commitment_note_id, "Nota de Empenho", class: "block text-sm font-medium text-gray-700" %>
+          <%= form.collection_select :commitment_note_id, CommitmentNote.all, :id, :document_number, { prompt: "Selecione uma nota de empenho" }, { class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" } %>
+          <% if @payment.errors[:commitment_note].any? %>
+            <p class="mt-1 text-sm text-red-600"><%= @payment.errors[:commitment_note].first %></p>
+          <% end %>
         </div>
 
         <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">

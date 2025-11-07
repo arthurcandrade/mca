@@ -21,7 +21,8 @@ RSpec.describe "Payments", type: :request do
 
   describe "POST /suppliers/:supplier_id/contracts/:contract_id/payments" do
     it "creates payment" do
-      post supplier_contract_payments_path(supplier, contract)
+      commitment_note = create(:commitment_note)
+      post supplier_contract_payments_path(supplier, contract), params: { payment: { commitment_note_id: commitment_note.id } }
       expect(response).to have_http_status(:redirect)
     end
   end
