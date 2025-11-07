@@ -18,9 +18,8 @@
           <dt class="text-sm font-medium text-gray-500">Contrato</dt>
           <dd class="text-sm text-gray-900"><%= @contract.object_name %></dd>
         </div>
-        <div>
-          <dt class="text-sm font-medium text-gray-500">Total das Faturas</dt>
-          <dd class="mt-1 text-sm font-semibold text-blue-600"><%= number_to_currency(@payment.invoices_total_paid_value) %></dd>
+        <div id="payment-total">
+          <%= render "payment_total", payment: @payment %>
         </div>
         <div>
           <dt class="text-sm font-medium text-gray-500">Criado em</dt>

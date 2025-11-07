@@ -7,5 +7,6 @@
 <% else %>
   <%= turbo_stream.append "invoices", partial: "invoice", locals: { invoice: @invoice } %>
 <% end %>
+<%= turbo_stream.update "payment-total", partial: "payments/payment_total", locals: { payment: @payment } %>
 <%= turbo_stream.update "modal", "" %>
 <%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Fatura criada com sucesso." } %>

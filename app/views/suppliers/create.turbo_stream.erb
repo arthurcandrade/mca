@@ -1,3 +1,4 @@
 <%= turbo_stream.append "suppliers", partial: "supplier", locals: { supplier: @supplier } %>
+<%= turbo_stream.remove "no-suppliers" %>
 <%= turbo_stream.update "modal", "" %>
 <%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Fornecedor criado com sucesso." } %>

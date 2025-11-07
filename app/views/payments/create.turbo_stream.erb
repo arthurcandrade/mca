@@ -1,3 +1,11 @@
-<%= turbo_stream.append "payments", partial: "payment", locals: { payment: @payment } %>
+<% if @contract.payments.count == 1 %>
+  <%= turbo_stream.update "payments-container" do %>
+    <div id="payments" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <%= render "payment", payment: @payment %>
+    </div>
+  <% end %>
+<% else %>
+  <%= turbo_stream.append "payments", partial: "payment", locals: { payment: @payment } %>
+<% end %>
 <%= turbo_stream.update "modal", "" %>
 <%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Pagamento criado com sucesso." } %>
