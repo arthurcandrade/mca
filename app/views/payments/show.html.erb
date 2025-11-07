@@ -19,6 +19,10 @@
           <dd class="text-sm text-gray-900"><%= @contract.object_name %></dd>
         </div>
         <div>
+          <dt class="text-sm font-medium text-gray-500">Total das Faturas</dt>
+          <dd class="mt-1 text-sm font-semibold text-blue-600"><%= number_to_currency(@payment.invoices_total_paid_value) %></dd>
+        </div>
+        <div>
           <dt class="text-sm font-medium text-gray-500">Criado em</dt>
           <dd class="text-sm text-gray-900"><%= @payment.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>
         </div>
@@ -47,16 +51,8 @@
             <dd class="text-sm text-gray-900"><%= @payment.commitment_note.document_number %></dd>
           </div>
           <div>
-            <dt class="text-sm font-medium text-gray-500">Valor Empenhado</dt>
-            <dd class="text-sm font-medium text-green-600"><%= number_to_currency(@payment.commitment_note.commited_value) %></dd>
-          </div>
-          <div>
             <dt class="text-sm font-medium text-gray-500">Fonte</dt>
             <dd class="text-sm text-gray-900"><%= @payment.commitment_note.source_number %></dd>
-          </div>
-          <div>
-            <dt class="text-sm font-medium text-gray-500">Valor Reservado</dt>
-            <dd class="text-sm font-medium text-red-600"><%= number_to_currency(@payment.commitment_note.reserved_value) %></dd>
           </div>
           <div>
             <dt class="text-sm font-medium text-gray-500">Referência</dt>
@@ -97,7 +93,7 @@
           <% @payment.invoices.each do |invoice| %>
             <div id="<%= dom_id(invoice) %>" class="bg-gray-50 border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
               <div class="flex justify-between items-start mb-3">
-                <h3 class="font-medium text-gray-900"><%= invoice.invoice_number %></h3>
+                <h3 class="font-medium text-gray-900">Fatura #<%= invoice.invoice_number %></h3>
                 <div class="flex space-x-2">
                   <%= link_to "Editar", edit_supplier_contract_payment_invoice_path(@supplier, @contract, @payment, invoice),
                       class: "btn-edit",
@@ -107,11 +103,15 @@
               </div>
               <div class="space-y-2">
                 <p class="text-sm text-gray-600">
-                  <span class="font-medium">Período:</span><br>
+                  <span class="font-medium">Período:</span>
                   <%= invoice.start_date.strftime("%d/%m/%Y") %> - <%= invoice.end_date.strftime("%d/%m/%Y") %>
                 </p>
-                <p class="text-sm font-medium text-green-600">
-                  <span class="text-gray-600 font-normal">Valor Pago:</span> <%= number_to_currency(invoice.paid_value) %>
+                <p class="text-sm font-medium text-blue-600">
+                  <span class="text-gray-600 font-medium">Valor Pago:</span> <%= number_to_currency(invoice.paid_value) %>
+                </p>
+                <p class="text-sm text-gray-600">
+                  <span class="font-medium">Criada em:</span>
+                  <%= invoice.created_at.strftime("%d/%m/%Y às %H:%M") %>
                 </p>
               </div>
             </div>

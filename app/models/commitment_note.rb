@@ -14,6 +14,10 @@ class CommitmentNote < ApplicationRecord
     contracts.sum(:total_value)
   end
 
+  def remaining_value
+    commited_value - reserved_value
+  end
+
   private
 
   def reserved_value_cannot_be_greater_than_commited_value

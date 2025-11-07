@@ -10,23 +10,19 @@
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">Tipo de Contrato</dt>
-    <dd class="mt-1 text-sm text-gray-900"><%= contract.contract_type %></dd>
-  </div>
-
-  <div>
     <dt class="text-sm font-medium text-gray-500">Edital</dt>
     <dd class="mt-1 text-sm text-gray-900"><%= contract.notice_number %></dd>
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">Início de Vigência</dt>
-    <dd class="mt-1 text-sm text-gray-900"><%= contract.start_date.strftime("%d/%m/%Y") %></dd>
+    <dt class="text-sm font-medium text-gray-500">Tipo de Contrato</dt>
+    <dd class="mt-1 text-sm text-gray-900"><%= contract.contract_type %></dd>
   </div>
 
+
   <div>
-    <dt class="text-sm font-medium text-gray-500">Fim de Vigência</dt>
-    <dd class="mt-1 text-sm text-gray-900"><%= contract.end_date.strftime("%d/%m/%Y") %></dd>
+    <dt class="text-sm font-medium text-gray-500">Vigência</dt>
+    <dd class="mt-1 text-sm text-gray-900"><%= contract.start_date.strftime("%d/%m/%Y") %> - <%= contract.end_date.strftime("%d/%m/%Y") %>
   </div>
 
   <div>
@@ -37,6 +33,11 @@
   <div>
     <dt class="text-sm font-medium text-gray-500">Valor Total</dt>
     <dd class="mt-1 text-sm font-semibold text-green-600"><%= number_to_currency(contract.total_value) %></dd>
+  </div>
+
+  <div>
+    <dt class="text-sm font-medium text-gray-500">Valor Pago</dt>
+    <dd class="mt-1 text-sm font-semibold text-blue-600"><%= number_to_currency(contract.paid_value) %></dd>
   </div>
 
   <div>

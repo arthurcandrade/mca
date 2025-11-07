@@ -25,19 +25,19 @@ FactoryBot.define do
 
   factory :invoice do
     payment
-    invoice_number { 12345 }
+    sequence(:invoice_number) { |n| 12345 + n }
     start_date { Date.current }
     end_date { Date.current + 1.month }
     paid_value { 1000.00 }
   end
 
   factory :commitment_note do
-    source_number { "FONTE001" }
-    action_identifier { "ACAO123" }
-    document_number { "DOC456789" }
-    reference { "REF001" }
-    compressed_allocation { "DOTACAO123" }
+    sequence(:source_number) { |n| "FONTE#{sprintf('%03d', n)}" }
+    sequence(:action_identifier) { |n| "ACAO#{sprintf('%03d', n)}" }
+    sequence(:document_number) { |n| "DOC#{sprintf('%06d', n)}" }
+    sequence(:reference) { |n| "REF#{sprintf('%03d', n)}" }
+    sequence(:compressed_allocation) { |n| "DOTACAO#{sprintf('%03d', n)}" }
     commited_value { 1000.00 }
-    expense_nature { "NATUREZA001" }
+    sequence(:expense_nature) { |n| "NATUREZA#{sprintf('%03d', n)}" }
   end
 end

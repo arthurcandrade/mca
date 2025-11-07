@@ -28,7 +28,7 @@
             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
               <%= supplier.formatted_document_identifier %>
             </td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium flex space-x-2">
               <%= link_to "Visualizar", supplier, class: "btn-view" %>
               <%= link_to "Editar", edit_supplier_path(supplier), class: "btn-edit", data: { turbo_frame: "modal" } %>
             </td>
@@ -41,8 +41,6 @@
   <% if @suppliers.empty? %>
     <div class="text-center py-12">
       <p class="text-gray-500 text-lg">Nenhum fornecedor cadastrado</p>
-      <%= link_to "Cadastrar primeiro fornecedor", new_supplier_path,
-          class: "mt-4 inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-md font-medium transition-colors" %>
     </div>
   <% end %>
 </div>

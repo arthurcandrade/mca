@@ -1,9 +1,12 @@
 require 'rails_helper'
 
 RSpec.describe Contract, type: :model do
+  subject { build(:contract) }
+
   describe 'associations' do
     it { should belong_to(:supplier) }
     it { should have_many(:payments).dependent(:destroy) }
+    it { should have_many(:invoices).through(:payments) }
   end
 
   describe 'validations' do
@@ -20,16 +23,25 @@ RSpec.describe Contract, type: :model do
     it { should_not allow_value(-10).for(:monthly_value) }
 
     it 'validates end_date is after start_date' do
-      contract = Contract.new(
-        start_date: Date.current,
-        end_date: Date.current - 1.day,
-        contract_type: 'Tipo A',
-        object_name: 'Objeto teste',
-        total_value: 1000,
-        process: 'PROC123'
-      )
+      contract = build(:contract, start_date: Date.current, end_date: Date.current - 1.day)
       expect(contract).not_to be_valid
       expect(contract.errors[:end_date]).to include('deve ser posterior à data de início')
+    end
+  end
+
+  describe '#paid_value' do
+    let(:contract) { build(:contract) }
+    let(:invoice1) { build(:invoice, paid_value: 500) }
+    let(:invoice2) { build(:invoice, paid_value: 300) }
+    let(:invoices_relation) { double('invoices_relation') }
+
+    before do
+      allow(contract).to receive(:invoices).and_return(invoices_relation)
+      allow(invoices_relation).to receive(:sum).with(:paid_value).and_return(800)
+    end
+
+    it 'returns sum of all invoices paid_value' do
+      expect(contract.paid_value).to eq(800)
     end
   end
 end

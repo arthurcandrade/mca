@@ -16,17 +16,11 @@
 <div class="bg-white rounded-lg shadow-sm border border-gray-200">
   <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
     <h1 class="text-2xl font-semibold text-gray-900">Detalhes da Nota de Empenho</h1>
-    <div class="space-x-2">
-      <% if params[:supplier_id].present? && @supplier && @contract && @payment %>
-        <%= link_to "Editar", edit_supplier_contract_payment_commitment_note_path(@supplier, @contract, @payment),
+    <div class="flex space-x-2">
+      <% if @commitment_note&.id %>
+        <%= link_to "Editar", edit_commitment_note_path(@commitment_note),
             class: "btn-edit",
             data: { turbo_frame: "modal" } %>
-      <% else %>
-        <% if @commitment_note&.id %>
-          <%= link_to "Editar", edit_commitment_note_path(@commitment_note),
-              class: "btn-edit",
-              data: { turbo_frame: "modal" } %>
-        <% end %>
       <% end %>
     </div>
   </div>
@@ -74,10 +68,12 @@
               <p class="text-sm text-gray-600">
                 <span class="font-medium">Contrato:</span> <%= truncate(payment.contract.object_name, length: 40) %>
               </p>
+              <p class="text-sm font-medium text-blue-600">
+                <span class="text-gray-600 font-medium">Total das Faturas:</span> <%= number_to_currency(payment.invoices_total_paid_value) %>
+              </p>
               <p class="text-sm text-gray-600">
                 <span class="font-medium">Faturas:</span> <%= payment.invoices.count %>
               </p>
-
             </div>
           </div>
         <% end %>

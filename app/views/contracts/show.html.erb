@@ -7,7 +7,7 @@
 <div class="bg-white rounded-lg shadow-sm border border-gray-200">
   <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
     <h1 class="text-2xl font-semibold text-gray-900">Detalhes do Contrato</h1>
-    <div class="space-x-2">
+    <div class="flex space-x-2">
       <%= link_to "Editar", edit_supplier_contract_path(@supplier, @contract),
           class: "btn-edit",
           data: { turbo_frame: "modal" } %>
@@ -41,12 +41,11 @@
             </div>
             <div class="space-y-2">
               <p class="text-sm text-gray-600">
-                <span class="font-medium">Faturas:</span> <%= payment.invoices.count %>
+                <span class="font-medium">Total das Faturas:</span> <%= number_to_currency(payment.invoices_total_paid_value) %>
               </p>
               <p class="text-sm text-gray-600">
-                <span class="font-medium">Nota de Empenho:</span> <%= payment.commitment_note ? "Sim" : "Não" %>
+                <span class="font-medium">Quantidade de Faturas:</span> <%= payment.invoices.count %>
               </p>
-
             </div>
           </div>
         <% end %>
