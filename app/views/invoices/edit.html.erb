@@ -3,12 +3,12 @@
     <div class="relative top-20 mx-auto p-5 border w-11/12 md:w-3/4 lg:w-1/2 shadow-lg rounded-md bg-white">
       <div class="flex justify-between items-center pb-3">
         <h1 class="text-xl font-semibold text-gray-900">Editar Fatura</h1>
-        <%= link_to "×", [@supplier, @contract, @payment], 
+        <%= link_to "×", request.referer || [@supplier, @contract, @payment], 
             class: "text-gray-400 hover:text-gray-600 text-2xl font-bold" %>
       </div>
       
       <div class="py-4">
-        <%= form_with model: [@supplier, @contract, @payment, @invoice], class: "space-y-6", data: { turbo_frame: "_top" } do |form| %>
+        <%= form_with model: [@supplier, @contract, @payment, @invoice], class: "space-y-6" do |form| %>
           <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div>
               <%= form.label :invoice_number, class: "block text-sm font-medium text-gray-700" %>
@@ -44,7 +44,7 @@
           </div>
           
           <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
-            <%= link_to "Cancelar", [@supplier, @contract, @payment], 
+            <%= link_to "Cancelar", request.referer || [@supplier, @contract, @payment], 
                 class: "btn-back",
                 data: { turbo_frame: "_top" } %>
             <%= form.submit "Atualizar Fatura", class: "btn-edit" %>

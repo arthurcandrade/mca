@@ -8,18 +8,13 @@
             <p class="text-sm text-gray-600">Pagamento do contrato: <%= @contract.object_name %></p>
           <% end %>
         </div>
-        <% if params[:supplier_id].present? %>
-          <%= link_to "×", [@supplier, @contract, @payment, :commitment_note],
-              class: "text-gray-400 hover:text-gray-600 text-2xl font-bold" %>
-        <% else %>
-          <%= link_to "×", @commitment_note,
-              class: "text-gray-400 hover:text-gray-600 text-2xl font-bold" %>
-        <% end %>
+        <%= link_to "×", request.referer || commitment_notes_path,
+            class: "text-gray-400 hover:text-gray-600 text-2xl font-bold" %>
       </div>
 
       <div class="py-4">
-        <% form_url = (params[:supplier_id].present? && @supplier && @contract && @payment && @commitment_note) ? [@supplier, @contract, @payment, @commitment_note] : @commitment_note %>
-        <%= form_with model: form_url, class: "space-y-6", data: { turbo_frame: "_top" } do |form| %>
+        <% form_url = params[:supplier_id].present? ? [@supplier, @contract, @payment, @commitment_note] : @commitment_note %>
+        <%= form_with model: form_url, class: "space-y-6" do |form| %>
           <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div>
               <%= form.label :document_number, class: "block text-sm font-medium text-gray-700" %>
@@ -34,6 +29,9 @@
               <%= form.number_field :commited_value, step: 0.01, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
               <% if @commitment_note.errors[:commited_value].any? %>
                 <p class="mt-1 text-sm text-red-600"><%= @commitment_note.errors[:commited_value].first %></p>
+              <% end %>
+              <% if @commitment_note.errors[:reserved_value].any? %>
+                <p class="mt-1 text-sm text-red-600"><%= @commitment_note.errors[:reserved_value].first %></p>
               <% end %>
             </div>
 
@@ -73,15 +71,9 @@
           </div>
 
           <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
-            <% if params[:supplier_id].present? %>
-              <%= link_to "Cancelar", [@supplier, @contract, @payment, :commitment_note],
-                  class: "btn-back",
-                  data: { turbo_frame: "_top" } %>
-            <% else %>
-              <%= link_to "Cancelar", @commitment_note,
-                  class: "btn-back",
-                  data: { turbo_frame: "_top" } %>
-            <% end %>
+            <%= link_to "Cancelar", request.referer || commitment_notes_path,
+                class: "btn-back",
+                data: { turbo_frame: "_top" } %>
             <%= form.submit "Atualizar Nota de Empenho", class: "btn-edit" %>
           </div>
         <% end %>

@@ -1,6 +1,6 @@
 class CommitmentNotesController < ApplicationController
   before_action :set_supplier_contract_and_payment_for_select, only: [ :new, :create, :update, :edit, :show, :destroy ]
-  before_action :set_commitment_note, only: [ :show, :edit, :destroy ]
+  before_action :set_commitment_note, only: [ :show, :edit, :update, :destroy ]
 
   def index
     @commitment_notes = CommitmentNote.includes(payments: { contract: :supplier })
@@ -41,16 +41,8 @@ class CommitmentNotesController < ApplicationController
   end
 
   def update
-    if params[:commitment_note_id].present?
-      # Associando nota existente ao pagamento
-      @payment.update(commitment_note_id: params[:commitment_note_id])
-      redirect_to [ @supplier, @contract, @payment ], notice: "Nota de Empenho associada com sucesso."
-    elsif @commitment_note.update(commitment_note_params)
-      if params[:supplier_id].present?
-        redirect_to [ @supplier, @contract, @payment, :commitment_note ], notice: "Nota de Empenho atualizada com sucesso."
-      else
-        redirect_to @commitment_note, notice: "Nota de Empenho atualizada com sucesso."
-      end
+    if @commitment_note.update(commitment_note_params)
+      redirect_to commitment_notes_path, notice: "Nota de Empenho atualizada com sucesso."
     else
       render :edit, status: :unprocessable_entity
     end
@@ -83,14 +75,10 @@ class CommitmentNotesController < ApplicationController
   end
 
   def set_commitment_note
-    if params[:supplier_id].present?
-      # No contexto nested, a nota é acessada via pagamento
-      @commitment_note = @payment.commitment_note if @payment&.commitment_note
-      if @commitment_note.nil?
-        redirect_to [ @supplier, @contract, @payment ], alert: "Nota de Empenho não encontrada."
-      end
+    @commitment_note = if params[:supplier_id].present?
+                        @payment&.commitment_note
     else
-      @commitment_note = CommitmentNote.find(params[:id])
+                        CommitmentNote.find(params[:id])
     end
   end
 

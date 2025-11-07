@@ -88,6 +88,8 @@ pt-BR:
             commited_value:
               blank: "O valor empenhado é obrigatório"
               greater_than: "O valor empenhado deve ser maior que zero"
+            reserved_value:
+              less_than_or_equal_to_commited_value: "Valor reservado não pode ser maior que o valor empenhado"
         invoice:
           attributes:
             invoice_number:
