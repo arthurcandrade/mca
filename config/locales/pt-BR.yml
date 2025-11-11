@@ -24,6 +24,8 @@ pt-BR:
         limit_date: "Data Limite"
       payment:
         created_at: "Criado em"
+        commitment_note: "Nota de Empenho"
+        invoice: "Fatura"
       invoice:
         invoice_number: "Número da Fatura"
         start_date: "Data de Início"

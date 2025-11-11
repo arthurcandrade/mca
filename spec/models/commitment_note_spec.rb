@@ -5,7 +5,7 @@ RSpec.describe CommitmentNote, type: :model do
 
   describe 'associations' do
     it { should have_many(:payments).dependent(:nullify) }
-    it { should have_many(:contracts).through(:payments) }
+    it { should have_many(:invoices).through(:payments) }
   end
 
   describe 'validations' do
@@ -22,7 +22,8 @@ RSpec.describe CommitmentNote, type: :model do
     let(:supplier) { create(:supplier, document_identifier: '11222333000181') }
     let(:commitment_note) { create(:commitment_note, commited_value: 1000) }
     let(:contract) { create(:contract, supplier: supplier, total_value: 1200) }
-    let!(:payment) { create(:payment, contract: contract, commitment_note: commitment_note) }
+    let(:payment) { create(:payment, contract: contract, commitment_note: commitment_note) }
+    let!(:invoice) { create(:invoice, paid_value: 800, payment: payment) }
 
     it 'validates reserved_value cannot be greater than commited_value' do
       commitment_note.commited_value = 500
@@ -33,11 +34,11 @@ RSpec.describe CommitmentNote, type: :model do
 
   describe '#reserved_value' do
     let(:commitment_note) { create(:commitment_note) }
-    let(:contracts_relation) { double('contracts_relation') }
+    let(:invoices_relation) { double('invoices_relation') }
 
     before do
-      allow(commitment_note).to receive(:contracts).and_return(contracts_relation)
-      allow(contracts_relation).to receive(:sum).with(:total_value).and_return(800)
+      allow(commitment_note).to receive(:invoices).and_return(invoices_relation)
+      allow(invoices_relation).to receive(:sum).with(:paid_value).and_return(800)
     end
 
     it 'returns sum of all contracts total_value' do

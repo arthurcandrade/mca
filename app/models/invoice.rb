@@ -1,5 +1,6 @@
 class Invoice < ApplicationRecord
   belongs_to :payment
+  has_one :commitment_note, through: :payment
 
   validates :invoice_number, presence: true, uniqueness: true
   validates :start_date, presence: true
@@ -7,6 +8,7 @@ class Invoice < ApplicationRecord
   validates :paid_value, presence: true, numericality: { greater_than: 0 }
 
   validate :end_date_after_start_date
+  validate :commited_note_remaining_value_cannot_be_lower_than_paid_value
 
   private
 
@@ -14,5 +16,11 @@ class Invoice < ApplicationRecord
     return unless start_date && end_date
 
     errors.add(:end_date, "deve ser posterior à data de início") if end_date < start_date
+  end
+
+  def commited_note_remaining_value_cannot_be_lower_than_paid_value
+    return if commitment_note.remaining_value > paid_value
+
+    errors.add(:paid_value, "deve ser menor ou igual ao restante da Nota de Empenho")
   end
 end

@@ -44,6 +44,18 @@ class CommitmentNotesController < ApplicationController
   end
 
   def update
+    # Handle commitment note association
+    if params[:commitment_note_id].present? && @payment
+      commitment_note = CommitmentNote.find(params[:commitment_note_id])
+      if @payment.update(commitment_note: commitment_note)
+        redirect_to [@supplier, @contract, @payment], notice: "Nota de Empenho associada com sucesso."
+        return
+      else
+        render :select, status: :unprocessable_entity
+        return
+      end
+    end
+
     if @commitment_note.update(commitment_note_params)
       respond_to do |format|
         format.html { redirect_to commitment_notes_path, notice: "Nota de Empenho atualizada com sucesso." }
@@ -95,7 +107,11 @@ class CommitmentNotesController < ApplicationController
   end
 
   def commitment_note_params
-    params.require(:commitment_note).permit(:source_number, :action_identifier, :document_number,
-                                          :reference, :compressed_allocation, :commited_value, :expense_nature)
+    if params[:commitment_note_id].present?
+      { commitment_note_id: params[:commitment_note_id] }
+    else
+      params.require(:commitment_note).permit(:source_number, :action_identifier, :document_number,
+                                            :reference, :compressed_allocation, :commited_value, :expense_nature)
+    end
   end
 end

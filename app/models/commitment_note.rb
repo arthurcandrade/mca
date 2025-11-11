@@ -1,6 +1,6 @@
 class CommitmentNote < ApplicationRecord
   has_many :payments, dependent: :nullify
-  has_many :contracts, through: :payments
+  has_many :invoices, through: :payments
 
   validates :source_number, presence: true
   validates :action_identifier, presence: true
@@ -11,7 +11,7 @@ class CommitmentNote < ApplicationRecord
   validate :reserved_value_cannot_be_greater_than_commited_value
 
   def reserved_value
-    contracts.sum(:total_value)
+    invoices.sum(:paid_value)
   end
 
   def remaining_value
