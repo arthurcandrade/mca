@@ -48,7 +48,16 @@ class CommitmentNotesController < ApplicationController
     if params[:commitment_note_id].present? && @payment
       commitment_note = CommitmentNote.find(params[:commitment_note_id])
       if @payment.update(commitment_note: commitment_note)
-        redirect_to [@supplier, @contract, @payment], notice: "Nota de Empenho associada com sucesso."
+        respond_to do |format|
+          format.html { redirect_to [@supplier, @contract, @payment], notice: "Nota de Empenho associada com sucesso." }
+          format.turbo_stream do
+            render turbo_stream: [
+              turbo_stream.update("commitment-note-content", partial: "payments/commitment_note_content", locals: { payment: @payment }),
+              turbo_stream.update("modal", ""),
+              turbo_stream.append("flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Nota de Empenho associada com sucesso." })
+            ]
+          end
+        end
         return
       else
         render :select, status: :unprocessable_entity

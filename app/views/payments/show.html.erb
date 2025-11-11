@@ -42,37 +42,8 @@
             data: { turbo_frame: "modal" } %>
       </div>
     </div>
-    <div class="px-6 py-6">
-      <% if @payment.commitment_note %>
-        <div class="grid grid-cols-2 gap-x-6 gap-y-3">
-          <div>
-            <dt class="text-sm font-medium text-gray-500">Documento</dt>
-            <dd class="text-sm text-gray-900"><%= @payment.commitment_note.document_number %></dd>
-          </div>
-          <div>
-            <dt class="text-sm font-medium text-gray-500">Fonte</dt>
-            <dd class="text-sm text-gray-900"><%= @payment.commitment_note.source_number %></dd>
-          </div>
-          <div>
-            <dt class="text-sm font-medium text-gray-500">Referência</dt>
-            <dd class="text-sm text-gray-900"><%= @payment.commitment_note.reference %></dd>
-          </div>
-          <div>
-            <dt class="text-sm font-medium text-gray-500">Identificação da Ação</dt>
-            <dd class="text-sm text-gray-900"><%= @payment.commitment_note.action_identifier %></dd>
-          </div>
-          <div>
-            <dt class="text-sm font-medium text-gray-500">Dotação Comprimida</dt>
-            <dd class="text-sm text-gray-900"><%= @payment.commitment_note.compressed_allocation %></dd>
-          </div>
-          <div>
-            <dt class="text-sm font-medium text-gray-500">Natureza da Despesa</dt>
-            <dd class="text-sm text-gray-900"><%= @payment.commitment_note.expense_nature %></dd>
-          </div>
-        </div>
-      <% else %>
-        <p class="text-gray-500 text-center py-8">Nenhuma nota de empenho cadastrada.</p>
-      <% end %>
+    <div id="commitment-note-content" class="px-6 py-6">
+      <%= render "payments/commitment_note_content", payment: @payment %>
     </div>
   </div>
 </div>
