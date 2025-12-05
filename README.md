@@ -49,13 +49,11 @@ sudo -u postgres createdb contratosjus_development || true
 sudo -u postgres createdb contratosjus_test || true
 ```
 
-Se preferir criar o usuário `arthur` (o `config/database.yml` usa `arthur` como fallback), rode:
+## Observação sobre usuário do banco
 
-```bash
-sudo -u postgres createuser --superuser arthur || true
-sudo -u postgres createdb -O arthur contratosjus_development || true
-sudo -u postgres createdb -O arthur contratosjus_test || true
-```
+Este projeto não fornece um usuário padrão no `config/database.yml`. Antes de rodar o script de setup você deve definir as variáveis de ambiente do banco (veja a seção abaixo) ou criar explicitamente o usuário/owner desejado no PostgreSQL.
+
+Se você prefere criar um usuário específico (por exemplo `arthur`) em vez de usar variáveis de ambiente, faça isso manualmente no Postgres. Porém a forma recomendada é definir as variáveis de ambiente para evitar dependências em um nome fixo.
 
 3) Instalar rbenv + ruby-build e Ruby (3.4.7)
 
@@ -104,7 +102,32 @@ bundle config set path 'vendor/bundle'   # opcional, isola gems do projeto
 bundle install
 ```
 
-5) Preparar o banco de dados e rodar setup
+5) Configurar variáveis de ambiente (OBRIGATÓRIO antes de `bin/setup`)
+
+Antes de rodar `bin/setup --skip-server` é necessário garantir que as variáveis de ambiente do banco estão corretas e que o usuário especificado pode conectar/criar bancos. Exemplos (bash):
+
+```bash
+export DATABASE_USERNAME=postgres   # usuário do Postgres que será usado pela aplicação
+export DATABASE_PASSWORD=''         # se aplicável
+export DATABASE_HOST=localhost
+export DATABASE_PORT=5432
+```
+
+Para testar a conexão com o Postgres (útil para validar antes de rodar migrations):
+
+```bash
+# tenta conectar usando psql (substitua DATABASE_USERNAME/host/port conforme necessário)
+psql -h "$DATABASE_HOST" -p "$DATABASE_PORT" -U "$DATABASE_USERNAME" -d postgres
+```
+
+Se o usuário não tiver os privilégios necessários para criar bancos ou rodar migrations, crie os bancos manualmente ou ajuste os privilégios. Exemplo para criar bancos com o superuser `postgres`:
+
+```bash
+sudo -u postgres createdb contratosjus_development || true
+sudo -u postgres createdb contratosjus_test || true
+```
+
+6) Preparar o banco de dados e rodar setup
 
 ```bash
 # prepara banco (migrations + seeds) sem iniciar o servidor
@@ -114,28 +137,13 @@ bin/setup --skip-server
 bin/rails db:prepare
 ```
 
-6) Rodar servidor em modo desenvolvimento
+7) Rodar servidor em modo desenvolvimento
 
 ```bash
 bin/dev
 # ou
 bin/rails server
 # A aplicação ficará acessível em http://localhost:3000
-```
-
-Variáveis de ambiente úteis
-- `DATABASE_USERNAME` - usuário do PostgreSQL (se não, o default em `database.yml` é `arthur`).
-- `DATABASE_PASSWORD` - senha do usuário (se aplicável).
-- `DATABASE_HOST` / `DATABASE_PORT` - host e porta do Postgres.
-
-Exemplo (bash):
-
-```bash
-export DATABASE_USERNAME=postgres
-export DATABASE_PASSWORD=''
-export DATABASE_HOST=localhost
-export DATABASE_PORT=5432
-```
 
 Alternativa: Docker
 

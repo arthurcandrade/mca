@@ -23,7 +23,7 @@ default: &default
 development:
   <<: *default
   database: contratosjus_development
-  username: <%= ENV['DATABASE_USERNAME'] || 'arthur' %>
+  username: <%= ENV['DATABASE_USERNAME'] %>
   password: <%= ENV['DATABASE_PASSWORD'] %>
   host: <%= ENV['DATABASE_HOST'] || 'localhost' %>
   port: <%= ENV['DATABASE_PORT'] || 5432 %>
@@ -52,7 +52,7 @@ development:
 test:
   <<: *default
   database: contratosjus_test
-  username: <%= ENV['DATABASE_USERNAME'] || 'arthur' %>
+  username: <%= ENV['DATABASE_USERNAME'] %>
   password: <%= ENV['DATABASE_PASSWORD'] %>
   host: <%= ENV['DATABASE_HOST'] || 'localhost' %>
   port: <%= ENV['DATABASE_PORT'] || 5432 %>
