@@ -78,6 +78,21 @@ rbenv global 3.4.7
 ruby -v
 ```
 
+Observação sobre o Rails
+--------------------------------
+O Rails está declarado no `Gemfile`, portanto não é necessário instalá-lo globalmente: rodar `bundle install` no diretório do projeto instalará a gem `rails` e suas dependências.
+
+Recomendações:
+- Use `bin/rails` ou `bundle exec rails` para rodar comandos do Rails contra o conjunto de gems do projeto (recomendado).
+- Se você preferir ter o executável `rails` disponível globalmente (não obrigatório), pode instalar com:
+
+```bash
+gem install rails
+```
+
+Instalar o `rails` globalmente pode ser útil para scaffolds rápidos, mas pode causar diferenças de versão se a versão do Rails global não coincidir com a versão listada no `Gemfile`.
+
+
 4) Instalar bundler e gems do projeto
 
 No diretório do projeto (recomendo clonar o repositório dentro do WSL, por exemplo em `~/projects/contratosjus`):
