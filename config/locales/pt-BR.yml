@@ -37,13 +37,14 @@ pt-BR:
         paid_value: "Valor Pago"
         reference_month: "Mês de Referência"
       commitment_note:
+        process: "Processo"
         source_number: "Fonte"
         action_identifier: "Ação"
         document_number: "Número do Documento"
         reference: "Referência"
         compressed_allocation: "Dotação Compactada"
         commited_value: "Valor Empenhado"
-        expense_nature: "Natureza de Despesa"
+        expense_nature: "Código"
     errors:
       messages:
         blank: "não pode ficar em branco"

@@ -2,6 +2,7 @@ class CommitmentNote < ApplicationRecord
   has_many :payments, dependent: :nullify
   has_many :invoices, through: :payments
 
+  validates :process, presence: true
   validates :source_number, presence: true
   validates :action_identifier, presence: true
   validates :document_number, presence: true, uniqueness: true

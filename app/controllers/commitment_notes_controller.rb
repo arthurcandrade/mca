@@ -49,7 +49,7 @@ class CommitmentNotesController < ApplicationController
       commitment_note = CommitmentNote.find(params[:commitment_note_id])
       if @payment.update(commitment_note: commitment_note)
         respond_to do |format|
-          format.html { redirect_to [@supplier, @contract, @payment], notice: "Nota de Empenho associada com sucesso." }
+          format.html { redirect_to [ @supplier, @contract, @payment ], notice: "Nota de Empenho associada com sucesso." }
           format.turbo_stream do
             render turbo_stream: [
               turbo_stream.update("commitment-note-content", partial: "payments/commitment_note_content", locals: { payment: @payment }),
@@ -119,7 +119,7 @@ class CommitmentNotesController < ApplicationController
     if params[:commitment_note_id].present?
       { commitment_note_id: params[:commitment_note_id] }
     else
-      params.require(:commitment_note).permit(:source_number, :action_identifier, :document_number,
+      params.require(:commitment_note).permit(:process, :source_number, :action_identifier, :document_number,
                                             :reference, :compressed_allocation, :commited_value, :expense_nature)
     end
   end

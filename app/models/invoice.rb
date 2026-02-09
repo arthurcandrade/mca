@@ -1,6 +1,7 @@
 class Invoice < ApplicationRecord
   belongs_to :payment
   has_one :commitment_note, through: :payment
+  has_one :contract, through: :payment
 
   validates :invoice_number, presence: true, uniqueness: true
   validates :start_date, presence: true
