@@ -58,6 +58,6 @@ class InvoicesController < ApplicationController
   end
 
   def invoice_params
-    params.require(:invoice).permit(:invoice_number, :start_date, :end_date, :paid_value)
+    params.require(:invoice).permit(:invoice_number, :start_date, :end_date, :paid_value, :reference_month)
   end
 end

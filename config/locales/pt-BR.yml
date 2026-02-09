@@ -1,5 +1,4 @@
 pt-BR:
-  # Traduções dos models existentes (preservadas)
   activerecord:
     models:
       supplier: "Fornecedor"
@@ -12,6 +11,11 @@ pt-BR:
         name: "Razão Social"
         trade: "Nome Fantasia"
         document_identifier: "CNPJ"
+      supplier_contact:
+        name: "Nome"
+        position: "Cargo"
+        phone_number: "Telefone"
+        email_address: "E-mail"
       contract:
         object_name: "Objeto"
         contract_type: "Tipo de Contrato"
@@ -27,18 +31,19 @@ pt-BR:
         commitment_note: "Nota de Empenho"
         invoice: "Fatura"
       invoice:
-        invoice_number: "Número da Fatura"
+        invoice_number: "Identificação da Fatura"
         start_date: "Data de Início"
         end_date: "Data de Fim"
         paid_value: "Valor Pago"
+        reference_month: "Mês de Referência"
       commitment_note:
-        source_number: "Número da Fonte"
-        action_identifier: "Identificador da Ação"
+        source_number: "Fonte"
+        action_identifier: "Ação"
         document_number: "Número do Documento"
         reference: "Referência"
-        compressed_allocation: "Dotação Comprimida"
+        compressed_allocation: "Dotação Compactada"
         commited_value: "Valor Empenhado"
-        expense_nature: "Natureza da Despesa"
+        expense_nature: "Natureza de Despesa"
     errors:
       messages:
         blank: "não pode ficar em branco"

@@ -1,0 +1,63 @@
+class SupplierContactsController < ApplicationController
+  before_action :set_supplier
+  before_action :set_supplier_contact, only: [ :edit, :update, :destroy ]
+
+  def index
+    @supplier_contacts = @supplier.supplier_contacts.order(:name)
+  end
+
+  def new
+    @supplier_contact = @supplier.supplier_contacts.new
+  end
+
+  def create
+    @supplier_contact = @supplier.supplier_contacts.new(supplier_contact_params)
+    if @supplier_contact.save
+      respond_to do |format|
+        format.turbo_stream { render turbo_stream: [
+          turbo_stream.replace("supplier_contacts_list", partial: "supplier_contacts/list", locals: { supplier: @supplier, supplier_contacts: @supplier.supplier_contacts.order(:name) }),
+          turbo_stream.replace("modal", "")
+        ] }
+        format.html { redirect_to supplier_supplier_contacts_path(@supplier), notice: "Contato criado com sucesso" }
+      end
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def edit
+  end
+
+  def update
+    if @supplier_contact.update(supplier_contact_params)
+      respond_to do |format|
+        format.turbo_stream { render turbo_stream: [
+          turbo_stream.replace("supplier_contacts_list", partial: "supplier_contacts/list", locals: { supplier: @supplier, supplier_contacts: @supplier.supplier_contacts.order(:name) }),
+          turbo_stream.replace("modal", "")
+        ] }
+        format.html { redirect_to supplier_supplier_contacts_path(@supplier), notice: "Contato atualizado com sucesso" }
+      end
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    @supplier_contact.destroy
+    redirect_to supplier_supplier_contacts_path(@supplier), notice: "Contato removido com sucesso"
+  end
+
+  private
+
+  def set_supplier
+    @supplier = Supplier.find(params[:supplier_id])
+  end
+
+  def set_supplier_contact
+    @supplier_contact = @supplier.supplier_contacts.find(params[:id])
+  end
+
+  def supplier_contact_params
+    params.require(:supplier_contact).permit(:name, :position, :phone_number, :email_address)
+  end
+end

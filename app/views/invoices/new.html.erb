@@ -3,7 +3,7 @@
     <div class="relative top-20 mx-auto p-5 border w-11/12 md:w-3/4 lg:w-1/2 shadow-lg rounded-md bg-white">
       <div class="flex justify-between items-center pb-3">
         <h1 class="text-xl font-semibold text-gray-900">Nova Fatura</h1>
-        <%= link_to "×", [@supplier, @contract, @payment], 
+        <%= link_to "×", [@supplier, @contract, @payment],
             class: "text-gray-400 hover:text-gray-600 text-2xl font-bold" %>
       </div>
 
@@ -27,6 +27,20 @@
             </div>
 
             <div>
+              <%= form.label :reference_month, "Mês de Referência", class: "block text-sm font-medium text-gray-700" %>
+              <%= form.select :reference_month,
+                options_for_select([
+                  ["Janeiro", "Janeiro"], ["Fevereiro", "Fevereiro"], ["Março", "Março"], ["Abril", "Abril"],
+                  ["Maio", "Maio"], ["Junho", "Junho"], ["Julho", "Julho"], ["Agosto", "Agosto"],
+                  ["Setembro", "Setembro"], ["Outubro", "Outubro"], ["Novembro", "Novembro"], ["Dezembro", "Dezembro"]
+                ], @invoice.reference_month), { include_blank: true }, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+              %>
+              <% if @invoice.errors[:reference_month].any? %>
+                <p class="mt-1 text-sm text-red-600"><%= @invoice.errors[:reference_month].first %></p>
+              <% end %>
+            </div>
+
+            <div>
               <%= form.label :start_date, class: "block text-sm font-medium text-gray-700" %>
               <%= form.date_field :start_date, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
               <% if @invoice.errors[:start_date].any? %>
@@ -44,7 +58,7 @@
           </div>
 
           <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
-            <%= link_to "Cancelar", [@supplier, @contract, @payment], 
+            <%= link_to "Cancelar", [@supplier, @contract, @payment],
                 class: "btn-back",
                 data: { turbo_frame: "_top" } %>
             <%= form.submit "Criar Fatura", class: "btn-edit" %>

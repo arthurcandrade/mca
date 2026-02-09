@@ -73,6 +73,10 @@
               </div>
               <div class="space-y-2">
                 <p class="text-sm text-gray-600">
+                  <span class="font-medium">Mês de Referência:</span>
+                  <%= invoice.reference_month %>
+                </p>
+                <p class="text-sm text-gray-600">
                   <span class="font-medium">Período:</span>
                   <%= invoice.start_date.strftime("%d/%m/%Y") %> - <%= invoice.end_date.strftime("%d/%m/%Y") %>
                 </p>

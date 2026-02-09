@@ -6,6 +6,7 @@ class Invoice < ApplicationRecord
   validates :start_date, presence: true
   validates :end_date, presence: true
   validates :paid_value, presence: true, numericality: { greater_than: 0 }
+  validates :reference_month, presence: true
 
   validate :end_date_after_start_date
   validate :commited_note_remaining_value_cannot_be_lower_than_paid_value
