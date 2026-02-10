@@ -1,7 +1,7 @@
 <%= render 'shared/breadcrumbs', breadcrumbs: [
   { name: 'Fornecedores', url: suppliers_path },
   { name: @supplier.name, url: @supplier },
-  { name: 'Contrato' }
+  { name: @contract.object_name }
 ] %>
 
 <div class="bg-white rounded-lg shadow-sm border border-gray-200">

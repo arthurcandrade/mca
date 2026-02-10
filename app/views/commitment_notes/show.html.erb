@@ -2,14 +2,14 @@
   <%= render 'shared/breadcrumbs', breadcrumbs: [
     { name: 'Fornecedores', url: suppliers_path },
     { name: @supplier.name, url: @supplier },
-    { name: 'Contrato', url: [@supplier, @contract] },
+    { name: @contract.object_name, url: [@supplier, @contract] },
     { name: 'Pagamento', url: [@supplier, @contract, @payment] },
     { name: 'Nota de Empenho' }
   ] %>
 <% else %>
   <%= render 'shared/breadcrumbs', breadcrumbs: [
     { name: 'Notas de Empenho', url: commitment_notes_path },
-    { name: "##{@commitment_note.document_number}" }
+    { name: "#{@commitment_note.document_number}" }
   ] %>
 <% end %>
 
