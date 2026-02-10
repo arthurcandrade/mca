@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_09_212749) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_10_000002) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -46,7 +46,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_09_212749) do
   create_table "invoices", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.date "end_date"
-    t.integer "invoice_number"
+    t.bigint "invoice_number"
     t.decimal "paid_value"
     t.bigint "payment_id", null: false
     t.string "reference_month"
@@ -56,7 +56,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_09_212749) do
   end
 
   create_table "payments", force: :cascade do |t|
-    t.integer "commitment_note_id"
+    t.bigint "commitment_note_id"
     t.bigint "contract_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
