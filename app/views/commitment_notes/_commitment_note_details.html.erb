@@ -1,5 +1,10 @@
 <dl class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
   <div>
+    <dt class="text-sm font-medium text-gray-500">Processo</dt>
+    <dd class="mt-1 text-sm text-gray-900 font-mono"><%= commitment_note.process %></dd>
+  </div>
+
+  <div>
     <dt class="text-sm font-medium text-gray-500">Número de Documento</dt>
     <dd class="mt-1 text-sm text-gray-900 font-mono"><%= commitment_note.document_number %></dd>
   </div>
@@ -30,7 +35,7 @@
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">Natureza de Despesa</dt>
+    <dt class="text-sm font-medium text-gray-500">Código</dt>
     <dd class="mt-1 text-sm text-gray-900"><%= commitment_note.expense_nature %></dd>
   </div>
 

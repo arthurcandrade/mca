@@ -2,11 +2,18 @@ class CommitmentNote < ApplicationRecord
   has_many :payments, dependent: :nullify
   has_many :invoices, through: :payments
 
+  validates :process, presence: true
   validates :source_number, presence: true
   validates :action_identifier, presence: true
   validates :document_number, presence: true, uniqueness: true
   validates :commited_value, presence: true, numericality: { greater_than: 0 }
   validates :expense_nature, presence: true
+
+  scope :search, ->(query) {
+    return all if query.blank?
+
+    where("document_number ILIKE :query OR source_number ILIKE :query OR process ILIKE :query", query: "%#{query}%")
+  }
 
   validate :reserved_value_cannot_be_greater_than_commited_value
 
@@ -16,6 +23,10 @@ class CommitmentNote < ApplicationRecord
 
   def remaining_value
     commited_value - reserved_value
+  end
+
+  def to_label
+    "#{document_number} - #{source_number} (#{ActionController::Base.helpers.number_to_currency(remaining_value)})"
   end
 
   private

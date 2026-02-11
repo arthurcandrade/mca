@@ -21,13 +21,13 @@
 
   <body class="bg-gray-50 min-h-screen">
     <%= render 'layouts/header' %>
-    
+
     <div id="flash-messages" class="fixed top-4 right-4 z-50 space-y-2"></div>
 
     <main class="container mx-auto px-4 py-8">
       <%= yield %>
     </main>
-    
+
     <%= render 'shared/delete_modal' %>
   </body>
 </html>
