@@ -1,20 +1,4 @@
-<%= turbo_frame_tag "modal" do %>
-  <div class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
-    <div class="relative top-10 mx-auto p-5 border w-11/12 md:w-4/5 lg:w-3/4 shadow-lg rounded-md bg-white max-h-screen overflow-y-auto">
-      <div class="flex justify-between items-center pb-3">
-        <div>
-          <h1 class="text-xl font-semibold text-gray-900">Editar Nota de Empenho</h1>
-          <% if params[:supplier_id].present? && @contract %>
-            <p class="text-sm text-gray-600">Pagamento do contrato: <%= @contract.object_name %></p>
-          <% end %>
-        </div>
-
-      </div>
-
-      <div class="py-4">
-        <% form_url = params[:supplier_id].present? ? [@supplier, @contract, @payment, @commitment_note] : @commitment_note %>
-        <%= render "form", commitment_note: form_url, submit_text: "Atualizar Nota de Empenho" %>
-      </div>
-    </div>
-  </div>
+<%= render "shared/modal", title: "Editar Nota de Empenho", max_width: "max-w-2xl" do %>
+  <% form_url = params[:supplier_id].present? ? [@supplier, @contract, @payment, @commitment_note] : @commitment_note %>
+  <%= render "form", commitment_note: form_url, submit_text: "Atualizar Nota de Empenho" %>
 <% end %>

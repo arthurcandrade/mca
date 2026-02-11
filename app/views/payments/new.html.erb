@@ -1,34 +1,22 @@
-<%= turbo_frame_tag "modal" do %>
-  <div class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
-    <div class="relative top-20 mx-auto p-5 border w-11/12 max-w-lg shadow-lg rounded-md bg-white">
-      <div class="flex justify-between items-center pb-3">
-        <div>
-          <h3 class="text-lg font-semibold text-gray-900">Novo Pagamento</h3>
-          <p class="text-sm text-gray-600">Contrato: <%= @contract.object_name %></p>
-        </div>
+<%= render "shared/modal", title: "Novo Pagamento", subtitle: "Contrato: #{@contract.object_name}", max_width: "max-w-lg" do %>
+  <%= form_with model: [@supplier, @contract, @payment], class: "space-y-6" do |form| %>
+    <div>
+    <%= render "commitment_notes/autocompleter",
+        form: form,
+        field_name: :commitment_note_id,
+        entered_value: @payment.commitment_note&.to_label,
+        selected_id: @payment.commitment_note_id %>
 
-      </div>
-
-      <%= form_with model: [@supplier, @contract, @payment], class: "space-y-6" do |form| %>
-        <div>
-        <%= render "commitment_notes/autocompleter",
-            form: form,
-            field_name: :commitment_note_id,
-            entered_value: @payment.commitment_note&.to_label,
-            selected_id: @payment.commitment_note_id %>
-
-        <% if @payment.errors[:commitment_note].any? %>
-          <p class="mt-1 text-sm text-red-600"><%= @payment.errors[:commitment_note].first %></p>
-        <% end %>
-        </div>
-
-        <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
-          <button type="button" onclick="document.getElementById('modal').innerHTML=''" class="btn-back">
-            Cancelar
-          </button>
-          <%= form.submit "Criar Pagamento", class: "btn-success" %>
-        </div>
-      <% end %>
+    <% if @payment.errors[:commitment_note].any? %>
+      <p class="mt-1 text-sm text-red-600"><%= @payment.errors[:commitment_note].first %></p>
+    <% end %>
     </div>
-  </div>
+
+    <div class="flex justify-end space-x-3 pt-6">
+      <button type="button" onclick="document.getElementById('modal').innerHTML=''" class="btn-back">
+        Cancelar
+      </button>
+      <%= form.submit "Criar Pagamento", class: "btn-success" %>
+    </div>
+  <% end %>
 <% end %>

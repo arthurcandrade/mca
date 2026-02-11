@@ -1,15 +1,3 @@
-<%= turbo_frame_tag "modal" do %>
-  <div class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
-    <div class="relative top-20 mx-auto p-5 border w-11/12 max-w-4xl shadow-lg rounded-md bg-white">
-      <div class="flex justify-between items-center pb-3">
-        <div>
-          <h3 class="text-lg font-semibold text-gray-900">Novo Contrato</h3>
-          <p class="text-sm text-gray-600">Fornecedor: <%= @supplier.name %></p>
-        </div>
-
-      </div>
-
-      <%= render "form", contract: @contract, submit_text: "Criar Contrato" %>
-    </div>
-  </div>
+<%= render "shared/modal", title: "Novo Contrato", subtitle: "Fornecedor: #{@supplier.name}", max_width: "max-w-4xl" do %>
+  <%= render "form", contract: @contract, submit_text: "Criar Contrato" %>
 <% end %>

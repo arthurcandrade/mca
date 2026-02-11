@@ -33,7 +33,7 @@
     </div>
   </div>
 
-  <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
+  <div class="flex justify-end space-x-3 pt-6">
     <%= link_to "Cancelar", supplier_supplier_contacts_path(@supplier), class: "btn-back", data: { turbo_frame: "_top" } %>
     <% if form.object.persisted? %>
       <%= form.submit "Atualizar Contato", class: "btn-edit" %>

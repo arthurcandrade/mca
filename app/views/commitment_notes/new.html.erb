@@ -1,12 +1,3 @@
-<%= turbo_frame_tag "modal" do %>
-  <div class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
-    <div class="relative top-20 mx-auto p-5 border w-11/12 max-w-2xl shadow-lg rounded-md bg-white">
-      <div class="flex justify-between items-center pb-3">
-        <h3 class="text-lg font-semibold text-gray-900">Nova Nota de Empenho</h3>
-
-      </div>
-
-      <%= render "form", commitment_note: @commitment_note, submit_text: "Criar Nota de Empenho" %>
-    </div>
-  </div>
+<%= render "shared/modal", title: "Nova Nota de Empenho", max_width: "max-w-2xl" do %>
+  <%= render "form", commitment_note: @commitment_note, submit_text: "Criar Nota de Empenho" %>
 <% end %>

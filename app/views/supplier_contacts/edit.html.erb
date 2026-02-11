@@ -1,16 +1,5 @@
-<%= turbo_frame_tag "modal" do %>
-  <div class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
-    <div class="relative top-20 mx-auto p-5 border w-11/12 md:w-3/4 lg:w-1/2 shadow-lg rounded-md bg-white">
-      <div class="flex justify-between items-center pb-3">
-        <h1 class="text-xl font-semibold text-gray-900">Editar Contato</h1>
-
-      </div>
-
-      <div class="py-4">
-        <%= form_with model: [@supplier, @supplier_contact], class: "space-y-6" do |form| %>
-          <%= render "form", form: form %>
-        <% end %>
-      </div>
-    </div>
-  </div>
+<%= render "shared/modal", title: "Editar Contato", max_width: "md:w-3/4 lg:w-1/2" do %>
+  <%= form_with model: [@supplier, @supplier_contact], class: "space-y-6" do |form| %>
+    <%= render "form", form: form %>
+  <% end %>
 <% end %>
