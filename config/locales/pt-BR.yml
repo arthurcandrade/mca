@@ -35,7 +35,7 @@ pt-BR:
         start_date: "Data de Início"
         end_date: "Data de Fim"
         paid_value: "Valor Pago"
-        reference_month: "Mês de Referência"
+        reference_month: "Referência"
       commitment_note:
         process: "Processo"
         source_number: "Fonte"
