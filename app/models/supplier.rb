@@ -1,13 +1,11 @@
-require "net/http"
-
 class Supplier < ApplicationRecord
   has_many :contracts, dependent: :destroy
+  has_many :supplier_contacts, dependent: :destroy
 
   before_validation :clean_document_identifier, if: :document_identifier_changed?
 
   validates :name, presence: true
-  validates :document_identifier, presence: true, uniqueness: true
-  validate :valid_document_identifier_api
+  validates :document_identifier, presence: true, uniqueness: true, format: { with: /\A\d{14}\z/, message: :invalid }
 
   def formatted_document_identifier
     return if document_identifier.blank?
@@ -18,12 +16,5 @@ class Supplier < ApplicationRecord
 
   def clean_document_identifier
     self.document_identifier = document_identifier.gsub(/\D/, "") if document_identifier.present?
-  end
-
-  def valid_document_identifier_api
-    response = Net::HTTP.get_response(URI("https://brasilapi.com.br/api/cnpj/v1/#{document_identifier}"))
-    errors.add(:document_identifier, :invalid) unless response.code == "200"
-  rescue
-    errors.add(:document_identifier, :invalid)
   end
 end

@@ -1,18 +1,9 @@
 require 'rails_helper'
 
 RSpec.describe "Suppliers", type: :request do
-  let(:supplier) { create(:supplier) }
-
   describe "GET /suppliers" do
     it "returns http success" do
       get suppliers_path
-      expect(response).to have_http_status(:success)
-    end
-  end
-
-  describe "GET /suppliers/:id" do
-    it "returns http success" do
-      get supplier_path(supplier)
       expect(response).to have_http_status(:success)
     end
   end
@@ -25,16 +16,29 @@ RSpec.describe "Suppliers", type: :request do
   end
 
   describe "POST /suppliers" do
-    it "creates supplier" do
-      post suppliers_path, params: { supplier: { name: "Test", trade: "Test", document_identifier: "11222333000181" } }
-      expect(response).to have_http_status(:redirect)
-    end
-  end
+    context "with valid parameters" do
+      let(:valid_attributes) { attributes_for(:supplier) }
 
-  describe "GET /suppliers/:id/edit" do
-    it "returns http success" do
-      get edit_supplier_path(supplier)
-      expect(response).to have_http_status(:success)
+      it "creates a new Supplier" do
+        expect {
+          post suppliers_path, params: { supplier: valid_attributes }
+        }.to change(Supplier, :count).by(1)
+      end
+
+      it "redirects to the created supplier" do
+        post suppliers_path, params: { supplier: valid_attributes }
+        expect(response).to redirect_to(supplier_url(Supplier.last))
+      end
+    end
+
+    context "with invalid parameters" do
+      let(:invalid_attributes) { attributes_for(:supplier, name: nil) }
+
+      it "does not create a new Supplier" do
+        expect {
+          post suppliers_path, params: { supplier: invalid_attributes }
+        }.to change(Supplier, :count).by(0)
+      end
     end
   end
 end

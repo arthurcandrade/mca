@@ -6,20 +6,20 @@
           <h3 class="text-lg font-semibold text-gray-900">Novo Pagamento</h3>
           <p class="text-sm text-gray-600">Contrato: <%= @contract.object_name %></p>
         </div>
-        <button onclick="document.getElementById('modal').innerHTML=''" class="text-gray-400 hover:text-gray-600">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
+
       </div>
 
       <%= form_with model: [@supplier, @contract, @payment], class: "space-y-6" do |form| %>
         <div>
-          <%= form.label :commitment_note_id, "Nota de Empenho", class: "block text-sm font-medium text-gray-700" %>
-          <%= form.collection_select :commitment_note_id, CommitmentNote.all, :id, :document_number, { prompt: "Selecione uma nota de empenho" }, { class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" } %>
-          <% if @payment.errors[:commitment_note].any? %>
-            <p class="mt-1 text-sm text-red-600"><%= @payment.errors[:commitment_note].first %></p>
-          <% end %>
+        <%= render "commitment_notes/autocompleter",
+            form: form,
+            field_name: :commitment_note_id,
+            entered_value: @payment.commitment_note&.to_label,
+            selected_id: @payment.commitment_note_id %>
+
+        <% if @payment.errors[:commitment_note].any? %>
+          <p class="mt-1 text-sm text-red-600"><%= @payment.errors[:commitment_note].first %></p>
+        <% end %>
         </div>
 
         <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">

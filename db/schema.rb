@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_11_05_200136) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_10_000002) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -21,6 +21,7 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_05_200136) do
     t.datetime "created_at", null: false
     t.string "document_number"
     t.string "expense_nature"
+    t.string "process"
     t.string "reference"
     t.string "source_number"
     t.datetime "updated_at", null: false
@@ -45,20 +46,33 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_05_200136) do
   create_table "invoices", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.date "end_date"
-    t.integer "invoice_number"
+    t.bigint "invoice_number"
     t.decimal "paid_value"
     t.bigint "payment_id", null: false
+    t.string "reference_month"
     t.date "start_date"
     t.datetime "updated_at", null: false
     t.index ["payment_id"], name: "index_invoices_on_payment_id"
   end
 
   create_table "payments", force: :cascade do |t|
-    t.integer "commitment_note_id"
+    t.bigint "commitment_note_id"
     t.bigint "contract_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["contract_id"], name: "index_payments_on_contract_id"
+  end
+
+  create_table "supplier_contacts", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "email_address"
+    t.string "name"
+    t.string "phone_number"
+    t.string "position"
+    t.bigint "supplier_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email_address"], name: "index_supplier_contacts_on_email_address"
+    t.index ["supplier_id"], name: "index_supplier_contacts_on_supplier_id"
   end
 
   create_table "suppliers", force: :cascade do |t|
@@ -72,4 +86,5 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_05_200136) do
   add_foreign_key "contracts", "suppliers"
   add_foreign_key "invoices", "payments"
   add_foreign_key "payments", "contracts"
+  add_foreign_key "supplier_contacts", "suppliers"
 end
