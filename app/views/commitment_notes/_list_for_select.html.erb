@@ -1,0 +1,24 @@
+<%= turbo_frame_tag "commitment_notes_list" do %>
+<ul class="divide-y divide-gray-200 border rounded-md max-h-60 overflow-y-auto">
+  <% @commitment_notes.each do |note| %>
+    <li class="p-3 hover:bg-gray-50 cursor-pointer flex justify-between items-center"
+        data-action="click->selectable-list#select"
+        data-id="<%= note.id %>"
+        data-label="<%= note.to_label %>">
+
+      <div>
+        <div class="text-sm font-medium text-gray-900"><%= note.to_label %></div>
+      </div>
+      <div class="text-sm font-semibold text-gray-900">
+        <%= number_to_currency(note.remaining_value) %>
+      </div>
+    </li>
+  <% end %>
+
+  <% if @commitment_notes.empty? %>
+    <li class="p-4 text-center text-sm text-gray-500">
+      Nenhuma nota de empenho encontrada.
+    </li>
+  <% end %>
+</ul>
+<% end %>

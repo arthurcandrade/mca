@@ -9,6 +9,12 @@ class CommitmentNote < ApplicationRecord
   validates :commited_value, presence: true, numericality: { greater_than: 0 }
   validates :expense_nature, presence: true
 
+  scope :search, ->(query) {
+    return all if query.blank?
+
+    where("document_number ILIKE :query OR source_number ILIKE :query OR process ILIKE :query", query: "%#{query}%")
+  }
+
   validate :reserved_value_cannot_be_greater_than_commited_value
 
   def reserved_value
@@ -17,6 +23,10 @@ class CommitmentNote < ApplicationRecord
 
   def remaining_value
     commited_value - reserved_value
+  end
+
+  def to_label
+    "#{document_number} - #{source_number} (#{ActionController::Base.helpers.number_to_currency(remaining_value)})"
   end
 
   private
