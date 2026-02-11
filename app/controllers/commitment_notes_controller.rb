@@ -3,7 +3,11 @@ class CommitmentNotesController < ApplicationController
   before_action :set_commitment_note, only: [ :show, :edit, :update, :destroy ]
 
   def index
-    @commitment_notes = CommitmentNote.includes(payments: { contract: :supplier })
+    @commitment_notes = CommitmentNoteAutocompleterService.new(params[:q]).call
+
+    if params[:purpose] == "select"
+      render partial: "list_for_select", locals: { commitment_notes: @commitment_notes }
+    end
   end
 
   def show
@@ -45,23 +49,30 @@ class CommitmentNotesController < ApplicationController
 
   def update
     # Handle commitment note association
-    if params[:commitment_note_id].present? && @payment
-      commitment_note = CommitmentNote.find(params[:commitment_note_id])
-      if @payment.update(commitment_note: commitment_note)
-        respond_to do |format|
-          format.html { redirect_to [@supplier, @contract, @payment], notice: "Nota de Empenho associada com sucesso." }
-          format.turbo_stream do
-            render turbo_stream: [
-              turbo_stream.update("commitment-note-content", partial: "payments/commitment_note_content", locals: { payment: @payment }),
-              turbo_stream.update("modal", ""),
-              turbo_stream.append("flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Nota de Empenho associada com sucesso." })
-            ]
+    if @payment
+      if params[:commitment_note_id].present?
+        commitment_note = CommitmentNote.find(params[:commitment_note_id])
+        if @payment.update(commitment_note: commitment_note)
+          respond_to do |format|
+            format.html { redirect_to [ @supplier, @contract, @payment ], notice: "Nota de Empenho associada com sucesso." }
+            format.turbo_stream do
+              render turbo_stream: [
+                turbo_stream.update("commitment-note-content", partial: "payments/commitment_note_content", locals: { payment: @payment }),
+                turbo_stream.update("modal", ""),
+                turbo_stream.append("flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Nota de Empenho associada com sucesso." })
+              ]
+            end
           end
+          return
+        else
+          render :select, status: :unprocessable_entity
+          return
         end
-        return
       else
-        render :select, status: :unprocessable_entity
-        return
+         # Case where user submits without selecting
+         @payment.errors.add(:commitment_note, "deve ser selecionada")
+         render :select, status: :unprocessable_entity
+         return
       end
     end
 
@@ -119,7 +130,7 @@ class CommitmentNotesController < ApplicationController
     if params[:commitment_note_id].present?
       { commitment_note_id: params[:commitment_note_id] }
     else
-      params.require(:commitment_note).permit(:source_number, :action_identifier, :document_number,
+      params.require(:commitment_note).permit(:process, :source_number, :action_identifier, :document_number,
                                             :reference, :compressed_allocation, :commited_value, :expense_nature)
     end
   end

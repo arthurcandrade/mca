@@ -8,7 +8,8 @@ Rails.application.routes.draw do
         resource :commitment_note
       end
     end
-  end
+      resources :supplier_contacts, only: [ :index, :new, :create, :edit, :update, :destroy ]
+    end
 
   resources :commitment_notes
 

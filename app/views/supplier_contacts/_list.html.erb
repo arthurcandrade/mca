@@ -1,0 +1,33 @@
+<div id="supplier_contacts_list">
+  <% if supplier_contacts.any? %>
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nome</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cargo</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Telefone</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">E-mail</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200">
+          <% supplier_contacts.each do |contact| %>
+            <tr id="<%= dom_id(contact) %>" class="hover:bg-gray-50">
+              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><%= contact.name %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= contact.position %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= contact.phone_number %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= contact.email_address %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium flex space-x-2">
+                <%= link_to "Editar", edit_supplier_supplier_contact_path(supplier, contact), class: "btn-edit", data: { turbo_frame: "modal" } %>
+                <a href="#" class="btn-delete" onclick="showDeleteModal('<%= supplier_supplier_contact_path(supplier, contact) %>', 'o contato <%= contact.name %>'); return false;">Excluir</a>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="text-gray-500 text-center py-8">Nenhum contato cadastrado para este fornecedor.</p>
+  <% end %>
+</div>

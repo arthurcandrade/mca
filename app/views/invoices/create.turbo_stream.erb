@@ -1,11 +1,9 @@
 <% if @payment.invoices.count == 1 %>
   <%= turbo_stream.update "invoices-container" do %>
-    <div id="invoices" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <%= render "invoice", invoice: @invoice %>
-    </div>
+    <%= render 'invoices/invoices_table', invoices: @payment.invoices %>
   <% end %>
 <% else %>
-  <%= turbo_stream.append "invoices", partial: "invoice", locals: { invoice: @invoice } %>
+  <%= turbo_stream.append "invoices_tbody", partial: "invoice_row", locals: { invoice: @invoice } %>
 <% end %>
 <%= turbo_stream.update "payment-total", partial: "payments/payment_total", locals: { payment: @payment } %>
 <%= turbo_stream.update "modal", "" %>

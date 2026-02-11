@@ -2,14 +2,14 @@
   <%= render 'shared/breadcrumbs', breadcrumbs: [
     { name: 'Fornecedores', url: suppliers_path },
     { name: @supplier.name, url: @supplier },
-    { name: 'Contrato', url: [@supplier, @contract] },
+    { name: @contract.object_name, url: [@supplier, @contract] },
     { name: 'Pagamento', url: [@supplier, @contract, @payment] },
     { name: 'Nota de Empenho' }
   ] %>
 <% else %>
   <%= render 'shared/breadcrumbs', breadcrumbs: [
     { name: 'Notas de Empenho', url: commitment_notes_path },
-    { name: "##{@commitment_note.document_number}" }
+    { name: "#{@commitment_note.document_number}" }
   ] %>
 <% end %>
 
@@ -54,30 +54,7 @@
       <h2 class="text-xl font-semibold text-gray-900">Pagamentos</h2>
     </div>
     <div class="px-6 py-6">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <% @commitment_note.payments.each_with_index do |payment, index| %>
-          <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
-            <div class="flex justify-between items-start mb-3">
-              <h3 class="font-medium text-gray-900">Pagamento #<%= index + 1 %></h3>
-              <%= link_to "Visualizar", [payment.contract.supplier, payment.contract, payment], class: "btn-view" %>
-            </div>
-            <div class="space-y-2">
-              <p class="text-sm text-gray-600">
-                <span class="font-medium">Fornecedor:</span> <%= payment.contract.supplier.name %>
-              </p>
-              <p class="text-sm text-gray-600">
-                <span class="font-medium">Contrato:</span> <%= truncate(payment.contract.object_name, length: 40) %>
-              </p>
-              <p class="text-sm font-medium text-blue-600">
-                <span class="text-gray-600 font-medium">Total das Faturas:</span> <%= number_to_currency(payment.invoices_total_paid_value) %>
-              </p>
-              <p class="text-sm text-gray-600">
-                <span class="font-medium">Faturas:</span> <%= payment.invoices.count %>
-              </p>
-            </div>
-          </div>
-        <% end %>
-      </div>
+      <%= render 'payments/payments_table', payments: @commitment_note.payments, show_delete_action: false %>
     </div>
   </div>
 <% end %>

@@ -10,6 +10,7 @@
     <table class="min-w-full divide-y divide-gray-200">
       <thead class="bg-gray-50">
         <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Processo</th>
           <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Documento</th>
           <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Valor Empenhado</th>
           <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fonte</th>
@@ -22,6 +23,9 @@
       <tbody class="bg-white divide-y divide-gray-200" id="commitment_notes">
         <% @commitment_notes.each do |commitment_note| %>
           <tr id="<%= dom_id(commitment_note) %>" class="hover:bg-gray-50">
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+              <%= commitment_note.process %>
+            </td>
             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
               <%= commitment_note.document_number %>
             </td>
