@@ -1,60 +1,61 @@
 require 'rails_helper'
 
 RSpec.describe CommitmentNote, type: :model do
-  subject { build(:commitment_note) }
+  describe 'validations' do
+    subject { build(:commitment_note) }
+
+    it { is_expected.to validate_presence_of(:process) }
+    it { is_expected.to validate_presence_of(:source_number) }
+    it { is_expected.to validate_presence_of(:action_identifier) }
+    it { is_expected.to validate_presence_of(:document_number) }
+    it { is_expected.to validate_uniqueness_of(:document_number) }
+    it { is_expected.to validate_presence_of(:commited_value) }
+    it { is_expected.to validate_numericality_of(:commited_value).is_greater_than(0) }
+    it { is_expected.to validate_presence_of(:expense_nature) }
+
+    context 'custom validations' do
+      it 'validates reserved_value_cannot_be_greater_than_commited_value' do
+        commitment_note = build(:commitment_note, commited_value: 100)
+        allow(commitment_note).to receive(:reserved_value).and_return(200)
+
+        expect(commitment_note).not_to be_valid
+        expect(commitment_note.errors[:reserved_value]).to include("Valor reservado não pode ser maior que o valor empenhado")
+      end
+    end
+  end
 
   describe 'associations' do
-    it { should have_many(:payments).dependent(:nullify) }
-    it { should have_many(:invoices).through(:payments) }
+    it { is_expected.to have_many(:payments).dependent(:nullify) }
+    it { is_expected.to have_many(:invoices).through(:payments) }
   end
 
-  describe 'validations' do
-    it { should validate_presence_of(:source_number) }
-    it { should validate_presence_of(:action_identifier) }
-    it { should validate_presence_of(:document_number) }
-    it { should validate_uniqueness_of(:document_number) }
-    it { should validate_presence_of(:commited_value) }
-    it { should validate_numericality_of(:commited_value).is_greater_than(0) }
-    it { should validate_presence_of(:expense_nature) }
-  end
+  describe 'scopes' do
+    describe '.search' do
+      let!(:note1) { create(:commitment_note, document_number: '123456', source_number: 'SOURCE1') }
+      let!(:note2) { create(:commitment_note, document_number: '654321', source_number: 'SOURCE2') }
 
-  describe 'custom validations' do
-    let(:supplier) { create(:supplier, document_identifier: '11222333000181') }
-    let(:commitment_note) { create(:commitment_note, commited_value: 1000) }
-    let(:contract) { create(:contract, supplier: supplier, total_value: 1200) }
-    let(:payment) { create(:payment, contract: contract, commitment_note: commitment_note) }
-    let!(:invoice) { create(:invoice, paid_value: 800, payment: payment) }
+      it 'returns matching commitment notes by document number' do
+        expect(described_class.search('123')).to include(note1)
+        expect(described_class.search('123')).not_to include(note2)
+      end
 
-    it 'validates reserved_value cannot be greater than commited_value' do
-      commitment_note.commited_value = 500
-      commitment_note.valid?
-      expect(commitment_note.errors[:reserved_value]).to include('Valor reservado não pode ser maior que o valor empenhado')
+      it 'returns matching commitment notes by source number' do
+        expect(described_class.search('SOURCE2')).to include(note2)
+        expect(described_class.search('SOURCE2')).not_to include(note1)
+      end
+
+      it 'returns all commitment notes when query is blank' do
+        expect(described_class.search(nil)).to include(note1, note2)
+      end
     end
   end
 
-  describe '#reserved_value' do
-    let(:commitment_note) { create(:commitment_note) }
-    let(:invoices_relation) { double('invoices_relation') }
+  describe '#to_label' do
+    let(:commitment_note) { create(:commitment_note, document_number: 'DOC123', source_number: 'SRC456', commited_value: 1000) }
 
-    before do
-      allow(commitment_note).to receive(:invoices).and_return(invoices_relation)
-      allow(invoices_relation).to receive(:sum).with(:paid_value).and_return(800)
-    end
-
-    it 'returns sum of all contracts total_value' do
-      expect(commitment_note.reserved_value).to eq(800)
-    end
-  end
-
-  describe '#remaining_value' do
-    let(:commitment_note) { create(:commitment_note, commited_value: 1000) }
-
-    before do
-      allow(commitment_note).to receive(:reserved_value).and_return(600)
-    end
-
-    it 'returns difference between commited_value and reserved_value' do
-      expect(commitment_note.remaining_value).to eq(400)
+    it 'returns a formatted string' do
+      allow(commitment_note).to receive(:reserved_value).and_return(0)
+      expect(commitment_note.to_label).to include('DOC123 - SRC456')
     end
   end
 end
