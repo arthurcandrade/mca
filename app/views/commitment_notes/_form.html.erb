@@ -1,0 +1,71 @@
+<%= form_with model: commitment_note, class: "space-y-6" do |form| %>
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+    <div>
+      <%= form.label :process, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_field :process, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+      <% if commitment_note.errors[:process].any? %>
+        <p class="mt-1 text-sm text-red-600"><%= commitment_note.errors[:process].first %></p>
+      <% end %>
+    </div>
+
+    <div>
+      <%= form.label :document_number, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_field :document_number, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+      <% if commitment_note.errors[:document_number].any? %>
+        <p class="mt-1 text-sm text-red-600"><%= commitment_note.errors[:document_number].first %></p>
+      <% end %>
+    </div>
+
+    <div>
+      <%= form.label :commited_value, class: "block text-sm font-medium text-gray-700" %>
+      <%= currency_field(form, :commited_value) %>
+      <% if commitment_note.errors[:commited_value].any? %>
+        <p class="mt-1 text-sm text-red-600"><%= commitment_note.errors[:commited_value].first %></p>
+      <% end %>
+      <% if commitment_note.errors[:reserved_value].any? %>
+        <p class="mt-1 text-sm text-red-600"><%= commitment_note.errors[:reserved_value].first %></p>
+      <% end %>
+    </div>
+
+    <div>
+      <%= form.label :source_number, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_field :source_number, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+      <% if commitment_note.errors[:source_number].any? %>
+        <p class="mt-1 text-sm text-red-600"><%= commitment_note.errors[:source_number].first %></p>
+      <% end %>
+    </div>
+
+    <div>
+      <%= form.label :action_identifier, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_field :action_identifier, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+      <% if commitment_note.errors[:action_identifier].any? %>
+        <p class="mt-1 text-sm text-red-600"><%= commitment_note.errors[:action_identifier].first %></p>
+      <% end %>
+    </div>
+
+    <div>
+      <%= form.label :expense_nature, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_field :expense_nature, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+      <% if commitment_note.errors[:expense_nature].any? %>
+        <p class="mt-1 text-sm text-red-600"><%= commitment_note.errors[:expense_nature].first %></p>
+      <% end %>
+    </div>
+
+    <div>
+      <%= form.label :reference, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_field :reference, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <div class="sm:col-span-2">
+      <%= form.label :compressed_allocation, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_field :compressed_allocation, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+  </div>
+
+  <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
+    <button type="button" onclick="document.getElementById('modal').innerHTML=''" class="btn-back">
+      Cancelar
+    </button>
+    <%= form.submit submit_text, class: "btn-success" %>
+  </div>
+<% end %>
