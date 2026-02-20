@@ -1,4 +1,3 @@
-<%= turbo_frame_tag "delete_modal" do %>
   <div id="deleteModal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
     <!-- Backdrop -->
     <div class="fixed inset-0 bg-gray-900/75 transition-opacity" aria-hidden="true"></div>
@@ -50,4 +49,20 @@
       </div>
     </div>
   </div>
-<% end %>
+
+  <script>
+    window.showDeleteModal = function(url, itemName) {
+      const messageEl = document.getElementById('deleteMessage');
+      const formEl = document.getElementById('deleteForm');
+      const modalEl = document.getElementById('deleteModal');
+
+      if (messageEl) messageEl.textContent = `Tem certeza que deseja excluir ${itemName}?`;
+      if (formEl) formEl.action = url;
+      if (modalEl) modalEl.classList.remove('hidden');
+    }
+
+    window.hideDeleteModal = function() {
+      const modalEl = document.getElementById('deleteModal');
+      if (modalEl) modalEl.classList.add('hidden');
+    }
+  </script>
