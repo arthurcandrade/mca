@@ -7,6 +7,7 @@ class ContractsController < ApplicationController
   end
 
   def show
+    @payment = @contract.payments.build
   end
 
   def new
@@ -22,7 +23,8 @@ class ContractsController < ApplicationController
         format.turbo_stream
       end
     else
-      render :new, status: :unprocessable_entity
+      @new_contract = @contract
+      render "suppliers/show", status: :unprocessable_entity
     end
   end
 
@@ -36,7 +38,8 @@ class ContractsController < ApplicationController
         format.turbo_stream
       end
     else
-      render :edit, status: :unprocessable_entity
+      @payment = @contract.payments.build
+      render :show, status: :unprocessable_entity
     end
   end
 

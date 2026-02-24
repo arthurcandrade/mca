@@ -7,6 +7,7 @@ class PaymentsController < ApplicationController
   end
 
   def show
+    @new_invoice = @payment.invoices.build
   end
 
   def new
@@ -22,7 +23,7 @@ class PaymentsController < ApplicationController
         format.turbo_stream
       end
     else
-      render :new, status: :unprocessable_entity
+      render "contracts/show", status: :unprocessable_entity
     end
   end
 
@@ -33,7 +34,8 @@ class PaymentsController < ApplicationController
     if @payment.update(payment_params)
       redirect_to [ @supplier, @contract, @payment ], notice: "Pagamento atualizado com sucesso."
     else
-      render :edit, status: :unprocessable_entity
+      @new_invoice = @payment.invoices.build
+      render :show, status: :unprocessable_entity
     end
   end
 

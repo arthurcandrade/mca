@@ -1,4 +1,4 @@
-  <div id="deleteModal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+  <div id="deleteModal" class="fixed inset-0 z-50 overflow-y-auto" style="visibility:hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true" inert aria-hidden="true">
     <!-- Backdrop -->
     <div class="fixed inset-0 bg-gray-900/75 transition-opacity" aria-hidden="true"></div>
 
@@ -58,11 +58,51 @@
 
       if (messageEl) messageEl.textContent = `Tem certeza que deseja excluir ${itemName}?`;
       if (formEl) formEl.action = url;
-      if (modalEl) modalEl.classList.remove('hidden');
+      if (modalEl) {
+        modalEl.style.visibility = 'visible';
+        modalEl.removeAttribute('inert');
+        modalEl.removeAttribute('aria-hidden');
+      }
     }
 
     window.hideDeleteModal = function() {
       const modalEl = document.getElementById('deleteModal');
-      if (modalEl) modalEl.classList.add('hidden');
+      if (modalEl) {
+        modalEl.style.visibility = 'hidden';
+        modalEl.setAttribute('inert', '');
+        modalEl.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    window.showModal = function(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.style.visibility = 'visible';
+      el.removeAttribute('inert');
+      el.removeAttribute('aria-hidden');
+    }
+
+    window.hideModal = function(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.style.visibility = 'hidden';
+      el.setAttribute('inert', '');
+      el.setAttribute('aria-hidden', 'true');
+    }
+
+    window.closeParentModal = function(el) {
+      const dialog = el.closest('[role="dialog"]');
+      if (!dialog) return;
+      dialog.style.visibility = 'hidden';
+      dialog.setAttribute('inert', '');
+      dialog.setAttribute('aria-hidden', 'true');
+    }
+
+    window.hideAllModals = function() {
+      document.querySelectorAll('[role="dialog"]').forEach(function(dialog) {
+        dialog.style.visibility = 'hidden';
+        dialog.setAttribute('inert', '');
+        dialog.setAttribute('aria-hidden', 'true');
+      });
     }
   </script>

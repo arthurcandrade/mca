@@ -1,3 +1,5 @@
 <%= turbo_stream.append "commitment_notes", partial: "commitment_note", locals: { commitment_note: @commitment_note } %>
-<%= turbo_stream.update "modal", "" %>
+<%= turbo_stream.append "flash-messages" do %>
+  <script>hideAllModals();</script>
+<% end %>
 <%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Nota de Empenho criada com sucesso." } %>

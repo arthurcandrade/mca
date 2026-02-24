@@ -18,9 +18,9 @@
     <h1 class="text-2xl font-semibold text-gray-900">Detalhes da Nota de Empenho</h1>
     <div class="flex space-x-2">
       <% if @commitment_note&.id %>
-        <%= link_to "Editar", edit_commitment_note_path(@commitment_note),
-            class: "btn-edit",
-            data: { turbo_frame: "modal" } %>
+        <button onclick="showModal('edit-commitment-note-show-modal')" class="btn-edit">
+          Editar
+        </button>
       <% end %>
     </div>
   </div>
@@ -59,4 +59,8 @@
   </div>
 <% end %>
 
-<%= turbo_frame_tag "modal" %>
+<% if @commitment_note&.id %>
+  <%= render "shared/ui_modal", id: "edit-commitment-note-show-modal", title: "Editar Nota de Empenho", max_width: "max-w-2xl", show: (@commitment_note.errors.any?) do %>
+    <%= render "form", commitment_note: @commitment_note, submit_text: "Atualizar Nota de Empenho" %>
+  <% end %>
+<% end %>

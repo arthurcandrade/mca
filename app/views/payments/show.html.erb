@@ -5,9 +5,7 @@
   { name: 'Pagamento' }
 ] %>
 
-<!-- Seções superiores lado a lado -->
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-  <!-- Detalhes do Pagamento -->
   <div class="bg-white rounded-lg shadow-sm border border-gray-200">
     <div class="px-6 py-4 border-b border-gray-200">
       <h1 class="text-xl font-semibold text-gray-900">Detalhes do Pagamento</h1>
@@ -19,7 +17,7 @@
           <dd class="text-sm text-gray-900"><%= @contract.object_name %></dd>
         </div>
         <div id="payment-total">
-          <%= render "payment_total", payment: @payment %>
+          <%= render "payments/payment_total", payment: @payment %>
         </div>
         <div>
           <dt class="text-sm font-medium text-gray-500">Criado em</dt>
@@ -29,7 +27,6 @@
     </div>
   </div>
 
-  <!-- Nota de Empenho -->
   <div class="bg-white rounded-lg shadow-sm border border-gray-200">
     <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
       <h2 class="text-xl font-semibold text-gray-900">Nota de Empenho</h2>
@@ -37,9 +34,9 @@
         <% if @payment.commitment_note %>
           <%= link_to "Visualizar", @payment.commitment_note, class: "btn-view" %>
         <% end %>
-        <%= link_to "Associar", new_supplier_contract_payment_commitment_note_path(@supplier, @contract, @payment),
-            class: "btn-edit",
-            data: { turbo_frame: "modal" } %>
+        <button onclick="showModal('associate-commitment-note-modal')" class="btn-edit">
+          Associar
+        </button>
       </div>
     </div>
     <div id="commitment-note-content" class="px-6 py-6">
@@ -48,21 +45,47 @@
   </div>
 </div>
 
-<!-- Faturas - Seção inferior ocupando toda largura -->
 <div class="mt-8 bg-white rounded-lg shadow-sm border border-gray-200">
   <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
     <h2 class="text-xl font-semibold text-gray-900">Faturas</h2>
-    <%= link_to "Nova Fatura", new_supplier_contract_payment_invoice_path(@supplier, @contract, @payment),
-        class: "btn-success",
-        data: { turbo_frame: "modal" } %>
+    <button onclick="showModal('new-invoice-modal')" class="btn-success">
+      Nova Fatura
+    </button>
   </div>
   <div class="px-6 py-6">
     <div id="invoices-container">
-      <%= render 'invoices/invoices_table', invoices: @payment.invoices %>
+      <%= render 'invoices/invoices_table', invoices: @payment.invoices.reject(&:new_record?) %>
     </div>
   </div>
 </div>
 
+<%= render "shared/ui_modal", id: "associate-commitment-note-modal", title: "Associar Nota de Empenho", max_width: "sm:max-w-lg", show: (@payment.errors[:commitment_note].any?) do %>
+  <%= form_with url: supplier_contract_payment_path(@supplier, @contract, @payment), method: :patch, class: "space-y-6" do |form| %>
+    <%= render "commitment_notes/autocompleter",
+        form: form,
+        field_name: :commitment_note_id,
+        entered_value: @payment.commitment_note&.to_label,
+        selected_id: @payment.commitment_note_id %>
 
+    <% if @payment.errors[:commitment_note].any? %>
+      <p class="mt-1 text-sm text-red-600"><%= @payment.errors[:commitment_note].first %></p>
+    <% end %>
 
-<%= turbo_frame_tag "modal" %>
+    <div class="flex justify-end space-x-3 pt-6">
+      <button type="button" onclick="closeParentModal(this)" class="btn-back">
+        Cancelar
+      </button>
+      <%= form.submit "Associar Nota", class: "btn-edit" %>
+    </div>
+  <% end %>
+<% end %>
+
+<%= render "shared/ui_modal", id: "new-invoice-modal", title: "Nova Fatura", max_width: "sm:max-w-2xl", show: (@new_invoice&.errors&.any?) do %>
+  <%= render "invoices/form", invoice: @new_invoice || @payment.invoices.build, submit_text: "Criar Fatura" %>
+<% end %>
+
+<% @payment.invoices.reject(&:new_record?).each do |invoice| %>
+  <%= render "shared/ui_modal", id: "edit-invoice-modal-#{invoice.id}", title: "Editar Fatura", max_width: "sm:max-w-2xl", show: (@invoice&.id == invoice.id && @invoice&.errors&.any?) do %>
+    <%= render "invoices/form", invoice: invoice, submit_text: "Atualizar Fatura" %>
+  <% end %>
+<% end %>

@@ -3,7 +3,9 @@
     <div>
       <h1 class="text-2xl font-semibold text-gray-900">Notas de Empenho</h1>
     </div>
-    <%= link_to "Nova Nota de Empenho", new_commitment_note_path, class: "btn-success", data: { turbo_frame: "modal" } %>
+    <button onclick="showModal('new-commitment-note-modal')" class="btn-success">
+      Nova Nota de Empenho
+    </button>
   </div>
 
   <div class="overflow-x-auto">
@@ -54,7 +56,7 @@
             </td>
             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium flex space-x-2">
               <%= link_to "Visualizar", commitment_note, class: "btn-view" %>
-              <%= link_to "Editar", edit_commitment_note_path(commitment_note), class: "btn-edit", data: { turbo_frame: "modal" } %>
+              <button onclick="showModal('edit-commitment-note-modal-<%= commitment_note.id %>')" class="btn-edit">Editar</button>
             </td>
           </tr>
         <% end %>
@@ -70,4 +72,12 @@
   <% end %>
 </div>
 
-<%= turbo_frame_tag "modal" %>
+<%= render "shared/ui_modal", id: "new-commitment-note-modal", title: "Nova Nota de Empenho", max_width: "max-w-2xl", show: (@commitment_note&.errors&.any? && @commitment_note&.new_record?) do %>
+  <%= render "form", commitment_note: @commitment_note || CommitmentNote.new, submit_text: "Criar Nota de Empenho" %>
+<% end %>
+
+<% @commitment_notes.each do |commitment_note| %>
+  <%= render "shared/ui_modal", id: "edit-commitment-note-modal-#{commitment_note.id}", title: "Editar Nota de Empenho", max_width: "max-w-2xl", show: (@commitment_note&.id == commitment_note.id && @commitment_note&.errors&.any?) do %>
+    <%= render "form", commitment_note: commitment_note, submit_text: "Atualizar Nota de Empenho" %>
+  <% end %>
+<% end %>

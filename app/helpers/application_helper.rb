@@ -22,6 +22,11 @@ module ApplicationHelper
 
   def format_phone(phone)
     return phone if phone.blank?
-    phone.gsub(/\D/, "").gsub(/^(\d{2})(\d{5})(\d{4})$/, '(\1) \2-\3')
+    digits = phone.gsub(/\D/, "")
+    case digits.length
+    when 11 then digits.gsub(/^(\d{2})(\d{5})(\d{4})$/, '(\1) \2-\3')
+    when 10 then digits.gsub(/^(\d{2})(\d{4})(\d{4})$/, '(\1) \2-\3')
+    else phone
+    end
   end
 end

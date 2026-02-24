@@ -1,4 +1,0 @@
-<%= render "shared/modal", title: "Editar Nota de Empenho", max_width: "max-w-2xl" do %>
-  <% form_url = params[:supplier_id].present? ? [@supplier, @contract, @payment, @commitment_note] : @commitment_note %>
-  <%= render "form", commitment_note: form_url, submit_text: "Atualizar Nota de Empenho" %>
-<% end %>

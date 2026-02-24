@@ -1,5 +1,0 @@
-<%= turbo_frame_tag "modal" do %>
-  <%= render "shared/modal", title: "Editar Contrato", subtitle: "Fornecedor: #{@supplier.name}", max_width: "max-w-4xl" do %>
-    <%= render "form", contract: @contract, submit_text: "Atualizar Contrato" %>
-  <% end %>
-<% end %>

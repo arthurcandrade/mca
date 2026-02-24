@@ -22,8 +22,8 @@ class InvoicesController < ApplicationController
         format.turbo_stream
       end
     else
-
-      render :new, status: :unprocessable_entity
+      @new_invoice = @invoice
+      render "payments/show", status: :unprocessable_entity
     end
   end
 
@@ -37,7 +37,8 @@ class InvoicesController < ApplicationController
         format.turbo_stream
       end
     else
-      render :edit, status: :unprocessable_entity
+      @new_invoice = @payment.invoices.build
+      render "payments/show", status: :unprocessable_entity
     end
   end
 

@@ -2,7 +2,10 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   connect() {
-    this.element.addEventListener("input", this.mask.bind(this))
+    this.applyMask()
+  }
+
+  applyMask() {
     this.mask({ target: this.element })
   }
 
