@@ -21,6 +21,7 @@ export default class extends Controller {
     const url = new URL(this.urlValue, window.location.origin)
     url.searchParams.set("q", query)
     url.searchParams.set("purpose", "select")
+    url.searchParams.set("frame_id", this.frameValue)
 
     frame.src = url.toString()
   }

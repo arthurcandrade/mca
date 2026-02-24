@@ -1,9 +1,9 @@
 <div class="bg-white rounded-lg shadow-sm border border-gray-200">
   <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
     <h1 class="text-2xl font-semibold text-gray-900">Fornecedores</h1>
-    <%= link_to "Novo Fornecedor", new_supplier_path,
-        class: "btn-success",
-        data: { turbo_frame: "modal" } %>
+    <button onclick="showModal('new-supplier-modal')" class="btn-success">
+      Novo Fornecedor
+    </button>
   </div>
 
   <div class="overflow-x-auto">
@@ -17,24 +17,7 @@
         </tr>
       </thead>
       <tbody class="bg-white divide-y divide-gray-200" id="suppliers">
-        <% @suppliers.each do |supplier| %>
-          <tr id="<%= dom_id(supplier) %>" class="hover:bg-gray-50">
-            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-              <%= supplier.name %>
-            </td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-              <%= supplier.trade %>
-            </td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-              <%= supplier.formatted_document_identifier %>
-            </td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium flex space-x-2">
-              <%= link_to "Visualizar", supplier, class: "btn-view" %>
-              <%= link_to "Contatos", supplier_supplier_contacts_path(supplier), class: "btn-warning" %>
-              <%= link_to "Editar", edit_supplier_path(supplier), class: "btn-edit", data: { turbo_frame: "modal" } %>
-            </td>
-          </tr>
-        <% end %>
+        <%= render @suppliers %>
       </tbody>
     </table>
   </div>
@@ -46,4 +29,12 @@
   <% end %>
 </div>
 
-<%= turbo_frame_tag "modal" %>
+<%= render "shared/ui_modal", id: "new-supplier-modal", title: "Novo Fornecedor", max_width: "sm:max-w-lg", show: (@supplier&.errors&.any? && @supplier&.new_record?) do %>
+  <%= render "form", supplier: @supplier || Supplier.new, submit_text: "Criar Fornecedor" %>
+<% end %>
+
+<% @suppliers.each do |supplier| %>
+  <%= render "shared/ui_modal", id: "edit-supplier-modal-#{supplier.id}", title: "Editar Fornecedor", max_width: "sm:max-w-lg", show: (@supplier&.id == supplier.id && @supplier&.errors&.any? && @supplier&.persisted?) do %>
+    <%= render "form", supplier: supplier, submit_text: "Atualizar Fornecedor" %>
+  <% end %>
+<% end %>

@@ -1,4 +1,6 @@
 <%= turbo_stream.update "contract-details", partial: "contract_details", locals: { contract: @contract } %>
 <%= turbo_stream.replace dom_id(@contract), partial: "contract", locals: { contract: @contract } %>
-<%= turbo_stream.update "modal", "" %>
+<%= turbo_stream.append "flash-messages" do %>
+  <script>hideAllModals();</script>
+<% end %>
 <%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Contrato atualizado com sucesso." } %>

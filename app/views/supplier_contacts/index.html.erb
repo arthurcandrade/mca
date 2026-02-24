@@ -1,13 +1,16 @@
 <%= render 'shared/breadcrumbs', breadcrumbs: [
   { name: 'Fornecedores', url: suppliers_path },
-  { name: @supplier.name, url: supplier_path(@supplier) },
+  { name: @supplier.name, url: @supplier },
   { name: 'Contatos' }
 ] %>
+
 <div class="bg-white rounded-lg shadow-sm border border-gray-200">
   <div class="px-6 py-4 border-b border-gray-200">
     <div class="flex justify-between items-center mt-2">
       <h1 class="text-2xl font-semibold text-gray-900">Contatos de <%= @supplier.name %></h1>
-      <%= link_to "Novo Contato", new_supplier_supplier_contact_path(@supplier), class: "btn-success", data: { turbo_frame: "modal" } %>
+      <button onclick="showModal('new-contact-modal')" class="btn-success">
+        Novo Contato
+      </button>
     </div>
   </div>
 
@@ -16,4 +19,16 @@
   </div>
 </div>
 
-<%= turbo_frame_tag "modal" %>
+<%= render "shared/ui_modal", id: "new-contact-modal", title: "Novo Contato", max_width: "sm:max-w-lg", show: (@supplier_contact&.errors&.any? && @supplier_contact&.new_record?) do %>
+  <%= form_with model: [@supplier, @supplier_contact || @supplier.supplier_contacts.build], class: "space-y-6" do |form| %>
+    <%= render "form", form: form %>
+  <% end %>
+<% end %>
+
+<% @supplier_contacts.each do |contact| %>
+  <%= render "shared/ui_modal", id: "edit-contact-modal-#{contact.id}", title: "Editar Contato", max_width: "sm:max-w-lg", show: (@supplier_contact&.id == contact.id && @supplier_contact&.errors&.any?) do %>
+    <%= form_with model: [@supplier, contact], class: "space-y-6" do |form| %>
+      <%= render "form", form: form %>
+    <% end %>
+  <% end %>
+<% end %>

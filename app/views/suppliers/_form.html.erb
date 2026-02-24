@@ -1,0 +1,37 @@
+<%= form_with model: supplier, class: "space-y-6" do |form| %>
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+    <div>
+      <%= form.label :name, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_field :name, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+      <% if supplier.errors[:name].any? %>
+        <p class="mt-1 text-sm text-red-600"><%= supplier.errors[:name].first %></p>
+      <% end %>
+    </div>
+
+    <div>
+      <%= form.label :trade, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_field :trade, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+      <% if supplier.errors[:trade].any? %>
+        <p class="mt-1 text-sm text-red-600"><%= supplier.errors[:trade].first %></p>
+      <% end %>
+    </div>
+
+    <div class="sm:col-span-2">
+      <%= form.label :document_identifier, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_field :document_identifier,
+          value: supplier.formatted_document_identifier || supplier.document_identifier,
+          class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500",
+          data: { controller: "cnpj-mask" } %>
+      <% if supplier.errors[:document_identifier].any? %>
+        <p class="mt-1 text-sm text-red-600"><%= supplier.errors[:document_identifier].first %></p>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="flex justify-end space-x-3 pt-4">
+    <button type="button" onclick="closeParentModal(this)" class="btn-back">
+      Cancelar
+    </button>
+    <%= form.submit submit_text, class: (supplier.persisted? ? "btn-edit" : "btn-success") %>
+  </div>
+<% end %>

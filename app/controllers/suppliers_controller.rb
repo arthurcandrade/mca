@@ -6,6 +6,7 @@ class SuppliersController < ApplicationController
   end
 
   def show
+    @new_contract = Contract.new(supplier: @supplier)
   end
 
   def new
@@ -21,7 +22,8 @@ class SuppliersController < ApplicationController
         format.turbo_stream
       end
     else
-      render :new, status: :unprocessable_entity
+      @suppliers = Supplier.all
+      render :index, status: :unprocessable_entity
     end
   end
 
@@ -35,7 +37,14 @@ class SuppliersController < ApplicationController
         format.turbo_stream
       end
     else
-      render :edit, status: :unprocessable_entity
+      came_from_index = request.referer&.end_with?(suppliers_path)
+      if came_from_index
+        @suppliers = Supplier.all
+        render :index, status: :unprocessable_entity
+      else
+        @new_contract = @supplier.contracts.build
+        render :show, status: :unprocessable_entity
+      end
     end
   end
 

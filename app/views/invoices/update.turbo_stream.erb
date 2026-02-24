@@ -1,4 +1,6 @@
 <%= turbo_stream.replace dom_id(@invoice), partial: "invoice_row", locals: { invoice: @invoice } %>
 <%= turbo_stream.update "payment-total", partial: "payments/payment_total", locals: { payment: @payment } %>
-<%= turbo_stream.update "modal", "" %>
+<%= turbo_stream.append "flash-messages" do %>
+  <script>hideAllModals();</script>
+<% end %>
 <%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Fatura atualizada com sucesso." } %>

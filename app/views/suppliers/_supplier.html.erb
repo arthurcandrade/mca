@@ -10,6 +10,7 @@
   </td>
   <td class="px-6 py-4 whitespace-nowrap text-sm font-medium flex space-x-2">
     <%= link_to "Visualizar", supplier, class: "btn-view" %>
-    <%= link_to "Editar", edit_supplier_path(supplier), class: "btn-edit", data: { turbo_frame: "modal" } %>
+    <%= link_to "Contatos", supplier_supplier_contacts_path(supplier), class: "btn-warning" %>
+    <button onclick="showModal('edit-supplier-modal-<%= supplier.id %>')" class="btn-edit">Editar</button>
   </td>
 </tr>

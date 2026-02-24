@@ -10,3 +10,6 @@
  */
 
 @import "components.css";
+
+/* Garante que o atributo HTML nativo `hidden` sempre oculte elementos */
+[hidden] { display: none !important; }

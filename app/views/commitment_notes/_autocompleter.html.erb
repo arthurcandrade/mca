@@ -1,4 +1,7 @@
-<%# locals: { form: form, field_name: field_name, entered_value: entered_value } %>
+<%
+  # Generate a unique ID if none provided, ensuring multiple autocompletes on the same page don't conflict
+  unique_frame_id = local_assigns[:frame_id] || "commitment_notes_list_#{SecureRandom.hex(4)}"
+%>
 <div data-controller="selectable-list" class="relative">
   <%= form.label field_name, "Nota de Empenho", class: "block text-sm font-medium text-gray-700" %>
 
@@ -14,11 +17,11 @@
             data-action="focus->selectable-list#showDropdown input->search-form#search blur->selectable-list#hideDropdown"
             data-controller="search-form"
             data-search-form-url-value="<%= commitment_notes_path %>"
-            data-search-form-frame-value="commitment_notes_list">
+            data-search-form-frame-value="<%= unique_frame_id %>">
 
       <div class="absolute z-10 w-full bg-white shadow-lg rounded-md border border-gray-200 mt-1 hidden"
            data-selectable-list-target="dropdown">
-        <%= turbo_frame_tag "commitment_notes_list", src: commitment_notes_path(purpose: "select") do %>
+        <%= turbo_frame_tag unique_frame_id, src: commitment_notes_path(purpose: "select", frame_id: unique_frame_id) do %>
             <div class="text-center text-sm text-gray-500 py-4">
             Digite para buscar...
             </div>

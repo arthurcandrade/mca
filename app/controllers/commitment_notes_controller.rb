@@ -11,10 +11,10 @@ class CommitmentNotesController < ApplicationController
   end
 
   def show
-    # Se vier da rota independente, busca a commitment_note diretamente
     if params[:supplier_id].blank?
       @commitment_note = CommitmentNote.find(params[:id])
     end
+    @new_commitment_note = CommitmentNote.new
   end
 
   def new
@@ -40,7 +40,8 @@ class CommitmentNotesController < ApplicationController
         format.turbo_stream
       end
     else
-      render :new, status: :unprocessable_entity
+      @commitment_notes = CommitmentNoteAutocompleterService.new(nil).call
+      render :index, status: :unprocessable_entity
     end
   end
 
@@ -76,19 +77,29 @@ class CommitmentNotesController < ApplicationController
       end
     end
 
+    came_from_show = request.referer&.match?(%r{/commitment_notes/\d+})
+
     if @commitment_note.update(commitment_note_params)
       respond_to do |format|
-        format.html { redirect_to commitment_notes_path, notice: "Nota de Empenho atualizada com sucesso." }
-        format.turbo_stream do
-          if request.referer&.include?("/commitment_notes/#{@commitment_note.id}")
-            render :update_show
+        format.html do
+          if came_from_show
+            redirect_to @commitment_note, notice: "Nota de Empenho atualizada com sucesso."
           else
-            render :update
+            redirect_to commitment_notes_path, notice: "Nota de Empenho atualizada com sucesso."
           end
+        end
+        format.turbo_stream do
+          came_from_show ? render(:update_show) : render(:update)
         end
       end
     else
-      render :edit, status: :unprocessable_entity
+      if came_from_show
+        @new_commitment_note = CommitmentNote.new
+        render :show, status: :unprocessable_entity
+      else
+        @commitment_notes = CommitmentNoteAutocompleterService.new(nil).call
+        render :index, status: :unprocessable_entity
+      end
     end
   end
 

@@ -1,4 +1,4 @@
-<%= turbo_frame_tag "commitment_notes_list" do %>
+<%= turbo_frame_tag params[:frame_id] || "commitment_notes_list" do %>
 <ul class="divide-y divide-gray-200 border rounded-md max-h-60 overflow-y-auto">
   <% @commitment_notes.each do |note| %>
     <li class="p-3 hover:bg-gray-50 cursor-pointer flex justify-between items-center"

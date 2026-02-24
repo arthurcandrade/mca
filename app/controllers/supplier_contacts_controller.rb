@@ -16,12 +16,14 @@ class SupplierContactsController < ApplicationController
       respond_to do |format|
         format.turbo_stream { render turbo_stream: [
           turbo_stream.replace("supplier_contacts_list", partial: "supplier_contacts/list", locals: { supplier: @supplier, supplier_contacts: @supplier.supplier_contacts.order(:name) }),
-          turbo_stream.replace("modal", "")
+          turbo_stream.append("flash-messages", "<script>hideAllModals();</script>"),
+          turbo_stream.append("flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Contato criado com sucesso" })
         ] }
         format.html { redirect_to supplier_supplier_contacts_path(@supplier), notice: "Contato criado com sucesso" }
       end
     else
-      render :new, status: :unprocessable_entity
+      @supplier_contacts = @supplier.supplier_contacts.order(:name)
+      render :index, status: :unprocessable_entity
     end
   end
 
@@ -33,12 +35,14 @@ class SupplierContactsController < ApplicationController
       respond_to do |format|
         format.turbo_stream { render turbo_stream: [
           turbo_stream.replace("supplier_contacts_list", partial: "supplier_contacts/list", locals: { supplier: @supplier, supplier_contacts: @supplier.supplier_contacts.order(:name) }),
-          turbo_stream.replace("modal", "")
+          turbo_stream.append("flash-messages", "<script>hideAllModals();</script>"),
+          turbo_stream.append("flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Contato atualizado com sucesso" })
         ] }
         format.html { redirect_to supplier_supplier_contacts_path(@supplier), notice: "Contato atualizado com sucesso" }
       end
     else
-      render :edit, status: :unprocessable_entity
+      @supplier_contacts = @supplier.supplier_contacts.order(:name)
+      render :index, status: :unprocessable_entity
     end
   end
 
