@@ -2,6 +2,12 @@ class ApplicationController < ActionController::Base
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
 
+  rescue_from ActiveRecord::RecordNotFound, with: :not_found
+
+  def not_found
+    render template: "errors/not_found", status: :not_found, layout: "application"
+  end
+
   private
 
   def redirect_with_turbo_flash(path, notice: nil, alert: nil)

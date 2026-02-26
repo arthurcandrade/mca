@@ -1,2 +1,69 @@
-<h1>Contracts#index</h1>
-<p>Find me in app/views/contracts/index.html.erb</p>
+<div class="container mx-auto px-4 py-8 max-w-7xl">
+  <div class="sm:flex sm:items-center sm:justify-between mb-8">
+    <div>
+      <h2 class="text-3xl font-bold text-gray-900">Contratos</h2>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table class="modern-table">
+      <thead>
+        <tr>
+          <th>Objeto</th>
+          <th>Fornecedor</th>
+          <th>Processo</th>
+          <th class="text-right">Valor Total</th>
+          <th class="text-right">Valor Pago</th>
+          <th>Vigência</th>
+          <th class="text-center w-24">Ações</th>
+        </tr>
+      </thead>
+      <tbody id="contracts">
+          <% @contracts.each do |contract| %>
+            <tr class="hover:bg-blue-50/50 transition-colors">
+              <td class="px-6 py-4">
+                <div class="text-sm font-medium text-gray-900"><%= contract.object_name.truncate(60) %></div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="text-sm text-gray-700 font-medium"><%= contract.supplier.name %></div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="text-sm text-gray-600 font-mono bg-gray-100 px-2 py-1 rounded inline-flex"><%= contract.process %></div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-right">
+                <div class="text-sm font-semibold text-gray-900"><%= number_to_currency(contract.total_value) %></div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-right">
+                <div class="text-sm font-semibold text-green-700"><%= number_to_currency(contract.paid_value) %></div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="text-sm text-gray-600">
+                  <span class="inline-flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    <%= contract.start_date.strftime("%d/%m/%Y") %> a <%= contract.end_date.strftime("%d/%m/%Y") %>
+                  </span>
+                  <% if contract.limit_date.present? %>
+                    <br><span class="text-xs text-orange-600 font-medium ml-4">Limite: <%= contract.limit_date.strftime("%d/%m/%Y") %></span>
+                  <% end %>
+                </div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+                <%= link_to "Visualizar", supplier_contract_path(contract.supplier, contract), class: "btn-view" %>
+              </td>
+            </tr>
+          <% end %>
+          <% if @contracts.empty? %>
+            <tr>
+              <td colspan="7" class="px-6 py-12 text-center text-gray-500">
+                <svg class="mx-auto h-12 w-12 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <h3 class="mt-2 text-sm font-semibold text-gray-900">Nenhum contrato</h3>
+                <p class="mt-1 text-sm text-gray-500">Ainda não há nenhum contrato cadastrado em nenhum fornecedor.</p>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+    </table>
+  </div>
+</div>

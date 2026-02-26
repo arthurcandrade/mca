@@ -1,9 +1,14 @@
 class ContractsController < ApplicationController
-  before_action :set_supplier
+  before_action :set_supplier, except: [ :index ]
   before_action :set_contract, only: [ :show, :edit, :update, :destroy ]
 
   def index
-    @contracts = @supplier.contracts
+    if params[:supplier_id]
+      @supplier = Supplier.find(params[:supplier_id])
+      @contracts = @supplier.contracts
+    else
+      @contracts = Contract.includes(:supplier, :payments).all
+    end
   end
 
   def show

@@ -1,12 +1,28 @@
-<header class="bg-blue-900 text-white shadow-lg">
+<header class="bg-blue-900 text-white shadow-lg relative z-50">
   <div class="container mx-auto px-4 py-4">
     <div class="flex items-center justify-between">
       <div class="flex items-center space-x-4">
         <%= image_tag "icon.svg", alt: "ContratosJus", class: "w-8 h-8" %>
         <h1 class="text-xl font-bold">ContratosJus</h1>
-        <nav class="hidden md:flex space-x-6">
-          <%= link_to "Fornecedores", suppliers_path, class: "hover:text-blue-200 transition-colors" %>
-          <%= link_to "Notas de Empenho", commitment_notes_path, class: "hover:text-blue-200 transition-colors" %>
+        <nav class="hidden md:flex space-x-6 items-center pl-6">
+          <%= link_to "Planejamentos", "/contract_plans", class: "hover:text-blue-200 transition-colors" %>
+
+          <div class="relative group">
+            <button class="hover:text-blue-200 transition-colors flex items-center gap-1 focus:outline-none">
+              Gestão de Contratos
+              <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+
+            <div class="absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 origin-top-left z-50">
+              <div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
+                <%= link_to "Fornecedores", suppliers_path, class: "group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" %>
+                <%= link_to "Contratos", contracts_path, class: "group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" %>
+                <%= link_to "Notas de Empenho", commitment_notes_path, class: "group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" %>
+                <a href="#" class="group flex items-center px-4 py-2 text-sm text-gray-400 cursor-not-allowed hover:bg-gray-50" title="Funcionalidade Futura">Gestão de Riscos</a>
+              </div>
+            </div>
+          </div>
+
           <%= link_to "Parâmetros", parameters_path, class: "hover:text-blue-200 transition-colors" %>
         </nav>
       </div>

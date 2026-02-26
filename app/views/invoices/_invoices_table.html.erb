@@ -1,19 +1,19 @@
 <div id="invoices_list">
   <% if invoices.any? %>
-    <div class="overflow-x-auto">
-      <table class="min-w-full divide-y divide-gray-200">
-        <thead class="bg-gray-50">
+    <div class="table-container">
+      <table class="modern-table">
+        <thead>
           <tr>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">#</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Idenficação da Fatura</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Referência</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Período</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Valor Pago</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Criada em</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+            <th>#</th>
+            <th>Idenficação da Fatura</th>
+            <th>Referência</th>
+            <th>Período</th>
+            <th>Valor Pago</th>
+            <th>Criada em</th>
+            <th class="text-center w-32">Ações</th>
           </tr>
         </thead>
-        <tbody id="invoices_tbody" class="bg-white divide-y divide-gray-200">
+        <tbody id="invoices_tbody">
           <% invoices.each_with_index do |invoice, index| %>
             <tr id="<%= dom_id(invoice) %>" class="hover:bg-gray-50">
               <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><%= index + 1 %></td>
