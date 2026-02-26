@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_26_173213) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_26_214525) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -54,6 +54,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_26_173213) do
   create_table "contracts", force: :cascade do |t|
     t.string "contract_type"
     t.datetime "created_at", null: false
+    t.text "description"
     t.date "end_date"
     t.date "limit_date"
     t.decimal "monthly_value"

@@ -22,7 +22,7 @@ pt-BR:
         phone_number: "Telefone"
         email_address: "E-mail"
       contract:
-        object_name: "Objeto"
+        object_name: "Objeto (Resumido)"
         contract_type: "Tipo de Contrato"
         process: "Processo"
         start_date: "Data de Início"

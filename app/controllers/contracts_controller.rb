@@ -5,9 +5,9 @@ class ContractsController < ApplicationController
   def index
     if params[:supplier_id]
       @supplier = Supplier.find(params[:supplier_id])
-      @contracts = @supplier.contracts
+      @contracts = @supplier.contracts.ordered_by_active_and_process
     else
-      @contracts = Contract.includes(:supplier, :payments).all
+      @contracts = Contract.includes(:supplier, :payments).ordered_by_active_and_process
     end
   end
 
@@ -64,7 +64,7 @@ class ContractsController < ApplicationController
   end
 
   def contract_params
-    params.require(:contract).permit(:start_date, :end_date, :contract_type, :object_name,
+    params.require(:contract).permit(:start_date, :end_date, :contract_type, :object_name, :description,
                                    :total_value, :process, :notice_number, :limit_date, :monthly_value)
   end
 end
