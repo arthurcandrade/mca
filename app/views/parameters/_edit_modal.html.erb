@@ -1,0 +1,3 @@
+<%= render "shared/ui_modal", id: "edit-#{model_name}-modal-#{record.id}", title: "Editar #{title.singularize}", max_width: "max-w-md", show: false do %>
+  <%= render "parameters/form", record: record, custom_id: "#{model_name}_#{record.id}" %>
+<% end %>

@@ -1,0 +1,6 @@
+<%= turbo_stream.replace dom_id(@contract_type), partial: "parameters/record_row", locals: { record: @contract_type, model_name: "contract_type" } %>
+<%= turbo_stream.replace "edit-contract_type-modal-#{@contract_type.id}", partial: "parameters/edit_modal", locals: { record: @contract_type, model_name: "contract_type", title: "Tipos de Contratação" } %>
+<%= turbo_stream.append "flash-messages" do %>
+  <script>hideAllModals();</script>
+<% end %>
+<%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Tipo de Contratação atualizado com sucesso." } %>

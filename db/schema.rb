@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_26_133936) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_26_150516) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -25,6 +25,27 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_26_133936) do
     t.string "process"
     t.string "reference"
     t.string "source_number"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "contract_management_roles", force: :cascade do |t|
+    t.boolean "active", default: true
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "contract_types", force: :cascade do |t|
+    t.boolean "active", default: true
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "contracting_areas", force: :cascade do |t|
+    t.boolean "active", default: true
+    t.datetime "created_at", null: false
+    t.string "name"
     t.datetime "updated_at", null: false
   end
 
@@ -54,6 +75,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_26_133936) do
     t.date "start_date"
     t.datetime "updated_at", null: false
     t.index ["payment_id"], name: "index_invoices_on_payment_id"
+  end
+
+  create_table "job_titles", force: :cascade do |t|
+    t.boolean "active", default: true
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "payment_types", force: :cascade do |t|
+    t.boolean "active", default: true
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.datetime "updated_at", null: false
   end
 
   create_table "payments", force: :cascade do |t|

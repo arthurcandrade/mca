@@ -1,0 +1,12 @@
+<%= turbo_stream.append "contract_types", partial: "parameters/record_row", locals: { record: @contract_type, model_name: "contract_type" } %>
+<%= turbo_stream.append "contract_type_edit_modals", partial: "parameters/edit_modal", locals: { record: @contract_type, model_name: "contract_type", title: "Tipos de Contratação" } %>
+<%= turbo_stream.replace "new-contract_type-modal", partial: "shared/ui_modal", locals: { id: "new-contract_type-modal", title: "Novo Tipo de Contratação", max_width: "max-w-md", show: false } do %>
+  <%= render "parameters/form", record: ContractType.new, custom_id: "contract_type" %>
+<% end %>
+<%= turbo_stream.append "flash-messages" do %>
+  <script>
+    hideAllModals();
+    document.getElementById('contract_types_empty')?.classList.add('hidden');
+  </script>
+<% end %>
+<%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Tipo de Contratação criado com sucesso." } %>

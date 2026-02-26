@@ -1,0 +1,6 @@
+<%= turbo_stream.replace dom_id(@job_title), partial: "parameters/record_row", locals: { record: @job_title, model_name: "job_title" } %>
+<%= turbo_stream.replace "edit-job_title-modal-#{@job_title.id}", partial: "parameters/edit_modal", locals: { record: @job_title, model_name: "job_title", title: "Cargos" } %>
+<%= turbo_stream.append "flash-messages" do %>
+  <script>hideAllModals();</script>
+<% end %>
+<%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Cargo atualizado com sucesso." } %>

@@ -6,6 +6,11 @@ pt-BR:
       payment: "Pagamento"
       invoice: "Fatura"
       commitment_note: "Nota de Empenho"
+      payment_type: "Tipo de Pagamento"
+      contracting_area: "Departamento"
+      contract_type: "Tipo de Contratação"
+      contract_management_role: "Papel na Gestão do Contrato"
+      job_title: "Cargo"
     attributes:
       supplier:
         name: "Razão Social"
@@ -46,6 +51,21 @@ pt-BR:
         commited_value: "Valor Empenhado"
         expense_nature: "Código"
         nature_description: "Descrição da Natureza"
+      payment_type:
+        name: "Nome"
+        active: "Situação"
+      contracting_area:
+        name: "Nome"
+        active: "Situação"
+      contract_type:
+        name: "Nome"
+        active: "Situação"
+      contract_management_role:
+        name: "Nome"
+        active: "Situação"
+      job_title:
+        name: "Nome"
+        active: "Situação"
     errors:
       messages:
         blank: "não pode ficar em branco"
@@ -101,6 +121,36 @@ pt-BR:
               less_than_or_equal_to_commited_value: "Valor reservado não pode ser maior que o valor empenhado"
             nature_description:
               blank: "A descrição da natureza é obrigatória"
+        payment_type:
+          attributes:
+            name:
+              blank: "O nome é obrigatório"
+            active:
+              inclusion: "A situação não está incluída na lista"
+        contracting_area:
+          attributes:
+            name:
+              blank: "O nome é obrigatório"
+            active:
+              inclusion: "A situação não está incluída na lista"
+        contract_type:
+          attributes:
+            name:
+              blank: "O nome é obrigatório"
+            active:
+              inclusion: "A situação não está incluída na lista"
+        contract_management_role:
+          attributes:
+            name:
+              blank: "O nome é obrigatório"
+            active:
+              inclusion: "A situação não está incluída na lista"
+        job_title:
+          attributes:
+            name:
+              blank: "O nome é obrigatório"
+            active:
+              inclusion: "A situação não está incluída na lista"
         invoice:
           attributes:
             invoice_number:

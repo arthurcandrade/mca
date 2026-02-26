@@ -1,0 +1,47 @@
+<div class="space-y-6">
+  <div class="flex justify-between items-center">
+    <h1 class="text-2xl font-bold text-gray-900">Parâmetros do Sistema</h1>
+  </div>
+
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3 items-start">
+    <!-- Cargo -->
+    <%= render "parameters/table",
+               title: "Cargos",
+               model_name: "job_title",
+               dom_id_list: "job_titles",
+               records: @job_titles,
+               new_record: JobTitle.new %>
+
+    <!-- Papel na Gestão do Contrato -->
+    <%= render "parameters/table",
+               title: "Papéis na Gestão do Contrato",
+               model_name: "contract_management_role",
+               dom_id_list: "contract_management_roles",
+               records: @contract_management_roles,
+               new_record: ContractManagementRole.new %>
+
+    <!-- Departamento -->
+    <%= render "parameters/table",
+               title: "Departamentos",
+               model_name: "contracting_area",
+               dom_id_list: "contracting_areas",
+               records: @contracting_areas,
+               new_record: ContractingArea.new %>
+
+    <!-- Tipo de Contratação -->
+    <%= render "parameters/table",
+               title: "Tipos de Contratação",
+               model_name: "contract_type",
+               dom_id_list: "contract_types",
+               records: @contract_types,
+               new_record: ContractType.new %>
+
+    <!-- Tipo de Pagamento -->
+    <%= render "parameters/table",
+               title: "Tipos de Pagamento",
+               model_name: "payment_type",
+               dom_id_list: "payment_types",
+               records: @payment_types,
+               new_record: PaymentType.new %>
+  </div>
+</div>
