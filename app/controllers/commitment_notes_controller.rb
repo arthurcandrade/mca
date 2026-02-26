@@ -57,11 +57,7 @@ class CommitmentNotesController < ApplicationController
           respond_to do |format|
             format.html { redirect_to [ @supplier, @contract, @payment ], notice: "Nota de Empenho associada com sucesso." }
             format.turbo_stream do
-              render turbo_stream: [
-                turbo_stream.update("commitment-note-content", partial: "payments/commitment_note_content", locals: { payment: @payment }),
-                turbo_stream.update("modal", ""),
-                turbo_stream.append("flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Nota de Empenho associada com sucesso." })
-              ]
+              render :associate
             end
           end
           return
@@ -143,7 +139,7 @@ class CommitmentNotesController < ApplicationController
     else
       params.require(:commitment_note).permit(:process, :source_number, :action_identifier, :document_number,
                                             :reference, :compressed_allocation, :commited_value, :expense_nature,
-                                            :nature_description)
+                                            :nature_description, :payment_type_id)
     end
   end
 end

@@ -23,4 +23,20 @@ RSpec.describe PaymentType, type: :model do
       expect(subject.errors[:active]).to include("A situação não está incluída na lista")
     end
   end
+
+  describe 'associations' do
+    it { is_expected.to have_many(:commitment_notes).dependent(:restrict_with_error) }
+  end
+
+  describe 'scopes' do
+    describe '.active' do
+      let!(:active_type) { create(:payment_type, active: true) }
+      let!(:inactive_type) { create(:payment_type, active: false) }
+
+      it 'returns only active payment types' do
+        expect(described_class.active).to include(active_type)
+        expect(described_class.active).not_to include(inactive_type)
+      end
+    end
+  end
 end

@@ -17,6 +17,14 @@
     </div>
 
     <div>
+      <%= form.label :payment_type_id, "Tipo de Pagamento", class: "block text-sm font-medium text-gray-700" %>
+      <%= form.collection_select :payment_type_id, PaymentType.active, :id, :name, { prompt: "Selecione o Tipo" }, { class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" } %>
+      <% if commitment_note.errors[:payment_type].any? %>
+        <p class="mt-1 text-sm text-red-600"><%= commitment_note.errors[:payment_type].first %></p>
+      <% end %>
+    </div>
+
+    <div>
       <%= form.label :commited_value, class: "block text-sm font-medium text-gray-700" %>
       <%= currency_field(form, :commited_value) %>
       <% if commitment_note.errors[:commited_value].any? %>

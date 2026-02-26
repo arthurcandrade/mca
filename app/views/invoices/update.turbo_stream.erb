@@ -1,6 +1,11 @@
-<%= turbo_stream.replace dom_id(@invoice), partial: "invoice_row", locals: { invoice: @invoice } %>
-<%= turbo_stream.update "payment-total", partial: "payments/payment_total", locals: { payment: @payment } %>
-<%= turbo_stream.append "flash-messages" do %>
-  <script>hideAllModals();</script>
+<%= turbo_stream.update "invoices-container" do %>
+  <%= render 'invoices/invoices_table', invoices: @payment.invoices.reject(&:new_record?) %>
 <% end %>
+<%= turbo_stream.replace "edit-invoice-modal-#{@invoice.id}" do %>
+  <%= render "shared/ui_modal", id: "edit-invoice-modal-#{@invoice.id}", title: "Editar Fatura", max_width: "sm:max-w-2xl", show: false do %>
+    <%= render "invoices/form", invoice: @invoice, submit_text: "Atualizar Fatura" %>
+  <% end %>
+<% end %>
+<%= turbo_stream.update "payment-total", partial: "payments/payment_total", locals: { payment: @payment } %>
+<%= turbo_stream.append "flash-messages", %(<script>hideAllModals();</script>).html_safe %>
 <%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Fatura atualizada com sucesso." } %>

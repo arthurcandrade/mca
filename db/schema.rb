@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_26_150516) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_26_173213) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -22,10 +22,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_26_150516) do
     t.string "document_number"
     t.string "expense_nature"
     t.string "nature_description"
+    t.bigint "payment_type_id", null: false
     t.string "process"
     t.string "reference"
     t.string "source_number"
     t.datetime "updated_at", null: false
+    t.index ["payment_type_id"], name: "index_commitment_notes_on_payment_type_id"
   end
 
   create_table "contract_management_roles", force: :cascade do |t|
@@ -119,6 +121,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_26_150516) do
     t.datetime "updated_at", null: false
   end
 
+  add_foreign_key "commitment_notes", "payment_types"
   add_foreign_key "contracts", "suppliers"
   add_foreign_key "invoices", "payments"
   add_foreign_key "payments", "contracts"

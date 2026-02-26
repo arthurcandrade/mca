@@ -26,6 +26,7 @@ RSpec.describe CommitmentNote, type: :model do
   end
 
   describe 'associations' do
+    it { is_expected.to belong_to(:payment_type) }
     it { is_expected.to have_many(:payments).dependent(:nullify) }
     it { is_expected.to have_many(:invoices).through(:payments) }
   end

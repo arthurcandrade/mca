@@ -1,4 +1,5 @@
 class CommitmentNote < ApplicationRecord
+  belongs_to :payment_type
   has_many :payments, dependent: :nullify
   has_many :invoices, through: :payments
 

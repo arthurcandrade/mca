@@ -22,7 +22,11 @@ class Invoice < ApplicationRecord
 
   def commited_note_remaining_value_cannot_be_lower_than_paid_value
     return unless commitment_note && paid_value
-    return if commitment_note.remaining_value >= paid_value
+
+    current_remaining = commitment_note.remaining_value
+    current_remaining += paid_value_was if persisted? && paid_value_was.present?
+
+    return if current_remaining >= paid_value
 
     errors.add(:paid_value, "deve ser menor ou igual ao restante da Nota de Empenho")
   end

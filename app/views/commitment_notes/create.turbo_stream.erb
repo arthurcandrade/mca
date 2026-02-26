@@ -1,4 +1,5 @@
 <%= turbo_stream.append "commitment_notes", partial: "commitment_note", locals: { commitment_note: @commitment_note } %>
+<%= turbo_stream.remove "empty-state" %>
 <%= turbo_stream.append "flash-messages" do %>
   <script>hideAllModals();</script>
 <% end %>
