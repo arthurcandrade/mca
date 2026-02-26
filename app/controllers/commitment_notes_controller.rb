@@ -142,7 +142,8 @@ class CommitmentNotesController < ApplicationController
       { commitment_note_id: params[:commitment_note_id] }
     else
       params.require(:commitment_note).permit(:process, :source_number, :action_identifier, :document_number,
-                                            :reference, :compressed_allocation, :commited_value, :expense_nature)
+                                            :reference, :compressed_allocation, :commited_value, :expense_nature,
+                                            :nature_description)
     end
   end
 end

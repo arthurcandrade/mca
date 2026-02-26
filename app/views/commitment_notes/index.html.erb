@@ -77,7 +77,8 @@
 <% end %>
 
 <% @commitment_notes.each do |commitment_note| %>
+  <% note_for_form = (@commitment_note&.id == commitment_note.id) ? @commitment_note : commitment_note %>
   <%= render "shared/ui_modal", id: "edit-commitment-note-modal-#{commitment_note.id}", title: "Editar Nota de Empenho", max_width: "max-w-2xl", show: (@commitment_note&.id == commitment_note.id && @commitment_note&.errors&.any?) do %>
-    <%= render "form", commitment_note: commitment_note, submit_text: "Atualizar Nota de Empenho" %>
+    <%= render "form", commitment_note: note_for_form, submit_text: "Atualizar Nota de Empenho" %>
   <% end %>
 <% end %>

@@ -12,6 +12,7 @@ RSpec.describe CommitmentNote, type: :model do
     it { is_expected.to validate_presence_of(:commited_value) }
     it { is_expected.to validate_numericality_of(:commited_value).is_greater_than(0) }
     it { is_expected.to validate_presence_of(:expense_nature) }
+    it { is_expected.to validate_presence_of(:nature_description) }
 
     context 'custom validations' do
       it 'validates reserved_value_cannot_be_greater_than_commited_value' do

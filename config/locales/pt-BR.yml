@@ -45,6 +45,7 @@ pt-BR:
         compressed_allocation: "Dotação Compactada"
         commited_value: "Valor Empenhado"
         expense_nature: "Código"
+        nature_description: "Descrição da Natureza"
     errors:
       messages:
         blank: "não pode ficar em branco"
@@ -98,6 +99,8 @@ pt-BR:
               greater_than: "O valor empenhado deve ser maior que zero"
             reserved_value:
               less_than_or_equal_to_commited_value: "Valor reservado não pode ser maior que o valor empenhado"
+            nature_description:
+              blank: "A descrição da natureza é obrigatória"
         invoice:
           attributes:
             invoice_number:

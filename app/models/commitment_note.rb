@@ -8,6 +8,7 @@ class CommitmentNote < ApplicationRecord
   validates :document_number, presence: true, uniqueness: true
   validates :commited_value, presence: true, numericality: { greater_than: 0 }
   validates :expense_nature, presence: true
+  validates :nature_description, presence: true
 
   scope :search, ->(query) {
     return all if query.blank?

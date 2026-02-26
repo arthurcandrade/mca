@@ -7,6 +7,7 @@ FactoryBot.define do
     sequence(:compressed_allocation) { |n| "DOTACAO#{sprintf('%03d', n)}" }
     commited_value { 1000.00 }
     sequence(:expense_nature) { |n| "NATUREZA#{sprintf('%03d', n)}" }
+    sequence(:nature_description) { |n| "Descrição da Natureza #{n}" }
     process { "PROC#{rand(1000..9999)}" } # Added based on validation requirements
   end
 end
