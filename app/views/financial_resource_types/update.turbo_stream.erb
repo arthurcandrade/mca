@@ -1,6 +1,15 @@
-<%= turbo_stream.replace dom_id(@financial_resource_type), partial: "parameters/record_row", locals: { record: @financial_resource_type, model_name: "financial_resource_type" } %>
-<%= turbo_stream.replace "edit-financial_resource_type-modal-#{@financial_resource_type.id}", partial: "parameters/edit_modal", locals: { record: @financial_resource_type, model_name: "financial_resource_type", title: "Tipos de Recurso Financeiro" } %>
-<%= turbo_stream.append "flash-messages" do %>
-  <script>hideAllModals();</script>
+<% if @financial_resource_type.active? %>
+  <%= turbo_stream.replace dom_id(@financial_resource_type), partial: "parameters/record_row", locals: { record: @financial_resource_type, model_name: "financial_resource_type" } %>
+  <%= turbo_stream.replace "edit-financial_resource_type-modal-#{@financial_resource_type.id}", partial: "parameters/edit_modal", locals: { record: @financial_resource_type, model_name: "financial_resource_type", title: "Tipos de Recurso Financeiro" } %>
+  <%= turbo_stream.append "flash-messages" do %>
+    <script>hideAllModals();</script>
+  <% end %>
+  <%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Tipo de Recurso Financeiro atualizado com sucesso." } %>
+<% else %>
+  <%= turbo_stream.append "flash-messages" do %>
+    <script>
+      hideAllModals();
+      window.location.reload();
+    </script>
+  <% end %>
 <% end %>
-<%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Tipo de Recurso Financeiro atualizado com sucesso." } %>

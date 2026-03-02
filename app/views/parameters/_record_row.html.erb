@@ -1,16 +1,5 @@
 <tr id="<%= dom_id(record) %>" class="hover:bg-gray-50">
   <td class="px-4 py-3 text-sm text-gray-900"><%= record.name %></td>
-  <td class="px-4 py-3 text-sm text-center">
-    <% if record.active? %>
-      <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800">
-        Ativo
-      </span>
-    <% else %>
-      <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-100 text-red-800">
-        Inativo
-      </span>
-    <% end %>
-  </td>
   <td class="px-4 py-3 text-sm font-medium flex justify-end space-x-2">
     <button type="button" onclick="showModal('edit-<%= model_name %>-modal-<%= record.id %>')" class="btn-edit">Editar</button>
   </td>

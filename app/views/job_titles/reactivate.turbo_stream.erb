@@ -1,0 +1,11 @@
+<%= turbo_stream.append "job_titles", partial: "parameters/record_row", locals: { record: @job_title, model_name: "job_title" } %>
+
+<% # Hide Reactivate button and empty message if applicable %>
+<%= turbo_stream.append "flash-messages" do %>
+  <script>
+    hideAllModals();
+    document.getElementById('job_titles_empty')?.classList.add('hidden');
+    window.location.reload();
+  </script>
+<% end %>
+<%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Cargo reativado com sucesso." } %>

@@ -1,0 +1,11 @@
+<%= turbo_stream.append "contract_management_roles", partial: "parameters/record_row", locals: { record: @contract_management_role, model_name: "contract_management_role" } %>
+
+<% # Hide Reactivate button and empty message if applicable %>
+<%= turbo_stream.append "flash-messages" do %>
+  <script>
+    hideAllModals();
+    document.getElementById('contract_management_roles_empty')?.classList.add('hidden');
+    window.location.reload();
+  </script>
+<% end %>
+<%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Papel de Gestão reativado com sucesso." } %>

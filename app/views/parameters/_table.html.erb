@@ -2,9 +2,19 @@
 <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden flex flex-col max-h-[19rem]">
   <div class="px-4 py-3 border-b border-gray-200 flex justify-between items-center bg-gray-50 flex-none">
     <h2 class="text-lg font-semibold text-gray-800"><%= title %></h2>
-    <button type="button" onclick="showModal('new-<%= model_name %>-modal')" class="btn-success text-sm py-1.5">
-      Novo
-    </button>
+    <div class="flex space-x-2">
+      <% if inactive_records.any? %>
+        <button id="reactivate-<%= model_name %>-btn" type="button" onclick="showModal('reactivate-<%= model_name %>-modal')" class="btn-danger text-sm py-1.5 flex items-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Reativar
+        </button>
+      <% end %>
+      <button type="button" onclick="showModal('new-<%= model_name %>-modal')" class="btn-success text-sm py-1.5">
+        Novo
+      </button>
+    </div>
   </div>
 
   <div class="overflow-auto min-h-0 flex-1">
@@ -12,7 +22,6 @@
       <thead class="sticky top-0 z-10 shadow-sm bg-gray-50">
         <tr>
           <th>Nome</th>
-          <th class="text-center">Situação</th>
           <th class="text-right w-24">Ações</th>
         </tr>
       </thead>
@@ -38,4 +47,8 @@
     <%= render "parameters/edit_modal", record: record, model_name: model_name, title: title %>
   <% end %>
 </div>
+
+<% if inactive_records.any? %>
+  <%= render "parameters/reactivate_modal", inactive_records: inactive_records, model_name: model_name, title: title %>
+<% end %>
 </div>

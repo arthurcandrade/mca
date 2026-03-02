@@ -1,0 +1,12 @@
+<%= turbo_stream.append "contracting_areas", partial: "parameters/record_row", locals: { record: @contracting_area, model_name: "contracting_area" } %>
+
+<% # Hide Reactivate button and empty message if applicable %>
+<%= turbo_stream.append "flash-messages" do %>
+  <script>
+    hideAllModals();
+    document.getElementById('contracting_areas_empty')?.classList.add('hidden');
+    // If no more inactive records, we should ideally reload or remove the reactivate button
+    window.location.reload(); // Simple approach to refresh the Reactivation Modal list
+  </script>
+<% end %>
+<%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Departamento reativado com sucesso." } %>

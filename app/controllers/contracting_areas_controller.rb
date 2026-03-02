@@ -1,5 +1,5 @@
 class ContractingAreasController < ApplicationController
-  before_action :set_contracting_area, only: [ :update ]
+  before_action :set_contracting_area, only: [ :update, :reactivate ]
 
   def create
     @contracting_area = ContractingArea.new(contracting_area_params)
@@ -21,6 +21,17 @@ class ContractingAreasController < ApplicationController
       end
     else
       render turbo_stream: turbo_stream.replace("contracting_area_form_#{@contracting_area.id}", partial: "parameters/form", locals: { record: @contracting_area, custom_id: "contracting_area_#{@contracting_area.id}" })
+    end
+  end
+
+  def reactivate
+    if @contracting_area.update(active: true)
+      respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_to parameters_path, notice: "Departamento reativado com sucesso." }
+      end
+    else
+      redirect_to parameters_path, alert: "Erro ao reativar Departamento."
     end
   end
 

@@ -10,6 +10,7 @@
                model_name: "job_title",
                dom_id_list: "job_titles",
                records: @job_titles,
+               inactive_records: @inactive_job_titles,
                new_record: JobTitle.new %>
 
     <!-- Papel na Gestão do Contrato -->
@@ -18,6 +19,7 @@
                model_name: "contract_management_role",
                dom_id_list: "contract_management_roles",
                records: @contract_management_roles,
+               inactive_records: @inactive_contract_management_roles,
                new_record: ContractManagementRole.new %>
 
     <!-- Departamento -->
@@ -26,6 +28,7 @@
                model_name: "contracting_area",
                dom_id_list: "contracting_areas",
                records: @contracting_areas,
+               inactive_records: @inactive_contracting_areas,
                new_record: ContractingArea.new %>
 
     <!-- Tipo de Contratação -->
@@ -34,6 +37,7 @@
                model_name: "contract_type",
                dom_id_list: "contract_types",
                records: @contract_types,
+               inactive_records: @inactive_contract_types,
                new_record: ContractType.new %>
 
     <!-- Tipo de Recurso Financeiro -->
@@ -42,6 +46,8 @@
                model_name: "financial_resource_type",
                dom_id_list: "financial_resource_types",
                records: @financial_resource_types,
+               inactive_records: @inactive_financial_resource_types,
                new_record: FinancialResourceType.new %>
+
   </div>
 </div>

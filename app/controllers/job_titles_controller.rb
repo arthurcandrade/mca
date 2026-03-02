@@ -1,5 +1,5 @@
 class JobTitlesController < ApplicationController
-  before_action :set_job_title, only: %i[ update ]
+  before_action :set_job_title, only: %i[ update reactivate ]
 
   def create
     @job_title = JobTitle.new(job_title_params)
@@ -13,6 +13,14 @@ class JobTitlesController < ApplicationController
 
   def update
     if @job_title.update(job_title_params)
+      respond_to do |format|
+        format.turbo_stream
+      end
+    end
+  end
+
+  def reactivate
+    if @job_title.update(active: true)
       respond_to do |format|
         format.turbo_stream
       end

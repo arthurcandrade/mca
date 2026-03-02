@@ -1,11 +1,21 @@
 Rails.application.routes.draw do
   get "parameters", to: "parameters#index"
 
-  resources :contracting_areas, except: [ :show, :index, :destroy ]
-  resources :contract_types, except: [ :show, :index, :destroy ]
-  resources :contract_management_roles, except: [ :show, :index, :destroy ]
-  resources :job_titles, except: [ :show, :index, :destroy ]
-  resources :financial_resource_types, except: [ :show, :index, :destroy ]
+  resources :contracting_areas, except: [ :show, :index, :destroy ] do
+    patch :reactivate, on: :member
+  end
+  resources :contract_types, except: [ :show, :index, :destroy ] do
+    patch :reactivate, on: :member
+  end
+  resources :contract_management_roles, except: [ :show, :index, :destroy ] do
+    patch :reactivate, on: :member
+  end
+  resources :job_titles, except: [ :show, :index, :destroy ] do
+    patch :reactivate, on: :member
+  end
+  resources :financial_resource_types, except: [ :show, :index, :destroy ] do
+    patch :reactivate, on: :member
+  end
 
   root "suppliers#index"
 
