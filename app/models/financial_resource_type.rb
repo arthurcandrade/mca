@@ -1,6 +1,4 @@
-class PaymentType < ApplicationRecord
-  has_many :commitment_notes, dependent: :restrict_with_error
-
+class FinancialResourceType < ApplicationRecord
   validates :name, presence: true
   validates :active, inclusion: { in: [ true, false ] }
 

@@ -1,5 +1,5 @@
 FactoryBot.define do
-  factory :payment_type do
+  factory :contract_model do
     name { "MyString" }
     active { false }
   end

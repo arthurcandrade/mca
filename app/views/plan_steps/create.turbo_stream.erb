@@ -1,0 +1,12 @@
+<%= turbo_stream.append "plan_steps", partial: "parameters/record_row", locals: { record: @plan_step, model_name: "plan_step" } %>
+<%= turbo_stream.append "plan_step_edit_modals", partial: "parameters/edit_modal", locals: { record: @plan_step, model_name: "plan_step", title: "Etapas de Planejamento" } %>
+<%= turbo_stream.replace "new-plan_step-modal", partial: "shared/ui_modal", locals: { id: "new-plan_step-modal", title: "Nova Etapa de Planejamento", max_width: "max-w-md", show: false } do %>
+  <%= render "parameters/form", record: PlanStep.new, custom_id: "plan_step" %>
+<% end %>
+<%= turbo_stream.append "flash-messages" do %>
+  <script>
+    hideAllModals();
+    document.getElementById('plan_steps_empty')?.classList.add('hidden');
+  </script>
+<% end %>
+<%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Etapa de Planejamento criada com sucesso." } %>

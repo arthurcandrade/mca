@@ -5,7 +5,18 @@
         <%= image_tag "icon.svg", alt: "ContratosJus", class: "w-8 h-8" %>
         <h1 class="text-xl font-bold">ContratosJus</h1>
         <nav class="hidden md:flex space-x-6 items-center pl-6">
-          <%= link_to "Planejamentos", "/contract_plans", class: "hover:text-blue-200 transition-colors" %>
+          <div class="relative group">
+            <button class="hover:text-blue-200 transition-colors flex items-center gap-1 focus:outline-none">
+              Planejamentos
+              <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+
+            <div class="absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 origin-top-left z-50">
+              <div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
+                <%= link_to "Planos de Contratação", contract_plans_path, class: "group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" %>
+              </div>
+            </div>
+          </div>
 
           <div class="relative group">
             <button class="hover:text-blue-200 transition-colors flex items-center gap-1 focus:outline-none">

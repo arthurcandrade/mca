@@ -3,7 +3,7 @@
     <h1 class="text-2xl font-bold text-gray-900">Parâmetros do Sistema</h1>
   </div>
 
-  <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3 items-start">
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-2 items-start">
     <!-- Cargo -->
     <%= render "parameters/table",
                title: "Cargos",
@@ -36,12 +36,37 @@
                records: @contract_types,
                new_record: ContractType.new %>
 
-    <!-- Tipo de Pagamento -->
+
+    <!-- Status de Planejamento -->
     <%= render "parameters/table",
-               title: "Tipos de Pagamento",
-               model_name: "payment_type",
-               dom_id_list: "payment_types",
-               records: @payment_types,
-               new_record: PaymentType.new %>
+               title: "Status de Planejamento",
+               model_name: "contract_status",
+               dom_id_list: "contract_statuses",
+               records: @contract_statuses,
+               new_record: ContractStatus.new %>
+
+    <!-- Modelo de Contrato -->
+    <%= render "parameters/table",
+               title: "Modelos de Contrato",
+               model_name: "contract_model",
+               dom_id_list: "contract_models",
+               records: @contract_models,
+               new_record: ContractModel.new %>
+
+    <!-- Tipo de Recurso Financeiro -->
+    <%= render "parameters/table",
+               title: "Tipos de Recurso Financeiro",
+               model_name: "financial_resource_type",
+               dom_id_list: "financial_resource_types",
+               records: @financial_resource_types,
+               new_record: FinancialResourceType.new %>
+
+    <!-- Etapa de Planejamento -->
+    <%= render "parameters/table",
+               title: "Etapas de Planejamento",
+               model_name: "plan_step",
+               dom_id_list: "plan_steps",
+               records: @plan_steps,
+               new_record: PlanStep.new %>
   </div>
 </div>

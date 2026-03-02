@@ -4,6 +4,6 @@ class CommitmentNoteAutocompleterService
   end
 
   def call
-    CommitmentNote.includes(:payment_type, payments: { contract: :supplier }).search(@query).limit(10)
+    CommitmentNote.includes(:financial_resource_type, payments: { contract: :supplier }).search(@query).limit(10)
   end
 end

@@ -1,6 +1,0 @@
-<%= turbo_stream.replace dom_id(@payment_type), partial: "parameters/record_row", locals: { record: @payment_type, model_name: "payment_type" } %>
-<%= turbo_stream.replace "edit-payment_type-modal-#{@payment_type.id}", partial: "parameters/edit_modal", locals: { record: @payment_type, model_name: "payment_type", title: "Tipos de Pagamento" } %>
-<%= turbo_stream.append "flash-messages" do %>
-  <script>hideAllModals();</script>
-<% end %>
-<%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Tipo de Pagamento atualizado com sucesso." } %>

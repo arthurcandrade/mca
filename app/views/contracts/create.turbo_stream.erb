@@ -1,4 +1,4 @@
-<%= turbo_stream.append "contracts", partial: "contract", locals: { contract: @contract } %>
+<%= turbo_stream.replace "supplier_contracts_list", partial: "contracts/list", locals: { contracts: @supplier.contracts.ordered_by_active_and_process.reject(&:new_record?) } %>
 <%= turbo_stream.append "flash-messages" do %>
   <script>hideAllModals();</script>
 <% end %>

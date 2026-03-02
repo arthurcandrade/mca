@@ -1,0 +1,28 @@
+<tr id="<%= dom_id(plan) %>" class="hover:bg-blue-50/50 transition-colors">
+  <td class="px-6 py-4 whitespace-nowrap">
+    <div class="text-sm font-medium text-gray-900"><%= plan.pca_code && plan.pca_year ? "#{plan.pca_code}/#{plan.pca_year}" : "-" %></div>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap">
+    <div class="text-sm text-gray-600 font-mono bg-gray-100 px-2 py-1 rounded inline-flex"><%= plan.process.presence || "-" %></div>
+  </td>
+  <td class="px-6 py-4">
+    <div class="text-sm font-medium text-gray-900"><%= plan.object_name.truncate(60) %></div>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap">
+    <div class="text-sm text-gray-700"><%= plan.contracting_area&.name || "-" %></div>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap">
+    <div class="text-sm font-medium text-gray-700"><%= plan.priority_level&.capitalize || "-" %></div>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-right">
+    <div class="text-sm font-semibold text-gray-900"><%= number_to_currency(plan.estimated_value) || "-" %></div>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap">
+    <span class="inline-flex items-center rounded-md bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-600/20">
+      <%= plan.contract_status&.name || "-" %>
+    </span>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium space-x-2">
+    <%= link_to "Visualizar", plan, class: "btn-view" %>
+  </td>
+</tr>

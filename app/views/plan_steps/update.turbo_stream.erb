@@ -1,0 +1,6 @@
+<%= turbo_stream.replace dom_id(@plan_step), partial: "parameters/record_row", locals: { record: @plan_step, model_name: "plan_step" } %>
+<%= turbo_stream.replace "edit-plan_step-modal-#{@plan_step.id}", partial: "parameters/edit_modal", locals: { record: @plan_step, model_name: "plan_step", title: "Etapas de Planejamento" } %>
+<%= turbo_stream.append "flash-messages" do %>
+  <script>hideAllModals();</script>
+<% end %>
+<%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Etapa de Planejamento atualizada com sucesso." } %>

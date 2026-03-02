@@ -1,0 +1,12 @@
+<%= turbo_stream.append "contract_statuses", partial: "parameters/record_row", locals: { record: @contract_status, model_name: "contract_status" } %>
+<%= turbo_stream.append "contract_status_edit_modals", partial: "parameters/edit_modal", locals: { record: @contract_status, model_name: "contract_status", title: "Status de Planejamento" } %>
+<%= turbo_stream.replace "new-contract_status-modal", partial: "shared/ui_modal", locals: { id: "new-contract_status-modal", title: "Novo Status de Planejamento", max_width: "max-w-md", show: false } do %>
+  <%= render "parameters/form", record: ContractStatus.new, custom_id: "contract_status" %>
+<% end %>
+<%= turbo_stream.append "flash-messages" do %>
+  <script>
+    hideAllModals();
+    document.getElementById('contract_statuses_empty')?.classList.add('hidden');
+  </script>
+<% end %>
+<%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Status de Planejamento criado com sucesso." } %>

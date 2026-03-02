@@ -1,0 +1,57 @@
+class ContractPlansController < ApplicationController
+  before_action :set_contract_plan, only: %i[ show edit update ]
+
+  def index
+    @contract_plans = ContractPlan.includes(:contracting_area, :contract_type, :contract_status, :contract_model, :plan_step, :financial_resource_type).order(created_at: :desc)
+    @contract_plan = ContractPlan.new(pca_year: Time.current.year)
+  end
+
+  def show
+  end
+
+  def new
+    @contract_plan = ContractPlan.new
+  end
+
+  def create
+    @contract_plan = ContractPlan.new(contract_plan_params)
+
+    if @contract_plan.save
+      respond_to do |format|
+        format.html { redirect_to @contract_plan, notice: "Plano de Contratação salvo com sucesso." }
+        format.turbo_stream
+      end
+    else
+      @contract_plans = ContractPlan.includes(:contracting_area, :contract_type, :contract_status, :contract_model, :plan_step, :financial_resource_type).order(created_at: :desc)
+      render :index, status: :unprocessable_entity
+    end
+  end
+
+  def edit
+  end
+
+  def update
+    if @contract_plan.update(contract_plan_params)
+      redirect_to @contract_plan, notice: "Plano de Contratação atualizado com sucesso."
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  private
+
+  def set_contract_plan
+    @contract_plan = ContractPlan.find(params[:id])
+  end
+
+  def contract_plan_params
+    params.require(:contract_plan).permit(
+      :pca_code, :pca_year, :object_name, :process,
+      :contracting_area_id, :description, :justification,
+      :estimated_value, :priority_level, :estimated_date,
+      :pendency_description, :local_description, :contract_type_id,
+      :registration_date, :contract_status_id, :contract_model_id,
+      :plan_step_id, :financial_resource_type_id
+    )
+  end
+end

@@ -139,7 +139,7 @@ class CommitmentNotesController < ApplicationController
     else
       params.require(:commitment_note).permit(:process, :source_number, :action_identifier, :document_number,
                                             :reference, :compressed_allocation, :commited_value, :expense_nature,
-                                            :nature_description, :payment_type_id)
+                                            :nature_description, :financial_resource_type_id)
     end
   end
 end

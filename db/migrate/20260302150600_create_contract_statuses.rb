@@ -1,6 +1,6 @@
-class CreatePaymentTypes < ActiveRecord::Migration[8.1]
+class CreateContractStatuses < ActiveRecord::Migration[8.1]
   def change
-    create_table :payment_types do |t|
+    create_table :contract_statuses do |t|
       t.string :name
       t.boolean :active, default: true
 

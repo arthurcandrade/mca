@@ -1,0 +1,6 @@
+<%= turbo_stream.append "contract_plans", partial: "contract_plan", locals: { plan: @contract_plan } %>
+<%= turbo_stream.remove "empty-state" %>
+<%= turbo_stream.append "flash-messages" do %>
+  <script>hideAllModals();</script>
+<% end %>
+<%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Plano de Contratação criado com sucesso." } %>
