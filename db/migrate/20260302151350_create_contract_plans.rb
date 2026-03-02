@@ -15,9 +15,9 @@ class CreateContractPlans < ActiveRecord::Migration[8.1]
       t.string :local_description
       t.references :contract_type, foreign_key: true
       t.date :registration_date
-      t.references :contract_status, foreign_key: true
-      t.references :contract_model, null: false, foreign_key: true
-      t.references :plan_step, foreign_key: true
+      t.integer :status, default: 0
+      t.integer :contract_model, default: 0
+      t.integer :step, default: 0
       t.references :financial_resource_type, null: false
 
       t.timestamps

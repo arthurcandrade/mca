@@ -36,23 +36,6 @@
                records: @contract_types,
                new_record: ContractType.new %>
 
-
-    <!-- Status de Planejamento -->
-    <%= render "parameters/table",
-               title: "Status de Planejamento",
-               model_name: "contract_status",
-               dom_id_list: "contract_statuses",
-               records: @contract_statuses,
-               new_record: ContractStatus.new %>
-
-    <!-- Modelo de Contrato -->
-    <%= render "parameters/table",
-               title: "Modelos de Contrato",
-               model_name: "contract_model",
-               dom_id_list: "contract_models",
-               records: @contract_models,
-               new_record: ContractModel.new %>
-
     <!-- Tipo de Recurso Financeiro -->
     <%= render "parameters/table",
                title: "Tipos de Recurso Financeiro",
@@ -60,13 +43,5 @@
                dom_id_list: "financial_resource_types",
                records: @financial_resource_types,
                new_record: FinancialResourceType.new %>
-
-    <!-- Etapa de Planejamento -->
-    <%= render "parameters/table",
-               title: "Etapas de Planejamento",
-               model_name: "plan_step",
-               dom_id_list: "plan_steps",
-               records: @plan_steps,
-               new_record: PlanStep.new %>
   </div>
 </div>

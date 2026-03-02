@@ -37,16 +37,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_02_192942) do
     t.datetime "updated_at", null: false
   end
 
-  create_table "contract_models", force: :cascade do |t|
-    t.boolean "active", default: true
-    t.datetime "created_at", null: false
-    t.string "name"
-    t.datetime "updated_at", null: false
-  end
-
   create_table "contract_plans", force: :cascade do |t|
-    t.bigint "contract_model_id", null: false
-    t.bigint "contract_status_id"
+    t.integer "contract_model", default: 0
     t.bigint "contract_type_id"
     t.bigint "contracting_area_id"
     t.datetime "created_at", null: false
@@ -60,24 +52,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_02_192942) do
     t.string "pca_code"
     t.string "pca_year"
     t.string "pendency_description"
-    t.bigint "plan_step_id"
     t.integer "priority_level", default: 0
     t.string "process"
     t.date "registration_date"
+    t.integer "status", default: 0
+    t.integer "step", default: 0
     t.datetime "updated_at", null: false
-    t.index ["contract_model_id"], name: "index_contract_plans_on_contract_model_id"
-    t.index ["contract_status_id"], name: "index_contract_plans_on_contract_status_id"
     t.index ["contract_type_id"], name: "index_contract_plans_on_contract_type_id"
     t.index ["contracting_area_id"], name: "index_contract_plans_on_contracting_area_id"
     t.index ["financial_resource_type_id"], name: "index_contract_plans_on_financial_resource_type_id"
-    t.index ["plan_step_id"], name: "index_contract_plans_on_plan_step_id"
-  end
-
-  create_table "contract_statuses", force: :cascade do |t|
-    t.boolean "active", default: true
-    t.datetime "created_at", null: false
-    t.string "name"
-    t.datetime "updated_at", null: false
   end
 
   create_table "contract_types", force: :cascade do |t|
@@ -145,13 +128,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_02_192942) do
     t.index ["contract_id"], name: "index_payments_on_contract_id"
   end
 
-  create_table "plan_steps", force: :cascade do |t|
-    t.boolean "active", default: true
-    t.datetime "created_at", null: false
-    t.string "name"
-    t.datetime "updated_at", null: false
-  end
-
   create_table "supplier_contacts", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email_address"
@@ -173,11 +149,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_02_192942) do
   end
 
   add_foreign_key "commitment_notes", "financial_resource_types"
-  add_foreign_key "contract_plans", "contract_models"
-  add_foreign_key "contract_plans", "contract_statuses"
   add_foreign_key "contract_plans", "contract_types"
   add_foreign_key "contract_plans", "contracting_areas"
-  add_foreign_key "contract_plans", "plan_steps"
   add_foreign_key "contracts", "suppliers"
   add_foreign_key "invoices", "payments"
   add_foreign_key "payments", "contracts"

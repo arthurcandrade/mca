@@ -8,7 +8,9 @@ RSpec.describe ContractPlan, type: :model do
         description: 'Test Demanda', justification: 'Test Justification',
         estimated_value: 1000.50, estimated_date: Date.tomorrow,
         contracting_area: build(:contracting_area),
-        contract_model: build(:contract_model),
+        contract_model: 'contratacao',
+        status: 'andamento',
+        step: 'planejamento_diligencia',
         financial_resource_type: build(:financial_resource_type)
       }
     end

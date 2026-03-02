@@ -5,9 +5,6 @@ Rails.application.routes.draw do
   resources :contract_types, except: [ :show, :index, :destroy ]
   resources :contract_management_roles, except: [ :show, :index, :destroy ]
   resources :job_titles, except: [ :show, :index, :destroy ]
-  resources :contract_statuses, except: [ :show, :index, :destroy ]
-  resources :contract_models, except: [ :show, :index, :destroy ]
-  resources :plan_steps, except: [ :show, :index, :destroy ]
   resources :financial_resource_types, except: [ :show, :index, :destroy ]
 
   root "suppliers#index"

@@ -2,7 +2,7 @@ class ContractPlansController < ApplicationController
   before_action :set_contract_plan, only: %i[ show edit update ]
 
   def index
-    @contract_plans = ContractPlan.includes(:contracting_area, :contract_type, :contract_status, :contract_model, :plan_step, :financial_resource_type).order(created_at: :desc)
+    @contract_plans = ContractPlan.includes(:contracting_area, :contract_type, :financial_resource_type).order(created_at: :desc)
     @contract_plan = ContractPlan.new(pca_year: Time.current.year)
   end
 
@@ -22,7 +22,7 @@ class ContractPlansController < ApplicationController
         format.turbo_stream
       end
     else
-      @contract_plans = ContractPlan.includes(:contracting_area, :contract_type, :contract_status, :contract_model, :plan_step, :financial_resource_type).order(created_at: :desc)
+      @contract_plans = ContractPlan.includes(:contracting_area, :contract_type, :financial_resource_type).order(created_at: :desc)
       render :index, status: :unprocessable_entity
     end
   end
@@ -50,8 +50,8 @@ class ContractPlansController < ApplicationController
       :contracting_area_id, :description, :justification,
       :estimated_value, :priority_level, :estimated_date,
       :pendency_description, :local_description, :contract_type_id,
-      :registration_date, :contract_status_id, :contract_model_id,
-      :plan_step_id, :financial_resource_type_id
+      :registration_date, :status, :contract_model,
+      :step, :financial_resource_type_id
     )
   end
 end

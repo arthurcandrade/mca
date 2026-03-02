@@ -1,6 +1,0 @@
-<%= turbo_stream.replace dom_id(@contract_model), partial: "parameters/record_row", locals: { record: @contract_model, model_name: "contract_model" } %>
-<%= turbo_stream.replace "edit-contract_model-modal-#{@contract_model.id}", partial: "parameters/edit_modal", locals: { record: @contract_model, model_name: "contract_model", title: "Modelos de Contrato" } %>
-<%= turbo_stream.append "flash-messages" do %>
-  <script>hideAllModals();</script>
-<% end %>
-<%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Modelo de Contrato atualizado com sucesso." } %>

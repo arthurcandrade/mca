@@ -43,8 +43,8 @@
     </div>
 
     <div>
-      <%= form.label :contract_model_id, "Modelo de Contrato", class: "block text-sm font-medium text-gray-700" %>
-      <%= form.collection_select :contract_model_id, ContractModel.where(active: true).order(:name), :id, :name, { prompt: "Selecione" }, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+      <%= form.label :contract_model, "Modelo de Contrato", class: "block text-sm font-medium text-gray-700" %>
+      <%= form.select :contract_model, ContractPlan.contract_models.keys.map { |k| [I18n.t("activerecord.attributes.contract_plan.contract_models.#{k}"), k] }, { prompt: "Selecione" }, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
       <% if contract_plan.errors[:contract_model].any? %><p class="mt-1 text-sm text-red-600"><%= contract_plan.errors[:contract_model].first %></p><% end %>
     </div>
 

@@ -14,9 +14,6 @@ FactoryBot.define do
     local_description { "Office" }
     contract_type
     registration_date { "2026-03-02" }
-    contract_status
-    contract_model
-    plan_step
     financial_resource_type
   end
 end
