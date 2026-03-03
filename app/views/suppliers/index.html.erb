@@ -14,9 +14,9 @@
     <table class="modern-table">
       <thead>
         <tr>
-          <th>Razão Social</th>
-          <th>Nome Fantasia</th>
-          <th>CNPJ</th>
+          <th><%= Supplier.human_attribute_name(:name) %></th>
+          <th><%= Supplier.human_attribute_name(:trade) %></th>
+          <th><%= Supplier.human_attribute_name(:document_identifier) %></th>
           <th class="text-center w-24">Ações</th>
         </tr>
       </thead>

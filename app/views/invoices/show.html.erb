@@ -18,17 +18,17 @@
 
     <dl class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
       <div>
-        <dt class="text-sm font-medium text-gray-500">Número da Fatura</dt>
+        <dt class="text-sm font-medium text-gray-500"><%= Invoice.human_attribute_name(:invoice_number) %></dt>
         <dd class="mt-1 text-sm text-gray-900 font-mono"><%= @invoice.invoice_number %></dd>
       </div>
 
       <div>
-        <dt class="text-sm font-medium text-gray-500">Referência</dt>
+        <dt class="text-sm font-medium text-gray-500"><%= Invoice.human_attribute_name(:reference_month) %></dt>
         <dd class="mt-1 text-sm text-gray-900"><%= @invoice.reference_month.present? ? @invoice.reference_month : "—" %></dd>
       </div>
 
       <div>
-        <dt class="text-sm font-medium text-gray-500">Valor Pago</dt>
+        <dt class="text-sm font-medium text-gray-500"><%= Invoice.human_attribute_name(:paid_value) %></dt>
         <dd class="mt-1 text-sm font-semibold text-green-600"><%= number_to_currency(@invoice.paid_value) %></dd>
       </div>
 
@@ -40,12 +40,12 @@
       </div>
 
       <div>
-        <dt class="text-sm font-medium text-gray-500">Início da Fatura</dt>
+        <dt class="text-sm font-medium text-gray-500"><%= Invoice.human_attribute_name(:start_date) %></dt>
         <dd class="mt-1 text-sm text-gray-900"><%= @invoice.start_date.strftime("%d/%m/%Y") %></dd>
       </div>
 
       <div>
-        <dt class="text-sm font-medium text-gray-500">Fim da Fatura</dt>
+        <dt class="text-sm font-medium text-gray-500"><%= Invoice.human_attribute_name(:end_date) %></dt>
         <dd class="mt-1 text-sm text-gray-900"><%= @invoice.end_date.strftime("%d/%m/%Y") %></dd>
       </div>
 

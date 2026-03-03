@@ -5,21 +5,18 @@
   <td class="px-6 py-4">
     <div class="text-sm font-medium text-gray-900"><%= contract.object_name.truncate(60) %></div>
   </td>
+  <td class="px-6 py-4 whitespace-nowrap text-right">
+    <div class="text-sm font-semibold text-green-600"><%= number_to_currency(contract.total_value) %></div>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-right">
+    <div class="text-sm font-semibold text-blue-600"><%= number_to_currency(contract.paid_value) %></div>
+  </td>
   <td class="px-6 py-4 whitespace-nowrap text-center">
     <% if contract.active? %>
       <span class="inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20">Vigente</span>
     <% else %>
       <span class="inline-flex items-center rounded-md bg-red-50 px-2 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/10">Não Vigente</span>
     <% end %>
-  </td>
-  <td class="px-6 py-4 whitespace-nowrap text-right">
-    <div class="text-sm font-semibold text-gray-900"><%= number_to_currency(contract.total_value) %></div>
-  </td>
-  <td class="px-6 py-4 whitespace-nowrap text-right">
-    <div class="text-sm font-semibold text-green-700"><%= number_to_currency(contract.paid_value) %></div>
-  </td>
-  <td class="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-500">
-    <%= number_to_currency(contract.monthly_value) %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
     <%= link_to "Visualizar", supplier_contract_path(contract.supplier, contract), class: "btn-view" %>

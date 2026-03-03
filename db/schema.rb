@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_02_192942) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_03_213511) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -78,7 +78,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_02_192942) do
   end
 
   create_table "contracts", force: :cascade do |t|
-    t.string "contract_type"
+    t.integer "additive_term_type"
+    t.bigint "contract_plan_id"
+    t.integer "contract_type", default: 1
     t.datetime "created_at", null: false
     t.text "description"
     t.date "end_date"
@@ -91,6 +93,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_02_192942) do
     t.bigint "supplier_id", null: false
     t.decimal "total_value"
     t.datetime "updated_at", null: false
+    t.index ["contract_plan_id"], name: "index_contracts_on_contract_plan_id"
     t.index ["supplier_id"], name: "index_contracts_on_supplier_id"
   end
 
@@ -151,6 +154,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_02_192942) do
   add_foreign_key "commitment_notes", "financial_resource_types"
   add_foreign_key "contract_plans", "contract_types"
   add_foreign_key "contract_plans", "contracting_areas"
+  add_foreign_key "contracts", "contract_plans"
   add_foreign_key "contracts", "suppliers"
   add_foreign_key "invoices", "payments"
   add_foreign_key "payments", "contracts"

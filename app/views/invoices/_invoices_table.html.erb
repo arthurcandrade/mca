@@ -5,10 +5,10 @@
         <thead>
           <tr>
             <th>#</th>
-            <th>Idenficação da Fatura</th>
+            <th><%= Invoice.human_attribute_name(:invoice_number) %></th>
             <th>Período</th>
-            <th>Referência</th>
-            <th>Valor Pago</th>
+            <th><%= Invoice.human_attribute_name(:reference_month) %></th>
+            <th><%= Invoice.human_attribute_name(:paid_value) %></th>
             <th>Criada em</th>
             <th class="text-center w-32">Ações</th>
           </tr>

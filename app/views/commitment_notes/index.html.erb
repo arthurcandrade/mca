@@ -14,13 +14,10 @@
     <table class="modern-table">
       <thead>
         <tr>
-          <th>Processo</th>
-          <th>Documento</th>
-          <th>Tipo de Recurso Financeiro</th>
-          <th class="text-right">Valor Empenhado</th>
-          <th>Fonte</th>
-          <th>Ação</th>
-          <th>Referência</th>
+          <th><%= CommitmentNote.human_attribute_name(:process) %></th>
+          <th><%= CommitmentNote.human_attribute_name(:document_number) %></th>
+          <th><%= CommitmentNote.human_attribute_name(:financial_resource_type_id) %></th>
+          <th class="text-right"><%= CommitmentNote.human_attribute_name(:commited_value) %></th>
           <th class="text-center">Vínculos</th>
           <th class="text-center w-24">Ações</th>
         </tr>

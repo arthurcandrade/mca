@@ -14,13 +14,12 @@
     <table class="modern-table">
       <thead>
         <tr>
-          <th>PCA (Mobi)</th>
-          <th>Processo</th>
-          <th>Objeto (Resumido)</th>
-          <th>Unidade Demandante</th>
-          <th>Prioridade</th>
-          <th class="text-right">Valor Estimado</th>
-          <th>Status</th>
+          <th><%= ContractPlan.human_attribute_name(:pca_code) %></th>
+          <th><%= ContractPlan.human_attribute_name(:process) %></th>
+          <th><%= ContractPlan.human_attribute_name(:object_name) %></th>
+          <th><%= ContractPlan.human_attribute_name(:contracting_area_id) %></th>
+          <th><%= ContractPlan.human_attribute_name(:priority_level) %></th>
+          <th class="text-right"><%= ContractPlan.human_attribute_name(:estimated_value) %></th>
           <th class="text-center w-32">Ações</th>
         </tr>
       </thead>

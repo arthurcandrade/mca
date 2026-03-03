@@ -25,6 +25,12 @@ export default class extends Controller {
     this.displayTarget.value = label
 
     this.dropdownTarget.classList.add("hidden")
+
+    // Dispatch a custom event to notify other controllers (e.g. for autofill)
+    this.element.dispatchEvent(new CustomEvent("selectable-list:selected", {
+      detail: { dataset: event.currentTarget.dataset },
+      bubbles: true
+    }))
   }
 
   updateDisplay() {

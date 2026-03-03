@@ -1,0 +1,31 @@
+<%
+  # Generate a unique ID if none provided, ensuring multiple autocompletes on the same page don't conflict
+  unique_frame_id = local_assigns[:frame_id] || "contract_plans_list_#{SecureRandom.hex(4)}"
+%>
+<div data-controller="selectable-list" class="relative">
+  <%= form.label field_name, "PCA", class: "block text-sm font-medium text-gray-700" %>
+
+  <%= form.hidden_field field_name, value: local_assigns[:selected_id], data: { selectable_list_target: "input" } %>
+
+  <div class="relative mt-1">
+      <input type="text"
+            class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+            placeholder="Buscar por PCA, Processo ou Objeto..."
+            autocomplete="off"
+            value="<%= entered_value %>"
+            data-selectable-list-target="display"
+            data-action="focus->selectable-list#showDropdown input->search-form#search blur->selectable-list#hideDropdown"
+            data-controller="search-form"
+            data-search-form-url-value="<%= contract_plans_path %>"
+            data-search-form-frame-value="<%= unique_frame_id %>">
+
+      <div class="absolute z-10 w-full bg-white shadow-lg rounded-md border border-gray-200 mt-1 hidden"
+           data-selectable-list-target="dropdown">
+        <%= turbo_frame_tag unique_frame_id, src: contract_plans_path(purpose: "select", frame_id: unique_frame_id) do %>
+            <div class="text-center text-sm text-gray-500 py-4">
+            Digite para buscar...
+            </div>
+        <% end %>
+      </div>
+  </div>
+</div>

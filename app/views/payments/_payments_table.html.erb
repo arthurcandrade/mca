@@ -5,9 +5,9 @@
         <thead>
           <tr>
             <th>#</th>
-            <th>Fornecedor</th>
-            <th>Faturas</th>
-            <th>Total das Faturas</th>
+            <th><%= Supplier.model_name.human %></th>
+            <th><%= Invoice.model_name.human(count: 2) %></th>
+            <th>Total</th>
             <th class="w-32">Ações</th>
           </tr>
         </thead>

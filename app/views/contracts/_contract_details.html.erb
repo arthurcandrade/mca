@@ -1,33 +1,44 @@
 <dl class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
   <div class="lg:col-span-4">
-    <dt class="text-sm font-medium text-gray-500">Objeto (Resumido)</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= Contract.human_attribute_name(:contract_plan_id) %></dt>
+    <dd class="mt-1 text-sm text-gray-900">
+      <% if contract.contract_plan %>
+        <%= link_to contract.contract_plan.title, contract.contract_plan, class: "text-blue-600 hover:text-blue-800 underline" %>
+      <% else %>
+        <span class="text-gray-400">Não selecionado</span>
+      <% end %>
+    </dd>
+  </div>
+
+  <div class="lg:col-span-4">
+    <dt class="text-sm font-medium text-gray-500"><%= Contract.human_attribute_name(:object_name) %></dt>
     <dd class="mt-1 text-sm text-gray-900"><%= contract.object_name %></dd>
   </div>
 
   <div class="lg:col-span-4">
-    <dt class="text-sm font-medium text-gray-500">Descrição</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= Contract.human_attribute_name(:description) %></dt>
     <dd class="mt-1 text-sm text-gray-900 whitespace-pre-wrap"><%= contract.description %></dd>
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">Processo</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= Contract.human_attribute_name(:process) %></dt>
     <dd class="mt-1 text-sm text-gray-900"><%= contract.process %></dd>
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">Edital</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= Contract.human_attribute_name(:notice_number) %></dt>
     <dd class="mt-1 text-sm text-gray-900"><%= contract.notice_number %></dd>
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">Tipo de Contrato</dt>
-    <dd class="mt-1 text-sm text-gray-900"><%= contract.contract_type %></dd>
+    <dt class="text-sm font-medium text-gray-500"><%= Contract.human_attribute_name(:contract_type) %></dt>
+    <dd class="mt-1 text-sm text-gray-900"><%= contract.full_contract_type_name %></dd>
   </div>
 
 
   <div class="sm:col-span-1">
     <dt class="text-sm font-medium text-gray-500 flex items-center gap-2">
-      Situação
+      Status de Vigência
       <% if contract.active? %>
         <span class="inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20">Vigente</span>
       <% else %>
@@ -38,27 +49,27 @@
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">Limite Vigência</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= Contract.human_attribute_name(:limit_date) %></dt>
     <dd class="mt-1 text-sm text-gray-900"><%= contract.limit_date.strftime("%d/%m/%Y") if contract.limit_date %></dd>
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">Valor Total</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= Contract.human_attribute_name(:total_value) %></dt>
     <dd class="mt-1 text-sm font-semibold text-green-600"><%= number_to_currency(contract.total_value) %></dd>
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">Valor Pago</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= I18n.t("activerecord.attributes.invoice.paid_value") || "Valor Pago" %></dt>
     <dd class="mt-1 text-sm font-semibold text-blue-600"><%= number_to_currency(contract.paid_value) %></dd>
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">Valor Mensal</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= Contract.human_attribute_name(:monthly_value) %></dt>
     <dd class="mt-1 text-sm text-gray-900"><%= number_to_currency(contract.monthly_value) if contract.monthly_value %></dd>
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">Criado em</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= Contract.human_attribute_name(:created_at) %></dt>
     <dd class="mt-1 text-sm text-gray-900"><%= contract.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>
   </div>
 </dl>

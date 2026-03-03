@@ -4,12 +4,11 @@
       <table class="modern-table">
         <thead>
           <tr>
-            <th>Processo</th>
-            <th>Objeto (Resumido)</th>
-            <th class="text-center">Situação</th>
-            <th class="text-right">Valor Total</th>
+            <th><%= Contract.human_attribute_name(:process) %></th>
+            <th><%= Contract.human_attribute_name(:object_name) %></th>
+            <th class="text-right"><%= Contract.human_attribute_name(:total_value) %></th>
             <th class="text-right">Valor Pago</th>
-            <th class="text-right">Valor Mensal</th>
+            <th class="text-center">Situação</th>
             <th class="text-center w-24">Ações</th>
           </tr>
         </thead>

@@ -13,7 +13,7 @@
     <div class="px-6 py-6">
       <div class="space-y-3">
         <div>
-          <dt class="text-sm font-medium text-gray-500">Contrato</dt>
+          <dt class="text-sm font-medium text-gray-500"><%= Contract.model_name.human %></dt>
           <dd class="text-sm text-gray-900"><%= @contract.object_name %></dd>
         </div>
         <div id="payment-total">
@@ -29,7 +29,7 @@
 
   <div class="bg-white rounded-lg shadow-sm border border-gray-200">
     <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
-      <h2 class="text-xl font-semibold text-gray-900">Nota de Empenho</h2>
+      <h2 class="text-xl font-semibold text-gray-900"><%= CommitmentNote.model_name.human %></h2>
       <div class="flex space-x-2">
         <% if @payment.commitment_note %>
           <%= link_to "Visualizar", @payment.commitment_note, class: "btn-view" %>
@@ -47,7 +47,7 @@
 
 <div class="mt-8 bg-white rounded-lg shadow-sm border border-gray-200">
   <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
-    <h2 class="text-xl font-semibold text-gray-900">Faturas</h2>
+    <h2 class="text-xl font-semibold text-gray-900"><%= Invoice.model_name.human(count: 2) %></h2>
     <button onclick="showModal('new-invoice-modal')" class="btn-success">
       Nova Fatura
     </button>

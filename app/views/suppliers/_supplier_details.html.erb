@@ -1,16 +1,16 @@
 <dl class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-2">
   <div>
-    <dt class="text-sm font-medium text-gray-500">Razão Social</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= Supplier.human_attribute_name(:name) %></dt>
     <dd class="mt-1 text-sm text-gray-900"><%= supplier.name %></dd>
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">Nome Fantasia</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= Supplier.human_attribute_name(:trade) %></dt>
     <dd class="mt-1 text-sm text-gray-900"><%= supplier.trade %></dd>
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">CNPJ</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= Supplier.human_attribute_name(:document_identifier) %></dt>
     <dd class="mt-1 text-sm text-gray-900"><%= supplier.formatted_document_identifier %></dd>
   </div>
 

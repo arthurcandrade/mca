@@ -2,9 +2,12 @@ pt-BR:
   activerecord:
     models:
       supplier: "Fornecedor"
+      supplier_contact: "Contato do Fornecedor"
       contract: "Contrato"
       payment: "Pagamento"
-      invoice: "Fatura"
+      invoice:
+        one: "Fatura"
+        other: "Faturas"
       commitment_note: "Nota de Empenho"
       contracting_area: "Departamento"
       contract_type: "Tipo de Contratação"
@@ -16,11 +19,50 @@ pt-BR:
       plan_step: "Etapa de Planejamento"
       contract_plan: "Plano de Contratação"
     attributes:
+      contract:
+        additive_term_type: "Tipo de Termo Aditivo"
+        contract_type: "Tipo de Contrato"
+        contract_plan_id: "Plano de Contratação Anual"
+        supplier_id: "Fornecedor"
+        object_name: "Objeto"
+        description: "Descrição"
+        start_date: "Data de Início"
+        end_date: "Data de Término"
+        limit_date: "Data Limite"
+        total_value: "Valor Total"
+        monthly_value: "Valor Mensal Estimado"
+        notice_number: "Número do Edital"
+        process: "PROAD"
+      contract_type:
+        name: "Nome"
+        active: "Ativo"
+      contracting_area:
+        name: "Nome"
+        active: "Ativo"
+      job_title:
+        name: "Nome"
+        active: "Ativo"
+      contract_management_role:
+        name: "Nome"
+        active: "Ativo"
+      financial_resource_type:
+        name: "Nome"
+        active: "Ativo"
+      supplier:
+        name: "Razão Social"
+        document_identifier: "CNPJ"
+        trade: "Nome Fantasia"
+      supplier_contact:
+        name: "Nome"
+        position: "Cargo"
+        phone_number: "Telefone"
+        email_address: "E-mail"
       contract_plan:
         pca_code: "PCA (Código)"
         pca_year: "PCA (Ano)"
-        object_name: "Objeto (Resumido)"
-        contracting_area: "Unidade Demandante"
+        process: "PROAD"
+        object_name: "Objeto"
+        contracting_area_id: "Unidade Demandante"
         description: "Descrição"
         justification: "Justificativa"
         estimated_value: "Valor Estimado"
@@ -58,26 +100,7 @@ pt-BR:
           emissao_empenho: "10 - Financeira - Emissão Empenho"
           assinatura_contrato: "11 - Geral/Financeira - Assinatura Contrato / Publicação Extrato / Cadastro"
         financial_resource_type: "Tipo de Recurso Financeiro"
-      supplier:
-        name: "Razão Social"
-        trade: "Nome Fantasia"
-        document_identifier: "CNPJ"
-      supplier_contact:
-        name: "Nome"
-        position: "Cargo"
-        phone_number: "Telefone"
-        email_address: "E-mail"
-      contract:
-        object_name: "Objeto (Resumido)"
-        description: "Descrição"
-        contract_type: "Tipo de Contrato"
-        process: "Processo"
-        start_date: "Data de Início"
-        end_date: "Data de Fim"
-        total_value: "Valor Total"
-        monthly_value: "Valor Mensal"
-        notice_number: "Número do Edital"
-        limit_date: "Data Limite"
+
       payment:
         created_at: "Criado em"
         commitment_note: "Nota de Empenho"
@@ -89,7 +112,7 @@ pt-BR:
         paid_value: "Valor Pago"
         reference_month: "Referência"
       commitment_note:
-        process: "Processo"
+        process: "PROAD"
         source_number: "Fonte"
         action_identifier: "Ação"
         document_number: "Número do Documento"
@@ -98,6 +121,7 @@ pt-BR:
         commited_value: "Valor Empenhado"
         expense_nature: "Código"
         nature_description: "Descrição da Natureza"
+        financial_resource_type_id: "Tipo de Recurso Financeiro"
       contracting_area:
         name: "Nome"
         active: "Situação"
@@ -213,7 +237,7 @@ pt-BR:
               blank: "O ano da PCA é obrigatório"
               invalid: "somente números"
             object_name:
-              blank: "O objeto (resumido) é obrigatório"
+              blank: "O objeto é obrigatório"
               too_short: "é muito curto (mínimo: 3 caracteres)"
               too_long: "é muito longo (máximo: 200 caracteres)"
             estimated_value:
@@ -233,6 +257,24 @@ pt-BR:
             paid_value:
               blank: "O valor pago é obrigatório"
               greater_than: "O valor pago deve ser maior que zero"
+
+  enums:
+    contract:
+      contract_type:
+        contrato_base: "Contrato Base"
+        aditivo_1: "1º Termo Aditivo"
+        aditivo_2: "2º Termo Aditivo"
+        aditivo_3: "3º Termo Aditivo"
+        aditivo_4: "4º Termo Aditivo"
+        aditivo_5: "5º Termo Aditivo"
+        aditivo_6: "6º Termo Aditivo"
+        aditivo_7: "7º Termo Aditivo"
+        aditivo_8: "8º Termo Aditivo"
+        aditivo_9: "9º Termo Aditivo"
+        aditivo_10: "10º Termo Aditivo"
+      additive_term_type:
+        prorrogacao_vigencia: "Prorrogação de Vigência"
+        reajuste_contratual: "Reajuste Contratual"
 
   # Configurações de formato brasileiro
   number:

@@ -4,10 +4,10 @@
       <table class="modern-table">
         <thead>
           <tr>
-            <th>Nome</th>
-            <th>Cargo</th>
-            <th>Telefone</th>
-            <th>E-mail</th>
+            <th><%= SupplierContact.human_attribute_name(:name) %></th>
+            <th><%= SupplierContact.human_attribute_name(:position) %></th>
+            <th><%= SupplierContact.human_attribute_name(:phone_number) %></th>
+            <th><%= SupplierContact.human_attribute_name(:email_address) %></th>
             <th class="text-center w-32">Ações</th>
           </tr>
         </thead>

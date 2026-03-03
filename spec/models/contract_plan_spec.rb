@@ -65,4 +65,34 @@ RSpec.describe ContractPlan, type: :model do
       expect(plan.title).to eq('123/2026 - 001 - Test Object')
     end
   end
+
+  describe '.search' do
+    let!(:plan_a) { create(:contract_plan, pca_code: '100', pca_year: '2025', process: 'PROC001', object_name: 'Computadores') }
+    let!(:plan_b) { create(:contract_plan, pca_code: '200', pca_year: '2026', process: 'PROC002', object_name: 'Cadeiras') }
+
+    it 'finds by pca_code' do
+      expect(ContractPlan.search('100')).to include(plan_a)
+      expect(ContractPlan.search('100')).not_to include(plan_b)
+    end
+
+    it 'finds by pca_year' do
+      expect(ContractPlan.search('2026')).to include(plan_b)
+      expect(ContractPlan.search('2026')).not_to include(plan_a)
+    end
+
+    it 'finds by process' do
+      expect(ContractPlan.search('PROC001')).to include(plan_a)
+      expect(ContractPlan.search('PROC001')).not_to include(plan_b)
+    end
+
+    it 'finds by object_name ignoring case' do
+      expect(ContractPlan.search('comput')).to include(plan_a)
+      expect(ContractPlan.search('comput')).not_to include(plan_b)
+    end
+
+    it 'returns all when query is blank' do
+      expect(ContractPlan.search('')).to include(plan_a, plan_b)
+      expect(ContractPlan.search(nil)).to include(plan_a, plan_b)
+    end
+  end
 end

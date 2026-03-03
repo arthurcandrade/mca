@@ -7,6 +7,17 @@ RSpec.describe Contract, type: :model do
     it { is_expected.to validate_presence_of(:start_date) }
     it { is_expected.to validate_presence_of(:end_date) }
     it { is_expected.to validate_presence_of(:contract_type) }
+    it {
+      is_expected.to define_enum_for(:contract_type).with_values(
+        contrato_base: 1, aditivo_1: 2, aditivo_2: 3, aditivo_3: 4, aditivo_4: 5,
+        aditivo_5: 6, aditivo_6: 7, aditivo_7: 8, aditivo_8: 9, aditivo_9: 10, aditivo_10: 11
+      )
+    }
+    it {
+      is_expected.to define_enum_for(:additive_term_type).with_values(
+        prorrogacao_vigencia: 1, reajuste_contratual: 2
+      )
+    }
     it { is_expected.to validate_presence_of(:object_name) }
     it { is_expected.to validate_length_of(:object_name).is_at_least(3).is_at_most(200) }
     it { is_expected.to validate_presence_of(:description) }
@@ -40,8 +51,83 @@ RSpec.describe Contract, type: :model do
     end
   end
 
+  describe '#full_contract_type_name' do
+    let(:contract) { build(:contract) }
+
+    it 'returns only the base description when contrato_base' do
+      contract.contract_type = 'contrato_base'
+      contract.additive_term_type = nil
+      expect(contract.full_contract_type_name).to eq(I18n.t('enums.contract.contract_type.contrato_base'))
+    end
+
+    it 'returns the concatenated description when it is an additive term' do
+      contract.contract_type = 'aditivo_1'
+      contract.additive_term_type = 'prorrogacao_vigencia'
+
+      expected_base = I18n.t('enums.contract.contract_type.aditivo_1')
+      expected_complement = I18n.t('enums.contract.additive_term_type.prorrogacao_vigencia')
+
+      expect(contract.full_contract_type_name).to eq("#{expected_base} - #{expected_complement}")
+    end
+  end
+
+  describe '#additive_term_type_presence' do
+    let(:contract) { build(:contract) }
+
+    it 'is valid when contrato_base and no additive_term_type' do
+      contract.contract_type = 'contrato_base'
+      contract.additive_term_type = nil
+      expect(contract).to be_valid
+    end
+
+    it 'is invalid when contrato_base has an additive_term_type' do
+      contract.contract_type = 'contrato_base'
+      contract.additive_term_type = 'prorrogacao_vigencia'
+      expect(contract).not_to be_valid
+      expect(contract.errors[:additive_term_type]).to include("não deve ser preenchido para Contrato Base")
+    end
+
+    it 'is valid when additive has an additive_term_type' do
+      contract.contract_type = 'aditivo_1'
+      contract.additive_term_type = 'reajuste_contratual'
+      expect(contract).to be_valid
+    end
+
+    it 'is invalid when additive lacks an additive_term_type' do
+      contract.contract_type = 'aditivo_2'
+      contract.additive_term_type = nil
+      expect(contract).not_to be_valid
+      expect(contract.errors[:additive_term_type]).to include("deve ser informado para Termos Aditivos")
+    end
+  end
+
+  describe '#total_and_monthly_value_relationship' do
+    let(:contract) { build(:contract) }
+
+    it 'is valid when values match divisibility logic' do
+      contract.total_value = 12000
+      contract.monthly_value = 1000
+      expect(contract).to be_valid
+    end
+
+    it 'is invalid when monthly is greater than total' do
+      contract.total_value = 5000
+      contract.monthly_value = 6000
+      expect(contract).not_to be_valid
+      expect(contract.errors[:monthly_value]).to include("não pode ser maior que o valor total")
+    end
+
+    it 'is invalid when not fully divisible' do
+      contract.total_value = 12000
+      contract.monthly_value = 900
+      expect(contract).not_to be_valid
+      expect(contract.errors[:monthly_value]).to include("deve ser um divisor exato do valor total")
+    end
+  end
+
   describe 'associations' do
     it { is_expected.to belong_to(:supplier) }
+    it { is_expected.to belong_to(:contract_plan).optional }
     it { is_expected.to have_many(:payments) }
   end
 end

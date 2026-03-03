@@ -9,10 +9,9 @@
     <table class="modern-table">
       <thead>
         <tr>
-          <th>Processo</th>
-          <th>Objeto (Resumido)</th>
-          <th>Fornecedor</th>
-          <th class="text-right">Valor Total</th>
+          <th><%= Contract.human_attribute_name(:process) %></th>
+          <th><%= Contract.human_attribute_name(:object_name) %></th>
+          <th class="text-right"><%= Contract.human_attribute_name(:total_value) %></th>
           <th class="text-right">Valor Pago</th>
           <th>Situação</th>
           <th class="text-center w-24">Ações</th>
@@ -27,14 +26,11 @@
               <td class="px-6 py-4">
                 <div class="text-sm font-medium text-gray-900"><%= contract.object_name.truncate(60) %></div>
               </td>
-              <td class="px-6 py-4 whitespace-nowrap">
-                <div class="text-sm text-gray-700 font-medium"><%= contract.supplier.name %></div>
+              <td class="px-6 py-4 whitespace-nowrap text-right">
+                <div class="text-sm font-semibold text-green-600"><%= number_to_currency(contract.total_value) %></div>
               </td>
               <td class="px-6 py-4 whitespace-nowrap text-right">
-                <div class="text-sm font-semibold text-gray-900"><%= number_to_currency(contract.total_value) %></div>
-              </td>
-              <td class="px-6 py-4 whitespace-nowrap text-right">
-                <div class="text-sm font-semibold text-green-700"><%= number_to_currency(contract.paid_value) %></div>
+                <div class="text-sm font-semibold text-blue-600"><%= number_to_currency(contract.paid_value) %></div>
               </td>
               <td class="px-6 py-4 whitespace-nowrap text-center">
                 <% if contract.active? %>

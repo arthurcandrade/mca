@@ -21,7 +21,7 @@
     <table class="modern-table relative">
       <thead class="sticky top-0 z-10 shadow-sm bg-gray-50">
         <tr>
-          <th>Nome</th>
+          <th><%= model_name.classify.constantize.human_attribute_name(:name) %></th>
           <th class="text-right w-24">Ações</th>
         </tr>
       </thead>

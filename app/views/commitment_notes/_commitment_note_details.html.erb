@@ -1,21 +1,21 @@
 <dl class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
   <div>
-    <dt class="text-sm font-medium text-gray-500">Processo</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= CommitmentNote.human_attribute_name(:process) %></dt>
     <dd class="mt-1 text-sm text-gray-900 font-mono"><%= commitment_note.process %></dd>
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">Número de Documento</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= CommitmentNote.human_attribute_name(:document_number) %></dt>
     <dd class="mt-1 text-sm text-gray-900 font-mono"><%= commitment_note.document_number %></dd>
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">Tipo de Recurso Financeiro</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= CommitmentNote.human_attribute_name(:financial_resource_type_id) %></dt>
     <dd class="mt-1 text-sm text-gray-900"><%= commitment_note.financial_resource_type.name %></dd>
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">Valor Empenhado</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= CommitmentNote.human_attribute_name(:commited_value) %></dt>
     <dd class="mt-1 text-sm font-semibold text-green-600"><%= number_to_currency(commitment_note.commited_value) %></dd>
   </div>
 
@@ -25,32 +25,32 @@
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">Fonte</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= CommitmentNote.human_attribute_name(:source_number) %></dt>
     <dd class="mt-1 text-sm text-gray-900"><%= commitment_note.source_number %></dd>
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">Ação</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= CommitmentNote.human_attribute_name(:action_identifier) %></dt>
     <dd class="mt-1 text-sm text-gray-900"><%= commitment_note.action_identifier %></dd>
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">Referência</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= CommitmentNote.human_attribute_name(:reference) %></dt>
     <dd class="mt-1 text-sm text-gray-900"><%= commitment_note.reference %></dd>
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">Código</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= CommitmentNote.human_attribute_name(:expense_nature) %></dt>
     <dd class="mt-1 text-sm text-gray-900"><%= commitment_note.expense_nature %></dd>
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">Descrição da Natureza</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= CommitmentNote.human_attribute_name(:nature_description) %></dt>
     <dd class="mt-1 text-sm text-gray-900"><%= commitment_note.nature_description %></dd>
   </div>
 
   <div>
-    <dt class="text-sm font-medium text-gray-500">Dotação Compactada</dt>
+    <dt class="text-sm font-medium text-gray-500"><%= CommitmentNote.human_attribute_name(:compressed_allocation) %></dt>
     <dd class="mt-1 text-sm text-gray-900 font-mono"><%= commitment_note.compressed_allocation %></dd>
   </div>
 
