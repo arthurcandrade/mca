@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :contracting_area do
-    name { "MyString" }
+    sequence(:name) { |n| "Contracting Area #{n}" }
     active { false }
   end
 end

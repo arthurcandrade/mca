@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :job_title do
-    name { "MyString" }
+    sequence(:name) { |n| "Job Title #{n}" }
     active { false }
   end
 end

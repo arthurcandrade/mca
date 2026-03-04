@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :contract_management_role do
-    name { "MyString" }
+    sequence(:name) { |n| "Contract Management Role #{n}" }
     active { false }
   end
 end

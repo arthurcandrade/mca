@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :contract_type do
-    name { "MyString" }
+    sequence(:name) { |n| "Contract Type #{n}" }
     active { false }
   end
 end
