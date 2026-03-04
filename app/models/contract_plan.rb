@@ -33,7 +33,7 @@ class ContractPlan < ApplicationRecord
   validates :pca_year, format: { with: /\A\d+\z/, message: "somente números" }, presence: true
   validates :object_name, presence: true, length: { minimum: 3, maximum: 200 }
   validates :estimated_value, numericality: { greater_than: 0 }, presence: true
-  validates :description, :justification, :estimated_date, presence: true
+  validates :priority_level, :description, :justification, :estimated_date, presence: true
 
   def title
     "#{pca_code}/#{pca_year} - #{process} - #{object_name}"
