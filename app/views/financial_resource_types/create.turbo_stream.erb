@@ -1,12 +1,16 @@
-<%= turbo_stream.append "financial_resource_types", partial: "parameters/record_row", locals: { record: @financial_resource_type, model_name: "financial_resource_type" } %>
-<%= turbo_stream.append "financial_resource_type_edit_modals", partial: "parameters/edit_modal", locals: { record: @financial_resource_type, model_name: "financial_resource_type", title: "Tipos de Recurso Financeiro" } %>
-<%= turbo_stream.replace "new-financial_resource_type-modal", partial: "shared/ui_modal", locals: { id: "new-financial_resource_type-modal", title: "Novo Tipo de Recurso Financeiro", max_width: "max-w-md", show: false } do %>
-  <%= render "parameters/form", record: FinancialResourceType.new, custom_id: "financial_resource_type" %>
+<% if @financial_resource_type.errors.any? %>
+  <%= turbo_stream.replace "financial_resource_type_form", partial: "parameters/form", locals: { record: @financial_resource_type, custom_id: "financial_resource_type" } %>
+<% else %>
+  <%= turbo_stream.append "financial_resource_types", partial: "parameters/record_row", locals: { record: @financial_resource_type, model_name: "financial_resource_type" } %>
+  <%= turbo_stream.append "financial_resource_type_edit_modals", partial: "parameters/edit_modal", locals: { record: @financial_resource_type, model_name: "financial_resource_type", title: "Tipos de Recurso Financeiro" } %>
+  <%= turbo_stream.replace "new-financial_resource_type-modal", partial: "shared/ui_modal", locals: { id: "new-financial_resource_type-modal", title: "Novo Tipo de Recurso Financeiro", max_width: "max-w-md", show: false } do %>
+    <%= render "parameters/form", record: FinancialResourceType.new, custom_id: "financial_resource_type" %>
+  <% end %>
+  <%= turbo_stream.append "flash-messages" do %>
+    <script>
+      hideAllModals();
+      document.getElementById('financial_resource_types_empty')?.classList.add('hidden');
+    </script>
+  <% end %>
+  <%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Tipo de Recurso Financeiro criado com sucesso." } %>
 <% end %>
-<%= turbo_stream.append "flash-messages" do %>
-  <script>
-    hideAllModals();
-    document.getElementById('financial_resource_types_empty')?.classList.add('hidden');
-  </script>
-<% end %>
-<%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Tipo de Recurso Financeiro criado com sucesso." } %>

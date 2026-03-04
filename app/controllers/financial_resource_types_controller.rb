@@ -1,26 +1,25 @@
 class FinancialResourceTypesController < ApplicationController
-  before_action :set_financial_resource_type, only: [ :update, :reactivate ]
+  before_action :set_financial_resource_type, only: [ :update, :reactivate, :deactivate ]
 
   def create
     @financial_resource_type = FinancialResourceType.new(financial_resource_type_params)
-    if @financial_resource_type.save
-      respond_to do |format|
+
+    respond_to do |format|
+      if @financial_resource_type.save
         format.turbo_stream
-        format.html { redirect_to parameters_path, notice: "Tipo de Recurso Financeiro criado com sucesso." }
+      else
+        format.turbo_stream { render status: :unprocessable_entity }
       end
-    else
-      render turbo_stream: turbo_stream.replace("financial_resource_type_form", partial: "parameters/form", locals: { record: @financial_resource_type, custom_id: "financial_resource_type" })
     end
   end
 
   def update
-    if @financial_resource_type.update(financial_resource_type_params)
-      respond_to do |format|
+    respond_to do |format|
+      if @financial_resource_type.update(financial_resource_type_params)
         format.turbo_stream
-        format.html { redirect_to parameters_path, notice: "Tipo de Recurso Financeiro atualizado com sucesso." }
+      else
+        format.turbo_stream { render status: :unprocessable_entity }
       end
-    else
-      render turbo_stream: turbo_stream.replace("financial_resource_type_form_#{@financial_resource_type.id}", partial: "parameters/form", locals: { record: @financial_resource_type, custom_id: "financial_resource_type_#{@financial_resource_type.id}" })
     end
   end
 
@@ -32,6 +31,17 @@ class FinancialResourceTypesController < ApplicationController
       end
     else
       redirect_to parameters_path, alert: "Erro ao reativar Tipo de Recurso Financeiro."
+    end
+  end
+
+  def deactivate
+    if @financial_resource_type.update(active: false)
+      respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_to parameters_path, notice: "Tipo de Recurso Financeiro desativado com sucesso." }
+      end
+    else
+      redirect_to parameters_path, alert: "Erro ao desativar Tipo de Recurso Financeiro."
     end
   end
 

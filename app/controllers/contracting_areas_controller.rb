@@ -1,26 +1,25 @@
 class ContractingAreasController < ApplicationController
-  before_action :set_contracting_area, only: [ :update, :reactivate ]
+  before_action :set_contracting_area, only: %i[ update reactivate deactivate ]
 
   def create
     @contracting_area = ContractingArea.new(contracting_area_params)
-    if @contracting_area.save
-      respond_to do |format|
+
+    respond_to do |format|
+      if @contracting_area.save
         format.turbo_stream
-        format.html { redirect_to parameters_path, notice: "Departamento criado com sucesso." }
+      else
+        format.turbo_stream { render status: :unprocessable_entity }
       end
-    else
-      render turbo_stream: turbo_stream.replace("contracting_area_form", partial: "parameters/form", locals: { record: @contracting_area, custom_id: "contracting_area" })
     end
   end
 
   def update
-    if @contracting_area.update(contracting_area_params)
-      respond_to do |format|
+    respond_to do |format|
+      if @contracting_area.update(contracting_area_params)
         format.turbo_stream
-        format.html { redirect_to parameters_path, notice: "Departamento atualizado com sucesso." }
+      else
+        format.turbo_stream { render status: :unprocessable_entity }
       end
-    else
-      render turbo_stream: turbo_stream.replace("contracting_area_form_#{@contracting_area.id}", partial: "parameters/form", locals: { record: @contracting_area, custom_id: "contracting_area_#{@contracting_area.id}" })
     end
   end
 
@@ -32,6 +31,17 @@ class ContractingAreasController < ApplicationController
       end
     else
       redirect_to parameters_path, alert: "Erro ao reativar Departamento."
+    end
+  end
+
+  def deactivate
+    if @contracting_area.update(active: false)
+      respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_to parameters_path, notice: "Departamento desativado com sucesso." }
+      end
+    else
+      redirect_to parameters_path, alert: "Erro ao desativar Departamento."
     end
   end
 

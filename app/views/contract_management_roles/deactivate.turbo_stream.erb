@@ -1,0 +1,7 @@
+<%= turbo_stream.append "flash-messages" do %>
+  <script>
+    hideAllModals();
+    window.location.reload();
+  </script>
+<% end %>
+<%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Papel de Gestão desativado com sucesso." } %>

@@ -1,15 +1,19 @@
-<% if @contract_type.active? %>
-  <%= turbo_stream.replace dom_id(@contract_type), partial: "parameters/record_row", locals: { record: @contract_type, model_name: "contract_type" } %>
-  <%= turbo_stream.replace "edit-contract_type-modal-#{@contract_type.id}", partial: "parameters/edit_modal", locals: { record: @contract_type, model_name: "contract_type", title: "Tipos de Contratação" } %>
-  <%= turbo_stream.append "flash-messages" do %>
-    <script>hideAllModals();</script>
-  <% end %>
-  <%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Tipo de Contratação atualizado com sucesso." } %>
+<% if @contract_type.errors.any? %>
+  <%= turbo_stream.replace "contract_type_#{@contract_type.id}_form", partial: "parameters/form", locals: { record: @contract_type, custom_id: "contract_type_#{@contract_type.id}" } %>
 <% else %>
-  <%= turbo_stream.append "flash-messages" do %>
-    <script>
-      hideAllModals();
-      window.location.reload();
-    </script>
+  <% if @contract_type.active? %>
+    <%= turbo_stream.replace dom_id(@contract_type), partial: "parameters/record_row", locals: { record: @contract_type, model_name: "contract_type" } %>
+    <%= turbo_stream.replace "edit-contract_type-modal-#{@contract_type.id}", partial: "parameters/edit_modal", locals: { record: @contract_type, model_name: "contract_type", title: "Tipos de Contratação" } %>
+    <%= turbo_stream.append "flash-messages" do %>
+      <script>hideAllModals();</script>
+    <% end %>
+    <%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Tipo de Contratação atualizado com sucesso." } %>
+  <% else %>
+    <%= turbo_stream.append "flash-messages" do %>
+      <script>
+        hideAllModals();
+        window.location.reload();
+      </script>
+    <% end %>
   <% end %>
 <% end %>

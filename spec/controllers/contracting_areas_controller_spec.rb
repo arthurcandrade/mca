@@ -20,4 +20,16 @@ RSpec.describe ContractingAreasController, type: :controller do
       expect(flash[:notice]).to eq 'Departamento reativado com sucesso.'
     end
   end
+
+  describe 'PATCH #deactivate' do
+    let(:contracting_area) { create(:contracting_area, active: true) }
+
+    it 'updates the active status to false and renders turbo_stream' do
+      patch :deactivate, params: { id: contracting_area.id }, format: :turbo_stream
+
+      expect(contracting_area.reload.active).to be false
+      expect(response).to have_http_status(:success)
+      expect(response.media_type).to eq Mime[:turbo_stream]
+    end
+  end
 end

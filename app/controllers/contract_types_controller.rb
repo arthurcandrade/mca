@@ -1,26 +1,24 @@
 class ContractTypesController < ApplicationController
-  before_action :set_contract_type, only: [ :update, :reactivate ]
+  before_action :set_contract_type, only: %i[ update reactivate deactivate ]
 
   def create
     @contract_type = ContractType.new(contract_type_params)
-    if @contract_type.save
-      respond_to do |format|
+    respond_to do |format|
+      if @contract_type.save
         format.turbo_stream
-        format.html { redirect_to parameters_path, notice: "Tipo de Contratação criado com sucesso." }
+      else
+        format.turbo_stream { render status: :unprocessable_entity }
       end
-    else
-      render turbo_stream: turbo_stream.replace("contract_type_form", partial: "parameters/form", locals: { record: @contract_type, custom_id: "contract_type" })
     end
   end
 
   def update
-    if @contract_type.update(contract_type_params)
-      respond_to do |format|
+    respond_to do |format|
+      if @contract_type.update(contract_type_params)
         format.turbo_stream
-        format.html { redirect_to parameters_path, notice: "Tipo de Contratação atualizado com sucesso." }
+      else
+        format.turbo_stream { render status: :unprocessable_entity }
       end
-    else
-      render turbo_stream: turbo_stream.replace("contract_type_form_#{@contract_type.id}", partial: "parameters/form", locals: { record: @contract_type, custom_id: "contract_type_#{@contract_type.id}" })
     end
   end
 
@@ -32,6 +30,17 @@ class ContractTypesController < ApplicationController
       end
     else
       redirect_to parameters_path, alert: "Erro ao reativar Tipo de Contratação."
+    end
+  end
+
+  def deactivate
+    if @contract_type.update(active: false)
+      respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_to parameters_path, notice: "Tipo de Contratação desativado com sucesso." }
+      end
+    else
+      redirect_to parameters_path, alert: "Erro ao desativar Tipo de Contratação."
     end
   end
 
