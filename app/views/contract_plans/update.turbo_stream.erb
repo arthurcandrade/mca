@@ -1,0 +1,9 @@
+<% if request.referer&.match?(/\/contract_plans\/\d+(?:\/edit)?$/) %>
+  <%= turbo_stream.replace dom_id(@contract_plan), partial: "contract_plan_show", locals: { contract_plan: @contract_plan } %>
+<% else %>
+  <%= turbo_stream.replace dom_id(@contract_plan), partial: "contract_plan", locals: { plan: @contract_plan } %>
+<% end %>
+<%= turbo_stream.append "flash-messages" do %>
+  <script>hideAllModals();</script>
+<% end %>
+<%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Plano de Contratação atualizado com sucesso." } %>

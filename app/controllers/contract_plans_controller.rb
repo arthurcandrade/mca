@@ -37,7 +37,10 @@ class ContractPlansController < ApplicationController
 
   def update
     if @contract_plan.update(contract_plan_params)
-      redirect_to @contract_plan, notice: "Plano de Contratação atualizado com sucesso."
+      respond_to do |format|
+        format.html { redirect_to @contract_plan, notice: "Plano de Contratação atualizado com sucesso." }
+        format.turbo_stream
+      end
     else
       render :edit, status: :unprocessable_entity
     end

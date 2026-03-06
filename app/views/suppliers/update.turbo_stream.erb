@@ -1,5 +1,8 @@
-<%= turbo_stream.update "supplier-details", partial: "supplier_details", locals: { supplier: @supplier } %>
-<%= turbo_stream.replace dom_id(@supplier), partial: "supplier", locals: { supplier: @supplier } %>
+<% if request.referer&.match?(/\/suppliers\/\d+(?:\/edit)?$/) %>
+  <%= turbo_stream.replace dom_id(@supplier), partial: "supplier_show", locals: { supplier: @supplier } %>
+<% else %>
+  <%= turbo_stream.replace dom_id(@supplier), partial: "supplier", locals: { supplier: @supplier } %>
+<% end %>
 <%= turbo_stream.append "flash-messages" do %>
   <script>hideAllModals();</script>
 <% end %>

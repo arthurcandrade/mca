@@ -1,5 +1,8 @@
-<%= turbo_stream.update "contract-details", partial: "contract_details", locals: { contract: @contract } %>
-<%= turbo_stream.replace dom_id(@contract), partial: "contract", locals: { contract: @contract } %>
+<% if request.referer&.match?(/\/contracts\/\d+(?:\/edit)?$/) %>
+  <%= turbo_stream.replace dom_id(@contract), partial: "contract_show", locals: { contract: @contract } %>
+<% else %>
+  <%= turbo_stream.replace dom_id(@contract), partial: "contract", locals: { contract: @contract } %>
+<% end %>
 <%= turbo_stream.append "flash-messages" do %>
   <script>hideAllModals();</script>
 <% end %>
