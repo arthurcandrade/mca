@@ -1,34 +1,34 @@
 <% if payment.commitment_note %>
   <div class="grid grid-cols-2 gap-x-6 gap-y-3">
     <div>
-      <dt class="text-sm font-medium text-gray-500"><%= CommitmentNote.human_attribute_name(:document_number) %></dt>
+      <dt class="text-sm font-medium text-gray-700"><%= CommitmentNote.human_attribute_name(:document_number) %></dt>
       <dd class="text-sm text-gray-900"><%= payment.commitment_note.document_number %></dd>
     </div>
     <div>
-      <dt class="text-sm font-medium text-gray-500"><%= CommitmentNote.human_attribute_name(:financial_resource_type_id) %></dt>
+      <dt class="text-sm font-medium text-gray-700"><%= CommitmentNote.human_attribute_name(:financial_resource_type_id) %></dt>
       <dd class="text-sm text-gray-900"><%= payment.commitment_note.financial_resource_type.name %></dd>
     </div>
     <div>
-      <dt class="text-sm font-medium text-gray-500"><%= CommitmentNote.human_attribute_name(:source_number) %></dt>
+      <dt class="text-sm font-medium text-gray-700"><%= CommitmentNote.human_attribute_name(:source_number) %></dt>
       <dd class="text-sm text-gray-900"><%= payment.commitment_note.source_number %></dd>
     </div>
     <div>
-      <dt class="text-sm font-medium text-gray-500"><%= CommitmentNote.human_attribute_name(:reference) %></dt>
+      <dt class="text-sm font-medium text-gray-700"><%= CommitmentNote.human_attribute_name(:reference) %></dt>
       <dd class="text-sm text-gray-900"><%= payment.commitment_note.reference %></dd>
     </div>
     <div>
-      <dt class="text-sm font-medium text-gray-500"><%= CommitmentNote.human_attribute_name(:action_identifier) %></dt>
+      <dt class="text-sm font-medium text-gray-700"><%= CommitmentNote.human_attribute_name(:action_identifier) %></dt>
       <dd class="text-sm text-gray-900"><%= payment.commitment_note.action_identifier %></dd>
     </div>
     <div>
-      <dt class="text-sm font-medium text-gray-500"><%= CommitmentNote.human_attribute_name(:compressed_allocation) %></dt>
+      <dt class="text-sm font-medium text-gray-700"><%= CommitmentNote.human_attribute_name(:compressed_allocation) %></dt>
       <dd class="text-sm text-gray-900"><%= payment.commitment_note.compressed_allocation %></dd>
     </div>
     <div>
-      <dt class="text-sm font-medium text-gray-500"><%= CommitmentNote.human_attribute_name(:expense_nature) %></dt>
+      <dt class="text-sm font-medium text-gray-700"><%= CommitmentNote.human_attribute_name(:expense_nature) %></dt>
       <dd class="text-sm text-gray-900"><%= payment.commitment_note.expense_nature %></dd>
     </div>
   </div>
 <% else %>
-  <p class="text-gray-500 text-center py-8">Nenhuma nota de empenho cadastrada.</p>
+  <p class="text-gray-700 text-center py-8">Nenhuma nota de empenho cadastrada.</p>
 <% end %>

@@ -3,7 +3,7 @@
   unique_frame_id = local_assigns[:frame_id] || "contract_plans_list_#{SecureRandom.hex(4)}"
 %>
 <div data-controller="selectable-list" class="relative">
-  <%= form.label field_name, ContractPlan.model_name.human, class: "block text-sm font-medium text-gray-500" %>
+  <%= form.label field_name, ContractPlan.model_name.human, class: "block text-sm font-medium text-gray-700" %>
 
   <%= form.hidden_field field_name, value: local_assigns[:selected_id], data: { selectable_list_target: "input" } %>
 
@@ -22,7 +22,7 @@
       <div class="absolute z-10 w-full bg-white shadow-lg rounded-md border border-gray-200 mt-1 hidden"
            data-selectable-list-target="dropdown">
         <%= turbo_frame_tag unique_frame_id, src: contract_plans_path(purpose: "select", frame_id: unique_frame_id) do %>
-            <div class="text-center text-sm text-gray-500 py-4">
+            <div class="text-center text-sm text-gray-700 py-4">
             Digite para buscar...
             </div>
         <% end %>

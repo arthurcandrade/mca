@@ -9,7 +9,7 @@
       <h2 class="text-2xl font-bold text-gray-900">Visão Geral do Fornecedor</h2>
       <div class="flex space-x-3">
         <%= link_to "Voltar", suppliers_path, class: "btn-back", data: { turbo_frame: "_top" } %>
-        <%= link_to "Ver Contatos", supplier_supplier_contacts_path(@supplier), class: "btn-warning", data: { turbo_frame: "_top" } %>
+        <%= link_to "Contatos", supplier_supplier_contacts_path(@supplier), class: "btn-warning", data: { turbo_frame: "_top" } %>
         <%= link_to "Editar", edit_supplier_path(@supplier), class: "btn-primary" %>
       </div>
     </div>
@@ -21,7 +21,7 @@
     <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
       <div>
         <h2 class="text-lg leading-6 font-semibold text-gray-900">Contratos</h2>
-        <p class="mt-1 max-w-2xl text-sm text-gray-500">Histórico de contratos firmados com este fornecedor.</p>
+        <p class="mt-1 max-w-2xl text-sm text-gray-700">Histórico de contratos firmados com este fornecedor.</p>
       </div>
       <div>
         <button onclick="showModal('new-contract-modal')" class="btn-success">

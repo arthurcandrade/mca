@@ -27,7 +27,7 @@
 
     <% if @commitment_note.nil? %>
       <div class="text-center py-12">
-        <p class="text-gray-500 text-lg">Nota de Empenho não encontrada</p>
+        <p class="text-gray-700 text-lg">Nota de Empenho não encontrada</p>
       </div>
     <% else %>
       <% if params[:supplier_id].present? && @contract %>
@@ -47,7 +47,7 @@
       <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
         <div>
           <h2 class="text-lg leading-6 font-semibold text-gray-900">Pagamentos Associados</h2>
-          <p class="mt-1 max-w-2xl text-sm text-gray-500">Histórico de pagamentos vinculados a este empenho.</p>
+          <p class="mt-1 max-w-2xl text-sm text-gray-700">Histórico de pagamentos vinculados a este empenho.</p>
         </div>
       </div>
       <div class="px-4 py-6 sm:p-6">

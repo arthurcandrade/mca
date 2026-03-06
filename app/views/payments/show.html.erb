@@ -13,14 +13,14 @@
     <div class="px-6 py-6">
       <div class="space-y-3">
         <div>
-          <dt class="text-sm font-medium text-gray-500"><%= Contract.model_name.human %></dt>
+          <dt class="text-sm font-medium text-gray-700"><%= Contract.model_name.human %></dt>
           <dd class="text-sm text-gray-900"><%= @contract.object_name %></dd>
         </div>
         <div id="payment-total">
           <%= render "payments/payment_total", payment: @payment %>
         </div>
         <div>
-          <dt class="text-sm font-medium text-gray-500">Criado em</dt>
+          <dt class="text-sm font-medium text-gray-700">Criado em</dt>
           <dd class="text-sm text-gray-900"><%= @payment.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>
         </div>
       </div>

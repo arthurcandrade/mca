@@ -5,7 +5,7 @@ module ApplicationHelper
 
   def currency_field(form, attribute, options = {})
     content_tag(:div, class: "relative mt-1 rounded-md shadow-sm", data: { controller: "currency" }) do
-      concat content_tag(:div, "R$", class: "pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500 sm:text-sm")
+      concat content_tag(:div, "R$", class: "pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-gray-700 sm:text-sm")
       concat form.hidden_field(attribute, data: { currency_target: "hidden" })
 
       formatted_value = if form.object.public_send(attribute).present?

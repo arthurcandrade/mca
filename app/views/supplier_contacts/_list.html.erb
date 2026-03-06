@@ -15,9 +15,9 @@
           <% supplier_contacts.each do |contact| %>
             <tr id="<%= dom_id(contact) %>" class="hover:bg-gray-50">
               <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><%= contact.name %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= contact.position %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= format_phone(contact.phone_number) %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= contact.email_address %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= contact.position %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= format_phone(contact.phone_number) %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= contact.email_address %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm font-medium flex space-x-2">
                 <button onclick="showModal('edit-contact-modal-<%= contact.id %>')" class="btn-edit">Editar</button>
                 <a href="#" class="btn-delete" onclick="showDeleteModal('<%= supplier_supplier_contact_path(supplier, contact) %>', 'o contato <%= contact.name %>'); return false;">Excluir</a>
@@ -38,6 +38,6 @@
       <% end %>
     </div>
   <% else %>
-    <p class="text-gray-500 text-center py-8">Nenhum contato cadastrado para este fornecedor.</p>
+    <p class="text-gray-700 text-center py-8">Nenhum contato cadastrado para este fornecedor.</p>
   <% end %>
 </div>

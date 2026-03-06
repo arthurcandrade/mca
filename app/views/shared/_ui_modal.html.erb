@@ -26,12 +26,12 @@
         <div>
           <h3 class="text-base font-semibold leading-6 text-gray-900" id="<%= "#{id}-title" %>"><%= title %></h3>
           <% if local_assigns[:subtitle] %>
-            <p class="mt-1 text-sm text-gray-500"><%= subtitle %></p>
+            <p class="mt-1 text-sm text-gray-700"><%= subtitle %></p>
           <% end %>
         </div>
         <button type="button"
                 onclick="hideModal('<%= id %>')"
-                class="text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded-md p-1">
+                class="text-gray-400 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded-md p-1">
           <span class="sr-only">Fechar</span>
           <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
