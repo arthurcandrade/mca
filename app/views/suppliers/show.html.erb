@@ -3,39 +3,39 @@
   { name: @supplier.name }
 ] %>
 
-<div class="bg-white rounded-lg shadow-sm border border-gray-200">
-  <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
-    <h1 class="text-2xl font-semibold text-gray-900">Detalhes do Fornecedor</h1>
-    <div class="flex space-x-2">
-      <%= link_to "Contatos", supplier_supplier_contacts_path(@supplier), class: "btn-warning" %>
-      <button onclick="showModal('edit-supplier-modal')" class="btn-edit">
-        Editar
-      </button>
+<div class="w-full">
+  <%= turbo_frame_tag dom_id(@supplier) do %>
+    <div class="mb-6 flex justify-between items-center">
+      <h2 class="text-2xl font-bold text-gray-900">Visão Geral do Fornecedor</h2>
+      <div class="flex space-x-3">
+        <%= link_to "Voltar", suppliers_path, class: "btn-back", data: { turbo_frame: "_top" } %>
+        <%= link_to "Ver Contatos", supplier_supplier_contacts_path(@supplier), class: "btn-warning", data: { turbo_frame: "_top" } %>
+        <%= link_to "Editar", edit_supplier_path(@supplier), class: "btn-primary" %>
+      </div>
+    </div>
+
+    <%= render "supplier_details", supplier: @supplier %>
+  <% end %>
+
+  <div class="mt-8 bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100">
+    <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+      <div>
+        <h2 class="text-lg leading-6 font-semibold text-gray-900">Contratos</h2>
+        <p class="mt-1 max-w-2xl text-sm text-gray-500">Histórico de contratos firmados com este fornecedor.</p>
+      </div>
+      <div>
+        <button onclick="showModal('new-contract-modal')" class="btn-success">
+          Novo Contrato
+        </button>
+      </div>
+    </div>
+
+    <div class="px-4 py-6 sm:p-6">
+      <%= render partial: "contracts/list", locals: { contracts: @supplier.contracts.ordered_by_active_and_process.reject(&:new_record?) } %>
     </div>
   </div>
 
-  <div id="supplier-details" class="px-6 py-6">
-    <%= render "supplier_details", supplier: @supplier %>
-  </div>
+  <%= render "shared/ui_modal", id: "new-contract-modal", title: "Novo Contrato", subtitle: "Fornecedor: #{@supplier.name}", max_width: "max-w-4xl", show: (@new_contract&.errors&.any?) do %>
+    <%= render "contracts/form", contract: @new_contract || @supplier.contracts.build, submit_text: "Criar Contrato" %>
+  <% end %>
 </div>
-
-<div class="mt-8 bg-white rounded-lg shadow-sm border border-gray-200">
-  <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
-    <h2 class="text-xl font-semibold text-gray-900">Contratos</h2>
-    <button onclick="showModal('new-contract-modal')" class="btn-success">
-      Novo Contrato
-    </button>
-  </div>
-
-  <div class="px-6 py-6">
-    <%= render partial: "contracts/list", locals: { contracts: @supplier.contracts.ordered_by_active_and_process.reject(&:new_record?) } %>
-  </div>
-</div>
-
-<%= render "shared/ui_modal", id: "edit-supplier-modal", title: "Editar Fornecedor", max_width: "sm:max-w-lg", show: (@supplier.errors.any? && @supplier.persisted?) do %>
-  <%= render "form", supplier: @supplier, submit_text: "Atualizar Fornecedor" %>
-<% end %>
-
-<%= render "shared/ui_modal", id: "new-contract-modal", title: "Novo Contrato", subtitle: "Fornecedor: #{@supplier.name}", max_width: "max-w-4xl", show: (@new_contract&.errors&.any?) do %>
-  <%= render "contracts/form", contract: @new_contract || @supplier.contracts.build, submit_text: "Criar Contrato" %>
-<% end %>

@@ -1,0 +1,15 @@
+<div class="w-full">
+  <%= turbo_frame_tag dom_id(@supplier) do %>
+    <%= form_with model: @supplier, class: "w-full space-y-6" do |form| %>
+      <div class="mb-6 flex justify-between items-center">
+        <h2 class="text-2xl font-bold text-gray-900">Visão Geral do Fornecedor</h2>
+        <div class="flex space-x-3">
+          <%= link_to "Cancelar", @supplier, class: "btn-back", data: { turbo_frame: dom_id(@supplier) } %>
+          <%= form.submit "Salvar", class: "btn-success" %>
+        </div>
+      </div>
+
+      <%= render "form_fields", form: form, supplier: @supplier %>
+    <% end %>
+  <% end %>
+</div>

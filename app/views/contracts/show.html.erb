@@ -4,59 +4,62 @@
   { name: @contract.object_name }
 ] %>
 
-<div class="bg-white rounded-lg shadow-sm border border-gray-200">
-  <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
-    <h1 class="text-2xl font-semibold text-gray-900">Detalhes do Contrato</h1>
-    <div class="flex space-x-2">
-      <button onclick="showModal('edit-contract-modal')" class="btn-edit">
-        Editar
-      </button>
-    </div>
-  </div>
-
-  <div id="contract-details" class="px-6 py-6">
-    <%= render "contracts/contract_details", contract: @contract %>
-  </div>
-</div>
-
-<div class="mt-8 bg-white rounded-lg shadow-sm border border-gray-200">
-  <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
-    <h2 class="text-xl font-semibold text-gray-900"><%= Payment.model_name.human(count: 2) %></h2>
-    <button onclick="showModal('new-payment-modal')" class="btn-success">
-      Novo Pagamento
-    </button>
-  </div>
-
-  <div class="px-6 py-6">
-    <div id="payments-container">
-      <%= render 'payments/payments_table', payments: @contract.payments.reject(&:new_record?), show_delete_action: true %>
-    </div>
-  </div>
-</div>
-
-<%= render "shared/ui_modal", id: 'edit-contract-modal', title: "Editar Contrato", subtitle: "Fornecedor: #{@supplier.name}", max_width: "max-w-4xl", show: @contract.errors.any? do %>
-  <%= render "contracts/form", contract: @contract, submit_text: "Atualizar Contrato" %>
-<% end %>
-
-<%= render "shared/ui_modal", id: 'new-payment-modal', title: "Novo Pagamento", subtitle: "Contrato: #{@contract.object_name}", max_width: "max-w-lg", show: (@payment.present? && @payment.new_record? && @payment.errors.any?) do %>
-  <%= form_with model: [@supplier, @contract, @payment], class: "space-y-6" do |form| %>
-    <div>
-    <%= render "commitment_notes/autocompleter",
-        form: form,
-        field_name: :commitment_note_id,
-        entered_value: @payment.commitment_note&.to_label,
-        selected_id: @payment.commitment_note_id %>
-
-    <% if @payment.errors[:commitment_note].any? %>
-      <p class="mt-1 text-sm text-red-600"><%= @payment.errors[:commitment_note].first %></p>
-    <% end %>
+<div class="w-full">
+  <%= turbo_frame_tag dom_id(@contract) do %>
+    <div class="mb-6 flex justify-between items-center">
+      <h2 class="text-2xl font-bold text-gray-900">Visão Geral do Contrato</h2>
+      <div class="flex space-x-3">
+        <%= link_to "Voltar", supplier_path(@supplier), class: "btn-back", data: { turbo_frame: "_top" } %>
+        <% if @contract.contract_plan.present? %>
+          <%= link_to "Plano de Contratação", contract_plan_path(@contract.contract_plan), class: "btn-warning", data: { turbo_frame: "_top" } %>
+        <% end %>
+        <%= link_to "Editar", edit_supplier_contract_path(@supplier, @contract), class: "btn-primary" %>
+      </div>
     </div>
 
-    <div class="flex justify-end space-x-3 pt-6">
-      <button type="button" onclick="closeParentModal(this)" class="btn-back">
-        Cancelar
-      </button>
-      <%= form.submit "Criar Pagamento", class: "btn-success" %>
-    </div>
+    <%= render "contract_details", contract: @contract %>
   <% end %>
-<% end %>
+
+  <div class="mt-8 bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100">
+    <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+      <div>
+        <h2 class="text-lg leading-6 font-semibold text-gray-900"><%= Payment.model_name.human(count: 2) %></h2>
+        <p class="mt-1 max-w-2xl text-sm text-gray-500">Histórico de faturamentos e pagamentos associados.</p>
+      </div>
+      <div>
+        <button onclick="showModal('new-payment-modal')" class="btn-success">
+          Novo Pagamento
+        </button>
+      </div>
+    </div>
+
+    <div class="px-4 py-6 sm:p-6">
+      <div id="payments-container">
+        <%= render 'payments/payments_table', payments: @contract.payments.reject(&:new_record?), show_delete_action: true %>
+      </div>
+    </div>
+  </div>
+
+  <%= render "shared/ui_modal", id: 'new-payment-modal', title: "Novo Pagamento", subtitle: "Contrato: #{@contract.object_name}", max_width: "max-w-lg", show: (@payment.present? && @payment.new_record? && @payment.errors.any?) do %>
+    <%= form_with model: [@supplier, @contract, @payment], class: "space-y-6" do |form| %>
+      <div>
+      <%= render "commitment_notes/autocompleter",
+          form: form,
+          field_name: :commitment_note_id,
+          entered_value: @payment.commitment_note&.to_label,
+          selected_id: @payment.commitment_note_id %>
+
+      <% if @payment.errors[:commitment_note].any? %>
+        <p class="mt-1 text-sm text-red-600"><%= @payment.errors[:commitment_note].first %></p>
+      <% end %>
+      </div>
+
+      <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200 mt-6">
+        <button type="button" onclick="closeParentModal(this)" class="btn-back">
+          Cancelar
+        </button>
+        <%= form.submit "Criar Pagamento", class: "btn-success" %>
+      </div>
+    <% end %>
+  <% end %>
+</div>

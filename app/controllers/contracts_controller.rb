@@ -43,8 +43,7 @@ class ContractsController < ApplicationController
         format.turbo_stream
       end
     else
-      @payment = @contract.payments.build
-      render :show, status: :unprocessable_entity
+      render :edit, status: :unprocessable_entity
     end
   end
 

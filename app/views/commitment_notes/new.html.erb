@@ -1,0 +1,8 @@
+<div class="w-full">
+  <div class="mb-6 flex justify-between items-center">
+    <h1 class="text-3xl font-bold text-gray-900">Nova Nota de Empenho</h1>
+    <%= link_to "Voltar", commitment_notes_path, class: "btn-back" %>
+  </div>
+
+  <%= render "form", commitment_note: @commitment_note, submit_text: "Salvar Nota de Empenho" %>
+</div>

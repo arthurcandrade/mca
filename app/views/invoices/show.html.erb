@@ -1,58 +1,79 @@
-<div class="bg-white rounded-lg shadow-sm border border-gray-200">
-  <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
-    <h1 class="text-2xl font-semibold text-gray-900">Detalhes da Fatura</h1>
-    <div class="flex space-x-2">
-      <%= link_to "Editar", edit_supplier_contract_payment_invoice_path(@supplier, @contract, @payment, @invoice),
-          class: "btn-edit" %>
-      <%= link_to "Voltar", [@supplier, @contract, @payment],
-          class: "btn-back" %>
+<%= render 'shared/breadcrumbs', breadcrumbs: [
+  { name: 'Fornecedores', url: suppliers_path },
+  { name: @supplier.name, url: @supplier },
+  { name: @contract.object_name, url: [@supplier, @contract] },
+  { name: 'Pagamento', url: [@supplier, @contract, @payment] },
+  { name: 'Fatura' }
+] %>
+
+<div class="w-full">
+  <%= turbo_frame_tag dom_id(@invoice) do %>
+    <div class="mb-6 flex justify-between items-center">
+      <h2 class="text-2xl font-bold text-gray-900">Visão Geral da Fatura</h2>
+      <div class="flex space-x-3">
+        <%= link_to "Voltar", [@supplier, @contract, @payment], class: "btn-back", data: { turbo_frame: "_top" } %>
+        <%= link_to "Editar", edit_supplier_contract_payment_invoice_path(@supplier, @contract, @payment, @invoice), class: "btn-primary" %>
+      </div>
     </div>
-  </div>
 
-  <div class="px-6 py-6">
-    <div class="mb-6 p-4 bg-gray-50 rounded-lg">
-      <h3 class="text-sm font-medium text-gray-700 mb-2">Informações do Contrato</h3>
-      <p class="text-sm text-gray-600">Fornecedor: <span class="font-medium"><%= @supplier.name %></span></p>
-      <p class="text-sm text-gray-600">Objeto: <span class="font-medium"><%= @contract.object_name %></span></p>
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8 border border-gray-100">
+      <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+        <div>
+          <h3 class="text-lg leading-6 font-semibold text-gray-900">Detalhes da Fatura</h3>
+          <p class="mt-1 max-w-2xl text-sm text-gray-500">Informações principais e valores de execução.</p>
+        </div>
+      </div>
+
+      <div class="px-4 py-5 sm:p-6">
+        <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="sm:col-span-2">
+            <dt class="text-sm font-medium text-gray-500"><%= Invoice.human_attribute_name(:invoice_number) %></dt>
+            <dd class="mt-1 text-base font-semibold text-gray-900 font-mono tracking-wide bg-gray-100 inline-flex px-2 py-1 rounded"><%= @invoice.invoice_number %></dd>
+          </div>
+
+          <div class="sm:col-span-2">
+            <dt class="text-sm font-medium text-gray-500"><%= Invoice.human_attribute_name(:reference_month) %></dt>
+            <dd class="mt-1 text-sm font-medium text-gray-900 uppercase"><%= @invoice.reference_month.presence || "—" %></dd>
+          </div>
+
+          <div class="sm:col-span-2">
+            <dt class="text-sm font-medium text-gray-500"><%= Invoice.human_attribute_name(:paid_value) %></dt>
+            <dd class="mt-1 text-lg font-bold text-green-700"><%= number_to_currency(@invoice.paid_value) %></dd>
+          </div>
+        </dl>
+      </div>
     </div>
 
-    <dl class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-      <div>
-        <dt class="text-sm font-medium text-gray-500"><%= Invoice.human_attribute_name(:invoice_number) %></dt>
-        <dd class="mt-1 text-sm text-gray-900 font-mono"><%= @invoice.invoice_number %></dd>
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100">
+      <div class="bg-gray-50 px-4 py-5 sm:px-6 border-b border-gray-200">
+        <h3 class="text-lg leading-6 font-semibold text-gray-900">Período de Execução</h3>
+        <p class="mt-1 max-w-2xl text-sm text-gray-500">Datas de referência.</p>
       </div>
 
-      <div>
-        <dt class="text-sm font-medium text-gray-500"><%= Invoice.human_attribute_name(:reference_month) %></dt>
-        <dd class="mt-1 text-sm text-gray-900"><%= @invoice.reference_month.present? ? @invoice.reference_month : "—" %></dd>
-      </div>
+      <div class="px-4 py-5 sm:p-6">
+        <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="sm:col-span-4">
+            <dt class="text-sm font-medium text-gray-500">Período</dt>
+            <dd class="mt-1 text-sm font-medium text-gray-700 bg-gray-50 rounded-md p-3 border border-gray-100 inline-block">
+              <%= distance_of_time_in_words(@invoice.start_date, @invoice.end_date) %>
+            </dd>
+          </div>
+          <div class="sm:col-span-2">
+            <dt class="text-sm font-medium text-gray-500"><%= Invoice.human_attribute_name(:start_date) %></dt>
+            <dd class="mt-1 text-sm font-mono text-gray-900"><%= @invoice.start_date.strftime("%d/%m/%Y") %></dd>
+          </div>
 
-      <div>
-        <dt class="text-sm font-medium text-gray-500"><%= Invoice.human_attribute_name(:paid_value) %></dt>
-        <dd class="mt-1 text-sm font-semibold text-green-600"><%= number_to_currency(@invoice.paid_value) %></dd>
-      </div>
+          <div class="sm:col-span-2">
+            <dt class="text-sm font-medium text-gray-500"><%= Invoice.human_attribute_name(:end_date) %></dt>
+            <dd class="mt-1 text-sm font-mono text-gray-900"><%= @invoice.end_date.strftime("%d/%m/%Y") %></dd>
+          </div>
 
-      <div>
-        <dt class="text-sm font-medium text-gray-500">Período</dt>
-        <dd class="mt-1 text-sm text-gray-900">
-          <%= distance_of_time_in_words(@invoice.start_date, @invoice.end_date) %>
-        </dd>
+          <div class="sm:col-span-4">
+            <dt class="text-sm font-medium text-gray-500">Criada em</dt>
+            <dd class="mt-1 text-sm text-gray-900"><%= @invoice.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>
+          </div>
+        </dl>
       </div>
-
-      <div>
-        <dt class="text-sm font-medium text-gray-500"><%= Invoice.human_attribute_name(:start_date) %></dt>
-        <dd class="mt-1 text-sm text-gray-900"><%= @invoice.start_date.strftime("%d/%m/%Y") %></dd>
-      </div>
-
-      <div>
-        <dt class="text-sm font-medium text-gray-500"><%= Invoice.human_attribute_name(:end_date) %></dt>
-        <dd class="mt-1 text-sm text-gray-900"><%= @invoice.end_date.strftime("%d/%m/%Y") %></dd>
-      </div>
-
-      <div>
-        <dt class="text-sm font-medium text-gray-500">Criada em</dt>
-        <dd class="mt-1 text-sm text-gray-900"><%= @invoice.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>
-      </div>
-    </dl>
-  </div>
+    </div>
+  <% end %>
 </div>

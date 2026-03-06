@@ -4,7 +4,9 @@ pt-BR:
       supplier: "Fornecedor"
       supplier_contact: "Contato do Fornecedor"
       contract: "Contrato"
-      payment: "Pagamento"
+      payment:
+        one: "Pagamento"
+        other: "Pagamentos"
       invoice:
         one: "Fatura"
         other: "Faturas"
@@ -58,6 +60,8 @@ pt-BR:
         phone_number: "Telefone"
         email_address: "E-mail"
       contract_plan:
+        contract_type_id: "Tipo de Contratação"
+        local_description: "Local"
         pca_code: "PCA"
         pca_year: "PCA (Ano)"
         process: "PROAD"
@@ -71,7 +75,9 @@ pt-BR:
         estimated_date: "Data Estimada"
         status: "Status de Planejamento"
         step: "Etapa de Planejamento"
+        pendency_description: "Pendência"
         priority_level: "Grau de Prioridade"
+        registration_date: "Data de Autuação"
         priority_levels:
           indefinido: "Indefinido"
           baixo: "Baixo"

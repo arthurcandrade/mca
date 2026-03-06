@@ -12,15 +12,20 @@
     <div class="text-sm text-gray-700"><%= plan.contracting_area&.name || "-" %></div>
   </td>
   <td class="px-6 py-4 whitespace-nowrap">
-    <div class="text-sm font-medium text-gray-700"><%= plan.priority_level ? I18n.t("activerecord.attributes.contract_plan.priority_levels.#{plan.priority_level}") : "-" %></div>
+    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border <%= plan.priority_level ? priority_level_badge_class(plan.priority_level) : 'bg-gray-100 text-gray-800 border-gray-200' %>">
+      <%= plan.priority_level ? I18n.t("activerecord.attributes.contract_plan.priority_levels.#{plan.priority_level}") : "-" %>
+    </span>
   </td>
   <td class="px-6 py-4 whitespace-nowrap">
     <div class="text-sm text-gray-700"><%= plan.estimated_date ? l(plan.estimated_date) : "-" %></div>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-right">
-    <div class="text-sm font-semibold text-gray-900"><%= number_to_currency(plan.estimated_value) || "-" %></div>
+  <td class="px-6 py-4 whitespace-nowrap text-left">
+    <div class="text-sm font-bold text-green-700"><%= plan.estimated_value ? number_to_currency(plan.estimated_value) : "-" %></div>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium space-x-2">
+  <td class="px-6 py-4 whitespace-nowrap text-left text-sm font-medium space-x-2">
     <%= link_to "Visualizar", plan, class: "btn-view" %>
+    <% if plan.contract.present? %>
+      <%= link_to "Contrato", supplier_contract_path(plan.contract.supplier, plan.contract), class: "btn-warning" %>
+    <% end %>
   </td>
 </tr>

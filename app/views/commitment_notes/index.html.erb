@@ -1,4 +1,4 @@
-<div class="container mx-auto px-4 py-8 max-w-7xl">
+<div class="w-full">
   <div class="sm:flex sm:items-center sm:justify-between mb-8">
     <div>
       <h2 class="text-3xl font-bold text-gray-900">Notas de Empenho</h2>
@@ -17,9 +17,9 @@
           <th><%= CommitmentNote.human_attribute_name(:process) %></th>
           <th><%= CommitmentNote.human_attribute_name(:document_number) %></th>
           <th><%= CommitmentNote.human_attribute_name(:financial_resource_type_id) %></th>
-          <th class="text-right"><%= CommitmentNote.human_attribute_name(:commited_value) %></th>
-          <th class="text-center">Vínculos</th>
-          <th class="text-center w-24">Ações</th>
+          <th class="text-left"><%= CommitmentNote.human_attribute_name(:commited_value) %></th>
+          <th class="text-left">Vínculos</th>
+          <th class="text-left w-24">Ações</th>
         </tr>
       </thead>
       <tbody id="commitment_notes">

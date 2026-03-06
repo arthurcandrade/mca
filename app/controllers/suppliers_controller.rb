@@ -37,14 +37,7 @@ class SuppliersController < ApplicationController
         format.turbo_stream
       end
     else
-      came_from_index = request.referer&.end_with?(suppliers_path)
-      if came_from_index
-        @suppliers = Supplier.all
-        render :index, status: :unprocessable_entity
-      else
-        @new_contract = @supplier.contracts.build
-        render :show, status: :unprocessable_entity
-      end
+      render :edit, status: :unprocessable_entity
     end
   end
 

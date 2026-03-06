@@ -1,10 +1,15 @@
-<div class="container mx-auto px-4 py-8 max-w-4xl">
-  <div class="mb-6 flex justify-between items-center">
-    <h2 class="text-2xl font-bold text-gray-900">Editar Plano de Contratação</h2>
-    <%= link_to "Voltar", @contract_plan, class: "btn-back" %>
-  </div>
+<div class="w-full">
+  <%= turbo_frame_tag dom_id(@contract_plan) do %>
+    <%= form_with model: @contract_plan, id: "edit_contract_plan_form", class: "w-full" do |form| %>
+      <div class="mb-6 flex justify-between items-center">
+        <h2 class="text-2xl font-bold text-gray-900">Visão Geral do Plano de Contratação</h2>
+        <div class="flex space-x-3">
+          <%= link_to "Cancelar", contract_plan_path(@contract_plan), class: "btn-back", data: { turbo_frame: dom_id(@contract_plan) } %>
+          <%= form.submit "Salvar", class: "btn-success" %>
+        </div>
+      </div>
 
-  <div class="bg-white shadow px-4 py-5 sm:rounded-lg sm:p-6">
-    <%= render "form", contract_plan: @contract_plan %>
-  </div>
+      <%= render "form_fields", form: form, contract_plan: @contract_plan %>
+    <% end %>
+  <% end %>
 </div>

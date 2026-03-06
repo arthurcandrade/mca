@@ -1,88 +1,128 @@
-<div class="container mx-auto px-4 py-8 max-w-4xl">
+<div class="w-full">
+  <%= turbo_frame_tag dom_id(@contract_plan) do %>
   <div class="mb-6 flex justify-between items-center">
-    <h2 class="text-2xl font-bold text-gray-900">Visualizar Plano de Contratação</h2>
+    <h2 class="text-2xl font-bold text-gray-900">Visão Geral do Plano de Contratação</h2>
     <div class="flex space-x-3">
-      <%= link_to "Voltar", contract_plans_path, class: "btn-back" %>
+      <%= link_to "Voltar", contract_plans_path, class: "btn-back", data: { turbo_frame: "_top" } %>
+      <% if @contract_plan.contract.present? %>
+        <%= link_to "Contrato", supplier_contract_path(@contract_plan.contract.supplier, @contract_plan.contract), class: "btn-warning", data: { turbo_frame: "_top" } %>
+      <% end %>
       <%= link_to "Editar", edit_contract_plan_path(@contract_plan), class: "btn-primary" %>
     </div>
   </div>
 
-  <div class="bg-white shadow overflow-hidden sm:rounded-lg">
-    <div class="px-4 py-5 sm:px-6">
-      <h3 class="text-lg leading-6 font-medium text-gray-900"><%= @contract_plan.title %></h3>
-      <p class="mt-1 max-w-2xl text-sm text-gray-500">Detalhes do planejamento de contratação.</p>
+  <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8 border border-gray-100">
+    <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+      <div>
+        <h3 class="text-lg leading-6 font-semibold text-gray-900">Detalhes da Criação e Escopo</h3>
+        <p class="mt-1 max-w-2xl text-sm text-gray-500">Informações centrais definidas na origem da demanda.</p>
+      </div>
+      <div>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border <%= priority_level_badge_class(@contract_plan.priority_level) %>">
+          Prioridade: <%= @contract_plan.priority_level ? I18n.t("activerecord.attributes.contract_plan.priority_levels.#{@contract_plan.priority_level}") : "N/A" %>
+        </span>
+      </div>
     </div>
-    <div class="border-t border-gray-200 px-4 py-5 sm:p-0">
-      <dl class="sm:divide-y sm:divide-gray-200">
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-          <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:pca_code) %></dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= "#{@contract_plan.pca_code}/#{@contract_plan.pca_year}" if @contract_plan.pca_code.present? %></dd>
-        </div>
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+
+    <div class="px-4 py-5 sm:p-6">
+      <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="sm:col-span-1">
           <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:process) %></dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= @contract_plan.process %></dd>
+          <dd class="mt-1 text-sm font-semibold text-gray-900 bg-gray-100 uppercase tracking-wide inline-flex px-2 py-1 rounded"><%= @contract_plan.process %></dd>
         </div>
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:pca_code) %></dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= "#{@contract_plan.pca_code}/#{@contract_plan.pca_year}" if @contract_plan.pca_code.present? %></dd>
+        </div>
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-gray-500">Demandante</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @contract_plan.contracting_area&.name %></dd>
+        </div>
+
+        <div class="sm:col-span-3">
           <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:object_name) %></dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= @contract_plan.object_name %></dd>
+          <dd class="mt-1 text-base font-medium text-gray-900"><%= @contract_plan.object_name %></dd>
         </div>
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-          <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:contracting_area_id) %></dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= @contract_plan.contracting_area&.name %></dd>
-        </div>
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+
+        <div class="sm:col-span-3">
           <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:description) %></dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= simple_format(@contract_plan.description) %></dd>
+          <dd class="mt-1 text-sm text-gray-700 bg-gray-50 rounded-md p-3 border border-gray-100"><%= simple_format(@contract_plan.description) %></dd>
         </div>
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+
+        <div class="sm:col-span-3">
           <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:justification) %></dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= simple_format(@contract_plan.justification) %></dd>
+          <dd class="mt-1 text-sm text-gray-700 bg-gray-50 rounded-md p-3 border border-gray-100"><%= simple_format(@contract_plan.justification) %></dd>
         </div>
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+
+        <div class="sm:col-span-1">
           <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:estimated_value) %></dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= number_to_currency(@contract_plan.estimated_value) %></dd>
+          <dd class="mt-1 text-lg font-bold text-green-700"><%= number_to_currency(@contract_plan.estimated_value) %></dd>
         </div>
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-          <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:priority_level) %></dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= @contract_plan.priority_level ? I18n.t("activerecord.attributes.contract_plan.priority_levels.#{@contract_plan.priority_level}") : "-" %></dd>
-        </div>
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-          <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:estimated_date) %></dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= l(@contract_plan.estimated_date) if @contract_plan.estimated_date %></dd>
-        </div>
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-          <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:pendency_description) %></dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= @contract_plan.pendency_description %></dd>
-        </div>
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-          <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:local_description) %></dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= @contract_plan.local_description %></dd>
-        </div>
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-          <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:contract_type_id) %></dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= @contract_plan.contract_type&.name %></dd>
-        </div>
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-          <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:registration_date) %></dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= l(@contract_plan.registration_date) if @contract_plan.registration_date %></dd>
-        </div>
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-          <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:status) %></dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= @contract_plan.status ? I18n.t("activerecord.attributes.contract_plan.statuses.#{@contract_plan.status}") : "-" %></dd>
-        </div>
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-          <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:contract_model) %></dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= @contract_plan.contract_model ? I18n.t("activerecord.attributes.contract_plan.contract_models.#{@contract_plan.contract_model}") : "-" %></dd>
-        </div>
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-          <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:step) %></dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= @contract_plan.step ? I18n.t("activerecord.attributes.contract_plan.steps.#{@contract_plan.step}") : "-" %></dd>
-        </div>
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+
+        <div class="sm:col-span-1">
           <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:financial_resource_type_id) %></dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= @contract_plan.financial_resource_type&.name %></dd>
+          <dd class="mt-1 text-sm text-gray-900"><%= @contract_plan.financial_resource_type&.name %></dd>
+        </div>
+
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:contract_model) %></dt>
+          <dd class="mt-1">
+             <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold border <%= contract_model_badge_class(@contract_plan.contract_model) %>">
+              <%= @contract_plan.contract_model ? I18n.t("activerecord.attributes.contract_plan.contract_models.#{@contract_plan.contract_model}") : "" %>
+            </span>
+          </dd>
+        </div>
+
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:estimated_date) %></dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= l(@contract_plan.estimated_date) if @contract_plan.estimated_date %></dd>
         </div>
       </dl>
     </div>
   </div>
+
+  <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100">
+    <div class="bg-gray-50 px-4 py-5 sm:px-6 border-b border-gray-200">
+      <h3 class="text-lg leading-6 font-semibold text-gray-900">Acompanhamento e Execução</h3>
+      <p class="mt-1 max-w-2xl text-sm text-gray-500">Etapas, pendências e situação atual do processo.</p>
+    </div>
+    <div class="px-4 py-5 sm:p-6">
+      <dl class="grid grid-cols-1 gap-x-4 gap-y-6 grid-cols-2">
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:step) %></dt>
+          <dd class="mt-1">
+             <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold border <%= step_badge_class(@contract_plan.step) %>">
+              <%= @contract_plan.step ? I18n.t("activerecord.attributes.contract_plan.steps.#{@contract_plan.step}") : "-" %>
+            </span>
+          </dd>
+        </div>
+
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:registration_date) %></dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= l(@contract_plan.registration_date) if @contract_plan.registration_date %></dd>
+        </div>
+
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:local_description) %></dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @contract_plan.local_description.presence || "-" %></dd>
+        </div>
+
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:pendency_description) %></dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @contract_plan.pendency_description.presence || "-" %></dd>
+        </div>
+
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:status) %></dt>
+          <dd class="mt-1 text-sm text-gray-900 font-semibold"><%= @contract_plan.status ? I18n.t("activerecord.attributes.contract_plan.statuses.#{@contract_plan.status}") : "-" %></dd>
+        </div>
+
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.human_attribute_name(:contract_type_id) %></dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @contract_plan.contract_type&.name || "-" %></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+  <% end %>
 </div>

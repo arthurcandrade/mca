@@ -13,54 +13,46 @@
   ] %>
 <% end %>
 
-<div class="bg-white rounded-lg shadow-sm border border-gray-200">
-  <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
-    <h1 class="text-2xl font-semibold text-gray-900">Detalhes da Nota de Empenho</h1>
-    <div class="flex space-x-2">
-      <% if @commitment_note&.id %>
-        <button onclick="showModal('edit-commitment-note-show-modal')" class="btn-edit">
-          Editar
-        </button>
-      <% end %>
+<div class="w-full">
+  <%= turbo_frame_tag dom_id(@commitment_note) do %>
+    <div class="mb-6 flex justify-between items-center">
+      <h2 class="text-2xl font-bold text-gray-900">Visão Geral da Nota de Empenho</h2>
+      <div class="flex space-x-3">
+        <%= link_to "Voltar", commitment_notes_path, class: "btn-back", data: { turbo_frame: "_top" } %>
+        <% if @commitment_note&.id %>
+          <%= link_to "Editar", edit_commitment_note_path(@commitment_note), class: "btn-primary" %>
+        <% end %>
+      </div>
     </div>
-  </div>
 
-  <div class="px-6 py-6">
     <% if @commitment_note.nil? %>
       <div class="text-center py-12">
         <p class="text-gray-500 text-lg">Nota de Empenho não encontrada</p>
-        <%= link_to "Voltar", commitment_notes_path, class: "btn-back" %>
       </div>
     <% else %>
       <% if params[:supplier_id].present? && @contract %>
-        <div class="mb-6 p-4 bg-gray-50 rounded-lg">
-          <h3 class="text-sm font-medium text-gray-700 mb-2">Informações do Contrato</h3>
-          <p class="text-sm text-gray-600">Fornecedor: <span class="font-medium"><%= @supplier.name %></span></p>
-          <p class="text-sm text-gray-600">Objeto: <span class="font-medium"><%= @contract.object_name %></span></p>
+        <div class="mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+          <h3 class="text-sm font-semibold text-gray-900 mb-2">Informações do Contrato Referência</h3>
+          <p class="text-sm text-gray-600">Fornecedor: <span class="font-medium text-gray-900"><%= @supplier.name %></span></p>
+          <p class="text-sm text-gray-600">Objeto: <span class="font-medium text-gray-900"><%= @contract.object_name %></span></p>
         </div>
       <% end %>
 
-      <div id="commitment-note-details">
-        <%= render "commitment_note_details", commitment_note: @commitment_note %>
-      </div>
+      <%= render "commitment_note_details", commitment_note: @commitment_note %>
     <% end %>
-  </div>
-</div>
-
-<!-- Seção de Pagamentos Associados -->
-<% if @commitment_note && @commitment_note.payments.any? %>
-  <div class="mt-8 bg-white rounded-lg shadow-sm border border-gray-200">
-    <div class="px-6 py-4 border-b border-gray-200">
-      <h2 class="text-xl font-semibold text-gray-900">Pagamentos</h2>
-    </div>
-    <div class="px-6 py-6">
-      <%= render 'payments/payments_table', payments: @commitment_note.payments, show_delete_action: false %>
-    </div>
-  </div>
-<% end %>
-
-<% if @commitment_note&.id %>
-  <%= render "shared/ui_modal", id: "edit-commitment-note-show-modal", title: "Editar Nota de Empenho", max_width: "max-w-2xl", show: (@commitment_note.errors.any?) do %>
-    <%= render "form", commitment_note: @commitment_note, submit_text: "Atualizar Nota de Empenho" %>
   <% end %>
-<% end %>
+
+  <% if @commitment_note && @commitment_note.payments.any? %>
+    <div class="mt-8 bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100">
+      <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+        <div>
+          <h2 class="text-lg leading-6 font-semibold text-gray-900">Pagamentos Associados</h2>
+          <p class="mt-1 max-w-2xl text-sm text-gray-500">Histórico de pagamentos vinculados a este empenho.</p>
+        </div>
+      </div>
+      <div class="px-4 py-6 sm:p-6">
+        <%= render 'payments/payments_table', payments: @commitment_note.payments, show_delete_action: false %>
+      </div>
+    </div>
+  <% end %>
+</div>

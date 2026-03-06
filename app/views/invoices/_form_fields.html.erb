@@ -1,0 +1,60 @@
+<div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8 border border-gray-100">
+  <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+    <div>
+      <h3 class="text-lg leading-6 font-semibold text-gray-900">Detalhes da Fatura</h3>
+      <p class="mt-1 max-w-2xl text-sm text-gray-500">Informações principais e valores.</p>
+    </div>
+  </div>
+
+  <div class="px-4 py-5 sm:p-6">
+    <div class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="sm:col-span-2">
+        <%= form.label :invoice_number, Invoice.human_attribute_name(:invoice_number), class: "block text-sm font-medium text-gray-500" %>
+        <%= form.text_field :invoice_number, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 font-mono tracking-wide text-sm bg-white" %>
+        <% if invoice.errors[:invoice_number].any? %>
+          <p class="mt-1 text-sm text-red-600"><%= invoice.errors[:invoice_number].first %></p>
+        <% end %>
+      </div>
+
+      <div class="sm:col-span-2">
+        <%= form.label :reference_month, Invoice.human_attribute_name(:reference_month), class: "block text-sm font-medium text-gray-500" %>
+        <%= form.text_field :reference_month, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
+      </div>
+
+      <div class="sm:col-span-2">
+        <%= form.label :paid_value, Invoice.human_attribute_name(:paid_value), class: "block text-sm font-medium text-gray-500" %>
+        <%= currency_field(form, :paid_value, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-lg font-bold text-green-700 bg-white") %>
+        <% if invoice.errors[:paid_value].any? %>
+          <p class="mt-1 text-sm text-red-600"><%= invoice.errors[:paid_value].first %></p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100">
+  <div class="bg-gray-50 px-4 py-5 sm:px-6 border-b border-gray-200">
+    <h3 class="text-lg leading-6 font-semibold text-gray-900">Período de Execução</h3>
+    <p class="mt-1 max-w-2xl text-sm text-gray-500">Datas de referência.</p>
+  </div>
+
+  <div class="px-4 py-5 sm:p-6">
+    <div class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="sm:col-span-2">
+        <%= form.label :start_date, Invoice.human_attribute_name(:start_date), class: "block text-sm font-medium text-gray-500" %>
+        <%= form.date_field :start_date, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
+        <% if invoice.errors[:start_date].any? %>
+          <p class="mt-1 text-sm text-red-600"><%= invoice.errors[:start_date].first %></p>
+        <% end %>
+      </div>
+
+      <div class="sm:col-span-2">
+        <%= form.label :end_date, Invoice.human_attribute_name(:end_date), class: "block text-sm font-medium text-gray-500" %>
+        <%= form.date_field :end_date, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
+        <% if invoice.errors[:end_date].any? %>
+          <p class="mt-1 text-sm text-red-600"><%= invoice.errors[:end_date].first %></p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

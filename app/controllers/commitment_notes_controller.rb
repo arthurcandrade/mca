@@ -89,13 +89,7 @@ class CommitmentNotesController < ApplicationController
         end
       end
     else
-      if came_from_show
-        @new_commitment_note = CommitmentNote.new
-        render :show, status: :unprocessable_entity
-      else
-        @commitment_notes = CommitmentNoteAutocompleterService.new(nil).call
-        render :index, status: :unprocessable_entity
-      end
+      render :edit, status: :unprocessable_entity
     end
   end
 
