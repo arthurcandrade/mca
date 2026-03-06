@@ -38,7 +38,7 @@
   </div>
 </div>
 
-<%= render "shared/ui_modal", id: "new-#{model_name}-modal", title: "Novo #{title.singularize}", max_width: "max-w-md", show: false do %>
+<%= render "shared/ui_modal", id: "new-#{model_name}-modal", title: "Novo #{title.singularize}", max_width: "sm:max-w-7xl", show: false do %>
   <%= render "parameters/form", record: new_record, custom_id: model_name %>
 <% end %>
 

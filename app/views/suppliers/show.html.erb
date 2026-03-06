@@ -35,7 +35,7 @@
     </div>
   </div>
 
-  <%= render "shared/ui_modal", id: "new-contract-modal", title: "Novo Contrato", subtitle: "Fornecedor: #{@supplier.name}", max_width: "max-w-4xl", show: (@new_contract&.errors&.any?) do %>
+  <%= render "shared/ui_modal", id: "new-contract-modal", title: "Novo Contrato", subtitle: "Fornecedor: #{@supplier.name}", max_width: "sm:max-w-7xl", show: (@new_contract&.errors&.any?) do %>
     <%= render "contracts/form", contract: @new_contract || @supplier.contracts.build, submit_text: "Criar Contrato" %>
   <% end %>
 </div>

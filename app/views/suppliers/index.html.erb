@@ -38,12 +38,12 @@
   </div>
 </div>
 
-<%= render "shared/ui_modal", id: "new-supplier-modal", title: "Novo Fornecedor", max_width: "sm:max-w-lg", show: (@supplier&.errors&.any? && @supplier&.new_record?) do %>
+<%= render "shared/ui_modal", id: "new-supplier-modal", title: "Novo Fornecedor", max_width: "sm:max-w-7xl", show: (@supplier&.errors&.any? && @supplier&.new_record?) do %>
   <%= render "form", supplier: @supplier || Supplier.new, submit_text: "Criar Fornecedor" %>
 <% end %>
 
 <% @suppliers.each do |supplier| %>
-  <%= render "shared/ui_modal", id: "edit-supplier-modal-#{supplier.id}", title: "Editar Fornecedor", max_width: "sm:max-w-lg", show: (@supplier&.id == supplier.id && @supplier&.errors&.any? && @supplier&.persisted?) do %>
+  <%= render "shared/ui_modal", id: "edit-supplier-modal-#{supplier.id}", title: "Editar Fornecedor", max_width: "sm:max-w-7xl", show: (@supplier&.id == supplier.id && @supplier&.errors&.any? && @supplier&.persisted?) do %>
     <%= render "form", supplier: supplier, submit_text: "Atualizar Fornecedor" %>
   <% end %>
 <% end %>

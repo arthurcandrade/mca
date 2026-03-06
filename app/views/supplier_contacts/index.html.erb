@@ -19,16 +19,9 @@
   </div>
 </div>
 
-<%= render "shared/ui_modal", id: "new-contact-modal", title: "Novo Contato", max_width: "sm:max-w-lg", show: (@supplier_contact&.errors&.any? && @supplier_contact&.new_record?) do %>
+<%= render "shared/ui_modal", id: "new-contact-modal", title: "Novo Contato", max_width: "sm:max-w-7xl", show: (@supplier_contact&.errors&.any? && @supplier_contact&.new_record?) do %>
   <%= form_with model: [@supplier, @supplier_contact || @supplier.supplier_contacts.build], class: "space-y-6" do |form| %>
     <%= render "form", form: form %>
   <% end %>
 <% end %>
 
-<% @supplier_contacts.each do |contact| %>
-  <%= render "shared/ui_modal", id: "edit-contact-modal-#{contact.id}", title: "Editar Contato", max_width: "sm:max-w-lg", show: (@supplier_contact&.id == contact.id && @supplier_contact&.errors&.any?) do %>
-    <%= form_with model: [@supplier, contact], class: "space-y-6" do |form| %>
-      <%= render "form", form: form %>
-    <% end %>
-  <% end %>
-<% end %>

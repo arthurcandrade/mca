@@ -27,6 +27,16 @@
         </tbody>
       </table>
     </div>
+
+    <div id="contact-modals">
+      <% supplier_contacts.each do |contact| %>
+        <%= render "shared/ui_modal", id: "edit-contact-modal-#{contact.id}", title: "Editar Contato", max_width: "sm:max-w-7xl", show: (defined?(@supplier_contact) && @supplier_contact&.id == contact.id && @supplier_contact&.errors&.any?) do %>
+          <%= form_with model: [supplier, contact], class: "space-y-6" do |form| %>
+            <%= render "form", form: form %>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
   <% else %>
     <p class="text-gray-500 text-center py-8">Nenhum contato cadastrado para este fornecedor.</p>
   <% end %>

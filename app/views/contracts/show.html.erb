@@ -40,7 +40,7 @@
     </div>
   </div>
 
-  <%= render "shared/ui_modal", id: 'new-payment-modal', title: "Novo Pagamento", subtitle: "Contrato: #{@contract.object_name}", max_width: "max-w-lg", show: (@payment.present? && @payment.new_record? && @payment.errors.any?) do %>
+  <%= render "shared/ui_modal", id: 'new-payment-modal', title: "Novo Pagamento", subtitle: "Contrato: #{@contract.object_name}", max_width: "sm:max-w-7xl", show: (@payment.present? && @payment.new_record? && @payment.errors.any?) do %>
     <%= form_with model: [@supplier, @contract, @payment], class: "space-y-6" do |form| %>
       <div>
       <%= render "commitment_notes/autocompleter",

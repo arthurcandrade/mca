@@ -13,13 +13,19 @@
 
   <div class="px-4 py-5 sm:p-6">
     <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="sm:col-span-2">
+      <div class="sm:col-span-4">
+        <dt class="text-sm font-medium text-gray-500"><%= ContractPlan.model_name.human %></dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= contract.contract_plan&.pca_code.present? ? "#{contract.contract_plan.title}" : "-" %></dd>
+      </div>
+
+      <div class="sm:col-span-1">
         <dt class="text-sm font-medium text-gray-500"><%= Contract.human_attribute_name(:process) %></dt>
         <dd class="mt-1 text-sm font-semibold text-gray-900 bg-gray-100 uppercase tracking-wide inline-flex px-2 py-1 rounded"><%= contract.process %></dd>
       </div>
-      <div class="sm:col-span-2">
+
+      <div class="sm:col-span-3">
         <dt class="text-sm font-medium text-gray-500"><%= Contract.human_attribute_name(:notice_number) %></dt>
-        <dd class="mt-1 text-sm text-gray-900"><%= contract.notice_number %></dd>
+        <dd class="mt-1 text-sm text-gray-900"><%= contract.notice_number.presence || "-" %></dd>
       </div>
 
       <div class="sm:col-span-4">

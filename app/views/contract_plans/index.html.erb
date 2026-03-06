@@ -42,6 +42,6 @@
   </div>
 </div>
 
-<%= render "shared/ui_modal", id: "new-contract-plan-modal", title: "Novo Plano de Contratação", max_width: "max-w-4xl", show: (@contract_plan&.errors&.any? && @contract_plan&.new_record?) do %>
+<%= render "shared/ui_modal", id: "new-contract-plan-modal", title: "Novo Plano de Contratação", max_width: "sm:max-w-7xl", show: (@contract_plan&.errors&.any? && @contract_plan&.new_record?) do %>
   <%= render "modal_form", contract_plan: @contract_plan || ContractPlan.new(pca_year: Time.current.year) %>
 <% end %>

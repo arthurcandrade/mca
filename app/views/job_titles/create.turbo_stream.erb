@@ -3,7 +3,7 @@
 <% else %>
   <%= turbo_stream.append "job_titles", partial: "parameters/record_row", locals: { record: @job_title, model_name: "job_title" } %>
   <%= turbo_stream.append "job_title_edit_modals", partial: "parameters/edit_modal", locals: { record: @job_title, model_name: "job_title", title: "Cargos" } %>
-  <%= turbo_stream.replace "new-job_title-modal", partial: "shared/ui_modal", locals: { id: "new-job_title-modal", title: "Novo Cargo", max_width: "max-w-md", show: false } do %>
+  <%= turbo_stream.replace "new-job_title-modal", partial: "shared/ui_modal", locals: { id: "new-job_title-modal", title: "Novo Cargo", max_width: "sm:max-w-7xl", show: false } do %>
     <%= render "parameters/form", record: JobTitle.new, custom_id: "job_title" %>
   <% end %>
   <%= turbo_stream.append "flash-messages" do %>

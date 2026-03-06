@@ -59,7 +59,7 @@
   </div>
 </div>
 
-<%= render "shared/ui_modal", id: "associate-commitment-note-modal", title: "Associar Nota de Empenho", max_width: "sm:max-w-lg", show: (@payment.errors[:commitment_note].any?) do %>
+<%= render "shared/ui_modal", id: "associate-commitment-note-modal", title: "Associar Nota de Empenho", max_width: "sm:max-w-7xl", show: (@payment.errors[:commitment_note].any?) do %>
   <%= form_with url: supplier_contract_payment_commitment_note_path(@supplier, @contract, @payment), method: :patch, class: "space-y-6" do |form| %>
     <%= render "commitment_notes/autocompleter",
         form: form,
@@ -80,14 +80,14 @@
   <% end %>
 <% end %>
 
-<%= render "shared/ui_modal", id: "new-invoice-modal", title: "Nova Fatura", max_width: "sm:max-w-2xl", show: (@new_invoice&.errors&.any?) do %>
+<%= render "shared/ui_modal", id: "new-invoice-modal", title: "Nova Fatura", max_width: "sm:max-w-7xl", show: (@new_invoice&.errors&.any?) do %>
   <%= render "invoices/form", invoice: @new_invoice || @payment.invoices.build, submit_text: "Criar Fatura" %>
 <% end %>
 
 <div id="invoice-modals">
 <% @payment.invoices.reject(&:new_record?).each do |invoice| %>
   <% current_invoice = (@invoice&.id == invoice.id && @invoice&.errors&.any?) ? @invoice : invoice %>
-  <%= render "shared/ui_modal", id: "edit-invoice-modal-#{current_invoice.id}", title: "Editar Fatura", max_width: "sm:max-w-2xl", show: (@invoice&.id == current_invoice.id && @invoice&.errors&.any?) do %>
+  <%= render "shared/ui_modal", id: "edit-invoice-modal-#{current_invoice.id}", title: "Editar Fatura", max_width: "sm:max-w-7xl", show: (@invoice&.id == current_invoice.id && @invoice&.errors&.any?) do %>
     <%= render "invoices/form", invoice: current_invoice, submit_text: "Atualizar Fatura" %>
   <% end %>
 <% end %>

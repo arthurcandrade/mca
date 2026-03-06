@@ -12,7 +12,7 @@
   </div>
 
   <div class="px-4 py-5 sm:p-6">
-    <div class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
       <div class="sm:col-span-1">
         <%= form.label :process, ContractPlan.human_attribute_name(:process), class: "block text-sm font-medium text-gray-500" %>
         <%= form.text_field :process, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm font-semibold uppercase tracking-wide bg-white" %>
@@ -40,19 +40,19 @@
         <% if contract_plan.errors[:contracting_area].any? %><p class="mt-1 text-sm text-red-600"><%= contract_plan.errors[:contracting_area].first %></p><% end %>
       </div>
 
-      <div class="sm:col-span-3">
+      <div class="sm:col-span-4">
         <%= form.label :object_name, ContractPlan.human_attribute_name(:object_name), class: "block text-sm font-medium text-gray-500" %>
         <%= form.text_field :object_name, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-base font-medium bg-white" %>
         <% if contract_plan.errors[:object_name].any? %><p class="mt-1 text-sm text-red-600"><%= contract_plan.errors[:object_name].first %></p><% end %>
       </div>
 
-      <div class="sm:col-span-3">
+      <div class="sm:col-span-4">
         <%= form.label :description, ContractPlan.human_attribute_name(:description), class: "block text-sm font-medium text-gray-500" %>
         <%= form.text_area :description, rows: 3, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-gray-50 p-3 border-gray-200" %>
         <% if contract_plan.errors[:description].any? %><p class="mt-1 text-sm text-red-600"><%= contract_plan.errors[:description].first %></p><% end %>
       </div>
 
-      <div class="sm:col-span-3">
+      <div class="sm:col-span-4">
         <%= form.label :justification, ContractPlan.human_attribute_name(:justification), class: "block text-sm font-medium text-gray-500" %>
         <%= form.text_area :justification, rows: 3, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-gray-50 p-3 border-gray-200" %>
         <% if contract_plan.errors[:justification].any? %><p class="mt-1 text-sm text-red-600"><%= contract_plan.errors[:justification].first %></p><% end %>
@@ -95,14 +95,26 @@
   <div class="px-4 py-5 sm:p-6">
     <div class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
       <div class="sm:col-span-1">
+        <%= form.label :contract_type_id, ContractPlan.human_attribute_name(:contract_type_id), class: "block text-sm font-medium text-gray-500" %>
+        <%= form.collection_select :contract_type_id, ContractType.where(active: true).order(:name), :id, :name, { prompt: "Selecione" }, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
+        <% if contract_plan.errors[:contract_type].any? %><p class="mt-1 text-sm text-red-600"><%= contract_plan.errors[:contract_type].first %></p><% end %>
+      </div>
+
+      <div class="sm:col-span-1">
+        <%= form.label :registration_date, ContractPlan.human_attribute_name(:registration_date), class: "block text-sm font-medium text-gray-500" %>
+        <%= form.date_field :registration_date, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
+      </div>
+
+      <div class="sm:col-span-1">
         <%= form.label :step, ContractPlan.human_attribute_name(:step), class: "block text-sm font-medium text-gray-500" %>
         <%= form.select :step, ContractPlan.steps.keys.map { |k| [I18n.t("activerecord.attributes.contract_plan.steps.#{k}"), k, { class: step_badge_class(k) }] }, { prompt: "Selecione" }, class: "#{step_badge_class(form.object.step || 'indefinido')} mt-1 block w-full rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500 text-xs font-semibold", onchange: "this.className = this.options[this.selectedIndex].className + ' mt-1 block w-full rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500 text-xs font-semibold'" %>
         <% if contract_plan.errors[:step].any? %><p class="mt-1 text-sm text-red-600"><%= contract_plan.errors[:step].first %></p><% end %>
       </div>
 
       <div class="sm:col-span-1">
-        <%= form.label :registration_date, ContractPlan.human_attribute_name(:registration_date), class: "block text-sm font-medium text-gray-500" %>
-        <%= form.date_field :registration_date, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
+        <%= form.label :status, ContractPlan.human_attribute_name(:status), class: "block text-sm font-medium text-gray-500" %>
+        <%= form.select :status, ContractPlan.statuses.keys.map { |k| [I18n.t("activerecord.attributes.contract_plan.statuses.#{k}"), k, { class: status_badge_class(k) }] }, { prompt: "Selecione" }, class: "#{status_badge_class(form.object.status || 'indefinido')} mt-1 block w-full rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm font-semibold", onchange: "this.className = this.options[this.selectedIndex].className + ' mt-1 block w-full rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm font-semibold'" %>
+        <% if contract_plan.errors[:status].any? %><p class="mt-1 text-sm text-red-600"><%= contract_plan.errors[:status].first %></p><% end %>
       </div>
 
       <div class="sm:col-span-1">
@@ -113,18 +125,6 @@
       <div class="sm:col-span-1">
         <%= form.label :pendency_description, ContractPlan.human_attribute_name(:pendency_description), class: "block text-sm font-medium text-gray-500" %>
         <%= form.text_field :pendency_description, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
-      </div>
-
-      <div class="sm:col-span-1">
-        <%= form.label :status, ContractPlan.human_attribute_name(:status), class: "block text-sm font-medium text-gray-500" %>
-        <%= form.select :status, ContractPlan.statuses.keys.map { |k| [I18n.t("activerecord.attributes.contract_plan.statuses.#{k}"), k, { class: status_badge_class(k) }] }, { prompt: "Selecione" }, class: "#{status_badge_class(form.object.status || 'indefinido')} mt-1 block w-full rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm font-semibold", onchange: "this.className = this.options[this.selectedIndex].className + ' mt-1 block w-full rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm font-semibold'" %>
-        <% if contract_plan.errors[:status].any? %><p class="mt-1 text-sm text-red-600"><%= contract_plan.errors[:status].first %></p><% end %>
-      </div>
-
-      <div class="sm:col-span-1">
-        <%= form.label :contract_type_id, ContractPlan.human_attribute_name(:contract_type_id), class: "block text-sm font-medium text-gray-500" %>
-        <%= form.collection_select :contract_type_id, ContractType.where(active: true).order(:name), :id, :name, { prompt: "Selecione" }, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
-        <% if contract_plan.errors[:contract_type].any? %><p class="mt-1 text-sm text-red-600"><%= contract_plan.errors[:contract_type].first %></p><% end %>
       </div>
     </div>
   </div>

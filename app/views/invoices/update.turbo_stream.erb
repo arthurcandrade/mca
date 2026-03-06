@@ -2,7 +2,7 @@
   <%= render 'invoices/invoices_table', invoices: @payment.invoices.reject(&:new_record?) %>
 <% end %>
 <%= turbo_stream.replace "edit-invoice-modal-#{@invoice.id}" do %>
-  <%= render "shared/ui_modal", id: "edit-invoice-modal-#{@invoice.id}", title: "Editar Fatura", max_width: "sm:max-w-2xl", show: false do %>
+  <%= render "shared/ui_modal", id: "edit-invoice-modal-#{@invoice.id}", title: "Editar Fatura", max_width: "sm:max-w-7xl", show: false do %>
     <%= render "invoices/form", invoice: @invoice, submit_text: "Atualizar Fatura" %>
   <% end %>
 <% end %>

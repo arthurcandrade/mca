@@ -40,13 +40,13 @@
   </div>
 </div>
 
-<%= render "shared/ui_modal", id: "new-commitment-note-modal", title: "Nova Nota de Empenho", max_width: "max-w-2xl", show: (@commitment_note&.errors&.any? && @commitment_note&.new_record?) do %>
+<%= render "shared/ui_modal", id: "new-commitment-note-modal", title: "Nova Nota de Empenho", max_width: "sm:max-w-7xl", show: (@commitment_note&.errors&.any? && @commitment_note&.new_record?) do %>
   <%= render "form", commitment_note: @commitment_note || CommitmentNote.new, submit_text: "Criar Nota de Empenho" %>
 <% end %>
 
 <% @commitment_notes.each do |commitment_note| %>
   <% note_for_form = (@commitment_note&.id == commitment_note.id) ? @commitment_note : commitment_note %>
-  <%= render "shared/ui_modal", id: "edit-commitment-note-modal-#{commitment_note.id}", title: "Editar Nota de Empenho", max_width: "max-w-2xl", show: (@commitment_note&.id == commitment_note.id && @commitment_note&.errors&.any?) do %>
+  <%= render "shared/ui_modal", id: "edit-commitment-note-modal-#{commitment_note.id}", title: "Editar Nota de Empenho", max_width: "sm:max-w-7xl", show: (@commitment_note&.id == commitment_note.id && @commitment_note&.errors&.any?) do %>
     <%= render "form", commitment_note: note_for_form, submit_text: "Atualizar Nota de Empenho" %>
   <% end %>
 <% end %>
