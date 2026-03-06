@@ -2,7 +2,7 @@
 <div class="mb-6 flex justify-between items-center">
   <h2 class="text-2xl font-bold text-gray-900">Visão Geral do Plano de Contratação</h2>
   <div class="flex space-x-3">
-    <%= link_to "Voltar", contract_plans_path, class: "btn-back", data: { turbo_frame: "_top" } %>
+
     <% if contract_plan.contract.present? %>
       <%= link_to "Contrato", supplier_contract_path(contract_plan.contract.supplier, contract_plan.contract), class: "btn-warning", data: { turbo_frame: "_top" } %>
     <% end %>

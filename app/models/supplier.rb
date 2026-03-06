@@ -1,6 +1,9 @@
 class Supplier < ApplicationRecord
   has_many :contracts, dependent: :destroy
   has_many :supplier_contacts, dependent: :destroy
+  has_one :supplier_address, dependent: :destroy
+
+  accepts_nested_attributes_for :supplier_address, update_only: true, reject_if: :all_blank
 
   before_validation :clean_document_identifier, if: :document_identifier_changed?
 

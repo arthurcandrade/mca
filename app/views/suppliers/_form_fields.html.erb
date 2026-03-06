@@ -1,39 +1,134 @@
-<div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8 border border-gray-100">
-  <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
-    <div>
-      <h3 class="text-lg leading-6 font-semibold text-gray-900">Dados da Empresa</h3>
-      <p class="mt-1 max-w-2xl text-sm text-gray-700">Informações cadastrais principais.</p>
+<div data-controller="cnpj-search" class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start mb-8">
+  <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100 h-full">
+    <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+      <div>
+        <h3 class="text-lg leading-6 font-semibold text-gray-900">Dados da Empresa</h3>
+        <p class="mt-1 max-w-2xl text-sm text-gray-700">Informações cadastrais principais.</p>
+      </div>
+    </div>
+
+    <div class="px-4 py-5 sm:p-6">
+      <div class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
+
+        <div class="sm:col-span-2">
+          <%= form.label :document_identifier, Supplier.human_attribute_name(:document_identifier), class: "block text-sm font-medium text-gray-700" %>
+
+          <div class="relative mt-1">
+            <div class="relative sm:w-[calc(50%-0.375rem)]">
+              <%= form.text_field :document_identifier,
+                  value: supplier.formatted_document_identifier || supplier.document_identifier,
+                  class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm font-semibold tracking-wide bg-white pr-10",
+                  data: { controller: "cnpj-mask", action: "input->cnpj-search#SearchCnpj" } %>
+
+              <div data-cnpj-search-target="loader" class="hidden absolute inset-y-0 right-0 py-2 pr-3 flex items-center pointer-events-none">
+                <svg class="animate-spin h-5 w-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+              </div>
+              <div data-cnpj-search-target="cnpjInfo" class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                 <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                   <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
+                 </svg>
+              </div>
+
+              <!-- This div anchors directly onto the input w-1/2 wrapping box, with h-full -->
+              <div data-cnpj-search-target="errorFlash" class="hidden absolute top-0 left-[calc(100%+0.75rem)] h-full flex items-center text-sm font-medium text-red-600 border border-red-200 bg-red-50 rounded-md px-1.5 py-1.5 whitespace-nowrap shadow-sm">
+                <svg class="h-4 w-4 mr-1.5 text-red-500" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" />
+                </svg>
+                <span data-cnpj-search-target="errorMessage">CNPJ não encontrado.</span>
+              </div>
+            </div>
+          </div>
+          <% if supplier.errors[:document_identifier].any? %>
+            <p class="mt-1 text-sm text-red-600"><%= supplier.errors[:document_identifier].first %></p>
+          <% end %>
+        </div>
+
+        <div class="sm:col-span-2">
+          <%= form.label :name, Supplier.human_attribute_name(:name), class: "block text-sm font-medium text-gray-700" %>
+          <%= form.text_field :name, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-base font-medium", data: { cnpj_search_target: "name" } %>
+          <% if supplier.errors[:name].any? %>
+            <p class="mt-1 text-sm text-red-600"><%= supplier.errors[:name].first %></p>
+          <% end %>
+        </div>
+
+        <div class="sm:col-span-2">
+          <%= form.label :trade, Supplier.human_attribute_name(:trade), class: "block text-sm font-medium text-gray-700" %>
+          <%= form.text_field :trade, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm", data: { cnpj_search_target: "trade" } %>
+          <% if supplier.errors[:trade].any? %>
+            <p class="mt-1 text-sm text-red-600"><%= supplier.errors[:trade].first %></p>
+          <% end %>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="px-4 py-5 sm:p-6">
-    <div class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="sm:col-span-4">
-        <%= form.label :name, Supplier.human_attribute_name(:name), class: "block text-sm font-medium text-gray-700" %>
-        <%= form.text_field :name, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-base font-medium bg-white" %>
-        <% if supplier.errors[:name].any? %>
-          <p class="mt-1 text-sm text-red-600"><%= supplier.errors[:name].first %></p>
-        <% end %>
+  <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100 h-full">
+    <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+      <div>
+        <h3 class="text-lg leading-6 font-semibold text-gray-900">Dados de Endereço</h3>
+        <p class="mt-1 max-w-2xl text-sm text-gray-700">Informações de localização da sede ou filial.</p>
       </div>
+    </div>
 
-      <div class="sm:col-span-4">
-        <%= form.label :trade, Supplier.human_attribute_name(:trade), class: "block text-sm font-medium text-gray-700" %>
-        <%= form.text_field :trade, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
-        <% if supplier.errors[:trade].any? %>
-          <p class="mt-1 text-sm text-red-600"><%= supplier.errors[:trade].first %></p>
-        <% end %>
-      </div>
+    <div class="px-4 py-5 sm:p-6">
+      <% supplier.build_supplier_address if supplier.supplier_address.nil? %>
+      <%= form.fields_for :supplier_address do |address_form| %>
+        <div class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-3">
+          <div class="sm:col-span-1">
+            <%= address_form.label :postal_code, SupplierAddress.human_attribute_name(:postal_code), class: "block text-sm font-medium text-gray-700" %>
+            <%= address_form.text_field :postal_code,
+                value: address_form.object.formatted_postal_code || address_form.object.postal_code,
+                class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm font-semibold tracking-wide",
+                data: { controller: "cep-mask", cnpj_search_target: "postalCode" } %>
+            <% if address_form.object.errors[:postal_code].any? %>
+              <p class="mt-1 text-sm text-red-600"><%= address_form.object.errors[:postal_code].first %></p>
+            <% end %>
+          </div>
 
-      <div class="sm:col-span-2">
-        <%= form.label :document_identifier, Supplier.human_attribute_name(:document_identifier), class: "block text-sm font-medium text-gray-700" %>
-        <%= form.text_field :document_identifier,
-            value: supplier.formatted_document_identifier || supplier.document_identifier,
-            class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm font-semibold tracking-wide bg-white",
-            data: { controller: "cnpj-mask" } %>
-        <% if supplier.errors[:document_identifier].any? %>
-          <p class="mt-1 text-sm text-red-600"><%= supplier.errors[:document_identifier].first %></p>
-        <% end %>
-      </div>
+          <div class="sm:col-span-1">
+            <%= address_form.label :state, SupplierAddress.human_attribute_name(:state), class: "block text-sm font-medium text-gray-700" %>
+            <%= address_form.text_field :state, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm uppercase", data: { cnpj_search_target: "state" } %>
+            <% if address_form.object.errors[:state].any? %>
+              <p class="mt-1 text-sm text-red-600"><%= address_form.object.errors[:state].first %></p>
+            <% end %>
+          </div>
+
+          <div class="sm:col-span-1">
+            <%= address_form.label :city, SupplierAddress.human_attribute_name(:city), class: "block text-sm font-medium text-gray-700" %>
+            <%= address_form.text_field :city, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm", data: { cnpj_search_target: "city" } %>
+            <% if address_form.object.errors[:city].any? %>
+              <p class="mt-1 text-sm text-red-600"><%= address_form.object.errors[:city].first %></p>
+            <% end %>
+          </div>
+
+          <div class="sm:col-span-3">
+            <%= address_form.label :district, SupplierAddress.human_attribute_name(:district), class: "block text-sm font-medium text-gray-700" %>
+            <%= address_form.text_field :district, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm", data: { cnpj_search_target: "district" } %>
+            <% if address_form.object.errors[:district].any? %>
+              <p class="mt-1 text-sm text-red-600"><%= address_form.object.errors[:district].first %></p>
+            <% end %>
+          </div>
+
+          <div class="sm:col-span-3">
+            <%= address_form.label :street_address, SupplierAddress.human_attribute_name(:street_address), class: "block text-sm font-medium text-gray-700" %>
+            <%= address_form.text_field :street_address, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm", data: { cnpj_search_target: "streetAddress" } %>
+            <% if address_form.object.errors[:street_address].any? %>
+              <p class="mt-1 text-sm text-red-600"><%= address_form.object.errors[:street_address].first %></p>
+            <% end %>
+          </div>
+
+          <div class="sm:col-span-3">
+            <%= address_form.label :complement, SupplierAddress.human_attribute_name(:complement), class: "block text-sm font-medium text-gray-700" %>
+            <%= address_form.text_field :complement, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm", data: { cnpj_search_target: "complement" } %>
+            <% if address_form.object.errors[:complement].any? %>
+              <p class="mt-1 text-sm text-red-600"><%= address_form.object.errors[:complement].first %></p>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
     </div>
   </div>
 </div>

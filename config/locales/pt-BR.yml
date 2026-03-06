@@ -2,6 +2,7 @@ pt-BR:
   activerecord:
     models:
       supplier: "Fornecedor"
+      supplier_address: "Endereço do Fornecedor"
       supplier_contact: "Contato do Fornecedor"
       contract: "Contrato"
       payment:
@@ -54,6 +55,13 @@ pt-BR:
         name: "Razão Social"
         document_identifier: "CNPJ"
         trade: "Nome Fantasia"
+      supplier_address:
+        postal_code: "CEP"
+        street_address: "Logradouro"
+        district: "Bairro"
+        complement: "Complemento"
+        city: "Município"
+        state: "UF"
       supplier_contact:
         name: "Nome"
         position: "Cargo"
@@ -177,6 +185,19 @@ pt-BR:
             document_identifier:
               blank: "O CNPJ é obrigatório"
               invalid: "O CNPJ deve ter formato válido"
+        supplier_address:
+          attributes:
+            postal_code:
+              blank: "O CEP é obrigatório"
+              invalid: "O CEP deve ter formato válido"
+            street_address:
+              blank: "O logradouro é obrigatório"
+            district:
+              blank: "O bairro é obrigatório"
+            city:
+              blank: "O município é obrigatório"
+            state:
+              blank: "A UF é obrigatória"
         contract:
           attributes:
             object_name:

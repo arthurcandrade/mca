@@ -34,6 +34,8 @@ Rails.application.routes.draw do
 
   root "suppliers#index"
 
+  get "search_cnpj", to: "cnpjs#search"
+
   resources :contract_plans
   resources :contracts, only: [ :index ]
 

@@ -2,7 +2,7 @@
   <div class="mb-6 flex justify-between items-center">
     <h2 class="text-2xl font-bold text-gray-900">Visão Geral do Fornecedor</h2>
     <div class="flex space-x-3">
-      <%= link_to "Voltar", suppliers_path, class: "btn-back", data: { turbo_frame: "_top" } %>
+
       <%= link_to "Contatos", supplier_supplier_contacts_path(supplier), class: "btn-warning", data: { turbo_frame: "_top" } %>
       <%= link_to "Editar", edit_supplier_path(supplier), class: "btn-primary" %>
     </div>

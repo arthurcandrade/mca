@@ -1,32 +1,79 @@
-<div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8 border border-gray-100">
-  <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
-    <div>
-      <h3 class="text-lg leading-6 font-semibold text-gray-900">Dados da Empresa</h3>
-      <p class="mt-1 max-w-2xl text-sm text-gray-700">Informações cadastrais principais.</p>
+<div class="grid grid-cols-1 <%= supplier.supplier_address.present? ? 'lg:grid-cols-2' : '' %> gap-8 mb-8 items-start">
+  <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100 h-full">
+    <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+      <div>
+        <h3 class="text-lg leading-6 font-semibold text-gray-900">Dados da Empresa</h3>
+        <p class="mt-1 max-w-2xl text-sm text-gray-700">Informações cadastrais principais.</p>
+      </div>
+    </div>
+
+    <div class="px-4 py-5 sm:p-6">
+      <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
+        <div class="sm:col-span-2">
+          <dt class="text-sm font-medium text-gray-700"><%= Supplier.human_attribute_name(:document_identifier) %></dt>
+          <dd class="mt-1 text-sm font-semibold text-gray-900 bg-gray-100 tracking-wide inline-flex px-2 py-1 rounded"><%= supplier.formatted_document_identifier %></dd>
+        </div>
+
+        <div class="sm:col-span-2">
+          <dt class="text-sm font-medium text-gray-700"><%= Supplier.human_attribute_name(:name) %></dt>
+          <dd class="mt-1 text-base font-medium text-gray-900"><%= supplier.name %></dd>
+        </div>
+
+        <div class="sm:col-span-2">
+          <dt class="text-sm font-medium text-gray-700"><%= Supplier.human_attribute_name(:trade) %></dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= supplier.trade.presence || "—" %></dd>
+        </div>
+
+        <div class="sm:col-span-2">
+          <dt class="text-sm font-medium text-gray-700">Criado em</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= supplier.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>
+        </div>
+      </dl>
     </div>
   </div>
 
-  <div class="px-4 py-5 sm:p-6">
-    <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="sm:col-span-4">
-        <dt class="text-sm font-medium text-gray-700"><%= Supplier.human_attribute_name(:name) %></dt>
-        <dd class="mt-1 text-base font-medium text-gray-900"><%= supplier.name %></dd>
+  <% if supplier.supplier_address.present? %>
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100 h-full">
+      <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+        <div>
+          <h3 class="text-lg leading-6 font-semibold text-gray-900">Dados de Endereço</h3>
+          <p class="mt-1 max-w-2xl text-sm text-gray-700">Informações de localização da sede ou filial.</p>
+        </div>
       </div>
 
-      <div class="sm:col-span-4">
-        <dt class="text-sm font-medium text-gray-700"><%= Supplier.human_attribute_name(:trade) %></dt>
-        <dd class="mt-1 text-sm text-gray-900"><%= supplier.trade.presence || "—" %></dd>
-      </div>
+      <div class="px-4 py-5 sm:p-6">
+        <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-3">
+          <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-700"><%= SupplierAddress.human_attribute_name(:postal_code) %></dt>
+            <dd class="mt-1 text-sm font-semibold text-gray-900 tracking-wide"><%= supplier.supplier_address.formatted_postal_code || "—" %></dd>
+          </div>
 
-      <div class="sm:col-span-2">
-        <dt class="text-sm font-medium text-gray-700"><%= Supplier.human_attribute_name(:document_identifier) %></dt>
-        <dd class="mt-1 text-sm font-semibold text-gray-900 bg-gray-100 tracking-wide inline-flex px-2 py-1 rounded"><%= supplier.formatted_document_identifier %></dd>
-      </div>
+          <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-700"><%= SupplierAddress.human_attribute_name(:state) %></dt>
+            <dd class="mt-1 text-sm text-gray-900 uppercase"><%= supplier.supplier_address.state || "—" %></dd>
+          </div>
 
-      <div class="sm:col-span-2">
-        <dt class="text-sm font-medium text-gray-700">Criado em</dt>
-        <dd class="mt-1 text-sm text-gray-900"><%= supplier.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>
+          <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-700"><%= SupplierAddress.human_attribute_name(:city) %></dt>
+            <dd class="mt-1 text-sm text-gray-900"><%= supplier.supplier_address.city || "—" %></dd>
+          </div>
+
+          <div class="sm:col-span-3">
+            <dt class="text-sm font-medium text-gray-700"><%= SupplierAddress.human_attribute_name(:district) %></dt>
+            <dd class="mt-1 text-sm text-gray-900"><%= supplier.supplier_address.district || "—" %></dd>
+          </div>
+
+          <div class="sm:col-span-3">
+            <dt class="text-sm font-medium text-gray-700"><%= SupplierAddress.human_attribute_name(:street_address) %></dt>
+            <dd class="mt-1 text-base font-medium text-gray-900"><%= supplier.supplier_address.street_address || "—" %></dd>
+          </div>
+
+          <div class="sm:col-span-3">
+            <dt class="text-sm font-medium text-gray-700"><%= SupplierAddress.human_attribute_name(:complement) %></dt>
+            <dd class="mt-1 text-sm text-gray-900"><%= supplier.supplier_address.complement.presence || "—" %></dd>
+          </div>
+        </dl>
       </div>
-    </dl>
-  </div>
+    </div>
+  <% end %>
 </div>

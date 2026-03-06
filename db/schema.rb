@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_03_213511) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_06_204304) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -131,6 +131,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_03_213511) do
     t.index ["contract_id"], name: "index_payments_on_contract_id"
   end
 
+  create_table "supplier_addresses", force: :cascade do |t|
+    t.string "city"
+    t.string "complement"
+    t.datetime "created_at", null: false
+    t.string "district"
+    t.string "postal_code"
+    t.string "state"
+    t.string "street_address"
+    t.bigint "supplier_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["supplier_id"], name: "index_supplier_addresses_on_supplier_id"
+  end
+
   create_table "supplier_contacts", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email_address"
@@ -158,5 +171,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_03_213511) do
   add_foreign_key "contracts", "suppliers"
   add_foreign_key "invoices", "payments"
   add_foreign_key "payments", "contracts"
+  add_foreign_key "supplier_addresses", "suppliers"
   add_foreign_key "supplier_contacts", "suppliers"
 end

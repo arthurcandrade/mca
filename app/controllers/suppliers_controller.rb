@@ -11,6 +11,7 @@ class SuppliersController < ApplicationController
 
   def new
     @supplier = Supplier.new
+    @supplier.build_supplier_address
   end
 
   def create
@@ -50,6 +51,9 @@ class SuppliersController < ApplicationController
   end
 
   def supplier_params
-    params.require(:supplier).permit(:name, :trade, :document_identifier)
+    params.require(:supplier).permit(
+      :name, :trade, :document_identifier,
+      supplier_address_attributes: [ :id, :postal_code, :street_address, :district, :city, :state, :complement ]
+    )
   end
 end
