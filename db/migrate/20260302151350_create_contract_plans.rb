@@ -5,7 +5,7 @@ class CreateContractPlans < ActiveRecord::Migration[8.1]
       t.string :pca_year
       t.string :object_name
       t.string :process
-      t.references :contracting_area, foreign_key: true
+      t.references :department, foreign_key: true
       t.string :description
       t.string :justification
       t.decimal :estimated_value

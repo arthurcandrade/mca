@@ -2,7 +2,7 @@ require_relative "../cli_progress_bar"
 
 namespace :parameters do
   # bundle exec rake parameters:seed
-  desc "Seed all base system parameters (Job Titles, Roles, Areas, Resource Types, Contract Types)"
+  desc "Seed all base system parameters (Job Titles, Roles, Departments, Resource Types, Contract Types)"
   task seed: :environment do
     def seed_model(model_class, entries, title)
       total = entries.size
@@ -59,14 +59,14 @@ namespace :parameters do
     ]
     seed_model(FinancialResourceType, resources, "Recursos Financeiros")
 
-    areas = [
+    departments = [
       "CITEC",
       "NT",
       "CSTI",
       "DSTI",
       "Externo"
     ]
-    seed_model(ContractingArea, areas, "Departamentos")
+    seed_model(Department, departments, "Departamentos")
 
     contract_types = [
       "Edital",

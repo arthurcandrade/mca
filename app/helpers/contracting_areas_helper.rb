@@ -1,2 +1,0 @@
-module ContractingAreasHelper
-end

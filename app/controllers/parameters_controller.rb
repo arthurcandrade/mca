@@ -1,7 +1,7 @@
 class ParametersController < ApplicationController
   def index
-    @contracting_areas = ContractingArea.where(active: true).order(:name)
-    @inactive_contracting_areas = ContractingArea.where(active: false).order(:name)
+    @departments = Department.where(active: true).order(:name)
+    @inactive_departments = Department.where(active: false).order(:name)
 
     @contract_types = ContractType.where(active: true).order(:name)
     @inactive_contract_types = ContractType.where(active: false).order(:name)

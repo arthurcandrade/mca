@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe ContractingArea, type: :model do
+RSpec.describe Department, type: :model do
   describe 'validations' do
     subject { described_class.new(name: 'Test Unit') }
 

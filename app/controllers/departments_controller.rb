@@ -1,11 +1,11 @@
-class ContractingAreasController < ApplicationController
-  before_action :set_contracting_area, only: %i[ update reactivate deactivate ]
+class DepartmentsController < ApplicationController
+  before_action :set_department, only: %i[ update reactivate deactivate ]
 
   def create
-    @contracting_area = ContractingArea.new(contracting_area_params)
+    @department = Department.new(department_params)
 
     respond_to do |format|
-      if @contracting_area.save
+      if @department.save
         format.turbo_stream
       else
         format.turbo_stream { render status: :unprocessable_entity }
@@ -15,7 +15,7 @@ class ContractingAreasController < ApplicationController
 
   def update
     respond_to do |format|
-      if @contracting_area.update(contracting_area_params)
+      if @department.update(department_params)
         format.turbo_stream
       else
         format.turbo_stream { render status: :unprocessable_entity }
@@ -24,7 +24,7 @@ class ContractingAreasController < ApplicationController
   end
 
   def reactivate
-    if @contracting_area.update(active: true)
+    if @department.update(active: true)
       respond_to do |format|
         format.turbo_stream
         format.html { redirect_to parameters_path, notice: "Departamento reativado com sucesso." }
@@ -35,7 +35,7 @@ class ContractingAreasController < ApplicationController
   end
 
   def deactivate
-    if @contracting_area.update(active: false)
+    if @department.update(active: false)
       respond_to do |format|
         format.turbo_stream
         format.html { redirect_to parameters_path, notice: "Departamento desativado com sucesso." }
@@ -47,11 +47,11 @@ class ContractingAreasController < ApplicationController
 
   private
 
-  def set_contracting_area
-    @contracting_area = ContractingArea.find(params[:id])
+  def set_department
+    @department = Department.find(params[:id])
   end
 
-  def contracting_area_params
-    params.require(:contracting_area).permit(:name, :active)
+  def department_params
+    params.require(:department).permit(:name, :active)
   end
 end

@@ -1,0 +1,19 @@
+<% if @department.errors.any? %>
+  <%= turbo_stream.replace "department_#{@department.id}_form", partial: "parameters/form", locals: { record: @department, custom_id: "department_#{@department.id}" } %>
+<% else %>
+  <% if @department.active? %>
+    <%= turbo_stream.replace dom_id(@department), partial: "parameters/record_row", locals: { record: @department, model_name: "department" } %>
+    <%= turbo_stream.replace "edit-department-modal-#{@department.id}", partial: "parameters/edit_modal", locals: { record: @department, model_name: "department", title: "Departamentos" } %>
+    <%= turbo_stream.append "flash-messages" do %>
+      <script>hideAllModals();</script>
+    <% end %>
+    <%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Departamento atualizado com sucesso." } %>
+  <% else %>
+    <%= turbo_stream.append "flash-messages" do %>
+      <script>
+        hideAllModals();
+        window.location.reload();
+      </script>
+    <% end %>
+  <% end %>
+<% end %>

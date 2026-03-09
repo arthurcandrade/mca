@@ -40,8 +40,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_06_204304) do
   create_table "contract_plans", force: :cascade do |t|
     t.integer "contract_model", default: 0
     t.bigint "contract_type_id"
-    t.bigint "contracting_area_id"
     t.datetime "created_at", null: false
+    t.bigint "department_id"
     t.string "description"
     t.date "estimated_date"
     t.decimal "estimated_value"
@@ -59,18 +59,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_06_204304) do
     t.integer "step", default: 0
     t.datetime "updated_at", null: false
     t.index ["contract_type_id"], name: "index_contract_plans_on_contract_type_id"
-    t.index ["contracting_area_id"], name: "index_contract_plans_on_contracting_area_id"
+    t.index ["department_id"], name: "index_contract_plans_on_department_id"
     t.index ["financial_resource_type_id"], name: "index_contract_plans_on_financial_resource_type_id"
   end
 
   create_table "contract_types", force: :cascade do |t|
-    t.boolean "active", default: true
-    t.datetime "created_at", null: false
-    t.string "name"
-    t.datetime "updated_at", null: false
-  end
-
-  create_table "contracting_areas", force: :cascade do |t|
     t.boolean "active", default: true
     t.datetime "created_at", null: false
     t.string "name"
@@ -95,6 +88,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_06_204304) do
     t.datetime "updated_at", null: false
     t.index ["contract_plan_id"], name: "index_contracts_on_contract_plan_id"
     t.index ["supplier_id"], name: "index_contracts_on_supplier_id"
+  end
+
+  create_table "departments", force: :cascade do |t|
+    t.boolean "active", default: true
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.datetime "updated_at", null: false
   end
 
   create_table "financial_resource_types", force: :cascade do |t|
@@ -166,7 +166,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_06_204304) do
 
   add_foreign_key "commitment_notes", "financial_resource_types"
   add_foreign_key "contract_plans", "contract_types"
-  add_foreign_key "contract_plans", "contracting_areas"
+  add_foreign_key "contract_plans", "departments"
   add_foreign_key "contracts", "contract_plans"
   add_foreign_key "contracts", "suppliers"
   add_foreign_key "invoices", "payments"

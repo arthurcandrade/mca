@@ -6,7 +6,7 @@ class ContractPlansController < ApplicationController
       @contract_plans = ContractPlanAutocompleterService.new(params[:q]).call
       render partial: "list_for_select", locals: { contract_plans: @contract_plans }
     else
-      @contract_plans = ContractPlan.includes(:contracting_area, :contract_type, :financial_resource_type).order(created_at: :desc)
+      @contract_plans = ContractPlan.includes(:department, :contract_type, :financial_resource_type).order(created_at: :desc)
       @contract_plan = ContractPlan.new(pca_year: Time.current.year)
     end
   end
@@ -27,7 +27,7 @@ class ContractPlansController < ApplicationController
         format.turbo_stream
       end
     else
-      @contract_plans = ContractPlan.includes(:contracting_area, :contract_type, :financial_resource_type).order(created_at: :desc)
+      @contract_plans = ContractPlan.includes(:department, :contract_type, :financial_resource_type).order(created_at: :desc)
       render :index, status: :unprocessable_entity
     end
   end
@@ -55,7 +55,7 @@ class ContractPlansController < ApplicationController
   def contract_plan_params
     params.require(:contract_plan).permit(
       :pca_code, :pca_year, :object_name, :process,
-      :contracting_area_id, :description, :justification,
+      :department_id, :description, :justification,
       :estimated_value, :priority_level, :estimated_date,
       :pendency_description, :local_description, :contract_type_id,
       :registration_date, :status, :contract_model,

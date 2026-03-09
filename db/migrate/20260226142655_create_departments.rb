@@ -1,6 +1,6 @@
-class CreateContractingAreas < ActiveRecord::Migration[8.1]
+class CreateDepartments < ActiveRecord::Migration[8.1]
   def change
-    create_table :contracting_areas do |t|
+    create_table :departments do |t|
       t.string :name
       t.boolean :active, default: true
 

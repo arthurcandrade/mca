@@ -25,11 +25,11 @@
     <!-- Departamento -->
     <%= render "parameters/table",
                title: "Departamentos",
-               model_name: "contracting_area",
-               dom_id_list: "contracting_areas",
-               records: @contracting_areas,
-               inactive_records: @inactive_contracting_areas,
-               new_record: ContractingArea.new %>
+               model_name: "department",
+               dom_id_list: "departments",
+               records: @departments,
+               inactive_records: @inactive_departments,
+               new_record: Department.new %>
 
     <!-- Tipo de Contratação -->
     <%= render "parameters/table",

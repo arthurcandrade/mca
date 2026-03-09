@@ -1,5 +1,5 @@
 class ContractPlan < ApplicationRecord
-  belongs_to :contracting_area
+  belongs_to :department
   belongs_to :contract_type, optional: true
 
   belongs_to :financial_resource_type

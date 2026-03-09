@@ -54,9 +54,9 @@
         </div>
 
         <div class="sm:col-span-1">
-          <%= form.label :contracting_area_id, "Demandante", class: "block text-sm font-medium text-gray-700" %>
-          <%= form.collection_select :contracting_area_id, ContractingArea.where(active: true).order(:name), :id, :name, { prompt: "Selecione" }, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
-          <% if contract_plan.errors[:contracting_area].any? %><p class="mt-1 text-sm text-red-600"><%= contract_plan.errors[:contracting_area].first %></p><% end %>
+          <%= form.label :department_id, "Demandante", class: "block text-sm font-medium text-gray-700" %>
+          <%= form.collection_select :department_id, Department.where(active: true).order(:name), :id, :name, { prompt: "Selecione" }, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
+          <% if contract_plan.errors[:department].any? %><p class="mt-1 text-sm text-red-600"><%= contract_plan.errors[:department].first %></p><% end %>
         </div>
 
         <div class="sm:col-span-1">

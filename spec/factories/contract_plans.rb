@@ -4,7 +4,7 @@ FactoryBot.define do
     pca_year { "2026" }
     object_name { "Test Object" }
     process { "001" }
-    contracting_area
+    department
     description { "Sample description" }
     justification { "Sample justification" }
     estimated_value { "9.99" }

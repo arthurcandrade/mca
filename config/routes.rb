@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   get "parameters", to: "parameters#index"
 
-  resources :contracting_areas, except: [ :show, :index, :destroy ] do
+  resources :departments, except: [ :show, :index, :destroy ] do
     member do
       patch :reactivate
       patch :deactivate

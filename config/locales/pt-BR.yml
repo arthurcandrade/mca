@@ -12,7 +12,7 @@ pt-BR:
         one: "Fatura"
         other: "Faturas"
       commitment_note: "Nota de Empenho"
-      contracting_area: "Departamento"
+      department: "Departamento"
       contract_type: "Tipo de Contratação"
       contract_management_role: "Papel na Gestão do Contrato"
       job_title: "Cargo"
@@ -41,7 +41,7 @@ pt-BR:
       contract_type:
         name: "Nome"
         active: "Ativo"
-      contracting_area:
+      department:
         name: "Nome"
         active: "Ativo"
       job_title:
@@ -76,7 +76,7 @@ pt-BR:
         pca_year: "PCA (Ano)"
         process: "PROAD"
         object_name: "Objeto (Resumido)"
-        contracting_area_id: "Demandante"
+        department_id: "Demandante"
         description: "Descrição da Demanda"
         justification: "Justificativa"
         estimated_value: "Valor Estimado"
@@ -139,7 +139,7 @@ pt-BR:
         expense_nature: "Código"
         nature_description: "Descrição da Natureza"
         financial_resource_type_id: "Recurso Financeiro"
-      contracting_area:
+      department:
         name: "Nome"
         active: "Situação"
       contract_type:
@@ -222,7 +222,7 @@ pt-BR:
               less_than_or_equal_to_commited_value: "Valor reservado não pode ser maior que o valor empenhado"
             nature_description:
               blank: "A descrição da natureza é obrigatória"
-        contracting_area:
+        department:
           attributes:
             name:
               blank: "O nome é obrigatório"
@@ -254,7 +254,7 @@ pt-BR:
               inclusion: "A situação não está incluída na lista"
         contract_plan:
           attributes:
-            contracting_area:
+            department:
               required: "A unidade demandante é obrigatória"
             contract_model:
               required: "O modelo de contrato é obrigatório"

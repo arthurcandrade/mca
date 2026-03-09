@@ -9,7 +9,7 @@
     <div class="text-sm font-medium text-gray-900"><%= plan.object_name.truncate(60) %></div>
   </td>
   <td class="px-6 py-4 whitespace-nowrap">
-    <div class="text-sm text-gray-700"><%= plan.contracting_area&.name || "-" %></div>
+    <div class="text-sm text-gray-700"><%= plan.department&.name || "-" %></div>
   </td>
   <td class="px-6 py-4 whitespace-nowrap">
     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border <%= plan.priority_level ? priority_level_badge_class(plan.priority_level) : 'bg-gray-100 text-gray-800 border-gray-200' %>">

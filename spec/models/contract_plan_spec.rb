@@ -7,7 +7,7 @@ RSpec.describe ContractPlan, type: :model do
         pca_code: '123', pca_year: '2026', object_name: 'Test Object',
         description: 'Test Demanda', justification: 'Test Justification',
         estimated_value: 1000.50, estimated_date: Date.tomorrow,
-        contracting_area: build(:contracting_area),
+        department: build(:department),
         contract_model: 'contratacao',
         status: 'andamento',
         step: 'planejamento_diligencia',
