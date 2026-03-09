@@ -20,7 +20,7 @@
               <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><%= invoice.invoice_number %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= invoice.start_date.strftime("%d/%m/%Y") %> - <%= invoice.end_date.strftime("%d/%m/%Y") %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= invoice.reference_month %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-blue-600"><%= number_to_currency(invoice.paid_value) %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-blue-600"><%= number_to_currency(invoice.paid_value) %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= invoice.created_at.strftime("%d/%m/%Y às %H:%M") %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm font-medium flex space-x-2">
                 <button onclick="showModal('edit-invoice-modal-<%= invoice.id %>')" class="btn-edit">Editar</button>

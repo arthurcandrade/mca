@@ -18,7 +18,8 @@
           <th><%= CommitmentNote.human_attribute_name(:document_number) %></th>
           <th><%= CommitmentNote.human_attribute_name(:financial_resource_type_id) %></th>
           <th class="text-left"><%= CommitmentNote.human_attribute_name(:commited_value) %></th>
-          <th class="text-left">Vínculos</th>
+          <th class="text-left">Valor Restante</th>
+          <th class="text-left"><%= Payment.model_name.human.pluralize %></th>
           <th class="text-left w-24">Ações</th>
         </tr>
       </thead>

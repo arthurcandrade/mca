@@ -18,16 +18,6 @@
         <dd class="mt-1 text-sm text-gray-900"><%= contract.contract_plan&.pca_code.present? ? "#{contract.contract_plan.title}" : "-" %></dd>
       </div>
 
-      <div class="sm:col-span-1">
-        <dt class="text-sm font-medium text-gray-700"><%= Contract.human_attribute_name(:process) %></dt>
-        <dd class="mt-1 text-sm font-semibold text-gray-900 bg-gray-100 uppercase tracking-wide inline-flex px-2 py-1 rounded"><%= contract.process %></dd>
-      </div>
-
-      <div class="sm:col-span-3">
-        <dt class="text-sm font-medium text-gray-700"><%= Contract.human_attribute_name(:notice_number) %></dt>
-        <dd class="mt-1 text-sm text-gray-900"><%= contract.notice_number.presence || "-" %></dd>
-      </div>
-
       <div class="sm:col-span-4">
         <dt class="text-sm font-medium text-gray-700"><%= Contract.human_attribute_name(:object_name) %></dt>
         <dd class="mt-1 text-base font-medium text-gray-900"><%= contract.object_name %></dd>
@@ -38,7 +28,17 @@
         <dd class="mt-1 text-sm text-gray-700 bg-gray-50 rounded-md p-3 border border-gray-100"><%= simple_format(contract.description) %></dd>
       </div>
 
-      <div class="sm:col-span-4">
+      <div class="sm:col-span-1">
+        <dt class="text-sm font-medium text-gray-700"><%= Contract.human_attribute_name(:process) %></dt>
+        <dd class="mt-1 text-sm font-semibold text-gray-900 bg-gray-100 uppercase tracking-wide inline-flex px-2 py-1 rounded"><%= contract.process %></dd>
+      </div>
+
+      <div class="sm:col-span-1">
+        <dt class="text-sm font-medium text-gray-700"><%= Contract.human_attribute_name(:notice_number) %></dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= contract.notice_number.presence || "-" %></dd>
+      </div>
+
+      <div class="sm:col-span-2">
         <dt class="text-sm font-medium text-gray-700"><%= Contract.human_attribute_name(:contract_type) %></dt>
         <dd class="mt-1 text-sm text-gray-900"><%= contract.full_contract_type_name %></dd>
       </div>
@@ -52,7 +52,7 @@
     <p class="mt-1 max-w-2xl text-sm text-gray-700">Prazos e execuções financeiras.</p>
   </div>
   <div class="px-4 py-5 sm:p-6">
-    <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+    <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-6">
       <div class="sm:col-span-1">
         <dt class="text-sm font-medium text-gray-700">Período de Vigência</dt>
         <dd class="mt-1 text-sm text-gray-900"><%= contract.start_date&.strftime("%d/%m/%Y") %> a <%= contract.end_date&.strftime("%d/%m/%Y") %></dd>
@@ -65,17 +65,17 @@
 
       <div class="sm:col-span-1">
         <dt class="text-sm font-medium text-gray-700"><%= Contract.human_attribute_name(:total_value) %></dt>
-        <dd class="mt-1 text-lg font-bold text-green-700"><%= number_to_currency(contract.total_value) %></dd>
-      </div>
-
-      <div class="sm:col-span-1">
-        <dt class="text-sm font-medium text-gray-700"><%= Contract.human_attribute_name(:monthly_value) %></dt>
-        <dd class="mt-1 text-sm text-gray-900"><%= number_to_currency(contract.monthly_value) %></dd>
+        <dd class="mt-1 text-sm font-semibold text-green-700"><%= number_to_currency(contract.total_value) %></dd>
       </div>
 
       <div class="sm:col-span-1">
         <dt class="text-sm font-medium text-gray-700"><%= I18n.t("activerecord.attributes.invoice.paid_value") || "Valor Pago" %></dt>
         <dd class="mt-1 text-sm font-semibold text-blue-600"><%= number_to_currency(contract.paid_value) %></dd>
+      </div>
+
+      <div class="sm:col-span-1">
+        <dt class="text-sm font-medium text-gray-700"><%= Contract.human_attribute_name(:monthly_value) %></dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= number_to_currency(contract.monthly_value) %></dd>
       </div>
 
       <div class="sm:col-span-1">

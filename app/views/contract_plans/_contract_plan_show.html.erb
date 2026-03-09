@@ -24,38 +24,35 @@
   </div>
 
   <div class="px-4 py-5 sm:p-6">
-    <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="sm:col-span-1">
-        <dt class="text-sm font-medium text-gray-700"><%= ContractPlan.human_attribute_name(:process) %></dt>
-        <dd class="mt-1 text-sm font-semibold text-gray-900 bg-gray-100 uppercase tracking-wide inline-flex px-2 py-1 rounded"><%= contract_plan.process %></dd>
-      </div>
-      <div class="sm:col-span-1">
-        <dt class="text-sm font-medium text-gray-700"><%= ContractPlan.human_attribute_name(:pca_code) %></dt>
-        <dd class="mt-1 text-sm text-gray-900"><%= "#{contract_plan.pca_code}/#{contract_plan.pca_year}" if contract_plan.pca_code.present? %></dd>
-      </div>
-      <div class="sm:col-span-1">
-        <dt class="text-sm font-medium text-gray-700">Demandante</dt>
-        <dd class="mt-1 text-sm text-gray-900"><%= contract_plan.contracting_area&.name %></dd>
-      </div>
-
-      <div class="sm:col-span-4">
+    <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-7">
+      <div class="sm:col-span-7">
         <dt class="text-sm font-medium text-gray-700"><%= ContractPlan.human_attribute_name(:object_name) %></dt>
         <dd class="mt-1 text-base font-medium text-gray-900"><%= contract_plan.object_name %></dd>
       </div>
 
-      <div class="sm:col-span-4">
+      <div class="sm:col-span-7">
         <dt class="text-sm font-medium text-gray-700"><%= ContractPlan.human_attribute_name(:description) %></dt>
         <dd class="mt-1 text-sm text-gray-700 bg-gray-50 rounded-md p-3 border border-gray-100"><%= simple_format(contract_plan.description) %></dd>
       </div>
 
-      <div class="sm:col-span-4">
+      <div class="sm:col-span-7">
         <dt class="text-sm font-medium text-gray-700"><%= ContractPlan.human_attribute_name(:justification) %></dt>
         <dd class="mt-1 text-sm text-gray-700 bg-gray-50 rounded-md p-3 border border-gray-100"><%= simple_format(contract_plan.justification) %></dd>
       </div>
 
       <div class="sm:col-span-1">
-        <dt class="text-sm font-medium text-gray-700"><%= ContractPlan.human_attribute_name(:estimated_value) %></dt>
-        <dd class="mt-1 text-lg font-bold text-green-700"><%= number_to_currency(contract_plan.estimated_value) %></dd>
+        <dt class="text-sm font-medium text-gray-700"><%= ContractPlan.human_attribute_name(:process) %></dt>
+        <dd class="mt-1 text-sm font-semibold text-gray-900 bg-gray-100 uppercase tracking-wide inline-flex px-2 py-1 rounded"><%= contract_plan.process %></dd>
+      </div>
+
+      <div class="sm:col-span-1">
+        <dt class="text-sm font-medium text-gray-700"><%= ContractPlan.human_attribute_name(:pca_code) %></dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= "#{contract_plan.pca_code}/#{contract_plan.pca_year}" if contract_plan.pca_code.present? %></dd>
+      </div>
+
+      <div class="sm:col-span-1">
+        <dt class="text-sm font-medium text-gray-700">Demandante</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= contract_plan.contracting_area&.name %></dd>
       </div>
 
       <div class="sm:col-span-1">
@@ -70,6 +67,11 @@
             <%= contract_plan.contract_model ? I18n.t("activerecord.attributes.contract_plan.contract_models.#{contract_plan.contract_model}") : "" %>
           </span>
         </dd>
+      </div>
+
+      <div class="sm:col-span-1">
+        <dt class="text-sm font-medium text-gray-700"><%= ContractPlan.human_attribute_name(:estimated_value) %></dt>
+        <dd class="mt-1 text-sm font-semibold text-green-700"><%= number_to_currency(contract_plan.estimated_value) %></dd>
       </div>
 
       <div class="sm:col-span-1">

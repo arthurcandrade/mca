@@ -11,16 +11,11 @@
   <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-green-600">
     <%= number_to_currency(commitment_note.commited_value) %>
   </td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-blue-600">
+    <%= number_to_currency(commitment_note.remaining_value) %>
+  </td>
   <td class="px-6 py-4 whitespace-nowrap text-sm text-left">
-    <% if commitment_note.payments.any? %>
-      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-        <%= commitment_note.payments.count %>
-      </span>
-    <% else %>
-      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
-        0
-      </span>
-    <% end %>
+    <%= commitment_note.payments.count %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap text-sm font-medium flex space-x-2">
     <%= link_to "Visualizar", commitment_note, class: "btn-view" %>

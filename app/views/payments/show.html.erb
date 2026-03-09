@@ -5,31 +5,37 @@
   { name: 'Pagamento' }
 ] %>
 
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-  <div class="bg-white rounded-lg shadow-sm border border-gray-200">
-    <div class="px-6 py-4 border-b border-gray-200">
-      <h1 class="text-xl font-semibold text-gray-900">Detalhes do Pagamento</h1>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start mb-8">
+  <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100 h-full">
+    <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+      <div>
+        <h3 class="text-lg leading-6 font-semibold text-gray-900">Detalhes do Pagamento</h3>
+        <p class="mt-1 max-w-2xl text-sm text-gray-700">Informações principais associadas à liquidação.</p>
+      </div>
     </div>
-    <div class="px-6 py-6">
-      <div class="space-y-3">
-        <div>
+    <div class="px-4 py-5 sm:p-6">
+      <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
+        <div class="sm:col-span-2">
           <dt class="text-sm font-medium text-gray-700"><%= Contract.model_name.human %></dt>
-          <dd class="text-sm text-gray-900"><%= @contract.object_name %></dd>
+          <dd class="mt-1 text-sm text-gray-900"><%= @contract.object_name %></dd>
         </div>
-        <div id="payment-total">
+        <div class="sm:col-span-1" id="payment-total">
           <%= render "payments/payment_total", payment: @payment %>
         </div>
-        <div>
+        <div class="sm:col-span-1">
           <dt class="text-sm font-medium text-gray-700">Criado em</dt>
-          <dd class="text-sm text-gray-900"><%= @payment.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>
+          <dd class="mt-1 text-sm text-gray-900"><%= @payment.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>
         </div>
-      </div>
+      </dl>
     </div>
   </div>
 
-  <div class="bg-white rounded-lg shadow-sm border border-gray-200">
-    <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
-      <h2 class="text-xl font-semibold text-gray-900"><%= CommitmentNote.model_name.human %></h2>
+  <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100 h-full">
+    <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+      <div>
+        <h3 class="text-lg leading-6 font-semibold text-gray-900"><%= CommitmentNote.model_name.human %></h3>
+        <p class="mt-1 max-w-2xl text-sm text-gray-700">Vínculo orçamentário do pagamento.</p>
+      </div>
       <div class="flex space-x-2">
         <% if @payment.commitment_note %>
           <%= link_to "Visualizar", @payment.commitment_note, class: "btn-view" %>
@@ -39,20 +45,23 @@
         </button>
       </div>
     </div>
-    <div id="commitment-note-content" class="px-6 py-6">
+    <div id="commitment-note-content" class="px-4 py-5 sm:p-6">
       <%= render "payments/commitment_note_content", payment: @payment %>
     </div>
   </div>
 </div>
 
-<div class="mt-8 bg-white rounded-lg shadow-sm border border-gray-200">
-  <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
-    <h2 class="text-xl font-semibold text-gray-900"><%= Invoice.model_name.human(count: 2) %></h2>
+<div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100">
+  <div class="bg-gray-50 px-4 py-5 sm:px-6 border-b border-gray-200 flex justify-between items-center">
+    <div>
+      <h3 class="text-lg leading-6 font-semibold text-gray-900"><%= Invoice.model_name.human.pluralize %></h3>
+      <p class="mt-1 max-w-2xl text-sm text-gray-700">Relatórios de faturas relacionadas a este pagamento.</p>
+    </div>
     <button onclick="showModal('new-invoice-modal')" class="btn-success">
       Nova Fatura
     </button>
   </div>
-  <div class="px-6 py-6">
+  <div class="px-4 py-5 sm:p-6">
     <div id="invoices-container">
       <%= render 'invoices/invoices_table', invoices: @payment.invoices.reject(&:new_record?) %>
     </div>

@@ -18,7 +18,7 @@ pt-BR:
       job_title: "Cargo"
       contract_status: "Status de Planejamento"
       contract_model: "Modelo de Contrato"
-      financial_resource_type: "Tipo de Recurso Financeiro"
+      financial_resource_type: "Recurso Financeiro"
       plan_step: "Etapa de Planejamento"
       contract_plan: "Plano de Contratação"
     attributes:
@@ -36,6 +36,8 @@ pt-BR:
         monthly_value: "Valor Mensal Estimado"
         notice_number: "Número do Edital"
         process: "PROAD"
+        created_at: "Criado em"
+        updated_at: "Atualizado em"
       contract_type:
         name: "Nome"
         active: "Ativo"
@@ -78,7 +80,7 @@ pt-BR:
         description: "Descrição da Demanda"
         justification: "Justificativa"
         estimated_value: "Valor Estimado"
-        financial_resource_type_id: "Tipo de Recurso Financeiro"
+        financial_resource_type_id: "Recurso Financeiro"
         contract_model: "Modelo de Contrato"
         estimated_date: "Data Estimada"
         status: "Status de Planejamento"
@@ -100,7 +102,7 @@ pt-BR:
         contract_models:
           indefinido: "Indefinido"
           contratacao: "Nova Contratação"
-          prorrogacao: "Prorrogação de Contrato"
+          prorrogacao: "Prorrogação"
         steps:
           indefinido: "Indefinido"
           planejamento_diligencia: "01 - CCA / Gestor - Planejamento/Diligência"
@@ -114,7 +116,7 @@ pt-BR:
           selecao_fornecedor: "09 - Licitação - Seleção de Fornecedor"
           emissao_empenho: "10 - Financeira - Emissão Empenho"
           assinatura_contrato: "11 - Geral/Financeira - Assinatura Contrato / Publicação Extrato / Cadastro"
-        financial_resource_type: "Tipo de Recurso Financeiro"
+        financial_resource_type: "Recurso Financeiro"
 
       payment:
         created_at: "Criado em"
@@ -136,7 +138,7 @@ pt-BR:
         commited_value: "Valor Empenhado"
         expense_nature: "Código"
         nature_description: "Descrição da Natureza"
-        financial_resource_type_id: "Tipo de Recurso Financeiro"
+        financial_resource_type_id: "Recurso Financeiro"
       contracting_area:
         name: "Nome"
         active: "Situação"
@@ -257,7 +259,7 @@ pt-BR:
             contract_model:
               required: "O modelo de contrato é obrigatório"
             financial_resource_type:
-              required: "O tipo de recurso financeiro é obrigatório"
+              required: "O recurso financeiro é obrigatório"
             pca_code:
               blank: "O código da PCA é obrigatório"
               invalid: "somente números"
