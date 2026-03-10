@@ -1,6 +1,15 @@
 require 'rails_helper'
 
 RSpec.describe ContractTypesController, type: :controller do
+  include Devise::Test::ControllerHelpers
+
+  let(:admin_role) { create(:role, slug: 'admin') }
+  let(:admin_user) { create(:user).tap { |u| u.roles << admin_role } }
+
+  before do
+    sign_in admin_user
+  end
+
   describe 'PATCH #reactivate' do
     let(:contract_type) { create(:contract_type, active: false) }
 

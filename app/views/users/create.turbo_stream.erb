@@ -1,0 +1,19 @@
+<% if @user.errors.any? %>
+  <%= turbo_stream.replace "new-user-modal" do %>
+    <%= render "shared/ui_modal", id: "new-user-modal", title: "Criar Novo Usuário", max_width: "sm:max-w-2xl", show: true do %>
+      <%= render "form", user: @user, submit_text: "Criar Usuário" %>
+    <% end %>
+  <% end %>
+<% else %>
+  <%= turbo_stream.append "flash-messages" do %>
+    <%= render "shared/flash_message", type: "notice", message: "Usuário criado com sucesso!" %>
+  <% end %>
+
+  <%= turbo_stream.append "flash-messages", %(<script>hideModal('new-user-modal');</script>).html_safe %>
+
+  <% if @users && @users.empty? %>
+    <%= turbo_stream.remove "no-users" %>
+  <% end %>
+
+  <%= turbo_stream.prepend "users", partial: "users/user", locals: { user: @user } %>
+<% end %>

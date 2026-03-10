@@ -1,0 +1,21 @@
+<% if @user.errors.any? %>
+  <%= turbo_stream.replace "edit-user-modal-#{@user.id}" do %>
+    <%= render "shared/ui_modal", id: "edit-user-modal-#{@user.id}", title: "Editar Usuário", max_width: "sm:max-w-2xl", show: true do %>
+      <%= render "form", user: @user, submit_text: "Salvar Alterações" %>
+    <% end %>
+  <% end %>
+<% else %>
+  <%= turbo_stream.append "flash-messages" do %>
+    <%= render "shared/flash_message", type: "notice", message: "Usuário atualizado com sucesso!" %>
+  <% end %>
+
+  <%= turbo_stream.append "flash-messages", %(<script>hideAllModals();</script>).html_safe %>
+
+  <%= turbo_stream.replace "user_#{@user.id}", partial: "users/user", locals: { user: @user } %>
+
+  <%= turbo_stream.replace "edit-user-modal-#{@user.id}" do %>
+    <%= render "shared/ui_modal", id: "edit-user-modal-#{@user.id}", title: "Editar Usuário", max_width: "sm:max-w-2xl", show: false do %>
+      <%= render "form", user: @user, submit_text: "Salvar Alterações" %>
+    <% end %>
+  <% end %>
+<% end %>

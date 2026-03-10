@@ -12,15 +12,18 @@ class ContractsController < ApplicationController
   end
 
   def show
+    authorize @contract
     @payment = @contract.payments.build
   end
 
   def new
     @contract = @supplier.contracts.build
+    authorize @contract
   end
 
   def create
     @contract = @supplier.contracts.build(contract_params)
+    authorize @contract
 
     if @contract.save
       respond_to do |format|
@@ -34,9 +37,11 @@ class ContractsController < ApplicationController
   end
 
   def edit
+    authorize @contract
   end
 
   def update
+    authorize @contract
     if @contract.update(contract_params)
       respond_to do |format|
         format.html { redirect_to [ @supplier, @contract ], notice: "Contrato atualizado com sucesso." }
@@ -48,7 +53,8 @@ class ContractsController < ApplicationController
   end
 
   def destroy
-    @contract.destroy
+    authorize @contract
+    @contract.destroy!
     redirect_to [ @supplier, :contracts ], notice: "Contrato removido com sucesso."
   end
 

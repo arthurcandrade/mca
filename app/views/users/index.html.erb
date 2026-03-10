@@ -1,0 +1,48 @@
+<div class="mb-6 flex justify-between items-center">
+  <div>
+    <h1 class="text-2xl font-bold text-gray-900"><%= t("activerecord.models.user.other") %></h1>
+    <p class="text-sm text-gray-500 mt-1">Gerenciamento de acessos do sistema</p>
+  </div>
+  <button onclick="showModal('new-user-modal')" class="btn-success">
+    Novo Usuário
+  </button>
+</div>
+
+<div class="bg-white shadow rounded-lg overflow-hidden">
+  <table class="min-w-full divide-y divide-gray-200">
+    <thead class="bg-gray-50">
+      <tr>
+        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"><%= t("activerecord.models.user.one") %></th>
+        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"><%= t("activerecord.attributes.user.email") %></th>
+        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"><%= t("activerecord.attributes.user.registration") %></th>
+        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"><%= t("activerecord.models.role.other") %></th>
+        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"><%= t("activerecord.attributes.user.status") %></th>
+        <th scope="col" class="relative px-6 py-3"><span class="sr-only">Ações</span></th>
+      </tr>
+    </thead>
+    <tbody id="users" class="bg-white divide-y divide-gray-200">
+      <%= render partial: "user", collection: @users %>
+
+      <% if @users.empty? %>
+        <tr id="no-users">
+          <td colspan="6" class="px-6 py-12">
+            <svg class="mx-auto h-12 w-12 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <h3 class="mt-2 text-sm font-semibold text-gray-700 text-center">Nenhum usuário cadastrado.</h3>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<%= render "shared/ui_modal", id: "new-user-modal", title: "Criar Novo Usuário", max_width: "sm:max-w-2xl", show: (@user&.errors&.any? && @user&.new_record?) do %>
+  <%= render "form", user: @user || User.new, submit_text: "Criar Usuário" %>
+<% end %>
+
+<% @users.each do |user| %>
+  <%= render "shared/ui_modal", id: "edit-user-modal-#{user.id}", title: "Editar Usuário", max_width: "sm:max-w-2xl", show: (@user&.id == user.id && @user&.errors&.any? && @user&.persisted?) do %>
+    <%= render "form", user: user, submit_text: "Salvar Alterações" %>
+  <% end %>
+<% end %>

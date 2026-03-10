@@ -4,7 +4,9 @@
     <div class="flex space-x-3">
 
       <%= link_to "Contatos", supplier_supplier_contacts_path(supplier), class: "btn-warning", data: { turbo_frame: "_top" } %>
-      <%= link_to "Editar", edit_supplier_path(supplier), class: "btn-primary" %>
+      <% if policy(supplier).update? %>
+        <%= link_to "Editar", edit_supplier_path(supplier), class: "btn-primary" %>
+      <% end %>
     </div>
   </div>
 

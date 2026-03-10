@@ -14,6 +14,7 @@ class CommitmentNotesController < ApplicationController
     if params[:supplier_id].blank?
       @commitment_note = CommitmentNote.find(params[:id])
     end
+    authorize @commitment_note
     @new_commitment_note = CommitmentNote.new
   end
 
@@ -22,15 +23,18 @@ class CommitmentNotesController < ApplicationController
       render :select
     else
       @commitment_note = CommitmentNote.new
+      authorize @commitment_note
     end
   end
 
   def create
     if params[:supplier_id].present?
       @commitment_note = @payment.build_commitment_note(commitment_note_params)
+      authorize @commitment_note
       success_path = [ @supplier, @contract, @payment, :commitment_note ]
     else
       @commitment_note = CommitmentNote.new(commitment_note_params)
+      authorize @commitment_note
       success_path = @commitment_note
     end
 
@@ -46,9 +50,11 @@ class CommitmentNotesController < ApplicationController
   end
 
   def edit
+    authorize @commitment_note
   end
 
   def update
+    authorize @commitment_note
     # Handle commitment note association
     if @payment
       if params[:commitment_note_id].present?
@@ -94,11 +100,12 @@ class CommitmentNotesController < ApplicationController
   end
 
   def destroy
+    authorize @commitment_note
     if params[:supplier_id].present?
-      @commitment_note.destroy
+      @commitment_note.destroy!
       redirect_to [ @supplier, @contract, @payment ], notice: "Nota de Empenho removida com sucesso."
     else
-      @commitment_note.destroy
+      @commitment_note.destroy!
       redirect_to commitment_notes_path, notice: "Nota de Empenho removida com sucesso."
     end
   end

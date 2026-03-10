@@ -7,15 +7,18 @@ class PaymentsController < ApplicationController
   end
 
   def show
+    authorize @payment
     @new_invoice = @payment.invoices.build
   end
 
   def new
     @payment = @contract.payments.build
+    authorize @payment
   end
 
   def create
     @payment = @contract.payments.build(payment_params)
+    authorize @payment
 
     if @payment.save
       respond_to do |format|
@@ -28,9 +31,11 @@ class PaymentsController < ApplicationController
   end
 
   def edit
+    authorize @payment
   end
 
   def update
+    authorize @payment
     if @payment.update(payment_params)
       redirect_to [ @supplier, @contract, @payment ], notice: "Pagamento atualizado com sucesso."
     else
@@ -40,7 +45,8 @@ class PaymentsController < ApplicationController
   end
 
   def destroy
-    @payment.destroy
+    authorize @payment
+    @payment.destroy!
     redirect_to [ @supplier, @contract ], notice: "Pagamento removido com sucesso."
   end
 

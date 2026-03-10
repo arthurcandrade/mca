@@ -1,0 +1,44 @@
+<tr id="user_<%= user.id %>">
+  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><%= user.name %></td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= user.email %></td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= user.registration %></td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+    <% user.roles.each do |role| %>
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+        <%= role.name %>
+      </span>
+    <% end %>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+    <% if user.active? %>
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+        Ativo
+      </span>
+    <% else %>
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+        Inativo
+      </span>
+    <% end %>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+    <div class="flex space-x-2">
+      <% if current_user.has_role?("admin") %>
+        <button onclick="showModal('edit-user-modal-<%= user.id %>')" class="btn-edit">
+          Editar
+        </button>
+      <% end %>
+
+      <% if current_user.has_role?("admin") || current_user.has_role?("manager") %>
+        <% if user.active? %>
+          <% if user != current_user && (!user.has_role?("admin") || current_user.has_role?("admin")) %>
+            <%= button_to "Desativar", deactivate_user_path(user), method: :patch, form: { class: "inline" }, class: "btn-warning" %>
+          <% end %>
+        <% else %>
+          <% if !user.has_role?("admin") || current_user.has_role?("admin") %>
+            <%= button_to "Ativar", activate_user_path(user), method: :patch, form: { class: "inline" }, class: "btn-success" %>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+  </td>
+</tr>

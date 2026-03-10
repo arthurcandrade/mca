@@ -1,5 +1,6 @@
 class FinancialResourceTypesController < ApplicationController
-  before_action :set_financial_resource_type, only: [ :update, :reactivate, :deactivate ]
+  before_action { authorize :parameter, policy_class: ParameterPolicy }
+  before_action :set_financial_resource_type, only: %i[ update reactivate deactivate ]
 
   def create
     @financial_resource_type = FinancialResourceType.new(financial_resource_type_params)

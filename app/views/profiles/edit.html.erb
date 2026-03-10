@@ -1,0 +1,76 @@
+<%= turbo_frame_tag dom_id(@user) do %>
+  <div class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-100 mb-6">
+    <%= form_with model: @user, url: profile_path, method: :put do |form| %>
+      <div class="px-6 py-4 bg-gray-50 border-b border-gray-200 flex justify-between items-center">
+        <div>
+          <h2 class="text-xl font-semibold text-gray-800">Visão Geral do Perfil</h2>
+          <p class="text-sm text-gray-600 mt-1">Atualize suas informações gerais de identificação.</p>
+        </div>
+        <div class="flex space-x-3">
+          <%= link_to "Cancelar", profile_path, class: "btn-back" %>
+          <%= form.submit "Salvar Alterações", class: "btn-success" %>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <% if @user.errors.any? %>
+          <div class="p-4 bg-red-50 border-l-4 border-red-500 mb-6">
+            <h3 class="text-sm font-medium text-red-800"><%= pluralize(@user.errors.count, "erro") %> impediram as atualizações:</h3>
+            <ul class="mt-2 text-sm text-red-700 list-disc list-inside">
+              <% @user.errors.full_messages.each do |msg| %>
+                <li><%= msg %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <%= form.label :name, "Nome Completo", class: "block text-sm font-medium text-gray-700 mb-1" %>
+            <%= form.text_field :name, class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500", autocomplete: "name" %>
+          </div>
+
+          <div>
+            <%= form.label :registration, "Matrícula", class: "block text-sm font-medium text-gray-700 mb-1" %>
+            <%= form.text_field :registration, class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-100", disabled: true %>
+            <p class="mt-1 text-xs text-gray-500">A matrícula não pode ser alterada.</p>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <%= form.label :email, "E-mail Institucional", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= form.email_field :email, class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-100", disabled: true %>
+          <p class="mt-1 text-xs text-gray-500">O endereço de email é sincronizado corporativamente e não pode ser editado.</p>
+        </div>
+
+        <div class="border-t border-gray-200 mt-8 pt-6">
+          <h3 class="text-lg font-medium text-gray-900 mb-4">Alterar Senha</h3>
+          <p class="text-sm text-gray-500 mb-4">Preencha apenas se quiser redefinir sua credencial. Do contrário, deixe estes campos em branco.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <%= form.label :password, "Nova Senha", class: "block text-sm font-medium text-gray-700 mb-1" %>
+              <%= form.password_field :password, autocomplete: "new-password", class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+            </div>
+
+            <div>
+              <%= form.label :password_confirmation, "Confirme a Nova Senha", class: "block text-sm font-medium text-gray-700 mb-1" %>
+              <%= form.password_field :password_confirmation, autocomplete: "new-password", class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="bg-blue-50/50 px-6 py-6 border-t border-blue-100">
+        <div>
+          <%= form.label :current_password, "Senha Atual (Confirmação Dinâmica)", class: "block text-sm font-bold text-gray-800 mb-2" %>
+          <div class="flex flex-col md:flex-row items-center gap-4">
+            <%= form.password_field :current_password, autocomplete: "current-password", class: "w-full md:w-1/2 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+            <p class="text-sm text-gray-600 flex-1">Precisamos da sua <span class="font-semibold text-gray-900">senha atual</span> caso deseje modificar as credenciais para autorizar a mudança no sistema.</p>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

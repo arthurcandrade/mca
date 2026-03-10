@@ -19,7 +19,7 @@
       <h2 class="text-2xl font-bold text-gray-900">Visão Geral da Nota de Empenho</h2>
       <div class="flex space-x-3">
 
-        <% if @commitment_note&.id %>
+        <% if @commitment_note&.id && policy(@commitment_note).update? %>
           <%= link_to "Editar", edit_commitment_note_path(@commitment_note), class: "btn-primary" %>
         <% end %>
       </div>

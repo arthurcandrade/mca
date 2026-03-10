@@ -1,0 +1,71 @@
+<div class="max-w-2xl mx-auto mt-8">
+  <div class="bg-white rounded-lg shadow-md overflow-hidden">
+    <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
+      <h2 class="text-xl font-semibold text-gray-800"><%= t('.title', resource: resource.model_name.human) %></h2>
+    </div>
+
+    <div class="p-6">
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "space-y-6" }) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <%= f.label :name, "Nome Completo", class: "block text-sm font-medium text-gray-700 mb-1" %>
+            <%= f.text_field :name, class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500", autocomplete: "name" %>
+          </div>
+
+          <div>
+            <%= f.label :registration, "Matrícula", class: "block text-sm font-medium text-gray-700 mb-1" %>
+            <%= f.text_field :registration, class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500", autocomplete: "registration", disabled: true %>
+            <p class="mt-1 text-xs text-gray-500">A matrícula não pode ser alterada.</p>
+          </div>
+        </div>
+
+        <div>
+          <%= f.label :email, class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500", disabled: true %>
+          <p class="mt-1 text-xs text-gray-500">O endereço de email não pode ser alterado.</p>
+        </div>
+
+        <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+          <div class="p-3 bg-yellow-50 text-yellow-800 rounded-md text-sm">
+            Currenly waiting confirmation for: <%= resource.unconfirmed_email %>
+          </div>
+        <% end %>
+
+        <div class="border-t border-gray-200 pt-6">
+          <h3 class="text-lg font-medium text-gray-900 mb-4">Alterar Senha</h3>
+          <p class="text-sm text-gray-500 mb-4">Preencha apenas se quiser alterar sua senha. Do contrário, deixe em branco.</p>
+
+          <div class="space-y-4">
+            <div>
+              <%= f.label :password, "Nova Senha", class: "block text-sm font-medium text-gray-700 mb-1" %>
+              <%= f.password_field :password, autocomplete: "new-password", class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+              <% if @minimum_password_length %>
+                <p class="mt-1 text-xs text-gray-500">Mínimo de <%= @minimum_password_length %> caracteres.</p>
+              <% end %>
+            </div>
+
+            <div>
+              <%= f.label :password_confirmation, "Confirme a Nova Senha", class: "block text-sm font-medium text-gray-700 mb-1" %>
+              <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-200 pt-6">
+          <div>
+            <%= f.label :current_password, "Senha Atual", class: "block text-sm font-medium text-gray-700 mb-1" %>
+            <p class="text-sm text-gray-500 mb-2">Precisamos da sua senha atual para confirmar as mudanças.</p>
+            <%= f.password_field :current_password, autocomplete: "current-password", class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+          </div>
+        </div>
+
+        <div class="pt-4 flex items-center justify-end space-x-3">
+          <%= link_to "Cancelar", :back, class: "px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
+          <%= f.submit "Salvar Alterações", class: "px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 cursor-pointer" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

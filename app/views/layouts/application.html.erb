@@ -20,14 +20,22 @@
   </head>
 
   <body class="bg-gray-50 min-h-screen">
-    <%= render 'layouts/header' %>
+    <% if user_signed_in? %>
+      <%= render 'layouts/header' %>
+    <% end %>
 
-    <div id="flash-messages" class="fixed top-4 right-4 z-50 space-y-2"></div>
+    <div id="flash-messages" class="fixed top-4 right-4 z-50 space-y-2">
+      <% flash.each do |flash_type, message| %>
+        <%= render 'shared/flash_message', type: flash_type, message: message %>
+      <% end %>
+    </div>
 
-    <main class="container mx-auto px-4 py-8">
+    <main class="<%= user_signed_in? ? 'container mx-auto px-4 py-8' : 'flex items-center justify-center min-h-screen py-12 px-4 sm:px-6 lg:px-8' %>">
       <%= yield %>
     </main>
 
-    <%= render 'shared/delete_modal' %>
+    <% if user_signed_in? %>
+      <%= render 'shared/delete_modal' %>
+    <% end %>
   </body>
 </html>

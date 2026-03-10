@@ -70,3 +70,9 @@ group :test do
   gem "selenium-webdriver"
   gem "webmock"
 end
+
+gem "devise", "~> 5.0"
+
+gem "pundit", "~> 2.5"
+
+gem "devise_invitable", "~> 2.0"

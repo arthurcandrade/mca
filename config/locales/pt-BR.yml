@@ -1,6 +1,12 @@
 pt-BR:
   activerecord:
     models:
+      user:
+        one: "Usuário"
+        other: "Usuários"
+      role:
+        one: "Acesso"
+        other: "Acessos"
       supplier: "Fornecedor"
       supplier_address: "Endereço do Fornecedor"
       supplier_contact: "Contato do Fornecedor"
@@ -22,6 +28,15 @@ pt-BR:
       plan_step: "Etapa de Planejamento"
       contract_plan: "Plano de Contratação"
     attributes:
+      user:
+        name: "Nome"
+        registration: "Matrícula"
+        email: "E-mail"
+        password: "Senha"
+        password_confirmation: "Confirmação de Senha"
+      role:
+        name: "Nome"
+        slug: "Identificador"
       contract:
         additive_term_type: "Tipo de Termo Aditivo"
         contract_type: "Tipo de Contrato"
@@ -471,3 +486,5 @@ pt-BR:
       long: "%d de %B de %Y, %H:%M"
       short: "%d de %B, %H:%M"
     pm: ''
+  pundit:
+    not_authorized: "Você não tem permissão para realizar esta ação."

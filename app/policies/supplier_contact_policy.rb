@@ -1,0 +1,2 @@
+class SupplierContactPolicy < ApplicationPolicy
+end

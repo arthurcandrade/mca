@@ -6,7 +6,9 @@
       <% if contract.contract_plan.present? %>
         <%= link_to "Plano de Contratação", contract_plan_path(contract.contract_plan), class: "btn-warning", data: { turbo_frame: "_top" } %>
       <% end %>
-      <%= link_to "Editar", edit_supplier_contract_path(contract.supplier, contract), class: "btn-primary" %>
+      <% if policy(contract).update? %>
+        <%= link_to "Editar", edit_supplier_contract_path(contract.supplier, contract), class: "btn-primary" %>
+      <% end %>
     </div>
   </div>
 

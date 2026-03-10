@@ -13,9 +13,11 @@
         <p class="mt-1 max-w-2xl text-sm text-gray-700">Histórico de contratos firmados com este fornecedor.</p>
       </div>
       <div>
-        <button onclick="showModal('new-contract-modal')" class="btn-success">
-          Novo Contrato
-        </button>
+        <% if policy(Contract).create? %>
+          <button onclick="showModal('new-contract-modal')" class="btn-success">
+            Novo Contrato
+          </button>
+        <% end %>
       </div>
     </div>
 
@@ -24,7 +26,9 @@
     </div>
   </div>
 
-  <%= render "shared/ui_modal", id: "new-contract-modal", title: "Novo Contrato", subtitle: "Fornecedor: #{@supplier.name}", max_width: "sm:max-w-7xl", show: (@new_contract&.errors&.any?) do %>
-    <%= render "contracts/form", contract: @new_contract || @supplier.contracts.build, submit_text: "Criar Contrato" %>
+  <% if policy(Contract).create? %>
+    <%= render "shared/ui_modal", id: "new-contract-modal", title: "Novo Contrato", subtitle: "Fornecedor: #{@supplier.name}", max_width: "sm:max-w-7xl", show: (@new_contract&.errors&.any?) do %>
+      <%= render "contracts/form", contract: @new_contract || @supplier.contracts.build, submit_text: "Criar Contrato" %>
+    <% end %>
   <% end %>
 </div>

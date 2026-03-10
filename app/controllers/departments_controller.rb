@@ -1,4 +1,5 @@
 class DepartmentsController < ApplicationController
+  before_action { authorize :parameter, policy_class: ParameterPolicy }
   before_action :set_department, only: %i[ update reactivate deactivate ]
 
   def create

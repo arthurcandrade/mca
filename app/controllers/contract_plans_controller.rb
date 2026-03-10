@@ -12,14 +12,17 @@ class ContractPlansController < ApplicationController
   end
 
   def show
+    authorize @contract_plan
   end
 
   def new
     @contract_plan = ContractPlan.new
+    authorize @contract_plan
   end
 
   def create
     @contract_plan = ContractPlan.new(contract_plan_params)
+    authorize @contract_plan
 
     if @contract_plan.save
       respond_to do |format|
@@ -33,9 +36,11 @@ class ContractPlansController < ApplicationController
   end
 
   def edit
+    authorize @contract_plan
   end
 
   def update
+    authorize @contract_plan
     if @contract_plan.update(contract_plan_params)
       respond_to do |format|
         format.html { redirect_to @contract_plan, notice: "Plano de Contratação atualizado com sucesso." }

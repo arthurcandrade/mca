@@ -15,10 +15,20 @@
     <%= number_to_currency(commitment_note.remaining_value) %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap text-sm text-left">
-    <%= commitment_note.payments.count %>
+    <% if commitment_note.payments.any? %>
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+        <%= commitment_note.payments.count %>
+      </span>
+    <% else %>
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+        0
+      </span>
+    <% end %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap text-sm font-medium flex space-x-2">
     <%= link_to "Visualizar", commitment_note, class: "btn-view" %>
-    <button onclick="showModal('edit-commitment-note-modal-<%= commitment_note.id %>')" class="btn-edit">Editar</button>
+    <% if policy(commitment_note).update? %>
+      <button onclick="showModal('edit-commitment-note-modal-<%= commitment_note.id %>')" class="btn-edit">Editar</button>
+    <% end %>
   </td>
 </tr>

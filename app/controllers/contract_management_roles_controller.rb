@@ -1,4 +1,5 @@
 class ContractManagementRolesController < ApplicationController
+  before_action { authorize :parameter, policy_class: ParameterPolicy }
   before_action :set_contract_management_role, only: %i[ update reactivate deactivate ]
 
   def create

@@ -8,10 +8,12 @@ class SupplierContactsController < ApplicationController
 
   def new
     @supplier_contact = @supplier.supplier_contacts.new
+    authorize @supplier_contact
   end
 
   def create
     @supplier_contact = @supplier.supplier_contacts.new(supplier_contact_params)
+    authorize @supplier_contact
     if @supplier_contact.save
       respond_to do |format|
         format.turbo_stream { render turbo_stream: [
@@ -28,9 +30,11 @@ class SupplierContactsController < ApplicationController
   end
 
   def edit
+    authorize @supplier_contact
   end
 
   def update
+    authorize @supplier_contact
     if @supplier_contact.update(supplier_contact_params)
       respond_to do |format|
         format.turbo_stream { render turbo_stream: [
@@ -47,7 +51,8 @@ class SupplierContactsController < ApplicationController
   end
 
   def destroy
-    @supplier_contact.destroy
+    authorize @supplier_contact
+    @supplier_contact.destroy!
     redirect_to supplier_supplier_contacts_path(@supplier), notice: "Contato removido com sucesso"
   end
 

@@ -1,4 +1,6 @@
 class ParametersController < ApplicationController
+  before_action { authorize :parameter, policy_class: ParameterPolicy }
+
   def index
     @departments = Department.where(active: true).order(:name)
     @inactive_departments = Department.where(active: false).order(:name)

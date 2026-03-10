@@ -1,6 +1,15 @@
 require 'rails_helper'
 
 RSpec.describe FinancialResourceTypesController, type: :controller do
+  include Devise::Test::ControllerHelpers
+
+  let(:admin_role) { create(:role, slug: 'admin') }
+  let(:admin_user) { create(:user).tap { |u| u.roles << admin_role } }
+
+  before do
+    sign_in admin_user
+  end
+
   describe 'PATCH #reactivate' do
     let(:financial_resource_type) { create(:financial_resource_type, active: false) }
 

@@ -14,9 +14,11 @@
         <p class="mt-1 max-w-2xl text-sm text-gray-700">Histórico de faturamentos e pagamentos associados.</p>
       </div>
       <div>
-        <button onclick="showModal('new-payment-modal')" class="btn-success">
-          Novo Pagamento
-        </button>
+        <% if policy(Payment).create? %>
+          <button onclick="showModal('new-payment-modal')" class="btn-success">
+            Novo Pagamento
+          </button>
+        <% end %>
       </div>
     </div>
 

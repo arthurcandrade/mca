@@ -1,0 +1,75 @@
+<%= form_with(model: user, url: user.new_record? ? users_path : user_path(user), local: false, class: "space-y-6") do |f| %>
+  <% if user.errors.any? %>
+    <div class="p-4 bg-red-50 border-l-4 border-red-500 mb-6">
+      <h3 class="text-sm font-medium text-red-800"><%= pluralize(user.errors.count, "erro") %> impediram as atualizações:</h3>
+      <ul class="mt-2 text-sm text-red-700 list-disc list-inside">
+        <% user.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+    <div>
+      <%= f.label :name, "Nome Completo", class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= f.text_field :name, class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500", required: true %>
+    </div>
+
+    <div>
+      <%= f.label :registration, "Matrícula", class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= f.text_field :registration, class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500", required: true %>
+    </div>
+  </div>
+
+  <div>
+    <%= f.label :email, "E-mail", class: "block text-sm font-medium text-gray-700 mb-1" %>
+    <%= f.email_field :email, class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500", required: true %>
+  </div>
+
+  <div class="border-t border-gray-200 pt-6">
+    <h3 class="text-lg font-medium text-gray-900 mb-4">Permissões de Acesso</h3>
+
+    <div class="space-y-4">
+      <div>
+        <span class="block text-sm font-medium text-gray-700 mb-2">Perfis (Roles)</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 bg-gray-50 p-4 rounded-md border border-gray-200">
+          <%= f.collection_check_boxes(:role_ids, Role.order(:name), :id, :name) do |b| %>
+            <div class="flex items-center">
+              <%= b.check_box class: "h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer" %>
+              <%= b.label class: "ml-2 text-sm text-gray-700 cursor-pointer" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <% if user.persisted? %>
+        <div class="mt-4 bg-white p-4 rounded-md border border-gray-200">
+          <div class="flex items-start">
+            <div class="flex items-center h-5">
+              <%= f.check_box :active, class: "focus:ring-blue-500 h-4 w-4 text-blue-600 border-gray-300 rounded cursor-pointer" %>
+            </div>
+            <div class="ml-3 text-sm flex-1">
+              <%= f.label :active, "Status da Conta Ativada", class: "font-medium text-gray-700 cursor-pointer" %>
+              <p class="text-gray-500 font-normal">Ao desmarcar, o usuário não conseguirá mais acessar o sistema. Suas ações registradas serão mantidas em histórico.</p>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="pt-4 flex items-center justify-between space-x-3 border-t border-gray-200">
+    <div>
+      <% if user.persisted? && user != current_user && current_user.has_role?('admin') %>
+        <%= button_to "Redefinir Senha", reset_password_user_path(user), method: :patch, class: "text-sm text-yellow-600 hover:text-yellow-700 font-medium", form: { class: "inline" }, data: { turbo_confirm: "Tem certeza que deseja redefinir a senha deste usuário?" } %>
+      <% end %>
+    </div>
+    <div class="flex space-x-3">
+      <button type="button" class="btn-back px-4 py-2" data-action="click->modal#close" onclick="hideAllModals()">
+        Cancelar
+      </button>
+      <%= f.submit submit_text, class: "btn-primary px-4 py-2" %>
+    </div>
+  </div>
+<% end %>

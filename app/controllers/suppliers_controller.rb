@@ -6,16 +6,19 @@ class SuppliersController < ApplicationController
   end
 
   def show
+    authorize @supplier
     @new_contract = Contract.new(supplier: @supplier)
   end
 
   def new
     @supplier = Supplier.new
+    authorize @supplier
     @supplier.build_supplier_address
   end
 
   def create
     @supplier = Supplier.new(supplier_params)
+    authorize @supplier
 
     if @supplier.save
       respond_to do |format|
@@ -29,9 +32,11 @@ class SuppliersController < ApplicationController
   end
 
   def edit
+    authorize @supplier
   end
 
   def update
+    authorize @supplier
     if @supplier.update(supplier_params)
       respond_to do |format|
         format.html { redirect_to suppliers_path, notice: "Fornecedor atualizado com sucesso." }

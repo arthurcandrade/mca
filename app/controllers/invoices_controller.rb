@@ -7,14 +7,17 @@ class InvoicesController < ApplicationController
   end
 
   def show
+    authorize @invoice
   end
 
   def new
     @invoice = @payment.invoices.build
+    authorize @invoice
   end
 
   def create
     @invoice = @payment.invoices.build(invoice_params)
+    authorize @invoice
 
     if @invoice.save
       respond_to do |format|
@@ -28,9 +31,11 @@ class InvoicesController < ApplicationController
   end
 
   def edit
+    authorize @invoice
   end
 
   def update
+    authorize @invoice
     if @invoice.update(invoice_params)
       respond_to do |format|
         format.html { redirect_to [ @supplier, @contract, @payment ], notice: "Fatura atualizada com sucesso." }
@@ -42,7 +47,8 @@ class InvoicesController < ApplicationController
   end
 
   def destroy
-    @invoice.destroy
+    authorize @invoice
+    @invoice.destroy!
     redirect_to [ @supplier, @contract, @payment ], notice: "Fatura removida com sucesso."
   end
 

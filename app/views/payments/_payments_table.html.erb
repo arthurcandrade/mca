@@ -16,12 +16,24 @@
             <tr id="<%= dom_id(payment) %>" class="hover:bg-gray-50">
               <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#<%= index + 1 %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= payment.contract.supplier.name %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= payment.invoices.count %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-left">
+                <% if payment.invoices.any? %>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                    <%= payment.invoices.count %>
+                  </span>
+                <% else %>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                    0
+                  </span>
+                <% end %>
+              </td>
               <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-blue-600"><%= number_to_currency(payment.invoices_total_paid_value) %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm font-medium flex space-x-2">
                 <% if show_delete_action %>
                   <%= link_to "Visualizar", [payment.contract.supplier, payment.contract, payment], class: "btn-view" %>
+                  <% if policy(payment).destroy? %>
                   <a href="#" class="btn-delete" onclick="showDeleteModal('<%= supplier_contract_payment_path(payment.contract.supplier, payment.contract, payment) %>', 'o Pagamento #<%= index + 1 %>'); return false;">Excluir</a>
+                  <% end %>
                 <% else %>
                   <%= link_to "Visualizar", [payment.contract.supplier, payment.contract, payment], class: "btn-view" %>
                 <% end %>

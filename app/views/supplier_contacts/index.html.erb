@@ -8,9 +8,11 @@
   <div class="px-6 py-4 border-b border-gray-200">
     <div class="flex justify-between items-center mt-2">
       <h1 class="text-2xl font-semibold text-gray-900">Contatos de <%= @supplier.name %></h1>
-      <button onclick="showModal('new-contact-modal')" class="btn-success">
-        Novo Contato
-      </button>
+      <% if policy(SupplierContact).create? %>
+        <button onclick="showModal('new-contact-modal')" class="btn-success">
+          Novo Contato
+        </button>
+      <% end %>
     </div>
   </div>
 

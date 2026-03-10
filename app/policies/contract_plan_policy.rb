@@ -1,0 +1,2 @@
+class ContractPlanPolicy < ApplicationPolicy
+end

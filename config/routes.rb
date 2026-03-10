@@ -1,4 +1,16 @@
 Rails.application.routes.draw do
+  resources :users, only: [ :index, :create, :update ] do
+    member do
+      patch :activate
+      patch :deactivate
+      patch :reset_password
+    end
+  end
+
+  devise_for :users
+
+  resource :profile, only: [ :show, :edit, :update ]
+
   get "parameters", to: "parameters#index"
 
   resources :departments, except: [ :show, :index, :destroy ] do
