@@ -1,0 +1,34 @@
+<tr id="<%= dom_id(member) %>">
+  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><%= member.name %></td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= member.registration %></td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= [member.job_title&.name, member.department&.name].compact.join(" / ").presence || "-" %></td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= member.email %></td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+    <% if member.active? %>
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+        Ativo
+      </span>
+    <% else %>
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+        Inativo
+      </span>
+    <% end %>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+    <div class="flex space-x-2 justify-end">
+      <% if policy(member).update? %>
+        <%= link_to "Editar", edit_team_member_path(member), data: { turbo_frame: "remote_modal" }, class: "btn-edit" %>
+      <% end %>
+
+      <% if member.active? %>
+        <% if policy(member).deactivate? %>
+          <%= button_to "Desativar", deactivate_team_member_path(member), method: :patch, class: "btn-warning" %>
+        <% end %>
+      <% else %>
+        <% if policy(member).activate? %>
+          <%= button_to "Ativar", activate_team_member_path(member), method: :patch, class: "btn-success" %>
+        <% end %>
+      <% end %>
+    </div>
+  </td>
+</tr>

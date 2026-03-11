@@ -37,5 +37,7 @@
     <% if user_signed_in? %>
       <%= render 'shared/delete_modal' %>
     <% end %>
+
+    <%= turbo_frame_tag "remote_modal" %>
   </body>
 </html>

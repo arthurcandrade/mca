@@ -24,8 +24,8 @@
   </td>
   <td class="px-6 py-4 whitespace-nowrap text-left text-sm font-medium space-x-2">
     <%= link_to "Visualizar", plan, class: "btn-view" %>
-    <% if plan.contract.present? %>
-      <%= link_to "Contrato", supplier_contract_path(plan.contract.supplier, plan.contract), class: "btn-warning" %>
+    <% if plan.contracts.any? %>
+      <%= link_to "Contrato", supplier_contract_path(plan.contracts.first.supplier, plan.contracts.first), class: "btn-warning" %>
     <% end %>
   </td>
 </tr>

@@ -18,6 +18,7 @@ class ContractsController < ApplicationController
 
   def new
     @contract = @supplier.contracts.build
+    @contract.management_team_members.build if @contract.management_team_members.empty?
     authorize @contract
   end
 
@@ -37,6 +38,7 @@ class ContractsController < ApplicationController
   end
 
   def edit
+    @contract.management_team_members.build if @contract.management_team_members.empty?
     authorize @contract
   end
 
@@ -71,6 +73,7 @@ class ContractsController < ApplicationController
   def contract_params
     params.require(:contract).permit(:start_date, :end_date, :contract_type, :object_name, :description,
                                    :total_value, :process, :notice_number, :limit_date, :monthly_value,
-                                   :additive_term_type, :contract_plan_id)
+                                   :additive_term_type, :contract_plan_id,
+                                   management_team_members_attributes: [ :id, :team_member_id, :contract_management_role_id, :_destroy ])
   end
 end

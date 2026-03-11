@@ -27,6 +27,9 @@ pt-BR:
       financial_resource_type: "Recurso Financeiro"
       plan_step: "Etapa de Planejamento"
       contract_plan: "Plano de Contratação"
+      team_member: "Colaborador"
+      management_team_member: "Membro da Gestão"
+      planning_team_member: "Membro do Planejamento"
     attributes:
       user:
         name: "Nome"
@@ -132,6 +135,22 @@ pt-BR:
           emissao_empenho: "10 - Financeira - Emissão Empenho"
           assinatura_contrato: "11 - Geral/Financeira - Assinatura Contrato / Publicação Extrato / Cadastro"
         financial_resource_type: "Recurso Financeiro"
+      team_member:
+        name: "Nome"
+        registration: "Matrícula"
+        email: "E-mail"
+        job_title_id: "Cargo"
+        department_id: "Departamento"
+      management_team_member:
+        team_member_id: "Colaborador"
+        contract_management_role_id: "Papel na Gestão"
+      planning_team_member:
+        team_member_id: "Colaborador"
+        plan_role: "Papel no Planejamento"
+        plan_roles:
+          requisitante: "Requisitante"
+          tecnico: "Técnico"
+          administrativo: "Administrativo"
 
       payment:
         created_at: "Criado em"

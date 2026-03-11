@@ -68,7 +68,7 @@
   </div>
 </div>
 
-<div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100">
+<div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8 border border-gray-100">
   <div class="bg-gray-50 px-4 py-5 sm:px-6 border-b border-gray-200">
     <h3 class="text-lg leading-6 font-semibold text-gray-900">Valores e Vigência</h3>
     <p class="mt-1 max-w-2xl text-sm text-gray-700">Prazos e execuções financeiras.</p>
@@ -137,3 +137,31 @@
     }
   }
 </script>
+
+<div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8 border border-gray-100" data-controller="nested-form">
+  <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+    <div>
+      <h3 class="text-lg leading-6 font-semibold text-gray-900">Membros da Gestão</h3>
+      <p class="mt-1 max-w-2xl text-sm text-gray-700">Equipe responsável por acompanhar e executar este contrato.</p>
+    </div>
+    <div>
+      <button type="button" data-action="nested-form#add" class="btn-success text-xs px-3 py-1.5">
+        + Adicionar Membro
+      </button>
+    </div>
+  </div>
+
+  <div class="px-4 py-5 sm:p-6 bg-gray-50/50">
+    <template data-nested-form-target="template">
+      <%= form.fields_for :management_team_members, ManagementTeamMember.new, child_index: 'NEW_RECORD' do |member_fields| %>
+        <%= render "contracts/management_team_member_fields", form: member_fields %>
+      <% end %>
+    </template>
+
+    <div data-nested-form-target="target" data-blueprint-id="NEW_RECORD">
+      <%= form.fields_for :management_team_members do |member_fields| %>
+        <%= render "contracts/management_team_member_fields", form: member_fields %>
+      <% end %>
+    </div>
+  </div>
+</div>

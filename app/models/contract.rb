@@ -1,6 +1,9 @@
 class Contract < ApplicationRecord
   belongs_to :supplier
   belongs_to :contract_plan, optional: true
+  has_many :management_team_members, dependent: :destroy
+  accepts_nested_attributes_for :management_team_members, allow_destroy: true, reject_if: :all_blank
+
   has_many :payments, dependent: :destroy
   has_many :invoices, through: :payments
 

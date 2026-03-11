@@ -1,4 +1,10 @@
 Rails.application.routes.draw do
+  resources :team_members, except: [ :destroy ] do
+    member do
+      patch :activate
+      patch :deactivate
+    end
+  end
   resources :users, only: [ :index, :create, :update ] do
     member do
       patch :activate

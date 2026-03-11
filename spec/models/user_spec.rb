@@ -20,10 +20,10 @@ RSpec.describe User, type: :model do
       expect(user).to be_valid
     end
 
-    it 'is invalid with a non-tjgo email' do
-      user = build(:user, email: 'invalid@gmail.com')
+    it 'is invalid with a malformed email' do
+      user = build(:user, email: 'invalid_email')
       expect(user).not_to be_valid
-      expect(user.errors[:email]).to include("deve terminar com @tjgo.jus.br")
+      expect(user.errors[:email]).to include("deve ser um e-mail válido")
     end
   end
 

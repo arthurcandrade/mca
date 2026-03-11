@@ -3,8 +3,8 @@
   <h2 class="text-2xl font-bold text-gray-900">Visão Geral do Plano de Contratação</h2>
   <div class="flex space-x-3">
 
-    <% if contract_plan.contract.present? %>
-      <%= link_to "Contrato", supplier_contract_path(contract_plan.contract.supplier, contract_plan.contract), class: "btn-warning", data: { turbo_frame: "_top" } %>
+    <% if contract_plan.contracts.any? %>
+      <%= link_to "Contrato", supplier_contract_path(contract_plan.contracts.first.supplier, contract_plan.contracts.first), class: "btn-warning", data: { turbo_frame: "_top" } %>
     <% end %>
     <% if policy(contract_plan).update? %>
       <%= link_to "Editar", edit_contract_plan_path(contract_plan), class: "btn-primary" %>
@@ -131,4 +131,56 @@
     </dl>
   </div>
 </div>
+
+<div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8 border border-gray-100">
+  <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+    <div>
+      <h3 class="text-lg leading-6 font-semibold text-gray-900">Membros do Planejamento</h3>
+      <p class="mt-1 max-w-2xl text-sm text-gray-700">Equipe designada para a fase de planejamento da contratação.</p>
+    </div>
+  </div>
+  <div class="px-4 py-5 sm:p-6">
+    <% if contract_plan.planning_team_members.reject(&:new_record?).any? %>
+      <div class="table-container">
+        <table class="modern-table">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Matrícula</th>
+              <th>Cargo / Departamento</th>
+              <th>E-mail</th>
+              <th>Situação</th>
+              <th>Papel no Planejamento</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% contract_plan.planning_team_members.reject(&:new_record?).each do |member| %>
+              <tr>
+                <td><%= member.team_member.name %></td>
+                <td><%= member.team_member.registration %></td>
+                <td><%= [member.team_member.job_title&.name, member.team_member.department&.name].compact.join(" / ").presence || "-" %></td>
+                <td><%= member.team_member.email %></td>
+                <td>
+                  <% if member.team_member.active? %>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Ativo</span>
+                  <% else %>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">Inativo</span>
+                  <% end %>
+                </td>
+                <td>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                    <%= I18n.t("activerecord.attributes.planning_team_member.plan_roles.#{member.plan_role}") %>
+                  </span>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="text-sm text-gray-500">Nenhum membro do planejamento atribuído.</p>
+    <% end %>
+  </div>
+</div>
+
 <% end %>

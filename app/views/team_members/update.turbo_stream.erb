@@ -1,0 +1,7 @@
+<%= turbo_stream.remove "team-member-modal" %>
+<%= turbo_stream.replace dom_id(@team_member) do %>
+  <%= render "team_member_row", member: @team_member %>
+<% end %>
+<%= turbo_stream.append "flash-messages" do %>
+  <%= render 'shared/flash_message', type: 'notice', message: flash[:notice] %>
+<% end %>

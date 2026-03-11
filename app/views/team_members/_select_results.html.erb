@@ -1,0 +1,27 @@
+<%= turbo_frame_tag frame_id do %>
+  <% if team_members.any? %>
+    <ul class="py-1" role="listbox">
+      <% team_members.each do |tm| %>
+        <li class="cursor-pointer select-none relative py-2 pl-3 pr-9 hover:bg-blue-50"
+            data-action="mousedown->selectable-list#select"
+            data-id="<%= tm.id %>"
+            data-label="<%= tm.name %>">
+          <div class="flex flex-col">
+             <span class="font-medium text-gray-900"><%= tm.name %></span>
+             <span class="text-xs text-gray-500"><%= tm.registration %> | <%= tm.job_title&.name %></span>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="py-4 px-3 text-sm text-center text-gray-500">
+      <% if query.present? %>
+        <p>Nenhum colaborador encontrado com <strong>"<%= query %>"</strong>.</p>
+
+      <% else %>
+        <p>Nenhum colaborador cadastrado ainda.</p>
+
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

@@ -1,7 +1,7 @@
 class User < ApplicationRecord
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
-  devise :invitable, :database_authenticatable, :registerable,
+  devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
 
   has_many :assignments, dependent: :destroy
@@ -9,7 +9,7 @@ class User < ApplicationRecord
 
   validates :name, presence: true
   validates :registration, presence: true, uniqueness: true
-  validates :email, format: { with: /\A[\w+\-.]+@tjgo\.jus\.br\z/i, message: "deve terminar com @tjgo.jus.br" }
+  validates :email, format: { with: URI::MailTo::EMAIL_REGEXP, message: "deve ser um e-mail válido" }
 
   def has_role?(role_slug)
     roles.exists?(slug: role_slug)

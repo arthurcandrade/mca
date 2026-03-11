@@ -17,6 +17,7 @@ class ContractPlansController < ApplicationController
 
   def new
     @contract_plan = ContractPlan.new
+    @contract_plan.planning_team_members.build if @contract_plan.planning_team_members.empty?
     authorize @contract_plan
   end
 
@@ -36,6 +37,7 @@ class ContractPlansController < ApplicationController
   end
 
   def edit
+    @contract_plan.planning_team_members.build if @contract_plan.planning_team_members.empty?
     authorize @contract_plan
   end
 
@@ -64,7 +66,8 @@ class ContractPlansController < ApplicationController
       :estimated_value, :priority_level, :estimated_date,
       :pendency_description, :local_description, :contract_type_id,
       :registration_date, :status, :contract_model,
-      :step, :financial_resource_type_id
+      :step, :financial_resource_type_id,
+      planning_team_members_attributes: [ :id, :team_member_id, :plan_role, :_destroy ]
     )
   end
 end

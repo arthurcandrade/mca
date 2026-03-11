@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_10_172453) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_11_182835) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -133,12 +133,33 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_10_172453) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "management_team_members", force: :cascade do |t|
+    t.bigint "contract_id", null: false
+    t.bigint "contract_management_role_id", null: false
+    t.datetime "created_at", null: false
+    t.bigint "team_member_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["contract_id"], name: "index_management_team_members_on_contract_id"
+    t.index ["contract_management_role_id"], name: "index_management_team_members_on_contract_management_role_id"
+    t.index ["team_member_id"], name: "index_management_team_members_on_team_member_id"
+  end
+
   create_table "payments", force: :cascade do |t|
     t.bigint "commitment_note_id"
     t.bigint "contract_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["contract_id"], name: "index_payments_on_contract_id"
+  end
+
+  create_table "planning_team_members", force: :cascade do |t|
+    t.bigint "contract_plan_id", null: false
+    t.datetime "created_at", null: false
+    t.integer "plan_role"
+    t.bigint "team_member_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["contract_plan_id"], name: "index_planning_team_members_on_contract_plan_id"
+    t.index ["team_member_id"], name: "index_planning_team_members_on_team_member_id"
   end
 
   create_table "roles", force: :cascade do |t|
@@ -182,19 +203,24 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_10_172453) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "team_members", force: :cascade do |t|
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.bigint "department_id", null: false
+    t.string "email"
+    t.bigint "job_title_id", null: false
+    t.string "name"
+    t.string "registration"
+    t.datetime "updated_at", null: false
+    t.index ["department_id"], name: "index_team_members_on_department_id"
+    t.index ["job_title_id"], name: "index_team_members_on_job_title_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.boolean "active", default: true
     t.datetime "created_at", null: false
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
-    t.datetime "invitation_accepted_at"
-    t.datetime "invitation_created_at"
-    t.integer "invitation_limit"
-    t.datetime "invitation_sent_at"
-    t.string "invitation_token"
-    t.integer "invitations_count", default: 0
-    t.bigint "invited_by_id"
-    t.string "invited_by_type"
     t.string "name", null: false
     t.string "provider"
     t.string "registration", null: false
@@ -204,9 +230,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_10_172453) do
     t.string "uid"
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
-    t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
-    t.index ["invited_by_id"], name: "index_users_on_invited_by_id"
-    t.index ["invited_by_type", "invited_by_id"], name: "index_users_on_invited_by"
     t.index ["registration"], name: "index_users_on_registration", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
@@ -219,7 +242,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_10_172453) do
   add_foreign_key "contracts", "contract_plans"
   add_foreign_key "contracts", "suppliers"
   add_foreign_key "invoices", "payments"
+  add_foreign_key "management_team_members", "contract_management_roles"
+  add_foreign_key "management_team_members", "contracts"
+  add_foreign_key "management_team_members", "team_members"
   add_foreign_key "payments", "contracts"
+  add_foreign_key "planning_team_members", "contract_plans"
+  add_foreign_key "planning_team_members", "team_members"
   add_foreign_key "supplier_addresses", "suppliers"
   add_foreign_key "supplier_contacts", "suppliers"
+  add_foreign_key "team_members", "departments"
+  add_foreign_key "team_members", "job_titles"
 end

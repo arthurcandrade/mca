@@ -3,7 +3,11 @@ class ContractPlan < ApplicationRecord
   belongs_to :contract_type, optional: true
 
   belongs_to :financial_resource_type
-  has_one :contract, dependent: :nullify
+
+  has_many :planning_team_members, dependent: :destroy
+  accepts_nested_attributes_for :planning_team_members, allow_destroy: true, reject_if: :all_blank
+
+  has_many :contracts, dependent: :restrict_with_error
 
   enum :priority_level, { indefinido: 0, baixo: 1, medio: 2, alto: 3 }
   enum :status, { indefinido: 0, andamento: 1, sobrestado: 2, gestao: 3, arquivo: 4 }, prefix: true
