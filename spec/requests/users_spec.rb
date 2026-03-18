@@ -3,9 +3,9 @@ require 'rails_helper'
 RSpec.describe "Users request", type: :request do
   include Devise::Test::IntegrationHelpers
 
-  let(:analyst_role) { create(:role, slug: 'analyst') }
-  let(:manager_role) { create(:role, slug: 'manager') }
-  let(:admin_role) { create(:role, slug: 'admin') }
+  let(:analyst_role) { create(:role, :analyst) }
+  let(:manager_role) { create(:role, :manager) }
+  let(:admin_role) { create(:role, :admin) }
 
   let(:analyst) { create(:user).tap { |u| u.roles << analyst_role } }
   let(:manager) { create(:user).tap { |u| u.roles << manager_role } }

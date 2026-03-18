@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe FinancialResourceTypesController, type: :controller do
   include Devise::Test::ControllerHelpers
 
-  let(:admin_role) { create(:role, slug: 'admin') }
+  let(:admin_role) { create(:role, :admin) }
   let(:admin_user) { create(:user).tap { |u| u.roles << admin_role } }
 
   before do

@@ -29,7 +29,7 @@ RSpec.describe User, type: :model do
 
   describe '#has_role?' do
     let(:user) { create(:user) }
-    let(:role) { create(:role, slug: 'analyst') }
+    let(:role) { create(:role, :analyst) }
 
     it 'returns true if user has the role' do
       user.roles << role
