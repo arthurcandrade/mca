@@ -34,7 +34,7 @@ class Contract < ApplicationRecord
   }
 
   def paid_value
-    invoices.sum(:paid_value)
+    invoices.joins(:invoice_commitment_notes).sum(:used_value)
   end
 
   def active?

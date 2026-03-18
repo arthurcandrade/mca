@@ -1,7 +1,8 @@
 class CommitmentNote < ApplicationRecord
   belongs_to :financial_resource_type
-  has_many :payments, dependent: :nullify
-  has_many :invoices, through: :payments
+  has_many :invoice_commitment_notes, dependent: :destroy
+  has_many :invoices, through: :invoice_commitment_notes
+  has_many :payments, through: :invoices
 
   validates :process, presence: true
   validates :source_number, presence: true
@@ -20,7 +21,7 @@ class CommitmentNote < ApplicationRecord
   validate :reserved_value_cannot_be_greater_than_commited_value
 
   def reserved_value
-    invoices.sum(:paid_value)
+    invoice_commitment_notes.sum(:used_value)
   end
 
   def remaining_value
@@ -28,7 +29,7 @@ class CommitmentNote < ApplicationRecord
   end
 
   def to_label
-    "#{document_number} - #{source_number} (#{ActionController::Base.helpers.number_to_currency(remaining_value)})"
+    "#{document_number}.#{source_number} (#{ActionController::Base.helpers.number_to_currency(commited_value)})"
   end
 
   private

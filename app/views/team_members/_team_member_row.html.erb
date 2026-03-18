@@ -22,11 +22,11 @@
 
       <% if member.active? %>
         <% if policy(member).deactivate? %>
-          <%= button_to "Desativar", deactivate_team_member_path(member), method: :patch, class: "btn-warning" %>
+          <%= button_to "Desativar", deactivate_team_member_path(member), method: :patch, form: { class: "inline" }, class: "btn-warning" %>
         <% end %>
       <% else %>
         <% if policy(member).activate? %>
-          <%= button_to "Ativar", activate_team_member_path(member), method: :patch, class: "btn-success" %>
+          <%= button_to "Ativar", activate_team_member_path(member), method: :patch, form: { class: "inline" }, class: "btn-success" %>
         <% end %>
       <% end %>
     </div>

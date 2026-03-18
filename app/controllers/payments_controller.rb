@@ -62,6 +62,6 @@ class PaymentsController < ApplicationController
   end
 
   def payment_params
-    params.fetch(:payment, {}).permit(:commitment_note_id)
+    params.require(:payment).permit(:description)
   end
 end

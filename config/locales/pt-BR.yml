@@ -17,7 +17,9 @@ pt-BR:
       invoice:
         one: "Fatura"
         other: "Faturas"
-      commitment_note: "Nota de Empenho"
+      commitment_note:
+        one: "Nota de Empenho"
+        other: "Notas de Empenho"
       department: "Departamento"
       contract_type: "Tipo de Contratação"
       contract_management_role: "Papel na Gestão do Contrato"
@@ -30,6 +32,7 @@ pt-BR:
       team_member: "Colaborador"
       management_team_member: "Membro da Gestão"
       planning_team_member: "Membro do Planejamento"
+      invoice_commitment_note: "Nota de Empenho da Fatura"
     attributes:
       user:
         name: "Nome"
@@ -156,6 +159,10 @@ pt-BR:
         created_at: "Criado em"
         commitment_note: "Nota de Empenho"
         invoice: "Fatura"
+        description: "Descrição"
+      invoice_commitment_note:
+        commitment_note_id: "Nota de Empenho"
+        used_value: "Valor Utilizado"
       invoice:
         invoice_number: "Identificação da Fatura"
         start_date: "Data de Início"

@@ -7,7 +7,7 @@ class CreateCommitmentNotes < ActiveRecord::Migration[8.1]
       t.string :document_number
       t.string :reference
       t.string :compressed_allocation
-      t.decimal :commited_value
+      t.decimal :commited_value, precision: 14, scale: 2
       t.string :expense_nature
 
       t.timestamps

@@ -18,6 +18,17 @@
   end
 end
 
+User.find_or_create_by!(
+  name: "Administrador",
+  email: "admin@admin.com",
+  registration: "00000000000"
+) do |record|
+  record.password = "password"
+  record.password_confirmation = "password"
+  record.save!
+  Assignment.create!(user: record, role: Role.find_by(slug: "admin"))
+end
+
 [
   "Diretor-Geral",
   "Diretor de Recursos Humanos",

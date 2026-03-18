@@ -16,14 +16,14 @@
     <div class="px-4 py-5 sm:p-6">
       <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
         <div class="sm:col-span-2">
-          <dt class="text-sm font-medium text-gray-700"><%= Contract.model_name.human %></dt>
-          <dd class="mt-1 text-sm text-gray-900"><%= @contract.object_name %></dd>
+          <dt class="text-sm font-medium text-gray-700"><%= Payment.human_attribute_name(:description) %></dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @payment.description %></dd>
         </div>
         <div class="sm:col-span-1" id="payment-total">
           <%= render "payments/payment_total", payment: @payment %>
         </div>
         <div class="sm:col-span-1">
-          <dt class="text-sm font-medium text-gray-700">Criado em</dt>
+          <dt class="text-sm font-medium text-gray-700"><%= Payment.human_attribute_name(:created_at) %></dt>
           <dd class="mt-1 text-sm text-gray-900"><%= @payment.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>
         </div>
       </dl>
@@ -33,22 +33,23 @@
   <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100 h-full">
     <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
       <div>
-        <h3 class="text-lg leading-6 font-semibold text-gray-900"><%= CommitmentNote.model_name.human %></h3>
-        <p class="mt-1 max-w-2xl text-sm text-gray-700">Vínculo orçamentário do pagamento.</p>
-      </div>
-      <div class="flex space-x-2">
-        <% if @payment.commitment_note %>
-          <%= link_to "Visualizar", @payment.commitment_note, class: "btn-view" %>
-        <% end %>
-        <% if policy(@payment).update? %>
-          <button onclick="showModal('associate-commitment-note-modal')" class="btn-edit">
-            Associar
-          </button>
-        <% end %>
+        <h3 class="text-lg leading-6 font-semibold text-gray-900"><%= I18n.t('activerecord.models.commitment_note', count: 2) %></h3>
+        <p class="mt-1 max-w-2xl text-sm text-gray-700">Vínculos orçamentários do pagamento através das faturas.</p>
       </div>
     </div>
     <div id="commitment-note-content" class="px-4 py-5 sm:p-6">
-      <%= render "payments/commitment_note_content", payment: @payment %>
+      <% if @payment.commitment_notes.any? %>
+        <ul class="divide-y divide-gray-200">
+          <% @payment.commitment_notes.distinct.each do |note| %>
+            <li class="py-3 flex justify-between items-center">
+              <span class="text-sm font-medium text-gray-900"><%= note.to_label %></span>
+              <%= link_to "Visualizar", note, class: "btn-view" %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="text-sm text-gray-500 italic">Nenhuma nota de empenho associada.</p>
+      <% end %>
     </div>
   </div>
 </div>
@@ -72,26 +73,7 @@
   </div>
 </div>
 
-<%= render "shared/ui_modal", id: "associate-commitment-note-modal", title: "Associar Nota de Empenho", max_width: "sm:max-w-7xl", show: (@payment.errors[:commitment_note].any?) do %>
-  <%= form_with url: supplier_contract_payment_commitment_note_path(@supplier, @contract, @payment), method: :patch, class: "space-y-6" do |form| %>
-    <%= render "commitment_notes/autocompleter",
-        form: form,
-        field_name: :commitment_note_id,
-        entered_value: @payment.commitment_note&.to_label,
-        selected_id: @payment.commitment_note_id %>
 
-    <% if @payment.errors[:commitment_note].any? %>
-      <p class="mt-1 text-sm text-red-600"><%= @payment.errors[:commitment_note].first %></p>
-    <% end %>
-
-    <div class="flex justify-end space-x-3 pt-6">
-      <button type="button" onclick="closeParentModal(this)" class="btn-back">
-        Cancelar
-      </button>
-      <%= form.submit "Associar Nota", class: "btn-edit" %>
-    </div>
-  <% end %>
-<% end %>
 
 <%= render "shared/ui_modal", id: "new-invoice-modal", title: "Nova Fatura", max_width: "sm:max-w-7xl", show: (@new_invoice&.errors&.any?) do %>
   <%= render "invoices/form", invoice: @new_invoice || @payment.invoices.build, submit_text: "Criar Fatura" %>

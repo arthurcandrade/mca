@@ -10,6 +10,14 @@ RSpec.describe PlanningTeamMember, type: :model do
       member = build(:planning_team_member, plan_role: nil)
       expect(member).not_to be_valid
     end
+
+    it "validates uniqueness of team_member_id scoped to contract_plan_id" do
+      existing = create(:planning_team_member)
+      duplicate = build(:planning_team_member, contract_plan: existing.contract_plan, team_member: existing.team_member, plan_role: "tecnico")
+
+      expect(duplicate).not_to be_valid
+      expect(duplicate.errors[:team_member_id]).to include("já está cadastrado neste plano")
+    end
   end
 
   describe "associations" do

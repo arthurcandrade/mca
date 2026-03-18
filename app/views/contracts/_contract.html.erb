@@ -6,6 +6,11 @@
     <div class="text-sm font-medium text-gray-900"><%= contract.object_name.truncate(60) %></div>
   </td>
   <td class="px-6 py-4 whitespace-nowrap text-left">
+    <div class="text-sm text-gray-900">
+      <%= contract.full_contract_type_name %>
+    </div>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-left">
     <div class="text-sm font-semibold text-green-600"><%= number_to_currency(contract.total_value) %></div>
   </td>
   <td class="px-6 py-4 whitespace-nowrap text-left">

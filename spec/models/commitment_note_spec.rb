@@ -27,8 +27,9 @@ RSpec.describe CommitmentNote, type: :model do
 
   describe 'associations' do
     it { is_expected.to belong_to(:financial_resource_type) }
-    it { is_expected.to have_many(:payments).dependent(:nullify) }
-    it { is_expected.to have_many(:invoices).through(:payments) }
+    it { is_expected.to have_many(:invoice_commitment_notes).dependent(:destroy) }
+    it { is_expected.to have_many(:invoices).through(:invoice_commitment_notes) }
+    it { is_expected.to have_many(:payments).through(:invoices) }
   end
 
   describe 'scopes' do
@@ -56,8 +57,7 @@ RSpec.describe CommitmentNote, type: :model do
     let(:commitment_note) { create(:commitment_note, document_number: 'DOC123', source_number: 'SRC456', commited_value: 1000) }
 
     it 'returns a formatted string' do
-      allow(commitment_note).to receive(:reserved_value).and_return(0)
-      expect(commitment_note.to_label).to include('DOC123 - SRC456')
+      expect(commitment_note.to_label).to include('DOC123.SRC456')
     end
   end
 end

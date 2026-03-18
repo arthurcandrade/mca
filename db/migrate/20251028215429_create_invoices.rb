@@ -5,7 +5,7 @@ class CreateInvoices < ActiveRecord::Migration[8.1]
       t.integer :invoice_number
       t.date :start_date
       t.date :end_date
-      t.decimal :paid_value
+      t.integer :reference_month
 
       t.timestamps
     end

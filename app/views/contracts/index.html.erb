@@ -11,6 +11,7 @@
         <tr>
           <th><%= Contract.human_attribute_name(:process) %></th>
           <th><%= Contract.human_attribute_name(:object_name) %></th>
+          <th class="text-left">Tipo de Contrato</th>
           <th class="text-left"><%= Contract.human_attribute_name(:total_value) %></th>
           <th class="text-left">Valor Pago</th>
           <th>Situação</th>
@@ -19,12 +20,17 @@
       </thead>
       <tbody id="contracts">
           <% @contracts.each do |contract| %>
-            <tr class="hover:bg-blue-50/50 transition-colors">
+            <tr id="<%= dom_id(contract) %>" class="hover:bg-blue-50/50 transition-colors">
               <td class="px-6 py-4 whitespace-nowrap">
                 <div class="text-sm text-gray-600 font-mono bg-gray-100 px-2 py-1 rounded inline-flex"><%= contract.process %></div>
               </td>
               <td class="px-6 py-4">
                 <div class="text-sm font-medium text-gray-900"><%= contract.object_name.truncate(60) %></div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-left">
+                <div class="text-sm text-gray-900">
+                  <%= contract.full_contract_type_name %>
+                </div>
               </td>
               <td class="px-6 py-4 whitespace-nowrap text-left">
                 <div class="text-sm font-semibold text-green-600"><%= number_to_currency(contract.total_value) %></div>

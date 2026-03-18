@@ -39,10 +39,10 @@ class InvoicesController < ApplicationController
     if @invoice.update(invoice_params)
       respond_to do |format|
         format.html { redirect_to [ @supplier, @contract, @payment ], notice: "Fatura atualizada com sucesso." }
-        format.turbo_stream
+        format.turbo_stream { redirect_to [ @supplier, @contract, @payment ], notice: "Fatura atualizada com sucesso." }
       end
     else
-      render :edit, status: :unprocessable_entity
+      render "payments/show", status: :unprocessable_entity
     end
   end
 
@@ -65,6 +65,9 @@ class InvoicesController < ApplicationController
   end
 
   def invoice_params
-    params.require(:invoice).permit(:invoice_number, :start_date, :end_date, :paid_value, :reference_month)
+    params.require(:invoice).permit(
+      :invoice_number, :start_date, :end_date, :paid_value, :reference_month,
+      invoice_commitment_notes_attributes: [ :id, :commitment_note_id, :used_value, :_destroy ]
+    )
   end
 end

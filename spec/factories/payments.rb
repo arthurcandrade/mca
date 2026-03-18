@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :payment do
     contract
-    commitment_note
+    sequence(:description) { |n| "Pagamento #{n}" }
   end
 end

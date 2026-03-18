@@ -31,7 +31,7 @@ class TeamMembersController < ApplicationController
       if @team_member.save
         format.turbo_stream { flash.now[:notice] = "Colaborador cadastrado com sucesso." }
         format.html do
-          return_path = params[:return_to].presence || request.referer || team_members_path
+          return_path = params[:return_to].presence || team_members_path
           redirect_to return_path, notice: "Colaborador cadastrado com sucesso."
         end
       else
@@ -61,13 +61,19 @@ class TeamMembersController < ApplicationController
   def activate
     authorize @team_member
     @team_member.update(active: true)
-    redirect_to team_members_path, notice: "Colaborador ativado com sucesso."
+    respond_to do |format|
+      format.turbo_stream { render turbo_stream: turbo_stream.replace(view_context.dom_id(@team_member), partial: "team_members/team_member_row", locals: { member: @team_member }) }
+      format.html { redirect_to team_members_path, notice: "Colaborador ativado com sucesso." }
+    end
   end
 
   def deactivate
     authorize @team_member
     @team_member.update(active: false)
-    redirect_to team_members_path, notice: "Colaborador desativado com sucesso."
+    respond_to do |format|
+      format.turbo_stream { render turbo_stream: turbo_stream.replace(view_context.dom_id(@team_member), partial: "team_members/team_member_row", locals: { member: @team_member }) }
+      format.html { redirect_to team_members_path, notice: "Colaborador desativado com sucesso." }
+    end
   end
 
   private

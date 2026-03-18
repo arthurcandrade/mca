@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_11_182835) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_16_220812) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -26,7 +26,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_11_182835) do
 
   create_table "commitment_notes", force: :cascade do |t|
     t.string "action_identifier"
-    t.decimal "commited_value"
+    t.decimal "commited_value", precision: 14, scale: 2
     t.string "compressed_allocation"
     t.datetime "created_at", null: false
     t.string "document_number"
@@ -54,7 +54,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_11_182835) do
     t.bigint "department_id"
     t.string "description"
     t.date "estimated_date"
-    t.decimal "estimated_value"
+    t.decimal "estimated_value", precision: 14, scale: 2
     t.bigint "financial_resource_type_id", null: false
     t.string "justification"
     t.string "local_description"
@@ -88,13 +88,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_11_182835) do
     t.text "description"
     t.date "end_date"
     t.date "limit_date"
-    t.decimal "monthly_value"
+    t.decimal "monthly_value", precision: 14, scale: 2
     t.string "notice_number"
     t.string "object_name"
     t.string "process"
     t.date "start_date"
     t.bigint "supplier_id", null: false
-    t.decimal "total_value"
+    t.decimal "total_value", precision: 14, scale: 2
     t.datetime "updated_at", null: false
     t.index ["contract_plan_id"], name: "index_contracts_on_contract_plan_id"
     t.index ["supplier_id"], name: "index_contracts_on_supplier_id"
@@ -114,13 +114,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_11_182835) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "invoice_commitment_notes", force: :cascade do |t|
+    t.bigint "commitment_note_id", null: false
+    t.datetime "created_at", null: false
+    t.bigint "invoice_id", null: false
+    t.datetime "updated_at", null: false
+    t.decimal "used_value", precision: 14, scale: 2, null: false
+    t.index ["commitment_note_id"], name: "index_invoice_commitment_notes_on_commitment_note_id"
+    t.index ["invoice_id"], name: "index_invoice_commitment_notes_on_invoice_id"
+  end
+
   create_table "invoices", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.date "end_date"
     t.bigint "invoice_number"
-    t.decimal "paid_value"
     t.bigint "payment_id", null: false
-    t.string "reference_month"
+    t.integer "reference_month"
     t.date "start_date"
     t.datetime "updated_at", null: false
     t.index ["payment_id"], name: "index_invoices_on_payment_id"
@@ -145,9 +154,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_11_182835) do
   end
 
   create_table "payments", force: :cascade do |t|
-    t.bigint "commitment_note_id"
     t.bigint "contract_id", null: false
     t.datetime "created_at", null: false
+    t.string "description", limit: 100
     t.datetime "updated_at", null: false
     t.index ["contract_id"], name: "index_payments_on_contract_id"
   end
@@ -241,6 +250,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_11_182835) do
   add_foreign_key "contract_plans", "departments"
   add_foreign_key "contracts", "contract_plans"
   add_foreign_key "contracts", "suppliers"
+  add_foreign_key "invoice_commitment_notes", "commitment_notes"
+  add_foreign_key "invoice_commitment_notes", "invoices"
   add_foreign_key "invoices", "payments"
   add_foreign_key "management_team_members", "contract_management_roles"
   add_foreign_key "management_team_members", "contracts"

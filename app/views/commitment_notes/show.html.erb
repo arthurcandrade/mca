@@ -51,7 +51,7 @@
         </div>
       </div>
       <div class="px-4 py-6 sm:p-6">
-        <%= render 'payments/payments_table', payments: @commitment_note.payments, show_delete_action: false %>
+        <%= render 'payments/payments_table', payments: @commitment_note.payments.group('payments.id'), show_delete_action: false %>
       </div>
     </div>
   <% end %>

@@ -1,0 +1,40 @@
+<div class="nested-form-wrapper bg-white border border-gray-200 shadow-sm rounded-lg p-4 mb-4" data-new-record="<%= form.object.new_record? %>">
+  <div class="flex items-start justify-between">
+    <div class="flex-grow grid grid-cols-1 gap-6 sm:grid-cols-2">
+      <!-- Commitment Note Selection -->
+      <div class="sm:col-span-1 rounded-md relative pb-1">
+        <%= render "commitment_notes/autocompleter",
+            form: form,
+            field_name: :commitment_note_id,
+            label_text: "Nota de Empenho",
+            entered_value: form.object.commitment_note&.to_label,
+            selected_id: form.object.commitment_note_id %>
+
+        <% if form.object.errors[:commitment_note_id].any? %>
+          <p class="mt-1 text-sm text-red-600"><%= form.object.errors[:commitment_note_id].first %></p>
+        <% end %>
+      </div>
+
+      <!-- Used Value -->
+      <div class="sm:col-span-1 pt-1">
+        <%= form.label :used_value, "Valor Utilizado", class: "block text-sm font-medium text-gray-700" %>
+        <div class="mt-1 relative rounded-md shadow-sm w-full">
+          <%= currency_field(form, :used_value, class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm font-semibold text-green-700 bg-white") %>
+        </div>
+        <% if form.object.errors[:used_value].any? %>
+          <p class="mt-1 text-sm text-red-600"><%= form.object.errors[:used_value].first %></p>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Remove Button -->
+    <div class="ml-4 flex-shrink-0 pt-7 relative z-10">
+      <%= form.hidden_field :_destroy %>
+      <button type="button" data-action="nested-form#remove" class="text-red-600 hover:text-red-900 focus:outline-none">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
