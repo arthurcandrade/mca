@@ -57,14 +57,23 @@ class ParametersController < ApplicationController
 
   def toggle_active
     @record.update!(active: !@record.active)
-    @records = @model_class.active.order(:name)
-    @inactive_records = @model_class.inactive.order(:name)
-    respond_to do |format|
-      format.turbo_stream
-    end
+    respond_with_turbo_stream
   end
 
   private
+
+  def respond_with_turbo_stream
+    @records = @model_class.active.order(:name)
+    @inactive_records = @model_class.inactive.order(:name)
+    respond_to do |format|
+      format.turbo_stream { render :toggle_active }
+      format.html do
+        status_pt = @record.active? ? "ativado" : "desativado"
+        model_name_pt = @model_class == FinancialResourceType ? "Tipo de Recurso Financeiro" : @model_class.model_name.human
+        redirect_to parameters_path, notice: "#{model_name_pt} #{status_pt} com sucesso."
+      end
+    end
+  end
 
   def set_model
     @model_class = controller_name.classify.constantize

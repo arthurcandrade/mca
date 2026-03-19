@@ -10,14 +10,15 @@ module Listable
   def apply_listing_filters(relation)
     relation = relation.search(params[:q]) if params[:q].present? && relation.respond_to?(:search)
 
-    if params[:status].present?
-      # Allowlist status methods to prevent Brakeman Dangerous Send (IDOR/RCE risk)
-      allowed_statuses = %w[
-        active inactive in_execution finished
-        status_andamento status_sobrestado status_gestao status_arquivo
-      ]
+    # Allowlist status methods to prevent Brakeman Dangerous Send (IDOR/RCE risk)
+    # We use a set for O(1) lookup and clarity.
+    allowed_statuses = Set.new(%w[
+      active inactive in_execution finished
+      status_andamento status_sobrestado status_gestao status_arquivo
+    ])
 
-      if allowed_statuses.include?(params[:status]) && relation.respond_to?(params[:status])
+    if params[:status].present? && allowed_statuses.include?(params[:status])
+      if relation.respond_to?(params[:status])
         relation = relation.send(params[:status])
       end
     end

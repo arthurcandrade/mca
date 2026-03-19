@@ -25,10 +25,18 @@ class ParameterPolicy < ApplicationPolicy
     admin?
   end
 
+  def reactivate?
+    admin?
+  end
+
+  def deactivate?
+    admin?
+  end
+
   private
 
   def admin?
-    user&.has_role?("admin")
+    user&.has_role?("admin") || user&.has_role?("manager")
   end
 
   class Scope < Scope

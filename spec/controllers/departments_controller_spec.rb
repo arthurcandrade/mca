@@ -10,35 +10,31 @@ RSpec.describe DepartmentsController, type: :controller do
     sign_in admin_user
   end
 
-  describe 'PATCH #reactivate' do
-    let(:department) { create(:department, active: false) }
-
-    it 'updates the active status to true and renders turbo_stream' do
-      patch :reactivate, params: { id: department.id }, format: :turbo_stream
-
-      expect(department.reload.active).to be true
-      expect(response).to have_http_status(:success)
-      expect(response.media_type).to eq Mime[:turbo_stream]
-    end
-
-    it 'updates the active status to true and redirects for html' do
-      patch :reactivate, params: { id: department.id }
-
-      expect(department.reload.active).to be true
-      expect(response).to redirect_to(parameters_path)
-      expect(flash[:notice]).to eq 'Departamento reativado com sucesso.'
-    end
-  end
-
-  describe 'PATCH #deactivate' do
+  describe 'PATCH #toggle_active' do
     let(:department) { create(:department, active: true) }
 
-    it 'updates the active status to false and renders turbo_stream' do
-      patch :deactivate, params: { id: department.id }, format: :turbo_stream
+    it 'toggles the active status to false and renders turbo_stream' do
+      patch :toggle_active, params: { id: department.id }, format: :turbo_stream
 
       expect(department.reload.active).to be false
       expect(response).to have_http_status(:success)
       expect(response.media_type).to eq Mime[:turbo_stream]
+    end
+
+    it 'toggles the active status to false and redirects for html' do
+      patch :toggle_active, params: { id: department.id }
+
+      expect(department.reload.active).to be false
+      expect(response).to redirect_to(parameters_path)
+      expect(flash[:notice]).to eq 'Departamento desativado com sucesso.'
+    end
+
+    it 'toggles back to true' do
+      department.update!(active: false)
+      patch :toggle_active, params: { id: department.id }
+
+      expect(department.reload.active).to be true
+      expect(flash[:notice]).to eq 'Departamento ativado com sucesso.'
     end
   end
 end
