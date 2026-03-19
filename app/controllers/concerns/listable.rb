@@ -10,16 +10,24 @@ module Listable
   def apply_listing_filters(relation)
     relation = relation.search(params[:q]) if params[:q].present? && relation.respond_to?(:search)
 
-    # Allowlist status methods to prevent Brakeman Dangerous Send (IDOR/RCE risk)
-    # We use a set for O(1) lookup and clarity.
-    allowed_statuses = Set.new(%w[
-      active inactive in_execution finished
-      status_andamento status_sobrestado status_gestao status_arquivo
-    ])
-
-    if params[:status].present? && allowed_statuses.include?(params[:status])
-      if relation.respond_to?(params[:status])
-        relation = relation.send(params[:status])
+    if params[:status].present?
+      case params[:status]
+      when "active"
+        relation = relation.active if relation.respond_to?(:active)
+      when "inactive"
+        relation = relation.inactive if relation.respond_to?(:inactive)
+      when "in_execution"
+        relation = relation.in_execution if relation.respond_to?(:in_execution)
+      when "finished"
+        relation = relation.finished if relation.respond_to?(:finished)
+      when "status_andamento"
+        relation = relation.status_andamento if relation.respond_to?(:status_andamento)
+      when "status_sobrestado"
+        relation = relation.status_sobrestado if relation.respond_to?(:status_sobrestado)
+      when "status_gestao"
+        relation = relation.status_gestao if relation.respond_to?(:status_gestao)
+      when "status_arquivo"
+        relation = relation.status_arquivo if relation.respond_to?(:status_arquivo)
       end
     end
 
@@ -50,7 +58,8 @@ module Listable
   end
 
   def paginate(relation)
-    @pagy, records = pagy(:offset, relation)
+    # Using explicit syntax for Pagy v43+
+    @pagy, records = pagy(relation)
     records
   end
 end

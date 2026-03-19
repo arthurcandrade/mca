@@ -1,7 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe "Listable Security", type: :request do
-  let(:user) { create(:user) }
+  let(:admin_role) { create(:role, :admin) }
+  let(:user) { create(:user).tap { |u| u.roles << admin_role } }
 
   before do
     sign_in user
@@ -9,16 +10,19 @@ RSpec.describe "Listable Security", type: :request do
 
   describe "Dangerous Send protection" do
     it "does not execute unauthorized methods via status parameter" do
-      # We check that a random method that exists on Relation but is NOT in the allowlist
-      # is NOT called via send.
+      # Since we use case/when, an unauthorized method will simply be ignored
+      # and not called via 'send'.
       expect_any_instance_of(ActiveRecord::Relation).not_to receive(:delete_all)
       get contracts_path, params: { status: "delete_all" }
     end
 
-    it "allows whitelisted status methods" do
-      # 'active' is a common scope we've been using.
-      # We just check the request is successful and doesn't crash.
+    it "allows permitted status methods" do
       get contracts_path, params: { status: "active" }
+      expect(response).to have_http_status(:ok)
+    end
+
+    it "ignores unknown statuses safely" do
+      get contracts_path, params: { status: "non_existent_method" }
       expect(response).to have_http_status(:ok)
     end
   end
