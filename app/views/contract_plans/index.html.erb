@@ -34,7 +34,7 @@
                 <%= ContractPlan.human_attribute_name(:department_id) %>
               </th>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Situação
+                <%= ContractPlan.human_attribute_name(:status) %>
               </th>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                 <%= sort_link "estimated_value_cents", ContractPlan.human_attribute_name(:estimated_value), frame: "contract_plans" %>

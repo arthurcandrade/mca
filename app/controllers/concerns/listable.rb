@@ -13,21 +13,12 @@ module Listable
     if params[:status].present?
       if relation.respond_to?(params[:status])
         relation = relation.send(params[:status])
-      elsif params[:status] == "active"
-        relation = relation.respond_to?(:active) ? relation.active : relation
-      elsif params[:status] == "inactive"
-        relation = relation.respond_to?(:inactive) ? relation.inactive : relation
-      elsif params[:status] == "in_execution"
-        relation = relation.respond_to?(:in_execution) ? relation.in_execution : relation
-      elsif params[:status] == "finished"
-        relation = relation.respond_to?(:finished) ? relation.finished : relation
       end
     end
 
     sort_column = params[:sort] || default_sort_column(relation)
     sort_direction = params[:direction] || default_sort_direction(relation)
 
-    # Ensure the column exists to prevent SQL injection
     if relation.model.column_names.include?(sort_column) || relation.respond_to?(:ordered_by_active_and_process) || relation.respond_to?(:ordered_by_active_and_name)
       if sort_column == "status"
         if relation.respond_to?(:ordered_by_active_and_process)

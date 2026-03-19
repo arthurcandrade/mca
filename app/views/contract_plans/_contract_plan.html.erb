@@ -14,7 +14,7 @@
     <%= plan.department&.name || "-" %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap">
-    <span class="inline-flex items-center rounded-md bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-700/10">
+    <span class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset <%= status_badge_class(plan.status) %>">
       <%= I18n.t("activerecord.attributes.contract_plan.statuses.#{plan.status}") %>
     </span>
   </td>
