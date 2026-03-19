@@ -79,4 +79,4 @@ gem "pundit", "~> 2.5"
 gem "money-rails", "~> 3.0"
 gem "view_component"
 
-gem "pagy", "~> 9.0"
+gem "pagy", "~> 43.4"
