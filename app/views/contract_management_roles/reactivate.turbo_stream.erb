@@ -1,7 +1,0 @@
-<%= turbo_stream.append "contract_management_roles", partial: "parameters/record_row", locals: { record: @contract_management_role, model_name: "contract_management_role" } %>
-
-<% # Hide Reactivate button and empty message if applicable %>
-<%= turbo_stream.append "flash-messages" do %>
-  <div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div><div data-controller="event-dispatcher" data-event-dispatcher-name-value="ui:hide" data-event-dispatcher-detail-value='{"id": "contract_management_roles_empty"}'></div><div data-controller="reload"></div>
-<% end %>
-<%= turbo_stream.append "flash-messages", render(::FlashComponent.new(type: "notice", message: "Papel de Gestão reativado com sucesso.")) %>

@@ -1,7 +1,0 @@
-<%= turbo_stream.append "financial_resource_types", partial: "parameters/record_row", locals: { record: @financial_resource_type, model_name: "financial_resource_type" } %>
-
-<% # Hide Reactivate button and empty message if applicable %>
-<%= turbo_stream.append "flash-messages" do %>
-  <div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div><div data-controller="event-dispatcher" data-event-dispatcher-name-value="ui:hide" data-event-dispatcher-detail-value='{"id": "financial_resource_types_empty"}'></div><div data-controller="reload"></div>
-<% end %>
-<%= turbo_stream.append "flash-messages", render(::FlashComponent.new(type: "notice", message: "Tipo de Recurso Financeiro reativado com sucesso.")) %>

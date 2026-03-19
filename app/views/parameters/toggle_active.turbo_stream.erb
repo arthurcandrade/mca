@@ -1,0 +1,73 @@
+<%# 1. Provide Feedback with Flash Messages %>
+<% if @record.active? %>
+  <%= turbo_stream.append "flash-messages", render(FlashComponent.new(type: :success, message: "#{@model_class.model_name.human} reativado com sucesso.")) %>
+<% else %>
+  <%= turbo_stream.append "flash-messages", render(FlashComponent.new(type: :success, message: "#{@model_class.model_name.human} desativado com sucesso.")) %>
+<% end %>
+
+<%# 2. Update Table Body (keeps it sorted and synchronizes active records) %>
+<%= turbo_stream.replace @model_name.pluralize do %>
+  <tbody id="<%= @model_name.pluralize %>">
+    <% @records.each do |record| %>
+      <%= render "parameters/record_row", record: record, model_name: @model_name %>
+    <% end %>
+  </tbody>
+<% end %>
+
+<%# 3. Update Edit Modals (outside tbody for valid HTML and correct Stimulus wiring) %>
+<%= turbo_stream.replace "#{@model_name}-edit-modals" do %>
+  <div id="<%= @model_name %>-edit-modals">
+    <% @records.each do |record| %>
+      <%= render "shared/ui_modal", id: "edit-#{@model_name}-modal-#{record.id}", title: "Editar #{record.name}", max_width: "sm:max-w-2xl", show: false do %>
+        <%= render "parameters/form", record: record, custom_id: "#{@model_name}_#{record.id}" %>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>
+
+<%# 4. Handle Empty State Visibility %>
+<%= turbo_stream.append "flash-messages" do %>
+  <% if @records.empty? %>
+    <div data-controller="event-dispatcher" data-event-dispatcher-name-value="ui:show" data-event-dispatcher-detail-value='{"id": "<%= @model_name.pluralize %>_empty"}'></div>
+  <% else %>
+    <div data-controller="event-dispatcher" data-event-dispatcher-name-value="ui:hide" data-event-dispatcher-detail-value='{"id": "<%= @model_name.pluralize %>_empty"}'></div>
+  <% end %>
+<% end %>
+
+<%# 5. Update Header (to show/hide the "Reativar" button based on @inactive_records) %>
+<%= turbo_stream.replace "#{@model_name}-header" do %>
+  <div id="<%= @model_name %>-header" class="px-4 py-3 border-b border-gray-200 flex justify-between items-center bg-gray-50 flex-none">
+    <h2 class="text-lg font-semibold text-gray-800"><%= @model_class.model_name.human.pluralize %></h2>
+    <div class="flex space-x-2">
+      <% if @inactive_records.any? %>
+        <button type="button"
+                onclick="window.showModal('reactivate-<%= @model_name %>-modal')"
+                class="btn-warning text-sm py-1.5 flex items-center transition-all active:scale-95">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Reativar
+        </button>
+      <% end %>
+      <button type="button"
+              onclick="window.showModal('new-<%= @model_name %>-modal')"
+              class="btn-success text-sm py-1.5 transition-all active:scale-95">
+        Novo
+      </button>
+    </div>
+  </div>
+<% end %>
+
+<%# 6. Update Reactivate Modal Content Container %>
+<%= turbo_stream.replace "reactivate-#{@model_name}-modal-container" do %>
+  <div id="reactivate-<%= @model_name %>-modal-container">
+    <% if @inactive_records.any? %>
+      <%= render "parameters/reactivate_modal", inactive_records: @inactive_records, model_name: @model_name, title: @model_class.model_name.human.pluralize %>
+    <% end %>
+  </div>
+<% end %>
+
+<%# 7. Ensure all modals are closed after action %>
+<%= turbo_stream.append "flash-messages" do %>
+  <div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>
+<% end %>

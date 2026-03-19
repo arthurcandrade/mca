@@ -1,34 +1,35 @@
-<%= render "shared/ui_modal", id: "reactivate-#{model_name}-modal", title: "Reativar #{title.singularize}", max_width: "sm:max-w-7xl", show: false do %>
-  <div data-controller="reactivate-form" data-reactivate-form-model-name-value="<%= model_name %>">
-    <p class="text-sm text-gray-700 mb-4">
-      Selecione um <%= title.singularize.downcase %> inativo para reativar no sistema.
-    </p>
+<% if inactive_records.any? %>
+  <%= render "shared/ui_modal", id: "reactivate-#{model_name}-modal", title: "Reativar #{title.singularize}", max_width: "sm:max-w-2xl", show: false do %>
+    <div>
+      <p class="text-sm text-gray-700 mb-4">
+        Selecione um <%= title.singularize.downcase %> inativo para reativar no sistema.
+      </p>
 
-    <% initial_record = inactive_records.first %>
-    <%= form_with(url: "/#{model_name.pluralize}/#{initial_record.id}/reactivate",
-                  method: :patch,
-                  id: "form-reactivate-#{model_name}",
-                  class: "space-y-4",
-                  data: { reactivate_form_target: "form" }) do |form| %>
-      <div>
-        <label for="<%= model_name %>_reactivate_id" class="block text-sm font-medium text-gray-700">Selecione o registro</label>
-        <select id="<%= model_name %>_reactivate_id"
-                name="<%= model_name %>_id"
-                class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md"
-                required
-                data-action="change->reactivate-form#updateAction">
-          <% inactive_records.each do |record| %>
-            <option value="<%= record.id %>"><%= record.name %></option>
-          <% end %>
-        </select>
-      </div>
+      <% initial_record = inactive_records.first %>
+      <%= form_with(url: send("toggle_active_#{model_name}_path", initial_record),
+                    method: :patch,
+                    id: "form-reactivate-#{model_name}",
+                    class: "space-y-4") do |form| %>
+        <div>
+          <label for="<%= model_name %>_reactivate_id" class="block text-sm font-medium text-gray-700">Selecione o registro</label>
+          <select id="<%= model_name %>_reactivate_id"
+                  name="unused_id"
+                  class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md"
+                  required
+                  onchange="this.form.action = '/<%= model_name.pluralize %>/' + this.value + '/toggle_active'">
+            <% inactive_records.each do |record| %>
+              <option value="<%= record.id %>"><%= record.name %></option>
+            <% end %>
+          </select>
+        </div>
 
-      <div class="flex justify-end space-x-3 pt-4 border-t border-gray-200 mt-6">
-        <button type="button" data-action="click->modal#hide" class="btn-back">
-          Cancelar
-        </button>
-        <%= form.submit "Salvar", class: "btn-success transition-all active:scale-95" %>
-      </div>
-    <% end %>
-  </div>
+        <div class="flex justify-end space-x-3 pt-4 border-t border-gray-200 mt-6">
+          <button type="button" onclick="window.hideAllModals()" class="btn-back">
+            Cancelar
+          </button>
+          <%= form.submit "Reativar", class: "btn-success transition-all active:scale-95" %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
 <% end %>

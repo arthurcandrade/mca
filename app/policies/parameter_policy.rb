@@ -2,31 +2,33 @@
 
 class ParameterPolicy < ApplicationPolicy
   def index?
-    user&.has_role?("manager") || user&.has_role?("admin")
+    admin?
   end
 
   def show?
-    user&.has_role?("manager") || user&.has_role?("admin")
+    admin?
   end
 
   def create?
-    user&.has_role?("manager") || user&.has_role?("admin")
+    admin?
   end
 
   def update?
-    user&.has_role?("manager") || user&.has_role?("admin")
+    admin?
   end
 
   def destroy?
-    user&.has_role?("manager") || user&.has_role?("admin")
+    admin?
   end
 
-  def reactivate?
-    update?
+  def toggle_active?
+    admin?
   end
 
-  def deactivate?
-    update?
+  private
+
+  def admin?
+    user&.has_role?("admin")
   end
 
   class Scope < Scope

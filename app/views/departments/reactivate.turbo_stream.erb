@@ -1,9 +1,0 @@
-<%= turbo_stream.append "departments", partial: "parameters/record_row", locals: { record: @department, model_name: "department" } %>
-
-<% # Hide Reactivate button and empty message if applicable %>
-<%= turbo_stream.append "flash-messages" do %>
-  <div data-controller="event-dispatcher"
-       data-event-dispatcher-name-value="modal:hide-all"></div>
-  <div data-controller="reload"></div>
-<% end %>
-<%= turbo_stream.append "flash-messages", render(::FlashComponent.new(type: "notice", message: "Departamento reativado com sucesso.")) %>

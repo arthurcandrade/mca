@@ -1,56 +1,24 @@
 <div class="space-y-6">
   <div class="flex justify-between items-center">
     <div>
-      <h1 class="text-2xl font-bold text-gray-900">Parâmetros do Sistema</h1>
-      <p class="text-sm text-gray-500 mt-1">Configurações globais, tipos de recursos e tabelas de referência do sistema.</p>
+      <h1 class="text-2xl font-bold text-gray-900">
+        <%= controller_name == "parameters" ? "Parâmetros do Sistema" : @model_class.model_name.human.pluralize %>
+      </h1>
+      <p class="text-sm text-gray-500 mt-1">
+        <%= controller_name == "parameters" ? "Configurações globais, tipos de recursos e tabelas de referência do sistema." : "Gerencie os registros de #{@model_class.model_name.human.pluralize.downcase}." %>
+      </p>
     </div>
   </div>
 
-  <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-2 items-start">
-    <!-- Cargo -->
-    <%= render "parameters/table",
-               title: "Cargos",
-               model_name: "job_title",
-               dom_id_list: "job_titles",
-               records: @job_titles,
-               inactive_records: @inactive_job_titles,
-               new_record: JobTitle.new %>
-
-    <!-- Papel na Gestão do Contrato -->
-    <%= render "parameters/table",
-               title: "Papéis na Gestão do Contrato",
-               model_name: "contract_management_role",
-               dom_id_list: "contract_management_roles",
-               records: @contract_management_roles,
-               inactive_records: @inactive_contract_management_roles,
-               new_record: ContractManagementRole.new %>
-
-    <!-- Departamento -->
-    <%= render "parameters/table",
-               title: "Departamentos",
-               model_name: "department",
-               dom_id_list: "departments",
-               records: @departments,
-               inactive_records: @inactive_departments,
-               new_record: Department.new %>
-
-    <!-- Tipo de Contratação -->
-    <%= render "parameters/table",
-               title: "Tipos de Contratação",
-               model_name: "contract_type",
-               dom_id_list: "contract_types",
-               records: @contract_types,
-               inactive_records: @inactive_contract_types,
-               new_record: ContractType.new %>
-
-    <!-- Tipo de Recurso Financeiro -->
-    <%= render "parameters/table",
-               title: "Tipos de Recurso Financeiro",
-               model_name: "financial_resource_type",
-               dom_id_list: "financial_resource_types",
-               records: @financial_resource_types,
-               inactive_records: @inactive_financial_resource_types,
-               new_record: FinancialResourceType.new %>
-
-  </div>
+  <% if controller_name == "parameters" %>
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-2 items-start">
+      <%= render(ParameterTableComponent.new(title: "Cargos", model_name: "job_title", records: @job_titles.active, inactive_records: @job_titles.inactive)) %>
+      <%= render(ParameterTableComponent.new(title: "Papéis na Gestão do Contrato", model_name: "contract_management_role", records: @contract_management_roles.active, inactive_records: @contract_management_roles.inactive)) %>
+      <%= render(ParameterTableComponent.new(title: "Departamentos", model_name: "department", records: @departments.active, inactive_records: @departments.inactive)) %>
+      <%= render(ParameterTableComponent.new(title: "Tipos de Contratação", model_name: "contract_type", records: @contract_types.active, inactive_records: @contract_types.inactive)) %>
+      <%= render(ParameterTableComponent.new(title: "Tipos de Recurso Financeiro", model_name: "financial_resource_type", records: @financial_resource_types.active, inactive_records: @financial_resource_types.inactive)) %>
+    </div>
+  <% else %>
+    <%= render(ParameterTableComponent.new(title: @model_class.model_name.human.pluralize, model_name: @model_name, records: @records.active, inactive_records: @records.inactive)) %>
+  <% end %>
 </div>

@@ -1,20 +1,81 @@
+# frozen_string_literal: true
+
 class ParametersController < ApplicationController
+  include Listable
+  before_action :set_model, unless: -> { controller_name == "parameters" }
+  before_action :set_record, only: %i[edit update toggle_active], unless: -> { controller_name == "parameters" }
   before_action { authorize :parameter, policy_class: ParameterPolicy }
 
   def index
-    @departments = Department.where(active: true).order(:name)
-    @inactive_departments = Department.where(active: false).order(:name)
+    if controller_name == "parameters"
+      @departments = Department.order(:name)
+      @contract_types = ContractType.order(:name)
+      @contract_management_roles = ContractManagementRole.order(:name)
+      @job_titles = JobTitle.order(:name)
+      @financial_resource_types = FinancialResourceType.order(:name)
+    else
+      @records = policy_scope(@model_class)
+      @records = apply_listing_filters(@records)
+      @records = paginate(@records)
+      instance_variable_set("@#{controller_name}", @records)
+    end
+  end
 
-    @contract_types = ContractType.where(active: true).order(:name)
-    @inactive_contract_types = ContractType.where(active: false).order(:name)
+  def new
+    @record = @model_class.new
+    instance_variable_set("@#{@model_name}", @record)
+  end
 
-    @contract_management_roles = ContractManagementRole.where(active: true).order(:name)
-    @inactive_contract_management_roles = ContractManagementRole.where(active: false).order(:name)
+  def create
+    @record = @model_class.new(parameter_params)
+    instance_variable_set("@#{@model_name}", @record)
 
-    @job_titles = JobTitle.where(active: true).order(:name)
-    @inactive_job_titles = JobTitle.where(active: false).order(:name)
+    respond_to do |format|
+      if @record.save
+        @records = @model_class.active.order(:name)
+        format.turbo_stream
+      else
+        format.turbo_stream { render :create, status: :unprocessable_entity }
+      end
+    end
+  end
 
-    @financial_resource_types = FinancialResourceType.where(active: true).order(:name)
-    @inactive_financial_resource_types = FinancialResourceType.where(active: false).order(:name)
+  def edit
+    instance_variable_set("@#{@model_name}", @record)
+  end
+
+  def update
+    respond_to do |format|
+      if @record.update(parameter_params)
+        @records = @model_class.active.order(:name)
+        format.turbo_stream
+      else
+        format.turbo_stream { render :update, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  def toggle_active
+    @record.update!(active: !@record.active)
+    @records = @model_class.active.order(:name)
+    @inactive_records = @model_class.inactive.order(:name)
+    respond_to do |format|
+      format.turbo_stream
+    end
+  end
+
+  private
+
+  def set_model
+    @model_class = controller_name.classify.constantize
+    @model_name = controller_name.singularize
+  end
+
+  def set_record
+    @record = @model_class.find(params[:id])
+  end
+
+  def parameter_params
+    params.require(@model_name.to_sym).permit(:name, :active)
   end
 end

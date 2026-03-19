@@ -1,7 +1,0 @@
-<%= turbo_stream.append "job_titles", partial: "parameters/record_row", locals: { record: @job_title, model_name: "job_title" } %>
-
-<% # Hide Reactivate button and empty message if applicable %>
-<%= turbo_stream.append "flash-messages" do %>
-  <div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div><div data-controller="event-dispatcher" data-event-dispatcher-name-value="ui:hide" data-event-dispatcher-detail-value='{"id": "job_titles_empty"}'></div><div data-controller="reload"></div>
-<% end %>
-<%= turbo_stream.append "flash-messages", render(::FlashComponent.new(type: "notice", message: "Cargo reativado com sucesso.")) %>
