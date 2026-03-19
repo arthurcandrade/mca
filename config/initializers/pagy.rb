@@ -1,8 +1,8 @@
-# Pagy initializer
-# See: https://ddnexus.github.io/pagy/docs/api/initializer
+# Pagy v43+ initializer
+# Core is lightweight. Paginators and helpers are loaded as needed or explicitly.
+require "pagy"
+require "pagy/toolbox/paginators/offset"
+require "pagy/toolbox/helpers/support/series"
 
-require "pagy/extras/overflow"
-
-# Pagy 9.0+ uses :limit instead of :items
-Pagy::DEFAULT[:limit] = 20
-Pagy::DEFAULT[:overflow] = :last_page
+Pagy::OPTIONS[:limit] = 20
+Pagy::OPTIONS[:raise_range_error] = true

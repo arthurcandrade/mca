@@ -2,7 +2,7 @@ module Listable
   extend ActiveSupport::Concern
 
   included do
-    include Pagy::Backend
+    include Pagy::Method
   end
 
   private
@@ -52,7 +52,7 @@ module Listable
   end
 
   def paginate(relation)
-    @pagy, records = pagy(relation)
+    @pagy, records = pagy(:offset, relation)
     records
   end
 end

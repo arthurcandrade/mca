@@ -4,9 +4,11 @@ class ApplicationController < ActionController::Base
 
   before_action :authenticate_user!
   include Pundit::Authorization
+  include Pagy::Method
 
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
   rescue_from ActiveRecord::RecordNotFound, with: :not_found
+  rescue_from Pagy::RangeError, with: :redirect_to_last_page
 
   def not_found
     render template: "errors/not_found", status: :not_found, layout: "application"
@@ -29,5 +31,10 @@ class ApplicationController < ActionController::Base
   def user_not_authorized
     flash[:alert] = I18n.t("pundit.not_authorized", default: "Você não tem permissão para realizar esta ação.")
     redirect_back_or_to(root_path)
+  end
+
+  def redirect_to_last_page(exception)
+    redirect_to url_for(params.to_unsafe_h.merge(page: exception.pagy.last)),
+                alert: I18n.t("pagy.exceptions.overflow", default: "Página não encontrada. Redirecionado para a última página disponível.")
   end
 end
