@@ -16,22 +16,33 @@ export default class extends Controller {
   input(event) {
     let value = event.target.value.replace(/\D/g, "")
 
-    // Convert to decimal (e.g. 1234 -> 12.34)
-    let decimalValue = (parseFloat(value) / 100).toFixed(2)
+    if (value === "" || value === "0") {
+      this.hiddenTarget.value = "0.00"
+      event.target.value = ""
+      return
+    }
 
-    // Update hidden field for form submission
-    this.hiddenTarget.value = decimalValue
+    // Convert to decimal (e.g. 1234 -> 12.34)
+    let amount = parseFloat(value) / 100
+    let decimalValue = amount.toFixed(2)
+
+    // Update hidden field for form submission with comma as decimal separator
+    this.hiddenTarget.value = decimalValue.replace(".", ",")
 
     // Format display value
-    event.target.value = this.formatCurrency(decimalValue)
+    this.inputTarget.value = this.formatCurrency(decimalValue)
   }
 
   formatCurrency(value) {
-    if (!value || isNaN(value)) return ""
+    if (!value) return ""
+
+    // Normalize string: convert pt-BR comma to decimal point for JS parsing
+    let normalizedValue = value.toString().replace(",", ".")
+    if (isNaN(normalizedValue)) return ""
 
     return new Intl.NumberFormat("pt-BR", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
-    }).format(value)
+    }).format(normalizedValue)
   }
 }

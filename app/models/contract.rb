@@ -16,6 +16,9 @@ class Contract < ApplicationRecord
     prorrogacao_vigencia: 1, reajuste_contratual: 2
   }
 
+  monetize :total_value_cents
+  monetize :monthly_value_cents
+
   validates :start_date, presence: true
   validates :end_date, presence: true
   validates :contract_type, presence: true
@@ -23,18 +26,18 @@ class Contract < ApplicationRecord
   validates :description, presence: true
   validates :process, presence: true
   validates :total_value, presence: true, numericality: { greater_than: 0 }
-  validates :monthly_value, numericality: { greater_than: 0 }, allow_blank: true
+  validates :monthly_value, numericality: { greater_than: 0 }, if: -> { monthly_value_cents > 0 }
 
   validate :end_date_after_start_date
   validate :additive_term_type_presence
-  validate :total_and_monthly_value_relationship
+  validate :total_value_greater_than_monthly_value
 
   scope :ordered_by_active_and_process, -> {
     order(Arel.sql("CASE WHEN CURRENT_DATE BETWEEN start_date AND end_date THEN 0 ELSE 1 END"), process: :desc)
   }
 
   def paid_value
-    invoices.joins(:invoice_commitment_notes).sum(:used_value)
+    Money.new(invoices.joins(:invoice_commitment_notes).sum(:used_value_cents), "BRL")
   end
 
   def active?
@@ -58,24 +61,20 @@ class Contract < ApplicationRecord
   def end_date_after_start_date
     return unless start_date && end_date
 
-    errors.add(:end_date, "deve ser posterior à data de início") if end_date < start_date
+    errors.add(:end_date, :after_start_date) if end_date < start_date
   end
 
   def additive_term_type_presence
     if contrato_base? && additive_term_type.present?
-      errors.add(:additive_term_type, "não deve ser preenchido para Contrato Base")
+      errors.add(:additive_term_type, :invalid_for_base)
     elsif !contrato_base? && additive_term_type.blank?
-      errors.add(:additive_term_type, "deve ser informado para Termos Aditivos")
+      errors.add(:additive_term_type, :required_for_additive)
     end
   end
 
-  def total_and_monthly_value_relationship
-    return unless total_value.present? && monthly_value.present?
+  def total_value_greater_than_monthly_value
+    return unless total_value_cents > 0 && monthly_value_cents > 0 && monthly_value > total_value
 
-    if monthly_value > total_value
-      errors.add(:monthly_value, "não pode ser maior que o valor total")
-    elsif !total_value.modulo(monthly_value).zero?
-      errors.add(:monthly_value, "deve ser um divisor exato do valor total")
-    end
+    errors.add(:monthly_value, :too_high)
   end
 end

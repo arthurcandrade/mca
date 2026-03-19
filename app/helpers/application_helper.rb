@@ -6,10 +6,18 @@ module ApplicationHelper
   def currency_field(form, attribute, options = {})
     content_tag(:div, class: "relative mt-1 rounded-md shadow-sm", data: { controller: "currency" }) do
       concat content_tag(:div, "R$", class: "pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-gray-700 sm:text-sm")
-      concat form.hidden_field(attribute, data: { currency_target: "hidden" })
+      val = form.object.public_send(attribute)
+      hidden_value = case val
+      when Money then number_with_precision(val.to_d, precision: 2, separator: ",", delimiter: "")
+      when Numeric then number_with_precision(val, precision: 2, separator: ",", delimiter: "")
+      else ""
+      end
 
-      formatted_value = if form.object.public_send(attribute).present?
-                          number_with_precision(form.object.public_send(attribute), precision: 2, separator: ",", delimiter: ".")
+      concat form.hidden_field(attribute, value: hidden_value, data: { currency_target: "hidden" })
+
+      formatted_value = nil
+      if val.is_a?(Money) || val.is_a?(Numeric)
+        formatted_value = number_with_precision(val.to_d, precision: 2, separator: ",", delimiter: ".")
       end
 
       concat text_field_tag(nil, formatted_value,

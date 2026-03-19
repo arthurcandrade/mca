@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_16_220812) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_18_235959) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -26,7 +26,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_16_220812) do
 
   create_table "commitment_notes", force: :cascade do |t|
     t.string "action_identifier"
-    t.decimal "commited_value", precision: 14, scale: 2
+    t.bigint "commited_value_cents", default: 0, null: false
+    t.string "commited_value_currency", default: "BRL", null: false
     t.string "compressed_allocation"
     t.datetime "created_at", null: false
     t.string "document_number"
@@ -54,7 +55,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_16_220812) do
     t.bigint "department_id"
     t.string "description"
     t.date "estimated_date"
-    t.decimal "estimated_value", precision: 14, scale: 2
+    t.bigint "estimated_value_cents", default: 0, null: false
+    t.string "estimated_value_currency", default: "BRL", null: false
     t.bigint "financial_resource_type_id", null: false
     t.string "justification"
     t.string "local_description"
@@ -88,13 +90,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_16_220812) do
     t.text "description"
     t.date "end_date"
     t.date "limit_date"
-    t.decimal "monthly_value", precision: 14, scale: 2
+    t.bigint "monthly_value_cents", default: 0, null: false
+    t.string "monthly_value_currency", default: "BRL", null: false
     t.string "notice_number"
     t.string "object_name"
     t.string "process"
     t.date "start_date"
     t.bigint "supplier_id", null: false
-    t.decimal "total_value", precision: 14, scale: 2
+    t.bigint "total_value_cents", default: 0, null: false
+    t.string "total_value_currency", default: "BRL", null: false
     t.datetime "updated_at", null: false
     t.index ["contract_plan_id"], name: "index_contracts_on_contract_plan_id"
     t.index ["supplier_id"], name: "index_contracts_on_supplier_id"
@@ -119,7 +123,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_16_220812) do
     t.datetime "created_at", null: false
     t.bigint "invoice_id", null: false
     t.datetime "updated_at", null: false
-    t.decimal "used_value", precision: 14, scale: 2, null: false
+    t.bigint "used_value_cents", default: 0, null: false
+    t.string "used_value_currency", default: "BRL", null: false
     t.index ["commitment_note_id"], name: "index_invoice_commitment_notes_on_commitment_note_id"
     t.index ["invoice_id"], name: "index_invoice_commitment_notes_on_invoice_id"
   end

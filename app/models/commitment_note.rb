@@ -20,8 +20,10 @@ class CommitmentNote < ApplicationRecord
 
   validate :reserved_value_cannot_be_greater_than_commited_value
 
+  monetize :commited_value_cents
+
   def reserved_value
-    invoice_commitment_notes.sum(:used_value)
+    Money.new(invoice_commitment_notes.sum(:used_value_cents), "BRL")
   end
 
   def remaining_value
@@ -29,7 +31,7 @@ class CommitmentNote < ApplicationRecord
   end
 
   def to_label
-    "#{document_number}.#{source_number} (#{ActionController::Base.helpers.number_to_currency(commited_value)})"
+    "#{document_number}.#{source_number} (#{commited_value.format})"
   end
 
   private

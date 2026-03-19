@@ -38,7 +38,7 @@
 
           <div class="sm:col-span-2">
             <dt class="text-sm font-medium text-gray-700"><%= Invoice.human_attribute_name(:paid_value) %></dt>
-            <dd class="mt-1 text-lg font-bold text-green-700"><%= number_to_currency(@invoice.paid_value) %></dd>
+            <dd class="mt-1 text-lg font-bold text-green-700"><%= humanized_money_with_symbol(@invoice.paid_value) %></dd>
           </div>
         </dl>
       </div>

@@ -5,11 +5,11 @@ class CreateContracts < ActiveRecord::Migration[8.1]
       t.date :end_date
       t.string :contract_type
       t.string :object_name
-      t.decimal :total_value, precision: 14, scale: 2
+      t.monetize :total_value
       t.string :process
       t.string :notice_number
       t.date :limit_date
-      t.decimal :monthly_value, precision: 14, scale: 2
+      t.monetize :monthly_value
 
       t.timestamps
     end

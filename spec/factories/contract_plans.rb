@@ -7,7 +7,7 @@ FactoryBot.define do
     department
     description { "Sample description" }
     justification { "Sample justification" }
-    estimated_value { "9.99" }
+    estimated_value { 9.99 }
     priority_level { 1 }
     estimated_date { "2026-03-02" }
     pendency_description { "None" }

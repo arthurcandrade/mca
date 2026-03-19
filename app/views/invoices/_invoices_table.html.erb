@@ -20,12 +20,12 @@
               <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><%= invoice.invoice_number %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= invoice.start_date.strftime("%d/%m/%Y") %> - <%= invoice.end_date.strftime("%d/%m/%Y") %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= invoice.reference_month %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-blue-600"><%= number_to_currency(invoice.paid_value) %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-blue-600"><%= humanized_money_with_symbol(invoice.paid_value) %></td>
               <td class="px-6 py-4 text-sm text-gray-700">
                 <% if invoice.invoice_commitment_notes.any? %>
                   <ul>
                     <% invoice.invoice_commitment_notes.each do |icn| %>
-                      <li><%= icn.commitment_note.to_label.split(' (').first %> (<%= number_to_currency(icn.used_value) %>)</li>
+                      <li><%= icn.commitment_note.to_label.split(' (').first %> (<%= humanized_money_with_symbol(icn.used_value) %>)</li>
                     <% end %>
                   </ul>
                 <% else %>

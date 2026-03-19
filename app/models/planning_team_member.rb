@@ -16,7 +16,7 @@ class PlanningTeamMember < ApplicationRecord
     occurrences = siblings.count { |ptm| ptm.team_member_id == team_member_id }
 
     if occurrences > 1
-      errors.add(:team_member_id, "já está cadastrado neste plano")
+      errors.add(:team_member_id, :already_added)
     end
   end
 end

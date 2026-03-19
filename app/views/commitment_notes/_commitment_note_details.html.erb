@@ -26,12 +26,12 @@
 
         <div class="sm:col-span-1">
           <dt class="text-sm font-medium text-gray-700"><%= CommitmentNote.human_attribute_name(:commited_value) %></dt>
-          <dd class="mt-1 text-sm font-semibold text-green-700"><%= number_to_currency(commitment_note.commited_value) %></dd>
+          <dd class="mt-1 text-sm font-semibold text-green-700"><%= humanized_money_with_symbol(commitment_note.commited_value) %></dd>
         </div>
 
         <div class="sm:col-span-1">
           <dt class="text-sm font-medium text-gray-700">Valor Restante</dt>
-          <dd class="mt-1 text-sm font-semibold text-blue-700"><%= number_to_currency(commitment_note.remaining_value) %></dd>
+          <dd class="mt-1 text-sm font-semibold text-blue-700"><%= humanized_money_with_symbol(commitment_note.remaining_value) %></dd>
         </div>
       </dl>
     </div>

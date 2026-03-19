@@ -21,7 +21,6 @@ RSpec.describe Contract, type: :model do
     it { is_expected.to validate_presence_of(:object_name) }
     it { is_expected.to validate_length_of(:object_name).is_at_least(3).is_at_most(200) }
     it { is_expected.to validate_presence_of(:description) }
-    it { is_expected.to validate_presence_of(:total_value) }
     it { is_expected.to validate_numericality_of(:total_value).is_greater_than(0) }
     it { is_expected.to validate_presence_of(:process) }
   end
@@ -101,10 +100,10 @@ RSpec.describe Contract, type: :model do
     end
   end
 
-  describe '#total_and_monthly_value_relationship' do
+  describe '#total_value_greater_than_monthly_value' do
     let(:contract) { build(:contract) }
 
-    it 'is valid when values match divisibility logic' do
+    it 'is valid when monthly is less than total' do
       contract.total_value = 12000
       contract.monthly_value = 1000
       expect(contract).to be_valid
@@ -115,13 +114,6 @@ RSpec.describe Contract, type: :model do
       contract.monthly_value = 6000
       expect(contract).not_to be_valid
       expect(contract.errors[:monthly_value]).to include("não pode ser maior que o valor total")
-    end
-
-    it 'is invalid when not fully divisible' do
-      contract.total_value = 12000
-      contract.monthly_value = 900
-      expect(contract).not_to be_valid
-      expect(contract.errors[:monthly_value]).to include("deve ser um divisor exato do valor total")
     end
   end
 

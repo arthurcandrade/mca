@@ -177,6 +177,7 @@ pt-BR:
         reference: "Referência"
         compressed_allocation: "Dotação Compactada"
         commited_value: "Valor Empenhado"
+        reserved_value: "Valor Reservado"
         expense_nature: "Código"
         nature_description: "Descrição da Natureza"
         financial_resource_type_id: "Recurso Financeiro"
@@ -220,6 +221,7 @@ pt-BR:
         exclusion: "não está disponível"
         required: "é obrigatório(a)"
         record_invalid: "Validação falhou: %{errors}"
+        invalid_currency: "moeda inválida"
       models:
         supplier:
           attributes:
@@ -247,11 +249,18 @@ pt-BR:
               blank: "O objeto do contrato é obrigatório"
             start_date:
               blank: "A data de início é obrigatória"
-            end_date:
-              blank: "A data de fim é obrigatória"
             total_value:
               blank: "O valor total é obrigatório"
               greater_than: "O valor total deve ser maior que zero"
+            monthly_value:
+              too_high: "não pode ser maior que o valor total"
+              greater_than: "O valor mensal deve ser maior que zero"
+            end_date:
+              blank: "A data de fim é obrigatória"
+              after_start_date: "deve ser posterior à data de início"
+            additive_term_type:
+              invalid_for_base: "não deve ser preenchido para Contrato Base"
+              required_for_additive: "deve ser informado para Termos Aditivos"
         commitment_note:
           attributes:
             document_number:
@@ -321,6 +330,8 @@ pt-BR:
               blank: "A justificativa é obrigatória"
             estimated_date:
               blank: "A data prevista é obrigatória"
+            end_date:
+              after_start_date: "deve ser posterior à data de início"
         invoice:
           attributes:
             invoice_number:
@@ -328,6 +339,20 @@ pt-BR:
             paid_value:
               blank: "O valor pago é obrigatório"
               greater_than: "O valor pago deve ser maior que zero"
+            end_date:
+              after_start_date: "deve ser posterior à data de início"
+        invoice_commitment_note:
+          attributes:
+            commitment_note_id:
+              already_linked: "já está vinculada a esta fatura"
+              different_contract: "não pode pertencer a um contrato diferente do pagamento da fatura"
+            used_value:
+              greater_than_remaining: "não pode ser maior que o valor restante da nota de empenho"
+              greater_than: "deve ser maior que 0"
+        planning_team_member:
+          attributes:
+            team_member_id:
+              already_added: "já está cadastrado neste plano"
 
   enums:
     contract:

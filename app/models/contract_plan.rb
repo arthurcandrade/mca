@@ -33,9 +33,11 @@ class ContractPlan < ApplicationRecord
     where("contract_plans.pca_code ILIKE :query OR contract_plans.pca_year ILIKE :query OR contract_plans.process ILIKE :query OR contract_plans.object_name ILIKE :query", query: "%#{query}%")
   }
 
-  validates :pca_code, format: { with: /\A\d+\z/, message: "somente números" }, presence: true
-  validates :pca_year, format: { with: /\A\d+\z/, message: "somente números" }, presence: true
+  validates :pca_code, format: { with: /\A\d+\z/, message: :invalid }, presence: true
+  validates :pca_year, format: { with: /\A\d+\z/, message: :invalid }, presence: true
   validates :object_name, presence: true, length: { minimum: 3, maximum: 200 }
+  monetize :estimated_value_cents
+
   validates :estimated_value, numericality: { greater_than: 0 }, presence: true
   validates :priority_level, :description, :justification, :estimated_date, presence: true
 

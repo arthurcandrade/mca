@@ -19,7 +19,7 @@ RSpec.describe Invoice, type: :model do
       create(:invoice_commitment_note, invoice: invoice, commitment_note: commitment_note1, used_value: 100)
       create(:invoice_commitment_note, invoice: invoice, commitment_note: commitment_note2, used_value: 250)
 
-      expect(invoice.reload.paid_value).to eq(350)
+      expect(invoice.reload.paid_value).to eq(Money.from_amount(350))
     end
   end
 

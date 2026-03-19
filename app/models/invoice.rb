@@ -19,7 +19,7 @@ class Invoice < ApplicationRecord
   validate :end_date_after_start_date
 
   def paid_value
-    invoice_commitment_notes.reject(&:marked_for_destruction?).sum(&:used_value)
+    invoice_commitment_notes.reject(&:marked_for_destruction?).sum(Money.new(0, "BRL"), &:used_value)
   end
 
   private
@@ -27,6 +27,6 @@ class Invoice < ApplicationRecord
   def end_date_after_start_date
     return unless start_date && end_date
 
-    errors.add(:end_date, "deve ser posterior à data de início") if end_date < start_date
+    errors.add(:end_date, :after_start_date) if end_date < start_date
   end
 end

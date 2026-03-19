@@ -10,7 +10,7 @@
         <div class="text-sm font-medium text-gray-900"><%= note.to_label %></div>
       </div>
       <div class="text-sm font-semibold text-gray-900">
-        <%= number_to_currency(note.remaining_value) %>
+        <%= humanized_money_with_symbol(note.remaining_value) %>
       </div>
     </li>
   <% end %>

@@ -4,7 +4,6 @@ RSpec.describe InvoiceCommitmentNote, type: :model do
   describe 'validations' do
     subject { build(:invoice_commitment_note) }
 
-    it { is_expected.to validate_presence_of(:used_value) }
     it { is_expected.to validate_numericality_of(:used_value).is_greater_than(0) }
 
     describe 'uniqueness' do

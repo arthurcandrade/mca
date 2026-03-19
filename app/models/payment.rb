@@ -7,6 +7,6 @@ class Payment < ApplicationRecord
   validates :description, presence: true, length: { maximum: 100 }
 
   def invoices_total_paid_value
-    invoice_commitment_notes.sum(:used_value)
+    Money.new(invoice_commitment_notes.sum(:used_value_cents), "BRL")
   end
 end

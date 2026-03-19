@@ -3,10 +3,12 @@ class InvoiceCommitmentNote < ApplicationRecord
   belongs_to :commitment_note
 
   validates :used_value, presence: true, numericality: { greater_than: 0 }
-  validates :commitment_note_id, uniqueness: { scope: :invoice_id, message: "já está vinculada a esta fatura" }
+  validates :commitment_note_id, uniqueness: { scope: :invoice_id, message: :already_linked }
   validate :check_nested_uniqueness_in_memory
   validate :commitment_note_must_belong_to_same_contract
   validate :used_value_cannot_be_greater_than_remaining_value
+
+  monetize :used_value_cents
 
   private
 
@@ -17,7 +19,7 @@ class InvoiceCommitmentNote < ApplicationRecord
     occurrences = siblings.count { |icn| icn.commitment_note_id == commitment_note_id }
 
     if occurrences > 1
-      errors.add(:commitment_note_id, "já está vinculada a esta fatura")
+      errors.add(:commitment_note_id, :already_linked)
     end
   end
 
@@ -28,18 +30,18 @@ class InvoiceCommitmentNote < ApplicationRecord
     other_payments_with_different_contract = commitment_note.payments.where.not(contract_id: invoice.payment.contract_id)
 
     if other_payments_with_different_contract.exists?
-      errors.add(:commitment_note_id, "não pode pertencer a um contrato diferente do pagamento da fatura")
+      errors.add(:commitment_note_id, :different_contract)
     end
   end
 
   def used_value_cannot_be_greater_than_remaining_value
-    return unless commitment_note && used_value
+    return unless commitment_note && used_value_cents > 0
 
     current_remaining = commitment_note.remaining_value
-    current_remaining += used_value_was if persisted? && used_value_was.present?
+    current_remaining += Money.new(used_value_cents_was || 0, "BRL") if persisted?
 
     return if current_remaining >= used_value
 
-    errors.add(:used_value, "não pode ser maior que o valor restante da nota de empenho")
+    errors.add(:used_value, :greater_than_remaining)
   end
 end

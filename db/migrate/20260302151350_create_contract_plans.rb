@@ -8,7 +8,7 @@ class CreateContractPlans < ActiveRecord::Migration[8.1]
       t.references :department, foreign_key: true
       t.string :description
       t.string :justification
-      t.decimal :estimated_value, precision: 14, scale: 2
+      t.monetize :estimated_value
       t.integer :priority_level, default: 0
       t.date :estimated_date
       t.string :pendency_description

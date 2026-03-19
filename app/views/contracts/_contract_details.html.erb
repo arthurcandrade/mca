@@ -65,17 +65,17 @@
 
       <div class="sm:col-span-1">
         <dt class="text-sm font-medium text-gray-700"><%= Contract.human_attribute_name(:total_value) %></dt>
-        <dd class="mt-1 text-sm font-semibold text-green-700"><%= number_to_currency(contract.total_value) %></dd>
+        <dd class="mt-1 text-sm font-semibold text-green-700"><%= humanized_money_with_symbol(contract.total_value) %></dd>
       </div>
 
       <div class="sm:col-span-1">
         <dt class="text-sm font-medium text-gray-700"><%= I18n.t("activerecord.attributes.invoice.paid_value") || "Valor Pago" %></dt>
-        <dd class="mt-1 text-sm font-semibold text-blue-600"><%= number_to_currency(contract.paid_value) %></dd>
+        <dd class="mt-1 text-sm font-semibold text-blue-600"><%= humanized_money_with_symbol(contract.paid_value) %></dd>
       </div>
 
       <div class="sm:col-span-1">
         <dt class="text-sm font-medium text-gray-700"><%= Contract.human_attribute_name(:monthly_value) %></dt>
-        <dd class="mt-1 text-sm text-gray-900"><%= number_to_currency(contract.monthly_value) %></dd>
+        <dd class="mt-1 text-sm text-gray-900"><%= humanized_money_with_symbol(contract.monthly_value) %></dd>
       </div>
 
       <div class="sm:col-span-1">

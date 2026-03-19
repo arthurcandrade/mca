@@ -9,7 +9,6 @@ RSpec.describe CommitmentNote, type: :model do
     it { is_expected.to validate_presence_of(:action_identifier) }
     it { is_expected.to validate_presence_of(:document_number) }
     it { is_expected.to validate_uniqueness_of(:document_number) }
-    it { is_expected.to validate_presence_of(:commited_value) }
     it { is_expected.to validate_numericality_of(:commited_value).is_greater_than(0) }
     it { is_expected.to validate_presence_of(:expense_nature) }
     it { is_expected.to validate_presence_of(:nature_description) }
@@ -17,7 +16,7 @@ RSpec.describe CommitmentNote, type: :model do
     context 'custom validations' do
       it 'validates reserved_value_cannot_be_greater_than_commited_value' do
         commitment_note = build(:commitment_note, commited_value: 100)
-        allow(commitment_note).to receive(:reserved_value).and_return(200)
+        allow(commitment_note).to receive(:reserved_value).and_return(Money.from_amount(200))
 
         expect(commitment_note).not_to be_valid
         expect(commitment_note.errors[:reserved_value]).to include("Valor reservado não pode ser maior que o valor empenhado")

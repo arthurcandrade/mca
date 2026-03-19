@@ -9,10 +9,10 @@
     <%= commitment_note.financial_resource_type.name %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-green-600">
-    <%= number_to_currency(commitment_note.commited_value) %>
+    <%= humanized_money_with_symbol(commitment_note.commited_value) %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-blue-600">
-    <%= number_to_currency(commitment_note.remaining_value) %>
+    <%= humanized_money_with_symbol(commitment_note.remaining_value) %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap text-sm text-left">
     <% if commitment_note.payments.any? %>
