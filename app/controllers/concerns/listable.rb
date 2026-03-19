@@ -11,7 +11,13 @@ module Listable
     relation = relation.search(params[:q]) if params[:q].present? && relation.respond_to?(:search)
 
     if params[:status].present?
-      if relation.respond_to?(params[:status])
+      # Allowlist status methods to prevent Brakeman Dangerous Send (IDOR/RCE risk)
+      allowed_statuses = %w[
+        active inactive in_execution finished
+        status_andamento status_sobrestado status_gestao status_arquivo
+      ]
+
+      if allowed_statuses.include?(params[:status]) && relation.respond_to?(params[:status])
         relation = relation.send(params[:status])
       end
     end
