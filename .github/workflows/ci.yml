@@ -66,7 +66,7 @@ jobs:
           DATABASE_PASSWORD: postgres
           DATABASE_HOST: localhost
           DATABASE_PORT: 5432
-        run: bin/rails db:test:prepare
+        run: bundle exec rails db:test:prepare
 
       - name: Run Tests
         env:
@@ -76,7 +76,7 @@ jobs:
           DATABASE_HOST: localhost
           DATABASE_PORT: 5432
           TZ: America/Sao_Paulo
-        run: bin/rspec
+        run: bundle exec rspec
 
       - name: Keep screenshots from failed system tests
         uses: actions/upload-artifact@v4
