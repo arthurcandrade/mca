@@ -13,3 +13,25 @@
 
 /* Garante que o atributo HTML nativo `hidden` sempre oculte elementos */
 [hidden] { display: none !important; }
+
+/* Turbo & Loading States (Fast & Fluid) */
+[busy],
+.turbo-progress-bar {
+  cursor: wait !important;
+}
+
+[busy] {
+  opacity: 0.7;
+  pointer-events: none;
+  filter: grayscale(0.2);
+}
+
+/* Base transitions for all interactive elements */
+a, button {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Custom visibility classes for Stimulus */
+.visibility-hidden {
+  visibility: hidden !important;
+}

@@ -1,7 +1,11 @@
 <tr id="<%= dom_id(record) %>" class="hover:bg-gray-50">
   <td class="px-4 py-3 text-sm text-gray-900"><%= record.name %></td>
   <td class="px-4 py-3 text-sm font-medium flex justify-end space-x-2">
-    <button type="button" onclick="showModal('edit-<%= model_name %>-modal-<%= record.id %>')" class="btn-edit">Editar</button>
-    <%= button_to "Desativar", send("deactivate_#{model_name}_path", record), method: :patch, class: "btn-warning" %>
+    <button type="button"
+            onclick="showModal('edit-<%= model_name %>-modal-<%= record.id %>')"
+            class="btn-edit">
+      Editar
+    </button>
+    <%= button_to "Desativar", send("deactivate_#{model_name}_path", record), method: :patch, class: "btn-warning transition-all active:scale-95" %>
   </td>
 </tr>

@@ -1,7 +1,7 @@
-<%= render 'shared/breadcrumbs', breadcrumbs: [
+<%= render(::BreadcrumbComponent.new(breadcrumbs: [
   { name: 'Planos de Contratação', url: contract_plans_path },
   { name: @contract_plan.title }
-] %>
+])) %>
 
 <div class="w-full">
   <%= render "contract_plan_show", contract_plan: @contract_plan %>

@@ -1,7 +1,11 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["objectName", "description"]
+  static targets = ["objectName", "description", "additiveTermContainer", "additiveTermSelect"]
+
+  connect() {
+    this.toggleAdditiveTermType()
+  }
 
   autofill(event) {
     const { dataset } = event.detail
@@ -12,6 +16,27 @@ export default class extends Controller {
 
     if (this.hasDescriptionTarget && dataset.description) {
       this.descriptionTarget.value = dataset.description
+    }
+
+    // Refresh toggle state after autofill if contract_type is changed
+    this.toggleAdditiveTermType()
+  }
+
+  toggleAdditiveTermType() {
+    if (!this.hasAdditiveTermContainerTarget || !this.hasAdditiveTermSelectTarget) return
+
+    const select = this.element.querySelector('select[name*="contract_type"]')
+    if (!select) return
+
+    const isBase = (select.value === 'contrato_base')
+
+    if (isBase) {
+      this.additiveTermContainerTarget.style.display = 'none'
+      this.additiveTermSelectTarget.value = ''
+      this.additiveTermSelectTarget.disabled = true
+    } else {
+      this.additiveTermContainerTarget.style.display = 'block'
+      this.additiveTermSelectTarget.disabled = false
     }
   }
 }

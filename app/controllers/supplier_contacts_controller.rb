@@ -18,8 +18,8 @@ class SupplierContactsController < ApplicationController
       respond_to do |format|
         format.turbo_stream { render turbo_stream: [
           turbo_stream.replace("supplier_contacts_list", partial: "supplier_contacts/list", locals: { supplier: @supplier, supplier_contacts: @supplier.supplier_contacts.order(:name) }),
-          turbo_stream.append("flash-messages", "<script>hideAllModals();</script>"),
-          turbo_stream.append("flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Contato criado com sucesso" })
+          turbo_stream.append("flash-messages", helpers.render(::FlashComponent.new(type: "notice", message: "Contato criado com sucesso"))),
+          turbo_stream.append("flash-messages", %(<div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>).html_safe)
         ] }
         format.html { redirect_to supplier_supplier_contacts_path(@supplier), notice: "Contato criado com sucesso" }
       end
@@ -39,8 +39,8 @@ class SupplierContactsController < ApplicationController
       respond_to do |format|
         format.turbo_stream { render turbo_stream: [
           turbo_stream.replace("supplier_contacts_list", partial: "supplier_contacts/list", locals: { supplier: @supplier, supplier_contacts: @supplier.supplier_contacts.order(:name) }),
-          turbo_stream.append("flash-messages", "<script>hideAllModals();</script>"),
-          turbo_stream.append("flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Contato atualizado com sucesso" })
+          turbo_stream.append("flash-messages", helpers.render(::FlashComponent.new(type: "notice", message: "Contato atualizado com sucesso"))),
+          turbo_stream.append("flash-messages", %(<div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>).html_safe)
         ] }
         format.html { redirect_to supplier_supplier_contacts_path(@supplier), notice: "Contato atualizado com sucesso" }
       end

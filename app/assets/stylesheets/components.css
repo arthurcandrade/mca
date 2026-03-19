@@ -16,10 +16,23 @@
   font-size: 0.875rem;
   font-weight: 600;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
   text-decoration: none;
   cursor: pointer;
   border: none;
+  outline: none;
+}
+
+.btn-base:active,
+.btn-primary:active,
+.btn-success:active,
+.btn-warning:active,
+.btn-danger:active,
+.btn-delete:active,
+.btn-edit:active,
+.btn-view:active,
+.btn-back:active {
+  transform: scale(0.95);
 }
 
 /* Specific Colors overrides using Rings for shadow outlining */
@@ -33,7 +46,8 @@
 .btn-edit:hover,
 .btn-primary:hover {
   background-color: #1d4ed8;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2), 0 4px 6px -2px rgba(37, 99, 235, 0.1);
+  transform: translateY(-1px);
 }
 
 .btn-view {
@@ -44,6 +58,7 @@
 
 .btn-view:hover {
   background-color: #f1f5f9;
+  transform: translateY(-1px);
 }
 
 .btn-success {
@@ -54,7 +69,8 @@
 
 .btn-success:hover {
   background-color: #15803d;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 10px 15px -3px rgba(22, 163, 74, 0.2), 0 4px 6px -2px rgba(22, 163, 74, 0.1);
+  transform: translateY(-1px);
 }
 
 .btn-delete,
@@ -67,6 +83,7 @@
 .btn-delete:hover,
 .btn-danger:hover {
   background-color: #fee2e2;
+  transform: translateY(-1px);
 }
 
 .btn-warning {
@@ -77,6 +94,7 @@
 
 .btn-warning:hover {
   background-color: #fef9c3;
+  transform: translateY(-1px);
 }
 
 .btn-back {
@@ -87,6 +105,7 @@
 
 .btn-back:hover {
   background-color: #f3f4f6;
+  transform: translateY(-1px);
 }
 
 /* Global Tables Design */

@@ -1,6 +1,6 @@
 <nav class="mb-6" aria-label="Breadcrumb">
   <ol class="flex items-center space-x-2 text-sm text-gray-700">
-    <% breadcrumbs.each_with_index do |crumb, index| %>
+    <% @breadcrumbs.each_with_index do |crumb, index| %>
       <% if index > 0 %>
         <li class="flex items-center">
           <svg class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
@@ -10,9 +10,9 @@
       <% end %>
       <li>
         <% if crumb[:url] %>
-          <%= link_to crumb[:name], crumb[:url], class: "hover:text-gray-700 transition-colors" %>
+          <%= link_to crumb[:name], crumb[:url], class: "hover:text-gray-900 font-medium transition-all hover:translate-x-0.5 inline-block" %>
         <% else %>
-          <span class="text-gray-900 font-medium"><%= crumb[:name] %></span>
+          <span class="text-gray-900 font-bold"><%= crumb[:name] %></span>
         <% end %>
       </li>
     <% end %>

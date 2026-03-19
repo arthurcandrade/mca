@@ -2,41 +2,36 @@
 <%
   visible = local_assigns[:show] ? true : false
   hidden_style = visible ? '' : 'visibility:hidden'
+  opacity_class = visible ? 'opacity-100' : 'opacity-0'
 %>
 <div id="<%= id %>"
-     class="fixed inset-0 z-50 overflow-y-auto"
+     class="fixed inset-0 z-50 overflow-y-auto transition-all duration-300 <%= opacity_class %>"
      style="<%= hidden_style %>"
      role="dialog"
      aria-modal="true"
      aria-labelledby="<%= "#{id}-title" %>"
      <%= 'inert' unless visible %>
-     <%= 'aria-hidden="true"' unless visible %>>
+     <%= 'aria-hidden="true"' unless visible %>
+     data-controller="modal"
+     data-modal-target="container">
 
   <!-- Backdrop -->
   <div class="fixed inset-0 bg-gray-900/75 transition-opacity"
        aria-hidden="true"
-       onclick="hideModal('<%= id %>')"></div>
+       data-action="click->modal#hide"></div>
 
   <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
     <!-- Modal Panel -->
     <div class="relative transform overflow-visible rounded-xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full <%= local_assigns[:max_width] || 'sm:max-w-lg' %> border border-gray-200">
 
       <!-- Header -->
-      <div class="bg-gray-50 px-4 py-3 sm:px-6 border-b border-gray-100 flex justify-between items-center">
+      <div class="bg-gray-50 px-4 py-3 sm:px-6 border-b border-gray-100 flex justify-between items-center rounded-t-xl">
         <div>
           <h3 class="text-base font-semibold leading-6 text-gray-900" id="<%= "#{id}-title" %>"><%= title %></h3>
           <% if local_assigns[:subtitle] %>
             <p class="mt-1 text-sm text-gray-700"><%= subtitle %></p>
           <% end %>
         </div>
-        <button type="button"
-                onclick="hideModal('<%= id %>')"
-                class="text-gray-400 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded-md p-1">
-          <span class="sr-only">Fechar</span>
-          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
       </div>
 
       <!-- Content -->

@@ -2,11 +2,8 @@
 
 <% # Hide Reactivate button and empty message if applicable %>
 <%= turbo_stream.append "flash-messages" do %>
-  <script>
-    hideAllModals();
-    document.getElementById('departments_empty')?.classList.add('hidden');
-    // If no more inactive records, we should ideally reload or remove the reactivate button
-    window.location.reload(); // Simple approach to refresh the Reactivation Modal list
-  </script>
+  <div data-controller="event-dispatcher"
+       data-event-dispatcher-name-value="modal:hide-all"></div>
+  <div data-controller="reload"></div>
 <% end %>
-<%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Departamento reativado com sucesso." } %>
+<%= turbo_stream.append "flash-messages", render(::FlashComponent.new(type: "notice", message: "Departamento reativado com sucesso.")) %>

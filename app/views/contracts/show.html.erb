@@ -1,8 +1,8 @@
-<%= render 'shared/breadcrumbs', breadcrumbs: [
+<%= render(::BreadcrumbComponent.new(breadcrumbs: [
   { name: 'Fornecedores', url: suppliers_path },
   { name: @supplier.name, url: @supplier },
   { name: @contract.object_name }
-] %>
+])) %>
 
 <div class="w-full">
   <%= render "contract_show", contract: @contract %>
@@ -15,7 +15,9 @@
       </div>
       <div>
         <% if policy(Payment).create? %>
-          <button onclick="showModal('new-payment-modal')" class="btn-success">
+          <button type="button"
+                  onclick="showModal('new-payment-modal')"
+                  class="btn-success transition-all active:scale-95">
             Novo Pagamento
           </button>
         <% end %>
@@ -40,7 +42,7 @@
       </div>
 
       <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200 mt-6">
-        <button type="button" onclick="closeParentModal(this)" class="btn-back">
+        <button type="button" data-action="click->modal#hide" class="btn-back transition-all active:scale-95">
           Cancelar
         </button>
         <%= form.submit "Criar Pagamento", class: "btn-success" %>

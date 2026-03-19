@@ -1,14 +1,14 @@
 <%= turbo_frame_tag frame_id do %>
   <% if team_members.any? %>
-    <ul class="py-1" role="listbox">
+    <ul class="divide-y divide-gray-100 max-h-60 overflow-y-auto bg-white rounded-md border border-gray-100 shadow-sm">
       <% team_members.each do |tm| %>
-        <li class="cursor-pointer select-none relative py-2 pl-3 pr-9 hover:bg-blue-50"
+        <li class="px-4 py-3 hover:bg-blue-50/50 transition-colors cursor-pointer flex justify-between items-center group"
             data-action="mousedown->selectable-list#select"
             data-id="<%= tm.id %>"
             data-label="<%= tm.name %>">
-          <div class="flex flex-col">
-             <span class="font-medium text-gray-900"><%= tm.name %></span>
-             <span class="text-xs text-gray-500"><%= tm.registration %> | <%= tm.job_title&.name %></span>
+          <div class="truncate">
+             <div class="text-sm font-medium text-gray-900 group-hover:text-blue-700 transition-colors truncate"><%= tm.name %></div>
+             <div class="text-xs text-gray-500 truncate"><%= tm.registration %> • <%= tm.job_title&.name %> • <%= tm.department&.name %></div>
           </div>
         </li>
       <% end %>

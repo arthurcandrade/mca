@@ -34,7 +34,7 @@
   </div>
 
   <div class="flex justify-end space-x-3 pt-6">
-    <button type="button" onclick="closeParentModal(this)" class="btn-back">
+    <button type="button" data-action="click->modal#hide" class="btn-back">
       Cancelar
     </button>
     <% if form.object.persisted? %>

@@ -7,10 +7,7 @@
     <%= render "parameters/form", record: JobTitle.new, custom_id: "job_title" %>
   <% end %>
   <%= turbo_stream.append "flash-messages" do %>
-    <script>
-      hideAllModals();
-      document.getElementById('job_titles_empty')?.classList.add('hidden');
-    </script>
+    <div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div><div data-controller="event-dispatcher" data-event-dispatcher-name-value="ui:hide" data-event-dispatcher-detail-value='{"id": "job_titles_empty"}'></div>
   <% end %>
-  <%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Cargo criado com sucesso." } %>
+  <%= turbo_stream.append "flash-messages", render(::FlashComponent.new(type: "notice", message: "Cargo criado com sucesso.")) %>
 <% end %>

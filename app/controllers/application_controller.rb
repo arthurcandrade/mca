@@ -20,7 +20,7 @@ class ApplicationController < ActionController::Base
       format.turbo_stream do
         render turbo_stream: [
           turbo_stream.update("modal", ""),
-          turbo_stream.append("flash-messages", partial: "shared/flash_message", locals: { type: notice ? "notice" : "alert", message: notice || alert })
+          turbo_stream.append("flash-messages", helpers.render(::FlashComponent.new(type: notice ? "notice" : "alert", message: notice || alert)))
         ]
       end
     end

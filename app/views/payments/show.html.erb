@@ -1,9 +1,9 @@
-<%= render 'shared/breadcrumbs', breadcrumbs: [
+<%= render(::BreadcrumbComponent.new(breadcrumbs: [
   { name: 'Fornecedores', url: suppliers_path },
   { name: @supplier.name, url: @supplier },
   { name: @contract.object_name, url: [@supplier, @contract] },
   { name: 'Pagamento' }
-] %>
+])) %>
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start mb-8">
   <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100 h-full">
@@ -38,18 +38,7 @@
       </div>
     </div>
     <div id="commitment-note-content" class="px-4 py-5 sm:p-6">
-      <% if @payment.commitment_notes.any? %>
-        <ul class="divide-y divide-gray-200">
-          <% @payment.commitment_notes.distinct.each do |note| %>
-            <li class="py-3 flex justify-between items-center">
-              <span class="text-sm font-medium text-gray-900"><%= note.to_label %></span>
-              <%= link_to "Visualizar", note, class: "btn-view" %>
-            </li>
-          <% end %>
-        </ul>
-      <% else %>
-        <p class="text-sm text-gray-500 italic">Nenhuma nota de empenho associada.</p>
-      <% end %>
+      <%= render "payments/commitment_notes_list", payment: @payment %>
     </div>
   </div>
 </div>
@@ -61,7 +50,10 @@
       <p class="mt-1 max-w-2xl text-sm text-gray-700">Relatórios de faturas relacionadas a este pagamento.</p>
     </div>
     <% if policy(Invoice).create? %>
-      <button onclick="showModal('new-invoice-modal')" class="btn-success">
+      <button type="button"
+              onclick="showModal(this.dataset.modalIdParam, { url: this.dataset.modalUrlParam, message: this.dataset.modalMessageParam })"
+              data-modal-id-param="new-invoice-modal"
+              class="btn-success transition-all active:scale-95">
         Nova Fatura
       </button>
     <% end %>

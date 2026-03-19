@@ -4,6 +4,6 @@
   <%= turbo_stream.replace dom_id(@supplier), partial: "supplier", locals: { supplier: @supplier } %>
 <% end %>
 <%= turbo_stream.append "flash-messages" do %>
-  <script>hideAllModals();</script>
+  <div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>
 <% end %>
-<%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Fornecedor atualizado com sucesso." } %>
+<%= turbo_stream.append "flash-messages", render(::FlashComponent.new(type: "notice", message: "Fornecedor atualizado com sucesso.")) %>

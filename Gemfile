@@ -77,3 +77,4 @@ gem "pundit", "~> 2.5"
 
 
 gem "money-rails", "~> 3.0"
+gem "view_component"

@@ -2,10 +2,6 @@
 
 <% # Hide Reactivate button and empty message if applicable %>
 <%= turbo_stream.append "flash-messages" do %>
-  <script>
-    hideAllModals();
-    document.getElementById('contract_types_empty')?.classList.add('hidden');
-    window.location.reload();
-  </script>
+  <div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div><div data-controller="event-dispatcher" data-event-dispatcher-name-value="ui:hide" data-event-dispatcher-detail-value='{"id": "contract_types_empty"}'></div><div data-controller="reload"></div>
 <% end %>
-<%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Tipo de Contratação reativado com sucesso." } %>
+<%= turbo_stream.append "flash-messages", render(::FlashComponent.new(type: "notice", message: "Tipo de Contratação reativado com sucesso.")) %>

@@ -1,0 +1,12 @@
+<% if payment.commitment_notes.any? %>
+  <ul class="divide-y divide-gray-200">
+    <% payment.commitment_notes.distinct.each do |note| %>
+      <li class="py-3 flex justify-between items-center">
+        <span class="text-sm font-medium text-gray-900"><%= note.to_label %></span>
+        <%= link_to "Visualizar", note, class: "btn-view" %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="text-sm text-gray-500 italic">Nenhuma nota de empenho associada.</p>
+<% end %>

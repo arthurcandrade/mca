@@ -20,10 +20,22 @@
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= contact.email_address %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm font-medium flex space-x-2">
                 <% if policy(contact).update? %>
-                  <button onclick="showModal('edit-contact-modal-<%= contact.id %>')" class="btn-edit">Editar</button>
+                  <button type="button"
+                          onclick="showModal(this.dataset.modalIdParam, { url: this.dataset.modalUrlParam, message: this.dataset.modalMessageParam })"
+                          data-modal-id-param="edit-contact-modal-<%= contact.id %>"
+                          class="btn-edit">
+                    Editar
+                  </button>
                 <% end %>
                 <% if policy(contact).destroy? %>
-                  <a href="#" class="btn-delete" onclick="showDeleteModal('<%= supplier_supplier_contact_path(supplier, contact) %>', 'o contato <%= contact.name %>'); return false;">Excluir</a>
+                  <button type="button"
+                          class="btn-delete"
+                          onclick="showModal(this.dataset.modalIdParam, { url: this.dataset.modalUrlParam, message: this.dataset.modalMessageParam })"
+                          data-modal-id-param="deleteModal"
+                          data-modal-url-param="<%= supplier_supplier_contact_path(supplier, contact) %>"
+                          data-modal-message-param="Tem certeza que deseja excluir o contato <%= contact.name %>?">
+                    Excluir
+                  </button>
                 <% end %>
               </td>
             </tr>

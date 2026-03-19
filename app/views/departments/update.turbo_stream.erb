@@ -5,15 +5,12 @@
     <%= turbo_stream.replace dom_id(@department), partial: "parameters/record_row", locals: { record: @department, model_name: "department" } %>
     <%= turbo_stream.replace "edit-department-modal-#{@department.id}", partial: "parameters/edit_modal", locals: { record: @department, model_name: "department", title: "Departamentos" } %>
     <%= turbo_stream.append "flash-messages" do %>
-      <script>hideAllModals();</script>
+      <div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>
     <% end %>
-    <%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Departamento atualizado com sucesso." } %>
+    <%= turbo_stream.append "flash-messages", render(::FlashComponent.new(type: "notice", message: "Departamento atualizado com sucesso.")) %>
   <% else %>
     <%= turbo_stream.append "flash-messages" do %>
-      <script>
-        hideAllModals();
-        window.location.reload();
-      </script>
+      <div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div><div data-controller="reload"></div>
     <% end %>
   <% end %>
 <% end %>

@@ -1,10 +1,10 @@
-<%= render 'shared/breadcrumbs', breadcrumbs: [
+<%= render(::BreadcrumbComponent.new(breadcrumbs: [
   { name: 'Fornecedores', url: suppliers_path },
   { name: @supplier.name, url: @supplier },
   { name: @contract.object_name, url: [@supplier, @contract] },
   { name: 'Pagamento', url: [@supplier, @contract, @payment] },
   { name: 'Fatura' }
-] %>
+])) %>
 
 <div class="w-full">
   <%= turbo_frame_tag dom_id(@invoice) do %>

@@ -7,10 +7,7 @@
     <%= render "parameters/form", record: ContractManagementRole.new, custom_id: "contract_management_role" %>
   <% end %>
   <%= turbo_stream.append "flash-messages" do %>
-    <script>
-      hideAllModals();
-      document.getElementById('contract_management_roles_empty')?.classList.add('hidden');
-    </script>
+    <div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div><div data-controller="event-dispatcher" data-event-dispatcher-name-value="ui:hide" data-event-dispatcher-detail-value='{"id": "contract_management_roles_empty"}'></div>
   <% end %>
-  <%= turbo_stream.append "flash-messages", partial: "shared/flash_message", locals: { type: "notice", message: "Papel criado com sucesso." } %>
+  <%= turbo_stream.append "flash-messages", render(::FlashComponent.new(type: "notice", message: "Papel criado com sucesso.")) %>
 <% end %>

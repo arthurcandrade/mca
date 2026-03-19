@@ -146,7 +146,7 @@
     <% if request.path.include?('edit') || action_name == 'update' %>
       <%= link_to "Cancelar", contract_plan_path(contract_plan), class: "btn-back", data: { turbo_frame: dom_id(contract_plan) } %>
     <% else %>
-      <button type="button" onclick="hideModal('new-contract-plan-modal')" class="btn-back">Cancelar</button>
+      <button type="button" data-action="click->modal#hide@window" data-modal-id-param="new-contract-plan-modal" class="btn-back">Cancelar</button>
     <% end %>
     <%= form.submit "Salvar", class: "btn-success" %>
   </div>

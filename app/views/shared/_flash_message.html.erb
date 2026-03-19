@@ -1,8 +1,0 @@
-<div class="bg-white border-l-4 <%= type == 'notice' ? 'border-green-500' : 'border-red-500' %> px-4 py-3 rounded-lg shadow-lg max-w-sm"
-     data-flash-message
-     data-controller="flash-message">
-  <div class="flex justify-between items-center">
-    <span class="<%= type == 'notice' ? 'text-green-700' : 'text-red-700' %>"><%= message %></span>
-    <button class="ml-4 text-gray-400 hover:text-gray-600" data-action="click->flash-message#close">×</button>
-  </div>
-</div>

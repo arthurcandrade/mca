@@ -1,7 +1,7 @@
-<%= render 'shared/breadcrumbs', breadcrumbs: [
+<%= render(::BreadcrumbComponent.new(breadcrumbs: [
   { name: 'Fornecedores', url: suppliers_path },
   { name: @supplier.name }
-] %>
+])) %>
 
 <div class="w-full">
   <%= render "suppliers/supplier_show", supplier: @supplier %>
@@ -14,7 +14,9 @@
       </div>
       <div>
         <% if policy(Contract).create? %>
-          <button onclick="showModal('new-contract-modal')" class="btn-success">
+          <button type="button"
+                  onclick="showModal('new-contract-modal')"
+                  class="btn-success transition-all active:scale-95">
             Novo Contrato
           </button>
         <% end %>

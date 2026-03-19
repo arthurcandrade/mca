@@ -6,10 +6,12 @@
   <% end %>
 <% else %>
   <%= turbo_stream.append "flash-messages" do %>
-    <%= render "shared/flash_message", type: "notice", message: "Usuário criado com sucesso!" %>
+    <%= render(::FlashComponent.new(type: "notice", message: "Usuário criado com sucesso!")) %>
   <% end %>
 
-  <%= turbo_stream.append "flash-messages", %(<script>hideModal('new-user-modal');</script>).html_safe %>
+  <div data-controller="event-dispatcher"
+       data-event-dispatcher-name-value="modal:hide"
+       data-event-dispatcher-detail-value='{"id": "new-user-modal"}'></div>
 
   <% if @users && @users.empty? %>
     <%= turbo_stream.remove "no-users" %>

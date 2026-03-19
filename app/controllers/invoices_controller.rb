@@ -39,7 +39,7 @@ class InvoicesController < ApplicationController
     if @invoice.update(invoice_params)
       respond_to do |format|
         format.html { redirect_to [ @supplier, @contract, @payment ], notice: "Fatura atualizada com sucesso." }
-        format.turbo_stream { redirect_to [ @supplier, @contract, @payment ], notice: "Fatura atualizada com sucesso." }
+        format.turbo_stream
       end
     else
       render "payments/show", status: :unprocessable_entity

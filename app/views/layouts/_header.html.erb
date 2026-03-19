@@ -5,26 +5,26 @@
         <%= image_tag "icon.svg", alt: "ContratosJus", class: "w-8 h-8" %>
         <h1 class="text-xl font-bold">ContratosJus</h1>
         <nav class="hidden md:flex space-x-6 items-center pl-6">
-          <div class="relative group">
-            <button class="hover:text-blue-200 transition-colors flex items-center gap-1 focus:outline-none">
+          <div class="relative" data-controller="dropdown">
+            <button class="hover:text-blue-200 transition-colors flex items-center gap-1 focus:outline-none" data-action="click->dropdown#toggle">
               Planejamentos
-              <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+              <svg class="w-4 h-4 transition-transform" data-dropdown-target="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
             </button>
 
-            <div class="absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 origin-top-left z-50">
+            <div class="absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible transition-all duration-200 origin-top-left z-50" data-dropdown-target="menu">
               <div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
                 <%= link_to "Planos de Contratação", contract_plans_path, class: "group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" %>
               </div>
             </div>
           </div>
 
-          <div class="relative group">
-            <button class="hover:text-blue-200 transition-colors flex items-center gap-1 focus:outline-none">
+          <div class="relative" data-controller="dropdown">
+            <button class="hover:text-blue-200 transition-colors flex items-center gap-1 focus:outline-none" data-action="click->dropdown#toggle">
               Gestão de Contratos
-              <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+              <svg class="w-4 h-4 transition-transform" data-dropdown-target="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
             </button>
 
-            <div class="absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 origin-top-left z-50">
+            <div class="absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible transition-all duration-200 origin-top-left z-50" data-dropdown-target="menu">
               <div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
                 <%= link_to "Fornecedores", suppliers_path, class: "group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" %>
                 <%= link_to "Contratos", contracts_path, class: "group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" %>
@@ -38,8 +38,8 @@
 
       <div class="flex items-center space-x-4">
         <% if user_signed_in? %>
-          <div class="relative group">
-            <button class="flex items-center gap-3 focus:outline-none hover:bg-blue-800 p-1.5 pr-3 rounded-lg ring-1 ring-blue-700 bg-blue-800/50 transition-colors">
+          <div class="relative" data-controller="dropdown">
+            <button class="flex items-center gap-3 focus:outline-none hover:bg-blue-800 p-1.5 pr-3 rounded-lg ring-1 ring-blue-700 bg-blue-800/50 transition-colors" data-action="click->dropdown#toggle">
               <div class="w-8 h-8 rounded-md bg-blue-600 flex items-center justify-center text-sm font-bold text-white shadow-sm">
                 <%= current_user.name.first(2).upcase rescue "US" %>
               </div>
@@ -47,9 +47,9 @@
                 <div class="text-sm font-semibold text-white leading-none mb-1"><%= current_user.name %></div>
                 <div class="text-xs text-blue-200 font-medium leading-none"><%= current_user.registration %></div>
               </div>
-              <svg class="w-4 h-4 text-blue-300 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+              <svg class="w-4 h-4 text-blue-300 ml-1 transition-transform" data-dropdown-target="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
             </button>
-            <div class="absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 origin-top-right z-50">
+            <div class="absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible transition-all duration-200 origin-top-right z-50" data-dropdown-target="menu">
               <div class="py-1" role="menu">
                 <%= link_to "Meu Perfil", profile_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
                 <% if policy(:parameter).index? %>

@@ -1,20 +1,25 @@
-  <div id="deleteModal" class="fixed inset-0 z-50 overflow-y-auto" style="visibility:hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true" inert aria-hidden="true">
+  <div id="deleteModal"
+       class="fixed inset-0 z-50 overflow-y-auto transition-all duration-300 opacity-0"
+       style="visibility:hidden"
+       aria-labelledby="modal-title"
+       role="dialog"
+       aria-modal="true"
+       inert
+       aria-hidden="true"
+       data-controller="modal"
+       data-modal-target="container">
     <!-- Backdrop -->
-    <div class="fixed inset-0 bg-gray-900/75 transition-opacity" aria-hidden="true"></div>
+    <div class="fixed inset-0 bg-gray-900/75 transition-opacity"
+         aria-hidden="true"
+         data-action="click->modal#hide"></div>
 
     <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
       <!-- Modal Panel -->
-      <div class="relative transform overflow-hidden rounded-xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg border border-gray-200">
+      <div class="relative transform overflow-visible rounded-xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg border border-gray-200">
 
         <!-- Header -->
-        <div class="bg-gray-50 px-4 py-3 sm:px-6 border-b border-gray-100 flex justify-between items-center">
+        <div class="bg-gray-50 px-4 py-3 sm:px-6 border-b border-gray-100 flex justify-between items-center rounded-t-xl">
           <h3 class="text-base font-semibold leading-6 text-gray-900" id="modal-title">Confirmar Exclusão</h3>
-          <button type="button" onclick="hideDeleteModal()" class="text-gray-400 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded-md p-1">
-            <span class="sr-only">Fechar</span>
-            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
         </div>
 
         <!-- Content -->
@@ -27,82 +32,29 @@
             </div>
             <div class="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left">
               <div class="mt-2">
-                <p class="text-sm text-gray-700" id="deleteMessage">Tem certeza que deseja excluir este item? Essa ação não pode ser desfeita.</p>
+                <p class="text-sm text-gray-700" id="deleteMessage" data-modal-target="message">
+                  Tem certeza que deseja excluir este item? Essa ação não pode ser desfeita.
+                </p>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Footer -->
-        <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 border-t border-gray-100">
-          <form id="deleteForm" method="post" class="inline">
+        <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 border-t border-gray-100 rounded-b-xl">
+          <form id="deleteForm" method="post" class="inline" data-modal-target="form">
             <input type="hidden" name="_method" value="delete">
             <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
-            <button type="submit" class="inline-flex w-full justify-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500 sm:ml-3 sm:w-auto">
+            <button type="submit" class="inline-flex w-full justify-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500 sm:ml-3 sm:w-auto transition-all active:scale-95">
               Excluir
             </button>
           </form>
-          <button type="button" onclick="hideDeleteModal()" class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto">
+          <button type="button"
+                  data-action="click->modal#hide"
+                  class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto transition-all active:scale-95">
             Cancelar
           </button>
         </div>
       </div>
     </div>
   </div>
-
-  <script>
-    window.showDeleteModal = function(url, itemName) {
-      const messageEl = document.getElementById('deleteMessage');
-      const formEl = document.getElementById('deleteForm');
-      const modalEl = document.getElementById('deleteModal');
-
-      if (messageEl) messageEl.textContent = `Tem certeza que deseja excluir ${itemName}?`;
-      if (formEl) formEl.action = url;
-      if (modalEl) {
-        modalEl.style.visibility = 'visible';
-        modalEl.removeAttribute('inert');
-        modalEl.removeAttribute('aria-hidden');
-      }
-    }
-
-    window.hideDeleteModal = function() {
-      const modalEl = document.getElementById('deleteModal');
-      if (modalEl) {
-        modalEl.style.visibility = 'hidden';
-        modalEl.setAttribute('inert', '');
-        modalEl.setAttribute('aria-hidden', 'true');
-      }
-    }
-
-    window.showModal = function(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.style.visibility = 'visible';
-      el.removeAttribute('inert');
-      el.removeAttribute('aria-hidden');
-    }
-
-    window.hideModal = function(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.style.visibility = 'hidden';
-      el.setAttribute('inert', '');
-      el.setAttribute('aria-hidden', 'true');
-    }
-
-    window.closeParentModal = function(el) {
-      const dialog = el.closest('[role="dialog"]');
-      if (!dialog) return;
-      dialog.style.visibility = 'hidden';
-      dialog.setAttribute('inert', '');
-      dialog.setAttribute('aria-hidden', 'true');
-    }
-
-    window.hideAllModals = function() {
-      document.querySelectorAll('[role="dialog"]').forEach(function(dialog) {
-        dialog.style.visibility = 'hidden';
-        dialog.setAttribute('inert', '');
-        dialog.setAttribute('aria-hidden', 'true');
-      });
-    }
-  </script>
