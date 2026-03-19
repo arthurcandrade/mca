@@ -1,10 +1,14 @@
 class UsersController < ApplicationController
-  before_action :authorize_manager!
-  before_action :authorize_admin!, only: [ :update, :reset_password ]
+  include Listable
+  before_action :authenticate_user!
+  before_action :authorize_admin!, only: [ :update, :activate, :deactivate, :reset_password ]
   before_action :set_user, only: [ :update, :activate, :deactivate, :reset_password ]
 
   def index
-    @users = User.includes(:roles).order(active: :desc, name: :asc)
+    authorize User
+    @users = policy_scope(User).includes(:roles)
+    @users = apply_listing_filters(@users)
+    @users = paginate(@users)
   end
 
   def create
@@ -21,9 +25,12 @@ class UsersController < ApplicationController
         format.html { redirect_to users_path, notice: "Usuário criado com sucesso com a senha padrão." }
         format.turbo_stream
       else
+        @users = policy_scope(User).includes(:roles)
+        @users = apply_listing_filters(@users)
+        @users = paginate(@users)
         @roles = Role.order(:name)
         format.html { render :index, status: :unprocessable_entity }
-        format.turbo_stream
+        format.turbo_stream { render :index, status: :unprocessable_entity }
       end
     end
   end
@@ -34,9 +41,12 @@ class UsersController < ApplicationController
         format.html { redirect_to users_path, notice: "Usuário atualizado com sucesso." }
         format.turbo_stream
       else
+        @users = policy_scope(User).includes(:roles)
+        @users = apply_listing_filters(@users)
+        @users = paginate(@users)
         @roles = Role.order(:name)
         format.html { render :index, status: :unprocessable_entity }
-        format.turbo_stream
+        format.turbo_stream { render :index, status: :unprocessable_entity }
       end
     end
   end

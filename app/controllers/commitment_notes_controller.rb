@@ -1,12 +1,19 @@
 class CommitmentNotesController < ApplicationController
+  include Listable
+
   before_action :set_supplier_contract_and_payment_for_select, only: [ :new, :create, :update, :edit, :show, :destroy ]
   before_action :set_commitment_note, only: [ :show, :edit, :update, :destroy ]
 
   def index
-    @commitment_notes = CommitmentNoteAutocompleterService.new(params[:q]).call
+    authorize CommitmentNote
 
     if params[:purpose] == "select"
+      @commitment_notes = CommitmentNoteAutocompleterService.new(params[:q]).call
       render partial: "list_for_select", locals: { commitment_notes: @commitment_notes }
+    else
+      @commitment_notes = policy_scope(CommitmentNote).includes(invoices: { payment: { contract: :supplier } })
+      @commitment_notes = apply_listing_filters(@commitment_notes)
+      @commitment_notes = paginate(@commitment_notes)
     end
   end
 
@@ -44,7 +51,9 @@ class CommitmentNotesController < ApplicationController
         format.turbo_stream
       end
     else
-      @commitment_notes = CommitmentNoteAutocompleterService.new(nil).call
+      @commitment_notes = policy_scope(CommitmentNote).includes(:financial_resource_type)
+      @commitment_notes = apply_listing_filters(@commitment_notes)
+      @commitment_notes = paginate(@commitment_notes)
       render :index, status: :unprocessable_entity
     end
   end

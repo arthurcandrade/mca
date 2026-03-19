@@ -1,4 +1,19 @@
 module ApplicationHelper
+  include Pagy::Frontend
+
+  def sort_link(column, title, frame: "search_results")
+    direction = column == params[:sort] && params[:direction] == "asc" ? "desc" : "asc"
+    icon = if column == params[:sort]
+             direction == "asc" ? "↓" : "↑"
+    else
+             ""
+    end
+
+    link_to "#{title} #{icon}".html_safe,
+            request.params.merge(sort: column, direction: direction),
+            data: { turbo_frame: frame, turbo_action: "advance" },
+            class: "hover:text-blue-600 transition-colors flex items-center gap-1"
+  end
   def flash_turbo_stream(type, message)
     turbo_stream.append "flash-messages", render(::FlashComponent.new(type: type, message: message))
   end

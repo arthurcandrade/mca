@@ -1,6 +1,13 @@
 class FinancialResourceTypesController < ApplicationController
+  include Listable
   before_action { authorize :parameter, policy_class: ParameterPolicy }
   before_action :set_financial_resource_type, only: %i[ update reactivate deactivate ]
+
+  def index
+    @financial_resource_types = policy_scope(FinancialResourceType, policy_class: ParameterPolicy)
+    @financial_resource_types = apply_listing_filters(@financial_resource_types)
+    @financial_resource_types = paginate(@financial_resource_types)
+  end
 
   def create
     @financial_resource_type = FinancialResourceType.new(financial_resource_type_params)

@@ -1,14 +1,15 @@
 class ContractsController < ApplicationController
-  before_action :set_supplier, except: [ :index ]
+  include Listable
+  before_action :set_supplier
   before_action :set_contract, only: [ :show, :edit, :update, :destroy ]
 
   def index
-    if params[:supplier_id]
-      @supplier = Supplier.find(params[:supplier_id])
-      @contracts = @supplier.contracts.ordered_by_active_and_process
-    else
-      @contracts = Contract.includes(:supplier, :payments).ordered_by_active_and_process
-    end
+    authorize Contract
+    @contracts = policy_scope(Contract).includes(:supplier)
+    @contracts = @contracts.where(supplier_id: @supplier.id) if @supplier
+
+    @contracts = apply_listing_filters(@contracts)
+    @contracts = paginate(@contracts)
   end
 
   def show
@@ -63,7 +64,7 @@ class ContractsController < ApplicationController
   private
 
   def set_supplier
-    @supplier = Supplier.find(params[:supplier_id])
+    @supplier = Supplier.find(params[:supplier_id]) if params[:supplier_id]
   end
 
   def set_contract

@@ -1,6 +1,13 @@
 class DepartmentsController < ApplicationController
+  include Listable
   before_action { authorize :parameter, policy_class: ParameterPolicy }
   before_action :set_department, only: %i[ update reactivate deactivate ]
+
+  def index
+    @departments = policy_scope(Department, policy_class: ParameterPolicy)
+    @departments = apply_listing_filters(@departments)
+    @departments = paginate(@departments)
+  end
 
   def create
     @department = Department.new(department_params)

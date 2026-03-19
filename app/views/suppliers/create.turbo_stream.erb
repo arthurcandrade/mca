@@ -1,4 +1,4 @@
-<%= turbo_stream.append "suppliers", partial: "supplier", locals: { supplier: @supplier } %>
+<%= turbo_stream.append "suppliers_tbody", partial: "supplier", locals: { supplier: @supplier } %>
 <%= turbo_stream.remove "no-suppliers" %>
 <%= turbo_stream.append "flash-messages" do %>
   <div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>

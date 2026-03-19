@@ -18,6 +18,14 @@ class CommitmentNote < ApplicationRecord
     where("document_number ILIKE :query OR source_number ILIKE :query OR process ILIKE :query", query: "%#{query}%")
   }
 
+  scope :in_execution, -> {
+    joins(invoices: { payment: :contract }).merge(Contract.in_execution).distinct
+  }
+
+  scope :finished, -> {
+    joins(invoices: { payment: :contract }).merge(Contract.finished).distinct
+  }
+
   validate :reserved_value_cannot_be_greater_than_commited_value
 
   monetize :commited_value_cents

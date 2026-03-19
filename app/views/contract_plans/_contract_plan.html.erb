@@ -1,31 +1,37 @@
-<tr id="<%= dom_id(plan) %>" class="hover:bg-blue-50/50 transition-colors">
-  <td class="px-6 py-4 whitespace-nowrap">
-    <div class="text-sm text-gray-600 font-mono bg-gray-100 px-2 py-1 rounded inline-flex"><%= plan.process.presence || "-" %></div>
+<tr id="<%= dom_id(plan) %>" class="hover:bg-gray-50 transition-colors">
+  <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-600">
+    <span class="bg-gray-100 px-2 py-1 rounded"><%= plan.process.presence || "-" %></span>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap">
-    <div class="text-sm font-medium text-gray-900"><%= plan.pca_code && plan.pca_year ? "#{plan.pca_code}/#{plan.pca_year}" : "-" %></div>
+  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+    <%= plan.pca_code && plan.pca_year ? "#{plan.pca_code}/#{plan.pca_year}" : "-" %>
   </td>
   <td class="px-6 py-4">
-    <div class="text-sm font-medium text-gray-900"><%= plan.object_name.truncate(60) %></div>
+    <div class="text-sm font-medium text-gray-900 line-clamp-2" title="<%= plan.object_name %>">
+      <%= plan.object_name %>
+    </div>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+    <%= plan.department&.name || "-" %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap">
-    <div class="text-sm text-gray-700"><%= plan.department&.name || "-" %></div>
-  </td>
-  <td class="px-6 py-4 whitespace-nowrap">
-    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border <%= plan.priority_level ? priority_level_badge_class(plan.priority_level) : 'bg-gray-100 text-gray-800 border-gray-200' %>">
-      <%= plan.priority_level ? I18n.t("activerecord.attributes.contract_plan.priority_levels.#{plan.priority_level}") : "-" %>
+    <span class="inline-flex items-center rounded-md bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-700/10">
+      <%= I18n.t("activerecord.attributes.contract_plan.statuses.#{plan.status}") %>
     </span>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap">
-    <div class="text-sm text-gray-700"><%= plan.estimated_date ? l(plan.estimated_date) : "-" %></div>
+  <td class="px-6 py-4 whitespace-nowrap text-left text-sm font-semibold text-gray-900">
+    <%= humanized_money_with_symbol(plan.estimated_value) %>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-left">
-    <div class="text-sm font-semibold text-green-700"><%= plan.estimated_value ? humanized_money_with_symbol(plan.estimated_value) : "-" %></div>
-  </td>
-  <td class="px-6 py-4 whitespace-nowrap text-left text-sm font-medium space-x-2">
-    <%= link_to "Visualizar", plan, class: "btn-view" %>
-    <% if plan.contracts.any? %>
-      <%= link_to "Contrato", supplier_contract_path(plan.contracts.first.supplier, plan.contracts.first), class: "btn-warning" %>
-    <% end %>
+  <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+    <div class="flex justify-end gap-3">
+      <% if plan.contracts.any? %>
+        <%= link_to "Contrato", supplier_contract_path(plan.contracts.first.supplier, plan.contracts.first), class: "btn-warning", data: { turbo: false } %>
+      <% end %>
+      <%= link_to "Visualizar", plan, class: "btn-view", data: { turbo: false } %>
+      <% if policy(plan).edit? %>
+        <button onclick="showModal('edit-contract-plan-modal-<%= plan.id %>')" class="btn-edit">
+          Editar
+        </button>
+      <% end %>
+    </div>
   </td>
 </tr>

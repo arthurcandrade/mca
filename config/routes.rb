@@ -19,31 +19,31 @@ Rails.application.routes.draw do
 
   get "parameters", to: "parameters#index"
 
-  resources :departments, except: [ :show, :index, :destroy ] do
+  resources :departments, except: [ :show, :destroy ] do
     member do
       patch :reactivate
       patch :deactivate
     end
   end
-  resources :contract_types, except: [ :show, :index, :destroy ] do
+  resources :contract_types, except: [ :show, :destroy ] do
     member do
       patch :reactivate
       patch :deactivate
     end
   end
-  resources :contract_management_roles, except: [ :show, :index, :destroy ] do
+  resources :contract_management_roles, except: [ :show, :destroy ] do
     member do
       patch :reactivate
       patch :deactivate
     end
   end
-  resources :job_titles, except: [ :show, :index, :destroy ] do
+  resources :job_titles, except: [ :show, :destroy ] do
     member do
       patch :reactivate
       patch :deactivate
     end
   end
-  resources :financial_resource_types, except: [ :show, :index, :destroy ] do
+  resources :financial_resource_types, except: [ :show, :destroy ] do
     member do
       patch :reactivate
       patch :deactivate
@@ -56,6 +56,7 @@ Rails.application.routes.draw do
 
   resources :contract_plans
   resources :contracts, only: [ :index ]
+  resources :payments, only: [ :index ]
 
   resources :suppliers, except: [ :destroy ] do
     resources :contracts, except: [ :destroy ] do

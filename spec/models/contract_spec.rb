@@ -117,6 +117,31 @@ RSpec.describe Contract, type: :model do
     end
   end
 
+  describe 'scopes' do
+    let!(:active_contract) { create(:contract, start_date: 1.month.ago, end_date: 1.month.from_now) }
+    let!(:finished_contract) { create(:contract, start_date: 2.months.ago, end_date: 1.month.ago) }
+
+    describe '.in_execution' do
+      it 'includes active contracts' do
+        expect(described_class.in_execution).to include(active_contract)
+      end
+
+      it 'excludes finished contracts' do
+        expect(described_class.in_execution).not_to include(finished_contract)
+      end
+    end
+
+    describe '.finished' do
+      it 'includes finished contracts' do
+        expect(described_class.finished).to include(finished_contract)
+      end
+
+      it 'excludes active contracts' do
+        expect(described_class.finished).not_to include(active_contract)
+      end
+    end
+  end
+
   describe 'associations' do
     it { is_expected.to belong_to(:supplier) }
     it { is_expected.to belong_to(:contract_plan).optional }

@@ -22,4 +22,14 @@ class User < ApplicationRecord
   def inactive_message
     active? ? super : :account_inactive
   end
+  scope :search, ->(query) {
+    return all if query.blank?
+    where("name ILIKE :q OR email ILIKE :q OR registration ILIKE :q", q: "%#{query}%")
+  }
+  scope :active, -> { where(active: true) }
+  scope :inactive, -> { where(active: false) }
+
+  scope :ordered_by_active_and_name, -> {
+    order(active: :desc, name: :asc)
+  }
 end

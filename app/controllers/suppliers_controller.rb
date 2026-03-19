@@ -1,8 +1,12 @@
 class SuppliersController < ApplicationController
+  include Listable
   before_action :set_supplier, only: [ :show, :edit, :update ]
 
   def index
-    @suppliers = Supplier.all
+    authorize Supplier
+    @suppliers = policy_scope(Supplier)
+    @suppliers = apply_listing_filters(@suppliers)
+    @suppliers = paginate(@suppliers)
   end
 
   def show
@@ -26,7 +30,9 @@ class SuppliersController < ApplicationController
         format.turbo_stream
       end
     else
-      @suppliers = Supplier.all
+      @suppliers = policy_scope(Supplier)
+      @suppliers = apply_listing_filters(@suppliers)
+      @suppliers = paginate(@suppliers)
       render :index, status: :unprocessable_entity
     end
   end

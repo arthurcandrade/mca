@@ -32,22 +32,59 @@ RSpec.describe CommitmentNote, type: :model do
   end
 
   describe 'scopes' do
-    describe '.search' do
-      let!(:note1) { create(:commitment_note, document_number: '123456', source_number: 'SOURCE1') }
-      let!(:note2) { create(:commitment_note, document_number: '654321', source_number: 'SOURCE2') }
+    describe '.in_execution' do
+      let(:supplier) { create(:supplier) }
+      let(:active_contract) { create(:contract, supplier: supplier, start_date: 1.month.ago, end_date: 1.month.from_now) }
+      let(:finished_contract) { create(:contract, supplier: supplier, start_date: 2.months.ago, end_date: 1.month.ago) }
 
-      it 'returns matching commitment notes by document number' do
-        expect(described_class.search('123')).to include(note1)
-        expect(described_class.search('123')).not_to include(note2)
+      let(:payment_active) { create(:payment, contract: active_contract) }
+      let(:payment_finished) { create(:payment, contract: finished_contract) }
+
+      let(:invoice_active) { create(:invoice, payment: payment_active) }
+      let(:invoice_finished) { create(:invoice, payment: payment_finished) }
+
+      let!(:note_active) { create(:commitment_note) }
+      let!(:note_finished) { create(:commitment_note) }
+
+      before do
+        create(:invoice_commitment_note, invoice: invoice_active, commitment_note: note_active)
+        create(:invoice_commitment_note, invoice: invoice_finished, commitment_note: note_finished)
       end
 
-      it 'returns matching commitment notes by source number' do
-        expect(described_class.search('SOURCE2')).to include(note2)
-        expect(described_class.search('SOURCE2')).not_to include(note1)
+      it 'includes notes linked to active contracts' do
+        expect(described_class.in_execution).to include(note_active)
       end
 
-      it 'returns all commitment notes when query is blank' do
-        expect(described_class.search(nil)).to include(note1, note2)
+      it 'excludes notes linked to finished contracts' do
+        expect(described_class.in_execution).not_to include(note_finished)
+      end
+    end
+
+    describe '.finished' do
+      let(:supplier) { create(:supplier) }
+      let(:active_contract) { create(:contract, supplier: supplier, start_date: 1.month.ago, end_date: 1.month.from_now) }
+      let(:finished_contract) { create(:contract, supplier: supplier, start_date: 2.months.ago, end_date: 1.month.ago) }
+
+      let(:payment_active) { create(:payment, contract: active_contract) }
+      let(:payment_finished) { create(:payment, contract: finished_contract) }
+
+      let(:invoice_active) { create(:invoice, payment: payment_active) }
+      let(:invoice_finished) { create(:invoice, payment: payment_finished) }
+
+      let!(:note_active) { create(:commitment_note) }
+      let!(:note_finished) { create(:commitment_note) }
+
+      before do
+        create(:invoice_commitment_note, invoice: invoice_active, commitment_note: note_active)
+        create(:invoice_commitment_note, invoice: invoice_finished, commitment_note: note_finished)
+      end
+
+      it 'includes notes linked to finished contracts' do
+        expect(described_class.finished).to include(note_finished)
+      end
+
+      it 'excludes notes linked to active contracts' do
+        expect(described_class.finished).not_to include(note_active)
       end
     end
   end

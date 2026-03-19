@@ -1,9 +1,18 @@
 class PaymentsController < ApplicationController
-  before_action :set_supplier_and_contract
+  include Listable
+
+  before_action :set_supplier_and_contract, except: [ :index ]
   before_action :set_payment, only: [ :show, :edit, :update, :destroy ]
 
   def index
-    @payments = @contract.payments
+    authorize Payment
+    @payments = policy_scope(Payment).includes(contract: :supplier)
+
+    # Filter by contract if provided (works for both nested route and query param)
+    @payments = @payments.where(contract_id: params[:contract_id]) if params[:contract_id].present?
+
+    @payments = apply_listing_filters(@payments)
+    @payments = paginate(@payments)
   end
 
   def show

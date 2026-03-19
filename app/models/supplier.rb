@@ -3,6 +3,19 @@ class Supplier < ApplicationRecord
   has_many :supplier_contacts, dependent: :destroy
   has_one :supplier_address, dependent: :destroy
 
+  scope :active, -> {
+    where("EXISTS (?)", Contract.in_execution.where("contracts.supplier_id = suppliers.id").select(1))
+  }
+
+  scope :inactive, -> {
+    where("NOT EXISTS (?)", Contract.in_execution.where("contracts.supplier_id = suppliers.id").select(1))
+  }
+
+  scope :search, ->(query) {
+    return all if query.blank?
+    where("name ILIKE :q OR document_identifier ILIKE :q", q: "%#{query}%")
+  }
+
   accepts_nested_attributes_for :supplier_address, update_only: true, reject_if: :all_blank
 
   before_validation :clean_document_identifier, if: :document_identifier_changed?

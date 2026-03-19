@@ -1,6 +1,13 @@
 class JobTitlesController < ApplicationController
+  include Listable
   before_action { authorize :parameter, policy_class: ParameterPolicy }
   before_action :set_job_title, only: %i[ update reactivate deactivate ]
+
+  def index
+    @job_titles = policy_scope(JobTitle, policy_class: ParameterPolicy)
+    @job_titles = apply_listing_filters(@job_titles)
+    @job_titles = paginate(@job_titles)
+  end
 
   def create
     @job_title = JobTitle.new(job_title_params)

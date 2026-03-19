@@ -32,8 +32,16 @@ class Contract < ApplicationRecord
   validate :additive_term_type_presence
   validate :total_value_greater_than_monthly_value
 
+  scope :in_execution, -> { where("CURRENT_DATE BETWEEN contracts.start_date AND contracts.end_date") }
+  scope :finished, -> { where("CURRENT_DATE > contracts.end_date") }
+
   scope :ordered_by_active_and_process, -> {
     order(Arel.sql("CASE WHEN CURRENT_DATE BETWEEN start_date AND end_date THEN 0 ELSE 1 END"), process: :desc)
+  }
+
+  scope :search, ->(query) {
+    return all if query.blank?
+    where("object_name ILIKE :q OR process ILIKE :q", q: "%#{query}%")
   }
 
   def paid_value

@@ -44,7 +44,7 @@
 
   <div class="flex justify-end pt-5 border-t border-gray-200 mt-6 space-x-3">
     <% if turbo_frame_request? && params[:return_to].blank? %>
-      <button type="button" data-action="click->modal#hide@window" data-modal-id-param="team-member-modal" class="btn-back">Cancelar</button>
+      <button type="button" onclick="hideModal('team-member-modal')" class="btn-back">Cancelar</button>
     <% else %>
       <a href="javascript:history.back()" class="btn-back">Cancelar</a>
     <% end %>

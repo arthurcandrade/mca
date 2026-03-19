@@ -1,6 +1,13 @@
 class ContractManagementRolesController < ApplicationController
+  include Listable
   before_action { authorize :parameter, policy_class: ParameterPolicy }
   before_action :set_contract_management_role, only: %i[ update reactivate deactivate ]
+
+  def index
+    @contract_management_roles = policy_scope(ContractManagementRole, policy_class: ParameterPolicy)
+    @contract_management_roles = apply_listing_filters(@contract_management_roles)
+    @contract_management_roles = paginate(@contract_management_roles)
+  end
 
   def create
     @contract_management_role = ContractManagementRole.new(contract_management_role_params)

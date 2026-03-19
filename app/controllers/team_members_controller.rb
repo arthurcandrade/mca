@@ -1,20 +1,15 @@
 class TeamMembersController < ApplicationController
+  include Listable
   before_action :set_team_member, only: [ :edit, :update, :activate, :deactivate ]
 
   def index
-    @query = params[:q]
-
-    base_scope = TeamMember.includes(:job_title, :department).order(active: :desc, name: :asc)
-    base_scope = base_scope.where(active: true) if params[:purpose] == "select"
-
-    if @query.present?
-      @team_members = base_scope.where("name ILIKE :q OR registration ILIKE :q OR email ILIKE :q", q: "%#{@query}%").limit(20)
-    else
-      @team_members = params[:purpose] == "select" ? base_scope.limit(10) : base_scope.all
-    end
+    authorize TeamMember
+    @team_members = policy_scope(TeamMember).includes(:job_title, :department)
+    @team_members = apply_listing_filters(@team_members)
+    @team_members = paginate(@team_members)
 
     if params[:purpose] == "select"
-      render partial: "team_members/select_results", locals: { team_members: @team_members, frame_id: params[:frame_id], query: @query }
+      render partial: "team_members/select_results", locals: { team_members: @team_members, frame_id: params[:frame_id], query: params[:q] }
     end
   end
 
@@ -62,7 +57,7 @@ class TeamMembersController < ApplicationController
     authorize @team_member
     @team_member.update(active: true)
     respond_to do |format|
-      format.turbo_stream { render turbo_stream: turbo_stream.replace(view_context.dom_id(@team_member), partial: "team_members/team_member_row", locals: { member: @team_member }) }
+      format.turbo_stream { render turbo_stream: turbo_stream.replace(view_context.dom_id(@team_member), partial: "team_members/team_member", locals: { team_member: @team_member }) }
       format.html { redirect_to team_members_path, notice: "Colaborador ativado com sucesso." }
     end
   end
@@ -71,7 +66,7 @@ class TeamMembersController < ApplicationController
     authorize @team_member
     @team_member.update(active: false)
     respond_to do |format|
-      format.turbo_stream { render turbo_stream: turbo_stream.replace(view_context.dom_id(@team_member), partial: "team_members/team_member_row", locals: { member: @team_member }) }
+      format.turbo_stream { render turbo_stream: turbo_stream.replace(view_context.dom_id(@team_member), partial: "team_members/team_member", locals: { team_member: @team_member }) }
       format.html { redirect_to team_members_path, notice: "Colaborador desativado com sucesso." }
     end
   end

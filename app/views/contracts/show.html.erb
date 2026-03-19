@@ -7,48 +7,4 @@
 <div class="w-full">
   <%= render "contract_show", contract: @contract %>
 
-  <div class="mt-8 bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100">
-    <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
-      <div>
-        <h2 class="text-lg leading-6 font-semibold text-gray-900"><%= Payment.model_name.human(count: 2) %></h2>
-        <p class="mt-1 max-w-2xl text-sm text-gray-700">Histórico de faturamentos e pagamentos associados.</p>
-      </div>
-      <div>
-        <% if policy(Payment).create? %>
-          <button type="button"
-                  onclick="showModal('new-payment-modal')"
-                  class="btn-success transition-all active:scale-95">
-            Novo Pagamento
-          </button>
-        <% end %>
-      </div>
-    </div>
-
-    <div class="px-4 py-6 sm:p-6">
-      <div id="payments-container">
-        <%= render 'payments/payments_table', payments: @contract.payments.reject(&:new_record?), show_delete_action: true %>
-      </div>
-    </div>
-  </div>
-
-  <%= render "shared/ui_modal", id: 'new-payment-modal', title: "Novo Pagamento", subtitle: "Contrato: #{@contract.object_name}", max_width: "sm:max-w-7xl", show: (@payment.present? && @payment.new_record? && @payment.errors.any?) do %>
-    <%= form_with model: [@supplier, @contract, @payment], class: "space-y-6" do |form| %>
-      <div>
-        <%= form.label :description, "Descrição", class: "block text-sm font-medium text-gray-700" %>
-        <%= form.text_field :description, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
-        <% if @payment.errors[:description].any? %>
-          <p class="mt-1 text-sm text-red-600"><%= @payment.errors[:description].first %></p>
-        <% end %>
-      </div>
-
-      <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200 mt-6">
-        <button type="button" data-action="click->modal#hide" class="btn-back transition-all active:scale-95">
-          Cancelar
-        </button>
-        <%= form.submit "Criar Pagamento", class: "btn-success" %>
-      </div>
-    <% end %>
-  <% end %>
-
-
 </div>

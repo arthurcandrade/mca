@@ -1,7 +1,7 @@
 <%= turbo_stream.remove "team-member-modal" %>
 <%= turbo_stream.remove "no-team-members" %>
 <%= turbo_stream.prepend "team_members_tbody" do %>
-  <%= render "team_member_row", member: @team_member %>
+  <%= render "team_member", team_member: @team_member %>
 <% end %>
 <%= turbo_stream.append "flash-messages" do %>
   <%= render(::FlashComponent.new(type: 'notice', message: flash[:notice])) %>

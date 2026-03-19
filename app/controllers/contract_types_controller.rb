@@ -1,6 +1,13 @@
 class ContractTypesController < ApplicationController
+  include Listable
   before_action { authorize :parameter, policy_class: ParameterPolicy }
   before_action :set_contract_type, only: %i[ update reactivate deactivate ]
+
+  def index
+    @contract_types = policy_scope(ContractType, policy_class: ParameterPolicy)
+    @contract_types = apply_listing_filters(@contract_types)
+    @contract_types = paginate(@contract_types)
+  end
 
   def create
     @contract_type = ContractType.new(contract_type_params)

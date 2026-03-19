@@ -1,0 +1,38 @@
+<tr id="<%= dom_id(team_member) %>" class="hover:bg-gray-50 transition-colors">
+  <td class="px-6 py-4 whitespace-nowrap">
+    <div class="text-sm font-medium text-gray-900"><%= team_member.name %></div>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 font-mono">
+    <%= team_member.registration %>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-left">
+    <%= [team_member.job_title&.name, team_member.department&.name].compact.join(" / ").presence || "-" %>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+    <%= team_member.email %>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap">
+    <% if team_member.active? %>
+      <span class="inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20">Ativo</span>
+    <% else %>
+      <span class="inline-flex items-center rounded-md bg-red-50 px-2 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/10">Inativo</span>
+    <% end %>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-left text-sm font-medium">
+    <div class="flex justify-start gap-3">
+      <% if policy(team_member).edit? %>
+        <%= link_to "Editar", edit_team_member_path(team_member), data: { turbo_frame: "remote_modal" }, class: "btn-edit" %>
+      <% end %>
+
+      <% if team_member.active? %>
+        <% if policy(team_member).deactivate? %>
+          <%= button_to "Desativar", deactivate_team_member_path(team_member), method: :patch, form: { class: "inline" }, class: "btn-warning", data: { turbo_confirm: "Tem certeza?" } %>
+        <% end %>
+      <% else %>
+        <% if policy(team_member).activate? %>
+          <%= button_to "Ativar", activate_team_member_path(team_member), method: :patch, form: { class: "inline" }, class: "btn-success" %>
+        <% end %>
+      <% end %>
+    </div>
+  </td>
+</tr>

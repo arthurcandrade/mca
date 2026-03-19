@@ -90,7 +90,7 @@
 
   <div class="flex justify-end space-x-3 mt-6">
     <button type="button"
-            onclick="hideModal('new-contract-plan-modal')"
+            onclick="hideModal(this.closest('[id^=\'new-contract-plan-modal\'], [id^=\'edit-contract-plan-modal\']').id)"
             class="btn-back">
       Cancelar
     </button>

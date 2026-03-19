@@ -1,18 +1,27 @@
-<tr id="<%= dom_id(supplier) %>" class="hover:bg-gray-50">
-  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-    <%= supplier.name %>
+<tr id="<%= dom_id(supplier) %>" class="hover:bg-gray-50 transition-colors">
+  <td class="px-6 py-4 whitespace-nowrap">
+    <div class="text-sm font-medium text-gray-900"><%= supplier.name %></div>
+    <div class="text-xs text-gray-500"><%= supplier.trade %></div>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
-    <%= supplier.trade %>
-  </td>
-  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 font-mono">
     <%= supplier.formatted_document_identifier %>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium flex space-x-2">
-    <%= link_to "Visualizar", supplier, class: "btn-view" %>
-    <%= link_to "Contatos", supplier_supplier_contacts_path(supplier), class: "btn-warning" %>
-    <% if policy(supplier).update? %>
-      <button onclick="showModal('edit-supplier-modal-<%= supplier.id %>')" class="btn-edit">Editar</button>
+  <td class="px-6 py-4 whitespace-nowrap">
+    <% if supplier.contracts.merge(Contract.in_execution).any? %>
+      <span class="inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20">Ativo</span>
+    <% else %>
+      <span class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">Inativo</span>
     <% end %>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+    <div class="flex justify-end gap-3">
+      <%= link_to "Contatos", supplier_supplier_contacts_path(supplier), class: "btn-warning", data: { turbo: false } %>
+      <%= link_to "Visualizar", supplier, class: "btn-view", data: { turbo: false } %>
+      <% if policy(supplier).edit? %>
+        <button onclick="showModal('edit-supplier-modal-<%= supplier.id %>')" class="btn-edit">
+          Editar
+        </button>
+      <% end %>
+    </div>
   </td>
 </tr>

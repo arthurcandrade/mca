@@ -17,5 +17,5 @@
     <%= turbo_stream.remove "no-users" %>
   <% end %>
 
-  <%= turbo_stream.prepend "users", partial: "users/user", locals: { user: @user } %>
+  <%= turbo_stream.prepend "users_tbody", partial: "users/user", locals: { user: @user } %>
 <% end %>

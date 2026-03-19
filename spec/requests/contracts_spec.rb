@@ -1,0 +1,36 @@
+require 'rails_helper'
+
+RSpec.describe "Contracts", type: :request do
+  let(:user) { create(:user) }
+  let!(:active_contract) { create(:contract, object_name: "Active Contract", start_date: 1.month.ago, end_date: 1.month.from_now) }
+  let!(:finished_contract) { create(:contract, object_name: "Finished Contract", start_date: 2.months.ago, end_date: 1.month.ago) }
+
+  before do
+    sign_in user
+  end
+
+  describe "GET /contracts" do
+    it "returns a successful response" do
+      get contracts_path
+      expect(response).to have_http_status(:success)
+    end
+
+    it "filters by search query" do
+      get contracts_path, params: { q: "Active" }
+      expect(response.body).to include("Active Contract")
+      expect(response.body).not_to include("Finished Contract")
+    end
+
+    it "filters by status (in_execution)" do
+      get contracts_path, params: { status: "in_execution" }
+      expect(response.body).to include("Active Contract")
+      expect(response.body).not_to include("Finished Contract")
+    end
+
+    it "filters by status (finished)" do
+      get contracts_path, params: { status: "finished" }
+      expect(response.body).to include("Finished Contract")
+      expect(response.body).not_to include("Active Contract")
+    end
+  end
+end

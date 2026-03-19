@@ -3,4 +3,6 @@ class FinancialResourceType < ApplicationRecord
   validates :active, inclusion: { in: [ true, false ] }
 
   scope :active, -> { where(active: true) }
+  scope :inactive, -> { where(active: false) }
+  scope :search, ->(q) { q.present? ? where("name ILIKE ?", "%#{q}%") : all }
 end

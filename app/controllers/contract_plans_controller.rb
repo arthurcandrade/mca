@@ -1,14 +1,19 @@
 class ContractPlansController < ApplicationController
+  include Listable
   before_action :set_contract_plan, only: %i[ show edit update ]
 
   def index
+    authorize ContractPlan
+    @contract_plans = policy_scope(ContractPlan).includes(:department, :contract_type, :financial_resource_type)
+    @contract_plans = apply_listing_filters(@contract_plans)
+
     if params[:purpose] == "select"
-      @contract_plans = ContractPlanAutocompleterService.new(params[:q]).call
-      render partial: "list_for_select", locals: { contract_plans: @contract_plans }
-    else
-      @contract_plans = ContractPlan.includes(:department, :contract_type, :financial_resource_type).order(created_at: :desc)
-      @contract_plan = ContractPlan.new(pca_year: Time.current.year)
+      render partial: "autocompleter_results", locals: { contract_plans: @contract_plans, frame_id: params[:frame_id] }
+      return
     end
+
+    @contract_plans = paginate(@contract_plans)
+    @contract_plan = ContractPlan.new(pca_year: Time.current.year)
   end
 
   def show
@@ -31,7 +36,9 @@ class ContractPlansController < ApplicationController
         format.turbo_stream
       end
     else
-      @contract_plans = ContractPlan.includes(:department, :contract_type, :financial_resource_type).order(created_at: :desc)
+      @contract_plans = policy_scope(ContractPlan).includes(:department, :contract_type, :financial_resource_type)
+      @contract_plans = apply_listing_filters(@contract_plans)
+      @contract_plans = paginate(@contract_plans)
       render :index, status: :unprocessable_entity
     end
   end

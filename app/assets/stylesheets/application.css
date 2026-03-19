@@ -35,3 +35,9 @@ a, button {
 .visibility-hidden {
   visibility: hidden !important;
 }
+
+turbo-frame[busy] {
+  opacity: 0.5;
+  pointer-events: none;
+  transition: opacity 0.2s ease-in-out;
+}
