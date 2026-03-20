@@ -32,7 +32,11 @@ class ContractPlan < ApplicationRecord
   scope :search, lambda { |query|
     return all if query.blank?
 
-    where("contract_plans.pca_code ILIKE :query OR contract_plans.pca_year ILIKE :query OR contract_plans.process ILIKE :query OR contract_plans.object_name ILIKE :query", query: "%#{query}%")
+    where(
+      "contract_plans.pca_code ILIKE :query OR contract_plans.pca_year ILIKE :query OR " \
+      "contract_plans.process ILIKE :query OR contract_plans.object_name ILIKE :query",
+      query: "%#{query}%"
+    )
   }
 
   validates :pca_code, format: { with: /\A\d+\z/, message: :invalid }, presence: true

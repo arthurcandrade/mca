@@ -36,7 +36,7 @@ class ParameterPolicy < ApplicationPolicy
   private
 
   def admin?
-    user&.has_role?("admin") || user&.has_role?("manager")
+    user&.role?("admin") || user&.role?("manager")
   end
 
   class Scope < Scope

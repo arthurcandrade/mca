@@ -27,6 +27,7 @@ RSpec.describe "UI Authorization", type: :system do
     it "hides Gerenciar Usuários and Parâmetros for Analyst" do
       sign_in analyst
       visit root_path
+      expect(page).to have_current_path(root_path)
 
       expect(page).to have_no_content("Parâmetros")
       expect(page).to have_no_content("Gerenciar Usuários")

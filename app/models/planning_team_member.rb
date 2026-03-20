@@ -6,7 +6,7 @@ class PlanningTeamMember < ApplicationRecord
 
   enum :plan_role, { requisitante: 1, tecnico: 2, administrativo: 3 }
   validates :plan_role, presence: true
-  validates :team_member_id, uniqueness: { scope: :contract_plan_id, message: "já está cadastrado neste plano" }
+  validates :team_member_id, uniqueness: { scope: :contract_plan_id, message: :already_added }
   validate :check_nested_uniqueness_in_memory
 
   private

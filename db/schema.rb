@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_18_235959) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_16_213047) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -20,7 +20,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_18_235959) do
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
     t.index ["role_id"], name: "index_assignments_on_role_id"
-    t.index ["user_id", "role_id"], name: "index_assignments_on_user_id_and_role_id", unique: true
     t.index ["user_id"], name: "index_assignments_on_user_id"
   end
 
@@ -38,6 +37,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_18_235959) do
     t.string "reference"
     t.string "source_number"
     t.datetime "updated_at", null: false
+    t.index ["document_number"], name: "index_commitment_notes_on_document_number", unique: true
     t.index ["financial_resource_type_id"], name: "index_commitment_notes_on_financial_resource_type_id"
   end
 
@@ -137,6 +137,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_18_235959) do
     t.integer "reference_month"
     t.date "start_date"
     t.datetime "updated_at", null: false
+    t.index ["invoice_number"], name: "index_invoices_on_invoice_number", unique: true
     t.index ["payment_id"], name: "index_invoices_on_payment_id"
   end
 

@@ -7,5 +7,6 @@ class CreateSuppliers < ActiveRecord::Migration[8.1]
 
       t.timestamps
     end
+    add_index :suppliers, :document_identifier, unique: true
   end
 end

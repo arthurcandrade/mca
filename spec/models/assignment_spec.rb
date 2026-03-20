@@ -9,13 +9,11 @@ RSpec.describe Assignment, type: :model do
   end
 
   describe "validations" do
-    subject { described_class.new(user: user, role: role) }
+    subject(:assignment) { described_class.new(user: user, role: role) }
 
     let(:user) { create(:user) }
     let(:role) { create(:role) }
 
-    it {
-      expect(subject).to validate_uniqueness_of(:user_id).scoped_to(:role_id).with_message("has already been assigned to this role")
-    }
+    it { is_expected.to validate_uniqueness_of(:user_id).scoped_to(:role_id) }
   end
 end

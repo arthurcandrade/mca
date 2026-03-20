@@ -33,14 +33,14 @@ class SuppliersController < ApplicationController
 
     if @supplier.save
       respond_to do |format|
-        format.html { redirect_to @supplier, notice: "Fornecedor criado com sucesso." }
+        format.html { redirect_to @supplier, notice: t(".success") }
         format.turbo_stream
       end
     else
       @suppliers = policy_scope(Supplier)
       @suppliers = apply_listing_filters(@suppliers)
       @suppliers = paginate(@suppliers)
-      render :index, status: :unprocessable_entity
+      render :index, status: :unprocessable_content
     end
   end
 
@@ -48,11 +48,11 @@ class SuppliersController < ApplicationController
     authorize @supplier
     if @supplier.update(supplier_params)
       respond_to do |format|
-        format.html { redirect_to suppliers_path, notice: "Fornecedor atualizado com sucesso." }
+        format.html { redirect_to suppliers_path, notice: t(".success") }
         format.turbo_stream
       end
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 

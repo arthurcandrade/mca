@@ -37,12 +37,12 @@ class ContractsController < ApplicationController
 
     if @contract.save
       respond_to do |format|
-        format.html { redirect_to [ @supplier, @contract ], notice: "Contrato criado com sucesso." }
+        format.html { redirect_to [ @supplier, @contract ], notice: t(".success") }
         format.turbo_stream
       end
     else
       @new_contract = @contract
-      render "suppliers/show", status: :unprocessable_entity
+      render "suppliers/show", status: :unprocessable_content
     end
   end
 
@@ -50,18 +50,18 @@ class ContractsController < ApplicationController
     authorize @contract
     if @contract.update(contract_params)
       respond_to do |format|
-        format.html { redirect_to [ @supplier, @contract ], notice: "Contrato atualizado com sucesso." }
+        format.html { redirect_to [ @supplier, @contract ], notice: t(".success") }
         format.turbo_stream
       end
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
   def destroy
     authorize @contract
     @contract.destroy!
-    redirect_to [ @supplier, :contracts ], notice: "Contrato removido com sucesso."
+    redirect_to [ @supplier, :contracts ], notice: t(".success")
   end
 
   private
@@ -78,6 +78,7 @@ class ContractsController < ApplicationController
     params.expect(contract: [ :start_date, :end_date, :contract_type, :object_name, :description,
                               :total_value, :process, :notice_number, :limit_date, :monthly_value,
                               :additive_term_type, :contract_plan_id,
-                              { management_team_members_attributes: %i[id team_member_id contract_management_role_id _destroy] } ])
+                              { management_team_members_attributes: %i[id team_member_id
+                                                                       contract_management_role_id _destroy] } ])
   end
 end

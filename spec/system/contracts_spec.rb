@@ -17,25 +17,27 @@ RSpec.describe "Contracts Management", type: :system do
   end
 
   describe "Contract Index View" do
-    it "displays contract types and additive term types correctly" do
+    it "displays base contract info correctly" do
       sign_in admin
-
-      # Create a standard contract
-      contract_1 = create(:contract, contract_type: :contrato_base, additive_term_type: nil,
-                                     object_name: "Standard Contract", process: "1234/2024")
-
-      # Create an additive contract
-      contract_2 = create(:contract, contract_type: :aditivo_1, additive_term_type: :prorrogacao_vigencia,
-                                     object_name: "Additive Contract", process: "5678/2024")
+      base_contract = create(:contract, contract_type: :contrato_base, additive_term_type: nil,
+                                        object_name: "Standard Contract", process: "1234/2024")
 
       visit contracts_path
 
-      within "#contract_#{contract_1.id}" do
+      within "#contract_#{base_contract.id}" do
         expect(page).to have_content("Contrato Base")
         expect(page).to have_no_content("Prorrogação de Vigência")
       end
+    end
 
-      within "#contract_#{contract_2.id}" do
+    it "displays 1st additive contract info correctly" do
+      sign_in admin
+      additive_contract = create(:contract, contract_type: :aditivo_1, additive_term_type: :prorrogacao_vigencia,
+                                            object_name: "Additive Contract", process: "5678/2024")
+
+      visit contracts_path
+
+      within "#contract_#{additive_contract.id}" do
         expect(page).to have_content("1º Termo Aditivo")
         expect(page).to have_content("Prorrogação de Vigência")
       end

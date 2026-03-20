@@ -39,83 +39,37 @@ class CommitmentNotesController < ApplicationController
   end
 
   def create
-    if params[:supplier_id].present?
-      @commitment_note = @payment.build_commitment_note(commitment_note_params)
-      authorize @commitment_note
-      success_path = [ @supplier, @contract, @payment, :commitment_note ]
-    else
-      @commitment_note = CommitmentNote.new(commitment_note_params)
-      authorize @commitment_note
-      success_path = @commitment_note
-    end
+    @commitment_note = build_commitment_note
 
     if @commitment_note.save
       respond_to do |format|
-        format.html { redirect_to success_path, notice: "Nota de Empenho criada com sucesso." }
+        format.html { redirect_to creation_success_path, notice: t(".success") }
         format.turbo_stream
       end
     else
-      @commitment_notes = policy_scope(CommitmentNote).includes(:financial_resource_type)
-      @commitment_notes = apply_listing_filters(@commitment_notes)
-      @commitment_notes = paginate(@commitment_notes)
-      render :index, status: :unprocessable_entity
+      prepare_index_data
+      render :index, status: :unprocessable_content
     end
   end
 
   def update
     authorize @commitment_note
-    # Handle commitment note association
-    if @payment
-      if params[:commitment_note_id].present?
-        commitment_note = CommitmentNote.find(params[:commitment_note_id])
-        if @payment.update(commitment_note: commitment_note)
-          respond_to do |format|
-            format.html do
-              redirect_to [ @supplier, @contract, @payment ], notice: "Nota de Empenho associada com sucesso."
-            end
-            format.turbo_stream do
-              render :associate
-            end
-          end
-        else
-          render :select, status: :unprocessable_entity
-        end
-      else
-        # Case where user submits without selecting
-        @payment.errors.add(:commitment_note, "deve ser selecionada")
-        render :select, status: :unprocessable_entity
-      end
-      return
-    end
-
-    came_from_show = request.referer&.match?(%r{/commitment_notes/\d+})
+    return handle_association if @payment
 
     if @commitment_note.update(commitment_note_params)
       respond_to do |format|
-        format.html do
-          if came_from_show
-            redirect_to @commitment_note, notice: "Nota de Empenho atualizada com sucesso."
-          else
-            redirect_to commitment_notes_path, notice: "Nota de Empenho atualizada com sucesso."
-          end
-        end
-        format.turbo_stream do
-          came_from_show ? render(:update_show) : render(:update)
-        end
+        format.html { redirect_to update_success_path, notice: t(".success") }
+        format.turbo_stream { render_update_stream }
       end
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
   def destroy
     authorize @commitment_note
     @commitment_note.destroy!
-    if params[:supplier_id].present?
-      redirect_to [ @supplier, @contract, @payment ], notice: "Nota de Empenho removida com sucesso."
-    else
-      redirect_to commitment_notes_path, notice: "Nota de Empenho removida com sucesso."
-    end
+    redirect_to destroy_success_path, notice: t(".success")
   end
 
   private
@@ -140,6 +94,61 @@ class CommitmentNotesController < ApplicationController
                        else
                          CommitmentNote.find(params[:id])
                        end
+  end
+
+  def build_commitment_note
+    note = if params[:supplier_id].present?
+             @payment.build_commitment_note(commitment_note_params)
+           else
+             CommitmentNote.new(commitment_note_params)
+           end
+    authorize note
+    note
+  end
+
+  def creation_success_path
+    params[:supplier_id].present? ? [ @supplier, @contract, @payment, :commitment_note ] : @commitment_note
+  end
+
+  def update_success_path
+    return @commitment_note if request.referer&.match?(%r{/commitment_notes/\d+})
+
+    commitment_notes_path
+  end
+
+  def destroy_success_path
+    params[:supplier_id].present? ? [ @supplier, @contract, @payment ] : commitment_notes_path
+  end
+
+  def handle_association
+    if params[:commitment_note_id].present?
+      associate_note
+    else
+      @payment.errors.add(:commitment_note, "deve ser selecionada")
+      render :select, status: :unprocessable_content
+    end
+  end
+
+  def associate_note
+    commitment_note = CommitmentNote.find(params[:commitment_note_id])
+    if @payment.update(commitment_note: commitment_note)
+      respond_to do |format|
+        format.html { redirect_to [ @supplier, @contract, @payment ], notice: t(".associated") }
+        format.turbo_stream { render :associate }
+      end
+    else
+      render :select, status: :unprocessable_content
+    end
+  end
+
+  def render_update_stream
+    request.referer&.match?(%r{/commitment_notes/\d+}) ? render(:update_show) : render(:update)
+  end
+
+  def prepare_index_data
+    @commitment_notes = policy_scope(CommitmentNote).includes(:financial_resource_type)
+    @commitment_notes = apply_listing_filters(@commitment_notes)
+    @commitment_notes = paginate(@commitment_notes)
   end
 
   def commitment_note_params

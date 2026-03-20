@@ -40,7 +40,7 @@ class ParametersController < ApplicationController
         @records = @model_class.active.order(:name)
         format.turbo_stream
       else
-        format.turbo_stream { render :create, status: :unprocessable_entity }
+        format.turbo_stream { render :create, status: :unprocessable_content }
       end
     end
   end
@@ -51,7 +51,7 @@ class ParametersController < ApplicationController
         @records = @model_class.active.order(:name)
         format.turbo_stream
       else
-        format.turbo_stream { render :update, status: :unprocessable_entity }
+        format.turbo_stream { render :update, status: :unprocessable_content }
       end
     end
   end
@@ -70,8 +70,8 @@ class ParametersController < ApplicationController
       format.turbo_stream { render :toggle_active }
       format.html do
         status_pt = @record.active? ? "ativado" : "desativado"
-        model_name_pt = @model_class == FinancialResourceType ? "Tipo de Recurso Financeiro" : @model_class.model_name.human
-        redirect_to parameters_path, notice: "#{model_name_pt} #{status_pt} com sucesso."
+        prefix = @model_class == FinancialResourceType ? "Tipo de Recurso Financeiro" : @model_class.model_name.human
+        redirect_to parameters_path, notice: "#{prefix} #{status_pt} com sucesso."
       end
     end
   end

@@ -30,17 +30,17 @@ RSpec.describe User, type: :model do
     end
   end
 
-  describe "#has_role?" do
+  describe "#role?" do
     let(:user) { create(:user) }
     let(:role) { create(:role, :analyst) }
 
     it "returns true if user has the role" do
       user.roles << role
-      expect(user.has_role?("analyst")).to be true
+      expect(user.role?("analyst")).to be true
     end
 
     it "returns false if user does not have the role" do
-      expect(user.has_role?("manager")).to be false
+      expect(user.role?("manager")).to be false
     end
   end
 

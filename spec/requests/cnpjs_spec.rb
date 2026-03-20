@@ -4,6 +4,12 @@ require "rails_helper"
 
 RSpec.describe "Cnpjs", type: :request do
   describe "GET /search_cnpj" do
+    let(:service_mock) { instance_double(CnpjSearchService) }
+
+    before do
+      allow(CnpjSearchService).to receive(:new).and_return(service_mock)
+    end
+
     context "when cnpj parameter is missing or blank" do
       it "returns 400 bad request" do
         get search_cnpj_path, params: { q: "" }
@@ -24,7 +30,7 @@ RSpec.describe "Cnpjs", type: :request do
       end
 
       before do
-        allow_any_instance_of(CnpjSearchService).to receive(:call).and_return(mock_result)
+        allow(service_mock).to receive(:call).and_return(mock_result)
       end
 
       it "returns 200 and the JSON payload" do
@@ -38,7 +44,7 @@ RSpec.describe "Cnpjs", type: :request do
       let(:mock_result) { { success: false, error: "Not found" } }
 
       before do
-        allow_any_instance_of(CnpjSearchService).to receive(:call).and_return(mock_result)
+        allow(service_mock).to receive(:call).and_return(mock_result)
       end
 
       it "returns 404 not found" do

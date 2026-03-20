@@ -40,14 +40,14 @@ class ContractPlansController < ApplicationController
 
     if @contract_plan.save
       respond_to do |format|
-        format.html { redirect_to @contract_plan, notice: "Plano de Contratação salvo com sucesso." }
+        format.html { redirect_to @contract_plan, notice: t(".success") }
         format.turbo_stream
       end
     else
       @contract_plans = policy_scope(ContractPlan).includes(:department, :contract_type, :financial_resource_type)
       @contract_plans = apply_listing_filters(@contract_plans)
       @contract_plans = paginate(@contract_plans)
-      render :index, status: :unprocessable_entity
+      render :index, status: :unprocessable_content
     end
   end
 
@@ -55,11 +55,11 @@ class ContractPlansController < ApplicationController
     authorize @contract_plan
     if @contract_plan.update(contract_plan_params)
       respond_to do |format|
-        format.html { redirect_to @contract_plan, notice: "Plano de Contratação atualizado com sucesso." }
+        format.html { redirect_to @contract_plan, notice: t(".success") }
         format.turbo_stream
       end
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 

@@ -12,5 +12,6 @@ class CreateCommitmentNotes < ActiveRecord::Migration[8.1]
 
       t.timestamps
     end
+    add_index :commitment_notes, :document_number, unique: true
   end
 end

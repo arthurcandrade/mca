@@ -7,10 +7,11 @@ class FlashComponent < ViewComponent::Base
   end
 
   def container_classes
-    base = "bg-white border-l-4 px-4 py-3 rounded-lg shadow-lg max-w-sm transition-all duration-300 transform translate-y-0 opacity-100"
+    base = "bg-white border-l-4 px-4 py-3 rounded-lg shadow-lg max-w-sm transition-all"
+    animation = "duration-300 transform translate-y-0 opacity-100"
     is_success = %w[notice success].include?(@type)
     type_color = is_success ? "border-green-500" : "border-red-500"
-    "#{base} #{type_color}"
+    "#{base} #{animation} #{type_color}"
   end
 
   def message_classes

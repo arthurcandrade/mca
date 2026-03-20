@@ -41,3 +41,20 @@ turbo-frame[busy] {
   pointer-events: none;
   transition: opacity 0.2s ease-in-out;
 }
+
+/* Oculta o empty-state-wrapper se a tabela anterior tiver conteúdo */
+.overflow-x-auto:has(tbody tr) .empty-state-wrapper,
+.overflow-auto:has(tbody tr) .empty-state-wrapper {
+  display: none !important;
+}
+
+/* Fallback para IDs específicos de tabelas principais */
+#suppliers_tbody:has(tr) + .empty-state-wrapper,
+#contract_plans_tbody:has(tr) + .empty-state-wrapper,
+#job_titles:has(tr) + .empty-state-wrapper,
+#contract_management_roles:has(tr) + .empty-state-wrapper,
+#departments:has(tr) + .empty-state-wrapper,
+#contract_types:has(tr) + .empty-state-wrapper,
+#financial_resource_types:has(tr) + .empty-state-wrapper {
+  display: none !important;
+}

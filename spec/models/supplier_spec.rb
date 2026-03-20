@@ -13,10 +13,9 @@ RSpec.describe Supplier, type: :model do
   describe "scopes" do
     let!(:supplier_with_active_contract) { create(:supplier, name: "Alpha") }
     let!(:supplier_with_no_active_contract) { create(:supplier, name: "Beta") }
-    let!(:active_contract) do
+
+    before do
       create(:contract, supplier: supplier_with_active_contract, start_date: 1.month.ago, end_date: 1.month.from_now)
-    end
-    let!(:finished_contract) do
       create(:contract, supplier: supplier_with_no_active_contract, start_date: 2.months.ago, end_date: 1.month.ago)
     end
 

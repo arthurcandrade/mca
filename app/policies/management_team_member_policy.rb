@@ -11,7 +11,7 @@ class ManagementTeamMemberPolicy < ApplicationPolicy
   end
 
   def create?
-    user.has_role?("analyst") || user.has_role?("manager") || user.has_role?("admin")
+    user.role?("analyst") || user.role?("manager") || user.role?("admin")
   end
 
   def update?
@@ -19,6 +19,6 @@ class ManagementTeamMemberPolicy < ApplicationPolicy
   end
 
   def destroy?
-    user.has_role?("manager") || user.has_role?("admin")
+    user.role?("manager") || user.role?("admin")
   end
 end

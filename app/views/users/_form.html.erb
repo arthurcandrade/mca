@@ -61,7 +61,7 @@
 
   <div class="pt-4 flex items-center justify-between space-x-3 border-t border-gray-200">
     <div>
-      <% if user.persisted? && user != current_user && current_user.has_role?('admin') %>
+      <% if user.persisted? && user != current_user && current_user.role?('admin') %>
         <%= button_to "Redefinir Senha", reset_password_user_path(user), method: :patch, class: "text-sm text-yellow-600 hover:text-yellow-700 font-medium", form: { class: "inline" }, data: { turbo_confirm: "Tem certeza que deseja redefinir a senha deste usuário?" } %>
       <% end %>
     </div>

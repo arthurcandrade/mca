@@ -5,7 +5,6 @@ export default class extends Controller {
   static targets = ["container", "message", "form"]
 
   connect() {
-    console.log("Modal controller connected to:", this.element.id)
     if (this.hasContainerTarget) {
       this.isOpen = this.containerTarget.style.visibility === "visible"
     }
@@ -20,7 +19,6 @@ export default class extends Controller {
   }
 
   handleGlobalEvent(action, event) {
-    console.log("Global event received:", action, event.detail?.id)
     const id = event.detail?.id
     if (id && id !== this.element.id) return
 
@@ -42,8 +40,6 @@ export default class extends Controller {
       const target = event.target.closest('[data-modal-id-param]')
       if (target) id = target.dataset.modalIdParam
     }
-
-    console.log("Show called for ID:", id, "Current element ID:", this.element.id)
 
     // If an ID was provided AND it doesn't match this modal, ignore it
     if (id && id !== this.element.id) return

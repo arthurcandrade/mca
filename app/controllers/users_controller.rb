@@ -15,25 +15,16 @@ class UsersController < ApplicationController
   end
 
   def create
-    @user = User.new(user_params.except(:role_id))
-    prefix = @user.email.to_s.split("@").first
-    @user.password = prefix
-    @user.password_confirmation = prefix
-
+    initialize_user_with_password
     respond_to do |format|
       if @user.save
-        role = Role.find_by(id: params[:user][:role_id])
-        @user.roles << role if role
-
-        format.html { redirect_to users_path, notice: "Usuário criado com sucesso com a senha padrão." }
+        assign_roles
+        format.html { redirect_to users_path, notice: t(".create_success") }
         format.turbo_stream
       else
-        @users = policy_scope(User).includes(:roles)
-        @users = apply_listing_filters(@users)
-        @users = paginate(@users)
-        @roles = Role.order(:name)
-        format.html { render :index, status: :unprocessable_entity }
-        format.turbo_stream { render :index, status: :unprocessable_entity }
+        prepare_index_data
+        format.html { render :index, status: :unprocessable_content }
+        format.turbo_stream { render :index, status: :unprocessable_content }
       end
     end
   end
@@ -41,59 +32,59 @@ class UsersController < ApplicationController
   def update
     respond_to do |format|
       if @user.update(user_params)
-        format.html { redirect_to users_path, notice: "Usuário atualizado com sucesso." }
+        format.html { redirect_to users_path, notice: t(".success") }
         format.turbo_stream
       else
         @users = policy_scope(User).includes(:roles)
         @users = apply_listing_filters(@users)
         @users = paginate(@users)
         @roles = Role.order(:name)
-        format.html { render :index, status: :unprocessable_entity }
-        format.turbo_stream { render :index, status: :unprocessable_entity }
+        format.html { render :index, status: :unprocessable_content }
+        format.turbo_stream { render :index, status: :unprocessable_content }
       end
     end
   end
 
   def activate
-    if @user.has_role?("admin") && !current_user.has_role?("admin")
-      redirect_to users_path, alert: "Você não tem permissão para ativar um Administrador."
+    if @user.role?("admin") && !current_user.role?("admin")
+      redirect_to users_path, alert: t(".cannot_activate_admin")
     else
       @user.update(active: true)
-      redirect_to users_path, notice: "Usuário ativado com sucesso."
+      redirect_to users_path, notice: t(".activated")
     end
   end
 
   def deactivate
     if @user == current_user
-      redirect_to users_path, alert: "Você não pode desativar seu próprio usuário."
-    elsif @user.has_role?("admin") && !current_user.has_role?("admin")
-      redirect_to users_path, alert: "Você não tem permissão para desativar um Administrador."
+      redirect_to users_path, alert: t(".cannot_deactivate_self")
+    elsif @user.role?("admin") && !current_user.role?("admin")
+      redirect_to users_path, alert: t(".cannot_deactivate_admin")
     else
       @user.update(active: false)
-      redirect_to users_path, notice: "Usuário desativado com sucesso."
+      redirect_to users_path, notice: t(".deactivated")
     end
   end
 
   def reset_password
     prefix = @user.email.split("@").first
     if @user.update(password: prefix, password_confirmation: prefix)
-      redirect_to users_path, notice: "Senha redefinida com sucesso para o padrão temporário (#{prefix})."
+      redirect_to users_path, notice: t(".password_reset_success", prefix: prefix)
     else
-      redirect_to users_path, alert: "Erro ao redefinir a senha do usuário."
+      redirect_to users_path, alert: t(".password_reset_error")
     end
   end
 
   private
 
   def authorize_manager!
-    return if current_user.has_role?("manager") || current_user.has_role?("admin")
+    return if current_user.role?("manager") || current_user.role?("admin")
 
     flash[:alert] = I18n.t("pundit.not_authorized")
     redirect_to root_path
   end
 
   def authorize_admin!
-    return if current_user.has_role?("admin")
+    return if current_user.role?("admin")
 
     flash[:alert] = I18n.t("pundit.not_authorized")
     redirect_to users_path
@@ -105,5 +96,24 @@ class UsersController < ApplicationController
 
   def set_user
     @user = User.find(params[:id])
+  end
+
+  def initialize_user_with_password
+    @user = User.new(user_params.except(:role_id))
+    prefix = @user.email.to_s.split("@").first
+    @user.password = prefix
+    @user.password_confirmation = prefix
+  end
+
+  def assign_roles
+    role = Role.find_by(id: params[:user][:role_id])
+    @user.roles << role if role
+  end
+
+  def prepare_index_data
+    @users = policy_scope(User).includes(:roles)
+    @users = apply_listing_filters(@users)
+    @users = paginate(@users)
+    @roles = Role.order(:name)
   end
 end

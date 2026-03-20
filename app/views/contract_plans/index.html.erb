@@ -45,17 +45,15 @@
             </tr>
           </thead>
           <tbody id="contract_plans_tbody" class="bg-white divide-y divide-gray-200">
-            <% if @contract_plans.any? %>
-              <%= render partial: "contract_plan", collection: @contract_plans, as: :plan %>
-            <% else %>
-              <tr>
-                <td colspan="7">
-                  <%= render "shared/empty_state", title: "Nenhum plano de contratação encontrado" %>
-                </td>
-              </tr>
-            <% end %>
+            <%= render partial: "contract_plan", collection: @contract_plans, as: :plan %>
           </tbody>
         </table>
+
+        <div id="empty-state" class="empty-state-wrapper">
+          <% if @contract_plans.empty? %>
+            <%= render "shared/empty_state", title: "Nenhum plano de contratação encontrado" %>
+          <% end %>
+        </div>
       </div>
 
       <% if @pagy.pages > 1 %>

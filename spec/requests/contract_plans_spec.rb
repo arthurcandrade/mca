@@ -14,16 +14,16 @@ RSpec.describe "ContractPlans", type: :request do
     it "returns a successful response and renders correctly" do
       get contract_plans_path
       expect(response).to have_http_status(:success)
-      expect(response.body).to include("123/2026")
-      expect(response.body).to include("Test PCA")
+      expect(response.body).to include("#{plan.pca_code}/#{plan.pca_year}")
+      expect(response.body).to include(plan.object_name)
     end
 
     it "filters by search query" do
-      get contract_plans_path, params: { q: "Test PCA" }
-      expect(response.body).to include("Test PCA")
+      get contract_plans_path, params: { q: plan.object_name }
+      expect(response.body).to include(plan.object_name)
 
       get contract_plans_path, params: { q: "NonExistent" }
-      expect(response.body).not_to include("Test PCA")
+      expect(response.body).not_to include(plan.object_name)
     end
   end
 end

@@ -22,7 +22,7 @@ class TeamMemberPolicy < ApplicationPolicy
   end
 
   def create?
-    user.has_role?("manager") || user.has_role?("analyst")
+    user.role?("manager") || user.role?("analyst")
   end
 
   def new?
@@ -38,10 +38,10 @@ class TeamMemberPolicy < ApplicationPolicy
   end
 
   def activate?
-    user.has_role?("manager")
+    user.role?("manager")
   end
 
   def deactivate?
-    user.has_role?("manager")
+    user.role?("manager")
   end
 end

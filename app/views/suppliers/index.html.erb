@@ -35,17 +35,15 @@
             </tr>
           </thead>
           <tbody id="suppliers_tbody" class="bg-white divide-y divide-gray-200">
-            <% if @suppliers.any? %>
-              <%= render @suppliers %>
-            <% else %>
-              <tr>
-                <td colspan="4">
-                  <%= render "shared/empty_state", title: "Nenhum fornecedor encontrado" %>
-                </td>
-              </tr>
-            <% end %>
+            <%= render @suppliers %>
           </tbody>
         </table>
+
+        <div id="no-suppliers" class="empty-state-wrapper">
+          <% if @suppliers.empty? %>
+            <%= render "shared/empty_state", title: "Nenhum fornecedor encontrado" %>
+          <% end %>
+        </div>
       </div>
 
       <% if @pagy.pages > 1 %>

@@ -9,7 +9,7 @@ class TeamMember < ApplicationRecord
 
   validates :name, presence: true
   validates :registration, presence: true, uniqueness: true
-  validates :email, presence: true, uniqueness: true, format: { with: URI::MailTo::EMAIL_REGEXP, message: "deve ser um e-mail válido" }
+  validates :email, presence: true, uniqueness: true, format: { with: URI::MailTo::EMAIL_REGEXP, message: :invalid_email }
   scope :search, lambda { |query|
     return all if query.blank?
 

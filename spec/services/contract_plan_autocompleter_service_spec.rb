@@ -9,6 +9,7 @@ RSpec.describe ContractPlanAutocompleterService do
     let!(:contract) { create(:contract, contract_plan: plan_linked) }
 
     it "returns only ContractPlans that have no associated contract" do
+      expect(contract).to be_present
       service = described_class.new(nil)
       results = service.call
 

@@ -37,28 +37,28 @@ class PaymentsController < ApplicationController
 
     if @payment.save
       respond_to do |format|
-        format.html { redirect_to [ @supplier, @contract, @payment ], notice: "Pagamento criado com sucesso." }
+        format.html { redirect_to [ @supplier, @contract, @payment ], notice: t(".success") }
         format.turbo_stream
       end
     else
-      render "contracts/show", status: :unprocessable_entity
+      render "contracts/show", status: :unprocessable_content
     end
   end
 
   def update
     authorize @payment
     if @payment.update(payment_params)
-      redirect_to [ @supplier, @contract, @payment ], notice: "Pagamento atualizado com sucesso."
+      redirect_to [ @supplier, @contract, @payment ], notice: t(".success")
     else
       @new_invoice = @payment.invoices.build
-      render :show, status: :unprocessable_entity
+      render :show, status: :unprocessable_content
     end
   end
 
   def destroy
     authorize @payment
     @payment.destroy!
-    redirect_to [ @supplier, @contract ], notice: "Pagamento removido com sucesso."
+    redirect_to [ @supplier, @contract ], notice: t(".success")
   end
 
   private

@@ -27,12 +27,12 @@ class InvoicesController < ApplicationController
 
     if @invoice.save
       respond_to do |format|
-        format.html { redirect_to [ @supplier, @contract, @payment ], notice: "Fatura criada com sucesso." }
+        format.html { redirect_to [ @supplier, @contract, @payment ], notice: t(".success") }
         format.turbo_stream
       end
     else
       @new_invoice = @invoice
-      render "payments/show", status: :unprocessable_entity
+      render "payments/show", status: :unprocessable_content
     end
   end
 
@@ -40,18 +40,18 @@ class InvoicesController < ApplicationController
     authorize @invoice
     if @invoice.update(invoice_params)
       respond_to do |format|
-        format.html { redirect_to [ @supplier, @contract, @payment ], notice: "Fatura atualizada com sucesso." }
+        format.html { redirect_to [ @supplier, @contract, @payment ], notice: t(".success") }
         format.turbo_stream
       end
     else
-      render "payments/show", status: :unprocessable_entity
+      render "payments/show", status: :unprocessable_content
     end
   end
 
   def destroy
     authorize @invoice
     @invoice.destroy!
-    redirect_to [ @supplier, @contract, @payment ], notice: "Fatura removida com sucesso."
+    redirect_to [ @supplier, @contract, @payment ], notice: t(".success")
   end
 
   private

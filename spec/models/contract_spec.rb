@@ -4,21 +4,21 @@ require "rails_helper"
 
 RSpec.describe Contract, type: :model do
   describe "validations" do
-    subject { build(:contract) }
+    subject(:contract) { build(:contract) }
 
     it { is_expected.to validate_presence_of(:start_date) }
     it { is_expected.to validate_presence_of(:end_date) }
     it { is_expected.to validate_presence_of(:contract_type) }
 
     it {
-      expect(subject).to define_enum_for(:contract_type).with_values(
+      expect(contract).to define_enum_for(:contract_type).with_values(
         contrato_base: 1, aditivo_1: 2, aditivo_2: 3, aditivo_3: 4, aditivo_4: 5,
         aditivo_5: 6, aditivo_6: 7, aditivo_7: 8, aditivo_8: 9, aditivo_9: 10, aditivo_10: 11
       )
     }
 
     it {
-      expect(subject).to define_enum_for(:additive_term_type).with_values(
+      expect(contract).to define_enum_for(:additive_term_type).with_values(
         prorrogacao_vigencia: 1, reajuste_contratual: 2
       )
     }

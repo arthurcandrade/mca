@@ -32,14 +32,11 @@ class TeamMembersController < ApplicationController
 
     respond_to do |format|
       if @team_member.save
-        format.turbo_stream { flash.now[:notice] = "Colaborador cadastrado com sucesso." }
-        format.html do
-          return_path = params[:return_to].presence || team_members_path
-          redirect_to return_path, notice: "Colaborador cadastrado com sucesso."
-        end
+        format.turbo_stream { flash.now[:notice] = t(".create.success") }
+        format.html { redirect_to team_members_return_path, notice: t(".create.success") }
       else
-        format.turbo_stream { render :new, status: :unprocessable_entity }
-        format.html { render :new, status: :unprocessable_entity }
+        format.turbo_stream { render :new, status: :unprocessable_content }
+        format.html { render :new, status: :unprocessable_content }
       end
     end
   end
@@ -48,11 +45,11 @@ class TeamMembersController < ApplicationController
     authorize @team_member
     respond_to do |format|
       if @team_member.update(team_member_params)
-        format.turbo_stream { flash.now[:notice] = "Colaborador atualizado com sucesso." }
-        format.html { redirect_to team_members_path, notice: "Colaborador atualizado com sucesso." }
+        format.turbo_stream { flash.now[:notice] = t(".update.success") }
+        format.html { redirect_to team_members_path, notice: t(".update.success") }
       else
-        format.turbo_stream { render :edit, status: :unprocessable_entity }
-        format.html { render :edit, status: :unprocessable_entity }
+        format.turbo_stream { render :edit, status: :unprocessable_content }
+        format.html { render :edit, status: :unprocessable_content }
       end
     end
   end
@@ -62,10 +59,13 @@ class TeamMembersController < ApplicationController
     @team_member.update(active: true)
     respond_to do |format|
       format.turbo_stream do
-        render turbo_stream: turbo_stream.replace(view_context.dom_id(@team_member), partial: "team_members/team_member",
-                                                                                     locals: { team_member: @team_member })
+        render turbo_stream: turbo_stream.replace(
+          view_context.dom_id(@team_member),
+          partial: "team_members/team_member",
+          locals: { team_member: @team_member }
+        )
       end
-      format.html { redirect_to team_members_path, notice: "Colaborador ativado com sucesso." }
+      format.html { redirect_to team_members_path, notice: t(".activate.success") }
     end
   end
 
@@ -74,10 +74,13 @@ class TeamMembersController < ApplicationController
     @team_member.update(active: false)
     respond_to do |format|
       format.turbo_stream do
-        render turbo_stream: turbo_stream.replace(view_context.dom_id(@team_member), partial: "team_members/team_member",
-                                                                                     locals: { team_member: @team_member })
+        render turbo_stream: turbo_stream.replace(
+          view_context.dom_id(@team_member),
+          partial: "team_members/team_member",
+          locals: { team_member: @team_member }
+        )
       end
-      format.html { redirect_to team_members_path, notice: "Colaborador desativado com sucesso." }
+      format.html { redirect_to team_members_path, notice: t(".deactivate.success") }
     end
   end
 
@@ -89,5 +92,9 @@ class TeamMembersController < ApplicationController
 
   def team_member_params
     params.expect(team_member: %i[name registration email job_title_id department_id])
+  end
+
+  def team_members_return_path
+    params[:return_to].presence || team_members_path
   end
 end

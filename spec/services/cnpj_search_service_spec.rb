@@ -37,11 +37,11 @@ RSpec.describe CnpjSearchService, type: :service do
 
       it "returns success and mapped fields" do
         result = described_class.new(valid_cnpj).call
-        expect(result[:success]).to be_truthy
-        expect(result[:supplier][:name]).to eq("EMPRESA DE TESTE LTDA")
-        expect(result[:supplier][:trade]).to eq("TESTE CORP")
-        expect(result[:address][:postal_code]).to eq("70000000")
-        expect(result[:address][:district]).to eq("Asa Norte")
+        expect(result).to include(
+          success: true,
+          supplier: hash_including(name: "EMPRESA DE TESTE LTDA", trade: "TESTE CORP"),
+          address: hash_including(postal_code: "70000000", district: "Asa Norte")
+        )
       end
     end
 

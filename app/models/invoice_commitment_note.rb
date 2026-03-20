@@ -29,7 +29,9 @@ class InvoiceCommitmentNote < ApplicationRecord
     return unless invoice&.payment&.contract && commitment_note
 
     # Get all payments associated with this commitment note
-    other_payments_with_different_contract = commitment_note.payments.where.not(contract_id: invoice.payment.contract_id)
+    other_payments_with_different_contract = commitment_note.payments.where.not(
+      contract_id: invoice.payment.contract_id
+    )
 
     return unless other_payments_with_different_contract.exists?
 

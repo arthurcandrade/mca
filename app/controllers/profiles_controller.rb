@@ -22,11 +22,11 @@ class ProfilesController < ApplicationController
       bypass_sign_in(@user) if password_fields_present?
 
       respond_to do |format|
-        format.html { redirect_to profile_path, notice: "Perfil atualizado com sucesso." }
+        format.html { redirect_to profile_path, notice: t(".success") }
         format.turbo_stream
       end
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 

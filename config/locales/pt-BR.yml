@@ -203,11 +203,21 @@ pt-BR:
         invalid: "não é válido"
         confirmation: "não confere"
         accepted: "deve ser aceito"
+        different_contract: "não pode pertencer a um contrato diferente do pagamento da fatura"
+        greater_than_remaining: "não pode ser maior que o valor restante da nota de empenho"
+        after_start_date: "deve ser posterior à data de início"
         too_long: "é muito longo (máximo: %{count} caracteres)"
         too_short: "é muito curto (mínimo: %{count} caracteres)"
         wrong_length: "não possui o tamanho esperado (%{count} caracteres)"
         not_a_number: "não é um número"
+        already_added: "já está cadastrado neste plano"
+        invalid_cnpj: "CNPJ inválido"
+        timeout: "Tempo de resposta esgotado. Tente novamente."
         not_an_integer: "não é um número inteiro"
+        less_than_or_equal_to_commited_value: "não pode ser maior que o valor empenhado"
+        invalid_for_base: "não deve ser preenchido para Contrato Base"
+        required_for_additive: "deve ser informado para Termos Aditivos"
+        too_high: "não pode ser maior que o valor total"
         greater_than: "deve ser maior que %{count}"
         greater_than_or_equal_to: "deve ser maior ou igual a %{count}"
         equal_to: "deve ser igual a %{count}"
@@ -222,137 +232,222 @@ pt-BR:
         required: "é obrigatório(a)"
         record_invalid: "Validação falhou: %{errors}"
         invalid_currency: "moeda inválida"
-      models:
-        supplier:
-          attributes:
-            name:
-              blank: "A razão social é obrigatória"
-            document_identifier:
-              blank: "O CNPJ é obrigatório"
-              invalid: "O CNPJ deve ter formato válido"
-        supplier_address:
-          attributes:
-            postal_code:
-              blank: "O CEP é obrigatório"
-              invalid: "O CEP deve ter formato válido"
-            street_address:
-              blank: "O logradouro é obrigatório"
-            district:
-              blank: "O bairro é obrigatório"
-            city:
-              blank: "O município é obrigatório"
-            state:
-              blank: "A UF é obrigatória"
-        contract:
-          attributes:
-            object_name:
-              blank: "O objeto do contrato é obrigatório"
-            start_date:
-              blank: "A data de início é obrigatória"
-            total_value:
-              blank: "O valor total é obrigatório"
-              greater_than: "O valor total deve ser maior que zero"
-            monthly_value:
-              too_high: "não pode ser maior que o valor total"
-              greater_than: "O valor mensal deve ser maior que zero"
-            end_date:
-              blank: "A data de fim é obrigatória"
-              after_start_date: "deve ser posterior à data de início"
-            additive_term_type:
-              invalid_for_base: "não deve ser preenchido para Contrato Base"
-              required_for_additive: "deve ser informado para Termos Aditivos"
-        commitment_note:
-          attributes:
-            document_number:
-              blank: "O número do documento é obrigatório"
-            commited_value:
-              blank: "O valor empenhado é obrigatório"
-              greater_than: "O valor empenhado deve ser maior que zero"
-            reserved_value:
-              less_than_or_equal_to_commited_value: "Valor reservado não pode ser maior que o valor empenhado"
-            nature_description:
-              blank: "A descrição da natureza é obrigatória"
+        invalid_email: "deve ser um e-mail válido"
+        invalid_cnpj: "CNPJ inválido"
+        timeout: "Tempo de resposta esgotado. Tente novamente."
+        search_error: "Erro ao consultar CNPJ"
+        not_found: "CNPJ não encontrado"
+
+  commitment_notes:
+    create:
+      success: "Nota de Empenho criada com sucesso."
+    update:
+      success: "Nota de Empenho atualizada com sucesso."
+    destroy:
+      success: "Nota de Empenho removida com sucesso."
+    update:
+      associated: "Nota de Empenho associada com sucesso."
+  contracts:
+    create:
+      success: "Contrato criado com sucesso."
+    update:
+      success: "Contrato atualizado com sucesso."
+    destroy:
+      success: "Contrato removido com sucesso."
+  contract_plans:
+    create:
+      success: "Plano de Contratação criado com sucesso."
+    update:
+      success: "Plano de Contratação atualizado com sucesso."
+  payments:
+    create:
+      success: "Pagamento criado com sucesso."
+    update:
+      success: "Pagamento atualizado com sucesso."
+    destroy:
+      success: "Pagamento removido com sucesso."
+  invoices:
+    create:
+      success: "Fatura criada com sucesso."
+    update:
+      success: "Fatura atualizada com sucesso."
+    destroy:
+      success: "Fatura removida com sucesso."
+  supplier_contacts:
+    create:
+      success: "Contato criado com sucesso."
+    update:
+      success: "Contato atualizado com sucesso."
+    destroy:
+      success: "Contato removido com sucesso."
+  team_members:
+    create:
+      success: "Colaborador cadastrado com sucesso."
+    update:
+      success: "Colaborador atualizado com sucesso."
+    destroy:
+      success: "Colaborador removido com sucesso."
+    activate:
+      success: "Colaborador ativado com sucesso."
+    deactivate:
+      success: "Colaborador desativado com sucesso."
+  users:
+    create:
+      create_success: "Usuário criado com sucesso com a senha padrão."
+    update:
+      success: "Usuário atualizado com sucesso."
+    destroy:
+      success: "Usuário removido com sucesso."
+    activate:
+      cannot_activate_admin: "Você não tem permissão para ativar um Administrador."
+      activated: "Usuário ativado com sucesso."
+    deactivate:
+      cannot_deactivate_self: "Você não pode desativar seu próprio usuário."
+      cannot_deactivate_admin: "Você não tem permissão para desativar um Administrador."
+      deactivated: "Usuário desativado com sucesso."
+    reset_password:
+      password_reset_success: "Senha redefinida com sucesso para o padrão temporário (%{prefix})."
+      password_reset_error: "Erro ao redefinir a senha do usuário."
+  profiles:
+    update:
+      success: "Perfil atualizado com sucesso."
+
+  errors:
+    messages:
+      different_contract: "não pode pertencer a um contrato diferente do pagamento da fatura"
+      greater_than_remaining: "não pode ser maior que o valor restante da nota de empenho"
+      invalid_cnpj: "CNPJ inválido"
+      timeout: "Tempo de resposta esgotado. Tente novamente."
+      search_error: "Erro ao consultar CNPJ"
+      not_found: "CNPJ não encontrado"
+    supplier:
+      attributes:
+        name:
+          blank: "A razão social é obrigatória"
+        document_identifier:
+          blank: "O CNPJ é obrigatório"
+          invalid: "O CNPJ deve ter formato válido"
+    supplier_address:
+      attributes:
+        postal_code:
+          blank: "O CEP é obrigatório"
+          invalid: "O CEP deve ter formato válido"
+        street_address:
+          blank: "O logradouro é obrigatório"
+        district:
+          blank: "O bairro é obrigatório"
+        city:
+          blank: "O município é obrigatório"
+        state:
+          blank: "A UF é obrigatória"
+    contract:
+      attributes:
+        object_name:
+          blank: "O objeto do contrato é obrigatório"
+        start_date:
+          blank: "A data de início é obrigatória"
+        total_value:
+          blank: "O valor total é obrigatório"
+          greater_than: "O valor total deve ser maior que zero"
+        monthly_value:
+          too_high: "não pode ser maior que o valor total"
+          greater_than: "O valor mensal deve ser maior que zero"
+        end_date:
+          blank: "A data de fim é obrigatória"
+          after_start_date: "deve ser posterior à data de início"
+        additive_term_type:
+          invalid_for_base: "não deve ser preenchido para Contrato Base"
+          required_for_additive: "deve ser informado para Termos Aditivos"
+    commitment_note:
+      attributes:
+        document_number:
+          blank: "O número do documento é obrigatório"
+        commited_value:
+          blank: "O valor empenhado é obrigatório"
+          greater_than: "O valor empenhado deve ser maior que zero"
+        reserved_value:
+          less_than_or_equal_to_commited_value: "Valor reservado não pode ser maior que o valor empenhado"
+        nature_description:
+          blank: "A descrição da natureza é obrigatória"
+    department:
+      attributes:
+        name:
+          blank: "O nome é obrigatório"
+        active:
+          inclusion: "A situação não está incluída na lista"
+    contract_type:
+      attributes:
+        name:
+          blank: "O nome é obrigatório"
+        active:
+          inclusion: "A situação não está incluída na lista"
+    contract_management_role:
+      attributes:
+        name:
+          blank: "O nome é obrigatório"
+        active:
+          inclusion: "A situação não está incluída na lista"
+    job_title:
+      attributes:
+        name:
+          blank: "O nome é obrigatório"
+        active:
+          inclusion: "A situação não está incluída na lista"
+    financial_resource_type:
+      attributes:
+        name:
+          blank: "O nome é obrigatório"
+        active:
+          inclusion: "A situação não está incluída na lista"
+    contract_plan:
+      attributes:
         department:
-          attributes:
-            name:
-              blank: "O nome é obrigatório"
-            active:
-              inclusion: "A situação não está incluída na lista"
-        contract_type:
-          attributes:
-            name:
-              blank: "O nome é obrigatório"
-            active:
-              inclusion: "A situação não está incluída na lista"
-        contract_management_role:
-          attributes:
-            name:
-              blank: "O nome é obrigatório"
-            active:
-              inclusion: "A situação não está incluída na lista"
-        job_title:
-          attributes:
-            name:
-              blank: "O nome é obrigatório"
-            active:
-              inclusion: "A situação não está incluída na lista"
+          required: "A unidade demandante é obrigatória"
+        contract_model:
+          required: "O modelo de contrato é obrigatório"
         financial_resource_type:
-          attributes:
-            name:
-              blank: "O nome é obrigatório"
-            active:
-              inclusion: "A situação não está incluída na lista"
-        contract_plan:
-          attributes:
-            department:
-              required: "A unidade demandante é obrigatória"
-            contract_model:
-              required: "O modelo de contrato é obrigatório"
-            financial_resource_type:
-              required: "O recurso financeiro é obrigatório"
-            pca_code:
-              blank: "O código da PCA é obrigatório"
-              invalid: "somente números"
-            pca_year:
-              blank: "O ano da PCA é obrigatório"
-              invalid: "somente números"
-            object_name:
-              blank: "O objeto é obrigatório"
-              too_short: "é muito curto (mínimo: 3 caracteres)"
-              too_long: "é muito longo (máximo: 200 caracteres)"
-            estimated_value:
-              blank: "O valor estimado é obrigatório"
-              not_a_number: "O valor estimado não é um número válido"
-              greater_than: "O valor estimado deve ser maior que zero"
-            description:
-              blank: "A demanda é obrigatória"
-            justification:
-              blank: "A justificativa é obrigatória"
-            estimated_date:
-              blank: "A data prevista é obrigatória"
-            end_date:
-              after_start_date: "deve ser posterior à data de início"
-        invoice:
-          attributes:
-            invoice_number:
-              blank: "O número da fatura é obrigatório"
-            paid_value:
-              blank: "O valor pago é obrigatório"
-              greater_than: "O valor pago deve ser maior que zero"
-            end_date:
-              after_start_date: "deve ser posterior à data de início"
-        invoice_commitment_note:
-          attributes:
-            commitment_note_id:
-              already_linked: "já está vinculada a esta fatura"
-              different_contract: "não pode pertencer a um contrato diferente do pagamento da fatura"
-            used_value:
-              greater_than_remaining: "não pode ser maior que o valor restante da nota de empenho"
-              greater_than: "deve ser maior que 0"
-        planning_team_member:
-          attributes:
-            team_member_id:
-              already_added: "já está cadastrado neste plano"
+          required: "O recurso financeiro é obrigatório"
+        pca_code:
+          blank: "O código da PCA é obrigatório"
+          invalid: "somente números"
+        pca_year:
+          blank: "O ano da PCA é obrigatório"
+          invalid: "somente números"
+        object_name:
+          blank: "O objeto é obrigatório"
+          too_short: "é muito curto (mínimo: 3 caracteres)"
+          too_long: "é muito longo (máximo: 200 caracteres)"
+        estimated_value:
+          blank: "O valor estimado é obrigatório"
+          not_a_number: "O valor estimado não é um número válido"
+          greater_than: "O valor estimado deve ser maior que zero"
+        description:
+          blank: "A demanda é obrigatória"
+        justification:
+          blank: "A justificativa é obrigatória"
+        estimated_date:
+          blank: "A data prevista é obrigatória"
+        end_date:
+          after_start_date: "deve ser posterior à data de início"
+    invoice:
+      attributes:
+        invoice_number:
+          blank: "O número da fatura é obrigatório"
+        paid_value:
+          blank: "O valor pago é obrigatório"
+          greater_than: "O valor pago deve ser maior que zero"
+        end_date:
+          after_start_date: "deve ser posterior à data de início"
+    invoice_commitment_note:
+      attributes:
+        commitment_note_id:
+          already_linked: "já está vinculada a esta fatura"
+        used_value:
+          greater_than: "deve ser maior que 0"
+    planning_team_member:
+      attributes:
+        team_member_id:
+          already_added: "já está cadastrado neste plano"
 
   enums:
     contract:

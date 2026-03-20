@@ -22,21 +22,21 @@ RSpec.describe "Contracts", type: :request do
     end
 
     it "filters by search query" do
-      get contracts_path, params: { q: "Active" }
-      expect(response.body).to include("Active Contract")
-      expect(response.body).not_to include("Finished Contract")
+      get contracts_path, params: { q: active_contract.object_name }
+      expect(response.body).to include(active_contract.object_name)
+      expect(response.body).not_to include(finished_contract.object_name)
     end
 
     it "filters by status (in_execution)" do
       get contracts_path, params: { status: "in_execution" }
-      expect(response.body).to include("Active Contract")
-      expect(response.body).not_to include("Finished Contract")
+      expect(response.body).to include(active_contract.object_name)
+      expect(response.body).not_to include(finished_contract.object_name)
     end
 
     it "filters by status (finished)" do
       get contracts_path, params: { status: "finished" }
-      expect(response.body).to include("Finished Contract")
-      expect(response.body).not_to include("Active Contract")
+      expect(response.body).to include(finished_contract.object_name)
+      expect(response.body).not_to include(active_contract.object_name)
     end
   end
 end

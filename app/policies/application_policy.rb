@@ -33,7 +33,7 @@ class ApplicationPolicy
   end
 
   def destroy?
-    user&.has_role?("manager") || user&.has_role?("admin")
+    user&.role?("manager") || user&.role?("admin")
   end
 
   class Scope

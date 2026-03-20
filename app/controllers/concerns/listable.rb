@@ -10,45 +10,66 @@ module Listable
   private
 
   def apply_listing_filters(relation)
-    relation = relation.search(params[:q]) if params[:q].present? && relation.respond_to?(:search)
+    relation = apply_search_filter(relation)
+    relation = apply_status_filter(relation)
+    apply_sorting(relation)
+  end
 
-    if params[:status].present?
-      case params[:status]
-      when "active"
-        relation = relation.active if relation.respond_to?(:active)
-      when "inactive"
-        relation = relation.inactive if relation.respond_to?(:inactive)
-      when "in_execution"
-        relation = relation.in_execution if relation.respond_to?(:in_execution)
-      when "finished"
-        relation = relation.finished if relation.respond_to?(:finished)
-      when "status_andamento"
-        relation = relation.status_andamento if relation.respond_to?(:status_andamento)
-      when "status_sobrestado"
-        relation = relation.status_sobrestado if relation.respond_to?(:status_sobrestado)
-      when "status_gestao"
-        relation = relation.status_gestao if relation.respond_to?(:status_gestao)
-      when "status_arquivo"
-        relation = relation.status_arquivo if relation.respond_to?(:status_arquivo)
-      end
-    end
+  def apply_search_filter(relation)
+    return relation unless params[:q].present? && relation.respond_to?(:search)
 
+    relation.search(params[:q])
+  end
+
+  def apply_status_filter(relation)
+    return relation if params[:status].blank?
+
+    status_scope = status_filter_map[params[:status]]
+    return relation unless status_scope && relation.respond_to?(status_scope)
+
+    relation.send(status_scope)
+  end
+
+  def status_filter_map
+    {
+      "active" => :active,
+      "inactive" => :inactive,
+      "in_execution" => :in_execution,
+      "finished" => :finished,
+      "status_andamento" => :status_andamento,
+      "status_sobrestado" => :status_sobrestado,
+      "status_gestao" => :status_gestao,
+      "status_arquivo" => :status_arquivo
+    }
+  end
+
+  def apply_sorting(relation)
     sort_column = params[:sort] || default_sort_column(relation)
     sort_direction = params[:direction] || default_sort_direction(relation)
 
-    if relation.model.column_names.include?(sort_column) || relation.respond_to?(:ordered_by_active_and_process) || relation.respond_to?(:ordered_by_active_and_name)
-      if sort_column == "status"
-        if relation.respond_to?(:ordered_by_active_and_process)
-          relation = relation.ordered_by_active_and_process
-        elsif relation.respond_to?(:ordered_by_active_and_name)
-          relation = relation.ordered_by_active_and_name
-        end
-      else
-        relation = relation.order("#{sort_column} #{sort_direction}")
-      end
-    end
+    return relation unless valid_sort_column?(relation, sort_column)
 
-    relation
+    if sort_column == "status"
+      apply_status_sorting(relation)
+    else
+      relation.order("#{sort_column} #{sort_direction}")
+    end
+  end
+
+  def valid_sort_column?(relation, column)
+    relation.model.column_names.include?(column) ||
+      relation.respond_to?(:ordered_by_active_and_process) ||
+      relation.respond_to?(:ordered_by_active_and_name)
+  end
+
+  def apply_status_sorting(relation)
+    if relation.respond_to?(:ordered_by_active_and_process)
+      relation.ordered_by_active_and_process
+    elsif relation.respond_to?(:ordered_by_active_and_name)
+      relation.ordered_by_active_and_name
+    else
+      relation
+    end
   end
 
   def default_sort_column(relation)

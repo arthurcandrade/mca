@@ -9,7 +9,7 @@ RSpec.shared_examples "a parameters controller" do
   let!(:record) { create(model_name.to_sym, active: true) }
 
   before do
-    admin.roles << create(:role, slug: "admin") unless admin.has_role?("admin")
+    admin.roles << create(:role, slug: "admin") unless admin.role?("admin")
     sign_in admin
   end
 

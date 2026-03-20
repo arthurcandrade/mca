@@ -14,7 +14,7 @@ RSpec.describe "CommitmentNotes", type: :request do
     it "returns a successful response and renders correctly" do
       get commitment_notes_path
       expect(response).to have_http_status(:success)
-      expect(response.body).to include("NOTE-123")
+      expect(response.body).to include(note.document_number)
     end
   end
 end

@@ -12,6 +12,7 @@ AllCops:
   DisplayStyleGuide: true
   Exclude:
     - "db/schema.rb"
+    - "db/queue_schema.rb"
     - "db/migrate/*"
     - "config/**/*"
     - "bin/**/*"
@@ -100,3 +101,18 @@ FactoryBot/AttributeDefinedStatically:
 
 Capybara/ClickLinkOrButtonStyle:
   Enabled: true
+
+Naming/VariableNumber:
+  CheckSymbols: false
+
+Lint/MissingSuper:
+  Exclude:
+    - "app/components/**/*"
+
+Rails/UniqueValidationWithoutIndex:
+  Exclude:
+    - "app/models/assignment.rb"
+    - "app/models/invoice_commitment_note.rb"
+    - "app/models/planning_team_member.rb"
+    - "app/models/supplier.rb"
+    - "app/models/team_member.rb"

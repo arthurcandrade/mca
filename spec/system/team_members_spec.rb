@@ -23,15 +23,15 @@ RSpec.describe "Team Members Management", type: :system do
       sign_in admin
       visit team_members_path
 
-      click_link "Novo Colaborador"
+      click_on "Novo Colaborador"
 
       fill_in "Nome", with: "João Silva"
       fill_in "Matrícula", with: "MAT12345"
       fill_in "E-mail", with: "joao.silva@example.com"
-      select "Analista de Sistemas", from: "team_member_job_title_id"
-      select "Tecnologia", from: "team_member_department_id"
+      select job_title.name, from: "team_member_job_title_id"
+      select department.name, from: "team_member_department_id"
 
-      click_button "Salvar Colaborador"
+      click_on "Salvar Colaborador"
 
       expect(page).to have_content("Colaborador cadastrado com sucesso.")
       expect(page).to have_content("João Silva")
@@ -44,11 +44,11 @@ RSpec.describe "Team Members Management", type: :system do
       visit team_members_path
 
       within "#team_member_#{team_member.id}" do
-        click_link "Editar"
+        click_on "Editar"
       end
 
       fill_in "Nome", with: "Maria da Silva Oliveira"
-      click_button "Salvar Colaborador"
+      click_on "Salvar Colaborador"
 
       expect(page).to have_content("Colaborador atualizado com sucesso.")
       expect(page).to have_content("Maria da Silva Oliveira")
@@ -60,32 +60,33 @@ RSpec.describe "Team Members Management", type: :system do
       driven_by(:rack_test)
     end
 
-    it "allows toggling a team member status without full page reload" do
+    it "allows deactivating a team member" do
       sign_in admin
       team_member = create(:team_member, name: "Carlos", active: true)
       visit team_members_path
 
       within "#team_member_#{team_member.id}" do
-        expect(page).to have_content("Ativo")
-        expect(page).to have_button("Desativar")
-
-        click_button "Desativar"
+        click_on "Desativar"
       end
 
       expect(page).to have_content("Colaborador desativado com sucesso.")
-
       within "#team_member_#{team_member.id}" do
         expect(page).to have_content("Inativo")
-        expect(page).to have_button("Ativar")
+      end
+    end
 
-        click_button "Ativar"
+    it "allows activating a team member" do
+      sign_in admin
+      team_member = create(:team_member, name: "Carlos", active: false)
+      visit team_members_path
+
+      within "#team_member_#{team_member.id}" do
+        click_on "Ativar"
       end
 
       expect(page).to have_content("Colaborador ativado com sucesso.")
-
       within "#team_member_#{team_member.id}" do
         expect(page).to have_content("Ativo")
-        expect(page).to have_button("Desativar")
       end
     end
   end

@@ -14,8 +14,9 @@ RSpec.describe "Listable Security", type: :request do
     it "does not execute unauthorized methods via status parameter" do
       # Since we use case/when, an unauthorized method will simply be ignored
       # and not called via 'send'.
-      expect_any_instance_of(ActiveRecord::Relation).not_to receive(:delete_all)
-      get contracts_path, params: { status: "delete_all" }
+      expect do
+        get contracts_path, params: { status: "delete_all" }
+      end.not_to change(Contract, :count)
     end
 
     it "allows permitted status methods" do

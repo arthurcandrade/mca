@@ -10,5 +10,7 @@ class CreateTeamMembers < ActiveRecord::Migration[8.1]
 
       t.timestamps
     end
+    add_index :team_members, :registration, unique: true
+    add_index :team_members, :email, unique: true
   end
 end

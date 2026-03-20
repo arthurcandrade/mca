@@ -11,9 +11,9 @@ class User < ApplicationRecord
 
   validates :name, presence: true
   validates :registration, presence: true, uniqueness: true
-  validates :email, format: { with: URI::MailTo::EMAIL_REGEXP, message: "deve ser um e-mail válido" }
+  validates :email, format: { with: URI::MailTo::EMAIL_REGEXP, message: :invalid_email }
 
-  def has_role?(role_slug)
+  def role?(role_slug)
     roles.exists?(slug: role_slug)
   end
 

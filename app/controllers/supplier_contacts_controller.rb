@@ -22,22 +22,14 @@ class SupplierContactsController < ApplicationController
     authorize @supplier_contact
     if @supplier_contact.save
       respond_to do |format|
-        format.turbo_stream do
-          render turbo_stream: [
-            turbo_stream.replace("supplier_contacts_list", partial: "supplier_contacts/list",
-                                                           locals: { supplier: @supplier, supplier_contacts: @supplier.supplier_contacts.order(:name) }),
-            turbo_stream.append("flash-messages",
-                                helpers.render(::FlashComponent.new(type: "notice",
-                                                                    message: "Contato criado com sucesso"))),
-            turbo_stream.append("flash-messages",
-                                %(<div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>).html_safe)
-          ]
+        format.turbo_stream { render_create_success }
+        format.html do
+          redirect_to supplier_supplier_contacts_path(@supplier), notice: t(".success")
         end
-        format.html { redirect_to supplier_supplier_contacts_path(@supplier), notice: "Contato criado com sucesso" }
       end
     else
       @supplier_contacts = @supplier.supplier_contacts.order(:name)
-      render :index, status: :unprocessable_entity
+      render :index, status: :unprocessable_content
     end
   end
 
@@ -45,29 +37,21 @@ class SupplierContactsController < ApplicationController
     authorize @supplier_contact
     if @supplier_contact.update(supplier_contact_params)
       respond_to do |format|
-        format.turbo_stream do
-          render turbo_stream: [
-            turbo_stream.replace("supplier_contacts_list", partial: "supplier_contacts/list",
-                                                           locals: { supplier: @supplier, supplier_contacts: @supplier.supplier_contacts.order(:name) }),
-            turbo_stream.append("flash-messages",
-                                helpers.render(::FlashComponent.new(type: "notice",
-                                                                    message: "Contato atualizado com sucesso"))),
-            turbo_stream.append("flash-messages",
-                                %(<div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>).html_safe)
-          ]
+        format.turbo_stream { render_update_success }
+        format.html do
+          redirect_to supplier_supplier_contacts_path(@supplier), notice: t(".success")
         end
-        format.html { redirect_to supplier_supplier_contacts_path(@supplier), notice: "Contato atualizado com sucesso" }
       end
     else
       @supplier_contacts = @supplier.supplier_contacts.order(:name)
-      render :index, status: :unprocessable_entity
+      render :index, status: :unprocessable_content
     end
   end
 
   def destroy
     authorize @supplier_contact
     @supplier_contact.destroy!
-    redirect_to supplier_supplier_contacts_path(@supplier), notice: "Contato removido com sucesso"
+    redirect_to supplier_supplier_contacts_path(@supplier), notice: t(".success")
   end
 
   private
@@ -78,6 +62,28 @@ class SupplierContactsController < ApplicationController
 
   def set_supplier_contact
     @supplier_contact = @supplier.supplier_contacts.find(params[:id])
+  end
+
+  def render_create_success
+    render_turbo_flash(t("supplier_contacts.create.success"))
+  end
+
+  def render_update_success
+    render_turbo_flash(t("supplier_contacts.update.success"))
+  end
+
+  def render_turbo_flash(message)
+    render turbo_stream: [
+      turbo_stream.replace("supplier_contacts_list",
+                           partial: "supplier_contacts/list",
+                           locals: { supplier: @supplier,
+                                     supplier_contacts: @supplier.supplier_contacts.order(:name) }),
+      turbo_stream.append("flash-messages",
+                          helpers.render(::FlashComponent.new(type: "notice", message: message))),
+      turbo_stream.append("flash-messages",
+                          helpers.content_tag(:div, nil, data: { controller: "event-dispatcher",
+                                                                 event_dispatcher_name_value: "modal:hide-all" }))
+    ]
   end
 
   def supplier_contact_params

@@ -2,7 +2,7 @@
 
 class UserPolicy < ApplicationPolicy
   def index?
-    user.has_role?("manager") || user.has_role?("admin")
+    user.role?("manager") || user.role?("admin")
   end
 
   class Scope < ApplicationPolicy::Scope
@@ -12,22 +12,22 @@ class UserPolicy < ApplicationPolicy
   end
 
   def create?
-    user.has_role?("admin")
+    user.role?("admin")
   end
 
   def update?
-    user.has_role?("admin")
+    user.role?("admin")
   end
 
   def activate?
-    user.has_role?("admin")
+    user.role?("admin")
   end
 
   def deactivate?
-    user.has_role?("admin")
+    user.role?("admin")
   end
 
   def reset_password?
-    user.has_role?("admin")
+    user.role?("admin")
   end
 end

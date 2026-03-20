@@ -14,7 +14,7 @@ RSpec.describe "Suppliers", type: :request do
     it "returns a successful response and renders correctly" do
       get suppliers_path
       expect(response).to have_http_status(:success)
-      expect(response.body).to include("Test Supplier")
+      expect(response.body).to include(supplier.name)
     end
   end
 end
