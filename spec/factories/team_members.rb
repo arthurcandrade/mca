@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 FactoryBot.define do
   factory :team_member do
     sequence(:name) { |n| "Colaborador #{n}" }

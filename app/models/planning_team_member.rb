@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class PlanningTeamMember < ApplicationRecord
   belongs_to :contract_plan
   belongs_to :team_member
@@ -15,8 +17,8 @@ class PlanningTeamMember < ApplicationRecord
     siblings = contract_plan.planning_team_members.reject(&:marked_for_destruction?)
     occurrences = siblings.count { |ptm| ptm.team_member_id == team_member_id }
 
-    if occurrences > 1
-      errors.add(:team_member_id, :already_added)
-    end
+    return unless occurrences > 1
+
+    errors.add(:team_member_id, :already_added)
   end
 end

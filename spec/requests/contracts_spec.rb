@@ -1,9 +1,15 @@
-require 'rails_helper'
+# frozen_string_literal: true
+
+require "rails_helper"
 
 RSpec.describe "Contracts", type: :request do
   let(:user) { create(:user) }
-  let!(:active_contract) { create(:contract, object_name: "Active Contract", start_date: 1.month.ago, end_date: 1.month.from_now) }
-  let!(:finished_contract) { create(:contract, object_name: "Finished Contract", start_date: 2.months.ago, end_date: 1.month.ago) }
+  let!(:active_contract) do
+    create(:contract, object_name: "Active Contract", start_date: 1.month.ago, end_date: 1.month.from_now)
+  end
+  let!(:finished_contract) do
+    create(:contract, object_name: "Finished Contract", start_date: 2.months.ago, end_date: 1.month.ago)
+  end
 
   before do
     sign_in user

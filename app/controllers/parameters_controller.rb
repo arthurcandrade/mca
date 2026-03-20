@@ -2,6 +2,7 @@
 
 class ParametersController < ApplicationController
   include Listable
+
   before_action :set_model, unless: -> { controller_name == "parameters" }
   before_action :set_record, only: %i[edit update toggle_active], unless: -> { controller_name == "parameters" }
   before_action { authorize :parameter, policy_class: ParameterPolicy }
@@ -26,6 +27,10 @@ class ParametersController < ApplicationController
     instance_variable_set("@#{@model_name}", @record)
   end
 
+  def edit
+    instance_variable_set("@#{@model_name}", @record)
+  end
+
   def create
     @record = @model_class.new(parameter_params)
     instance_variable_set("@#{@model_name}", @record)
@@ -38,10 +43,6 @@ class ParametersController < ApplicationController
         format.turbo_stream { render :create, status: :unprocessable_entity }
       end
     end
-  end
-
-  def edit
-    instance_variable_set("@#{@model_name}", @record)
   end
 
   def update
@@ -85,6 +86,6 @@ class ParametersController < ApplicationController
   end
 
   def parameter_params
-    params.require(@model_name.to_sym).permit(:name, :active)
+    params.expect(@model_name.to_sym => %i[name active])
   end
 end

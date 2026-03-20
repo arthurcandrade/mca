@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module Listable
   extend ActiveSupport::Concern
 
@@ -53,7 +55,7 @@ module Listable
     relation.model.column_names.include?("name") ? "name" : "id"
   end
 
-  def default_sort_direction(relation)
+  def default_sort_direction(_relation)
     "asc"
   end
 

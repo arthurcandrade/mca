@@ -1,6 +1,8 @@
-require 'rails_helper'
+# frozen_string_literal: true
 
-RSpec.describe 'UI Authorization', type: :system do
+require "rails_helper"
+
+RSpec.describe "UI Authorization", type: :system do
   include Devise::Test::IntegrationHelpers
 
   let(:analyst_role) { create(:role, :analyst) }
@@ -13,21 +15,21 @@ RSpec.describe 'UI Authorization', type: :system do
     driven_by(:rack_test)
   end
 
-  describe 'Header navigation' do
-    it 'shows Gerenciar Usuários and Parâmetros for Manager' do
+  describe "Header navigation" do
+    it "shows Gerenciar Usuários and Parâmetros for Manager" do
       sign_in manager
       visit root_path
 
-      expect(page).to have_content('Parâmetros')
-      expect(page).to have_content('Gerenciar Usuários')
+      expect(page).to have_content("Parâmetros")
+      expect(page).to have_content("Gerenciar Usuários")
     end
 
-    it 'hides Gerenciar Usuários and Parâmetros for Analyst' do
+    it "hides Gerenciar Usuários and Parâmetros for Analyst" do
       sign_in analyst
       visit root_path
 
-      expect(page).not_to have_content('Parâmetros')
-      expect(page).not_to have_content('Gerenciar Usuários')
+      expect(page).to have_no_content("Parâmetros")
+      expect(page).to have_no_content("Gerenciar Usuários")
     end
   end
 end

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # This file should ensure the existence of records required to run the application in every environment (production,
 # development, test). The code here should be idempotent so that it can be executed at any point in every environment.
 # The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
@@ -58,21 +60,21 @@ end
   end
 end
 
-[
-  "Custeio",
-  "Investimento"
+%w[
+  Custeio
+  Investimento
 ].each do |name|
   FinancialResourceType.find_or_create_by!(name: name) do |record|
     record.active = true
   end
 end
 
-[
-  "CITEC",
-  "NT",
-  "CSTI",
-  "DSTI",
-  "Externo"
+%w[
+  CITEC
+  NT
+  CSTI
+  DSTI
+  Externo
 ].each do |name|
   Department.find_or_create_by!(name: name) do |record|
     record.active = true

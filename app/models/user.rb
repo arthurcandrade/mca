@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class User < ApplicationRecord
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
@@ -22,14 +24,15 @@ class User < ApplicationRecord
   def inactive_message
     active? ? super : :account_inactive
   end
-  scope :search, ->(query) {
+  scope :search, lambda { |query|
     return all if query.blank?
+
     where("name ILIKE :q OR email ILIKE :q OR registration ILIKE :q", q: "%#{query}%")
   }
   scope :active, -> { where(active: true) }
   scope :inactive, -> { where(active: false) }
 
-  scope :ordered_by_active_and_name, -> {
+  scope :ordered_by_active_and_name, lambda {
     order(active: :desc, name: :asc)
   }
 end

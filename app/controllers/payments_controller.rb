@@ -1,8 +1,10 @@
+# frozen_string_literal: true
+
 class PaymentsController < ApplicationController
   include Listable
 
   before_action :set_supplier_and_contract, except: [ :index ]
-  before_action :set_payment, only: [ :show, :edit, :update, :destroy ]
+  before_action :set_payment, only: %i[show edit update destroy]
 
   def index
     authorize Payment
@@ -25,6 +27,10 @@ class PaymentsController < ApplicationController
     authorize @payment
   end
 
+  def edit
+    authorize @payment
+  end
+
   def create
     @payment = @contract.payments.build(payment_params)
     authorize @payment
@@ -37,10 +43,6 @@ class PaymentsController < ApplicationController
     else
       render "contracts/show", status: :unprocessable_entity
     end
-  end
-
-  def edit
-    authorize @payment
   end
 
   def update
@@ -71,6 +73,6 @@ class PaymentsController < ApplicationController
   end
 
   def payment_params
-    params.require(:payment).permit(:description)
+    params.expect(payment: [ :description ])
   end
 end

@@ -1,4 +1,6 @@
-require 'rails_helper'
+# frozen_string_literal: true
+
+require "rails_helper"
 
 RSpec.describe "Payments", type: :request do
   let(:user) { create(:user) }
@@ -24,7 +26,7 @@ RSpec.describe "Payments", type: :request do
 
     it "filters by contract_id" do
       other_contract = create(:contract)
-      other_payment = create(:payment, contract: other_contract, description: "OTHER-PAY")
+      create(:payment, contract: other_contract, description: "OTHER-PAY")
 
       get payments_path, params: { contract_id: contract.id }
       expect(response.body).to include("PAY-001")

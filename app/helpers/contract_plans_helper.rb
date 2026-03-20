@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module ContractPlansHelper
   def priority_level_badge_class(level)
     case level

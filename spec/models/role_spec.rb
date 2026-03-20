@@ -1,16 +1,19 @@
-require 'rails_helper'
+# frozen_string_literal: true
+
+require "rails_helper"
 
 RSpec.describe Role, type: :model do
-  describe 'associations' do
-    it { should have_many(:assignments).dependent(:destroy) }
-    it { should have_many(:users).through(:assignments) }
+  describe "associations" do
+    it { is_expected.to have_many(:assignments).dependent(:destroy) }
+    it { is_expected.to have_many(:users).through(:assignments) }
   end
 
-  describe 'validations' do
-    it { should validate_presence_of(:name) }
-    it { should validate_presence_of(:slug) }
+  describe "validations" do
+    subject { described_class.new(name: "Test", slug: "test") }
 
-    subject { Role.new(name: 'Test', slug: 'test') }
-    it { should validate_uniqueness_of(:slug) }
+    it { is_expected.to validate_presence_of(:name) }
+    it { is_expected.to validate_presence_of(:slug) }
+
+    it { is_expected.to validate_uniqueness_of(:slug) }
   end
 end

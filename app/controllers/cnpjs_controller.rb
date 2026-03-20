@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class CnpjsController < ApplicationController
   def search
     cnpj = params[:q]

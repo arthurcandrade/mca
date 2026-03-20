@@ -1,12 +1,14 @@
-require 'rails_helper'
+# frozen_string_literal: true
+
+require "rails_helper"
 
 RSpec.describe SupplierAddress, type: :model do
   describe "associations" do
-    it { should belong_to(:supplier) }
+    it { is_expected.to belong_to(:supplier) }
   end
 
   describe "validations" do
-    it { should validate_presence_of(:postal_code) }
+    it { is_expected.to validate_presence_of(:postal_code) }
 
     it "validates format of postal_code" do
       address = build(:supplier_address, postal_code: "1234567") # too short
@@ -19,19 +21,19 @@ RSpec.describe SupplierAddress, type: :model do
       expect(address).to be_valid
     end
 
-    it { should validate_presence_of(:street_address) }
-    it { should validate_length_of(:street_address).is_at_least(2).is_at_most(100) }
+    it { is_expected.to validate_presence_of(:street_address) }
+    it { is_expected.to validate_length_of(:street_address).is_at_least(2).is_at_most(100) }
 
-    it { should validate_presence_of(:district) }
-    it { should validate_length_of(:district).is_at_least(2).is_at_most(100) }
+    it { is_expected.to validate_presence_of(:district) }
+    it { is_expected.to validate_length_of(:district).is_at_least(2).is_at_most(100) }
 
-    it { should validate_presence_of(:city) }
-    it { should validate_length_of(:city).is_at_least(2).is_at_most(100) }
+    it { is_expected.to validate_presence_of(:city) }
+    it { is_expected.to validate_length_of(:city).is_at_least(2).is_at_most(100) }
 
-    it { should validate_presence_of(:state) }
-    it { should validate_length_of(:state).is_at_least(2).is_at_most(100) }
+    it { is_expected.to validate_presence_of(:state) }
+    it { is_expected.to validate_length_of(:state).is_at_least(2).is_at_most(100) }
 
-    it { should validate_length_of(:complement).is_at_most(100) }
+    it { is_expected.to validate_length_of(:complement).is_at_most(100) }
   end
 
   describe "callbacks" do

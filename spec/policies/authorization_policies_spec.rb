@@ -1,4 +1,6 @@
-require 'rails_helper'
+# frozen_string_literal: true
+
+require "rails_helper"
 
 RSpec.describe ApplicationPolicy do
   let(:analyst_role) { create(:role, :analyst) }
@@ -9,9 +11,9 @@ RSpec.describe ApplicationPolicy do
   let(:manager) { create(:user).tap { |u| u.roles << manager_role } }
   let(:admin) { create(:user).tap { |u| u.roles << admin_role } }
 
-  let(:record) { double('Record') }
+  let(:record) { double("Record") }
 
-  describe 'Analyst User' do
+  describe "Analyst User" do
     let(:policy) { described_class.new(analyst, record) }
 
     it "permits basic actions" do
@@ -28,7 +30,7 @@ RSpec.describe ApplicationPolicy do
     end
   end
 
-  describe 'Manager User' do
+  describe "Manager User" do
     let(:policy) { described_class.new(manager, record) }
 
     it "permits all actions" do
@@ -36,7 +38,7 @@ RSpec.describe ApplicationPolicy do
     end
   end
 
-  describe 'Admin User' do
+  describe "Admin User" do
     let(:policy) { described_class.new(admin, record) }
 
     it "permits all actions" do
@@ -56,7 +58,7 @@ RSpec.describe ParameterPolicy do
 
   let(:record) { :parameter }
 
-  describe 'Analyst User' do
+  describe "Analyst User" do
     let(:policy) { described_class.new(analyst, record) }
 
     it "forbids all actions" do
@@ -70,7 +72,7 @@ RSpec.describe ParameterPolicy do
     end
   end
 
-  describe 'Manager User' do
+  describe "Manager User" do
     let(:policy) { described_class.new(manager, record) }
 
     it "permits all actions" do
@@ -80,7 +82,7 @@ RSpec.describe ParameterPolicy do
     end
   end
 
-  describe 'Admin User' do
+  describe "Admin User" do
     let(:policy) { described_class.new(admin, record) }
 
     it "permits all actions" do

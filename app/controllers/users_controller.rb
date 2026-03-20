@@ -1,8 +1,11 @@
+# frozen_string_literal: true
+
 class UsersController < ApplicationController
   include Listable
+
   before_action :authenticate_user!
-  before_action :authorize_admin!, only: [ :update, :activate, :deactivate, :reset_password ]
-  before_action :set_user, only: [ :update, :activate, :deactivate, :reset_password ]
+  before_action :authorize_admin!, only: %i[update activate deactivate reset_password]
+  before_action :set_user, only: %i[update activate deactivate reset_password]
 
   def index
     authorize User
@@ -83,21 +86,21 @@ class UsersController < ApplicationController
   private
 
   def authorize_manager!
-    unless current_user.has_role?("manager") || current_user.has_role?("admin")
-      flash[:alert] = I18n.t("pundit.not_authorized")
-      redirect_to root_path
-    end
+    return if current_user.has_role?("manager") || current_user.has_role?("admin")
+
+    flash[:alert] = I18n.t("pundit.not_authorized")
+    redirect_to root_path
   end
 
   def authorize_admin!
-    unless current_user.has_role?("admin")
-      flash[:alert] = I18n.t("pundit.not_authorized")
-      redirect_to users_path
-    end
+    return if current_user.has_role?("admin")
+
+    flash[:alert] = I18n.t("pundit.not_authorized")
+    redirect_to users_path
   end
 
   def user_params
-    params.require(:user).permit(:name, :email, :registration, :active, role_ids: [])
+    params.expect(user: [ :name, :email, :registration, :active, { role_ids: [] } ])
   end
 
   def set_user

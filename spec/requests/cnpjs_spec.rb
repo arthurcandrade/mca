@@ -1,4 +1,6 @@
-require 'rails_helper'
+# frozen_string_literal: true
+
+require "rails_helper"
 
 RSpec.describe "Cnpjs", type: :request do
   describe "GET /search_cnpj" do
@@ -6,7 +8,7 @@ RSpec.describe "Cnpjs", type: :request do
       it "returns 400 bad request" do
         get search_cnpj_path, params: { q: "" }
         expect(response).to have_http_status(:bad_request)
-        json = JSON.parse(response.body)
+        json = response.parsed_body
         expect(json["success"]).to be_falsey
         expect(json["error"]).to eq("CNPJ não informado")
       end
@@ -28,7 +30,7 @@ RSpec.describe "Cnpjs", type: :request do
       it "returns 200 and the JSON payload" do
         get search_cnpj_path, params: { q: "19131243000197" }
         expect(response).to have_http_status(:success)
-        expect(JSON.parse(response.body)["success"]).to be_truthy
+        expect(response.parsed_body["success"]).to be_truthy
       end
     end
 
@@ -42,7 +44,7 @@ RSpec.describe "Cnpjs", type: :request do
       it "returns 404 not found" do
         get search_cnpj_path, params: { q: "00000000000000" }
         expect(response).to have_http_status(:not_found)
-        expect(JSON.parse(response.body)["success"]).to be_falsey
+        expect(response.parsed_body["success"]).to be_falsey
       end
     end
   end

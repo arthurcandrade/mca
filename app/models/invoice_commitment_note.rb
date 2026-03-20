@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class InvoiceCommitmentNote < ApplicationRecord
   belongs_to :invoice
   belongs_to :commitment_note
@@ -18,9 +20,9 @@ class InvoiceCommitmentNote < ApplicationRecord
     siblings = invoice.invoice_commitment_notes.reject(&:marked_for_destruction?)
     occurrences = siblings.count { |icn| icn.commitment_note_id == commitment_note_id }
 
-    if occurrences > 1
-      errors.add(:commitment_note_id, :already_linked)
-    end
+    return unless occurrences > 1
+
+    errors.add(:commitment_note_id, :already_linked)
   end
 
   def commitment_note_must_belong_to_same_contract
@@ -29,13 +31,13 @@ class InvoiceCommitmentNote < ApplicationRecord
     # Get all payments associated with this commitment note
     other_payments_with_different_contract = commitment_note.payments.where.not(contract_id: invoice.payment.contract_id)
 
-    if other_payments_with_different_contract.exists?
-      errors.add(:commitment_note_id, :different_contract)
-    end
+    return unless other_payments_with_different_contract.exists?
+
+    errors.add(:commitment_note_id, :different_contract)
   end
 
   def used_value_cannot_be_greater_than_remaining_value
-    return unless commitment_note && used_value_cents > 0
+    return unless commitment_note && used_value_cents.positive?
 
     current_remaining = commitment_note.remaining_value
     current_remaining += Money.new(used_value_cents_was || 0, "BRL") if persisted?

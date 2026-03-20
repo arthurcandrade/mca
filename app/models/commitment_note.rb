@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class CommitmentNote < ApplicationRecord
   belongs_to :financial_resource_type
   has_many :invoice_commitment_notes, dependent: :destroy
@@ -12,17 +14,17 @@ class CommitmentNote < ApplicationRecord
   validates :expense_nature, presence: true
   validates :nature_description, presence: true
 
-  scope :search, ->(query) {
+  scope :search, lambda { |query|
     return all if query.blank?
 
     where("document_number ILIKE :query OR source_number ILIKE :query OR process ILIKE :query", query: "%#{query}%")
   }
 
-  scope :in_execution, -> {
+  scope :in_execution, lambda {
     joins(invoices: { payment: :contract }).merge(Contract.in_execution).distinct
   }
 
-  scope :finished, -> {
+  scope :finished, lambda {
     joins(invoices: { payment: :contract }).merge(Contract.finished).distinct
   }
 
@@ -47,8 +49,8 @@ class CommitmentNote < ApplicationRecord
   def reserved_value_cannot_be_greater_than_commited_value
     return unless commited_value && reserved_value
 
-    if reserved_value > commited_value
-      errors.add(:reserved_value, :less_than_or_equal_to_commited_value)
-    end
+    return unless reserved_value > commited_value
+
+    errors.add(:reserved_value, :less_than_or_equal_to_commited_value)
   end
 end

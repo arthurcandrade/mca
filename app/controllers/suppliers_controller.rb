@@ -1,6 +1,9 @@
+# frozen_string_literal: true
+
 class SuppliersController < ApplicationController
   include Listable
-  before_action :set_supplier, only: [ :show, :edit, :update ]
+
+  before_action :set_supplier, only: %i[show edit update]
 
   def index
     authorize Supplier
@@ -20,6 +23,10 @@ class SuppliersController < ApplicationController
     @supplier.build_supplier_address
   end
 
+  def edit
+    authorize @supplier
+  end
+
   def create
     @supplier = Supplier.new(supplier_params)
     authorize @supplier
@@ -37,10 +44,6 @@ class SuppliersController < ApplicationController
     end
   end
 
-  def edit
-    authorize @supplier
-  end
-
   def update
     authorize @supplier
     if @supplier.update(supplier_params)
@@ -53,8 +56,6 @@ class SuppliersController < ApplicationController
     end
   end
 
-
-
   private
 
   def set_supplier
@@ -62,9 +63,9 @@ class SuppliersController < ApplicationController
   end
 
   def supplier_params
-    params.require(:supplier).permit(
-      :name, :trade, :document_identifier,
-      supplier_address_attributes: [ :id, :postal_code, :street_address, :district, :city, :state, :complement ]
+    params.expect(
+      supplier: [ :name, :trade, :document_identifier,
+                  { supplier_address_attributes: %i[id postal_code street_address district city state complement] } ]
     )
   end
 end

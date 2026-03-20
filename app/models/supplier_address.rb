@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class SupplierAddress < ApplicationRecord
   belongs_to :supplier
 
@@ -9,6 +11,7 @@ class SupplierAddress < ApplicationRecord
 
   def formatted_postal_code
     return if postal_code.blank?
+
     postal_code.gsub(/(\d{5})(\d{3})/, '\1-\2')
   end
 

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class ContractPlanAutocompleterService
   def initialize(query = nil)
     @query = query

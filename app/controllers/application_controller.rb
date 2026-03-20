@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class ApplicationController < ActionController::Base
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
@@ -22,7 +24,9 @@ class ApplicationController < ActionController::Base
       format.turbo_stream do
         render turbo_stream: [
           turbo_stream.update("modal", ""),
-          turbo_stream.append("flash-messages", helpers.render(::FlashComponent.new(type: notice ? "notice" : "alert", message: notice || alert)))
+          turbo_stream.append("flash-messages",
+                              helpers.render(::FlashComponent.new(type: notice ? "notice" : "alert",
+                                                                  message: notice || alert)))
         ]
       end
     end
@@ -35,6 +39,7 @@ class ApplicationController < ActionController::Base
 
   def redirect_to_last_page(exception)
     redirect_to url_for(params.to_unsafe_h.merge(page: exception.pagy.last)),
-                alert: I18n.t("pagy.exceptions.overflow", default: "Página não encontrada. Redirecionado para a última página disponível.")
+                alert: I18n.t("pagy.exceptions.overflow",
+                              default: "Página não encontrada. Redirecionado para a última página disponível.")
   end
 end

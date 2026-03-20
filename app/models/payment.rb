@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class Payment < ApplicationRecord
   belongs_to :contract
   has_many :invoices, dependent: :destroy
@@ -5,8 +7,9 @@ class Payment < ApplicationRecord
   has_many :commitment_notes, through: :invoice_commitment_notes
   scope :in_execution, -> { joins(:contract).merge(Contract.in_execution) }
   scope :finished, -> { joins(:contract).merge(Contract.finished) }
-  scope :search, ->(query) {
+  scope :search, lambda { |query|
     return all if query.blank?
+
     where("description ILIKE :q", q: "%#{query}%")
   }
 

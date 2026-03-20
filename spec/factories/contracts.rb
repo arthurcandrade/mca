@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 FactoryBot.define do
   factory :contract do
     supplier
@@ -8,7 +10,7 @@ FactoryBot.define do
     additive_term_type { nil }
     object_name { "Serviços de TI Especializados" }
     description { "Contrato para manutenção de servidores cloud e suporte de infraestrutura do sistema." }
-    total_value { 12000.00 }
+    total_value { 12_000.00 }
     process { "PROC2024001" }
     notice_number { "EDITAL001/2024" }
     limit_date { Date.current + 1.year }

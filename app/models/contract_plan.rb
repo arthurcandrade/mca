@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class ContractPlan < ApplicationRecord
   belongs_to :department
   belongs_to :contract_type, optional: true
@@ -27,7 +29,7 @@ class ContractPlan < ApplicationRecord
     assinatura_contrato: 11
   }, prefix: true
 
-  scope :search, ->(query) {
+  scope :search, lambda { |query|
     return all if query.blank?
 
     where("contract_plans.pca_code ILIKE :query OR contract_plans.pca_year ILIKE :query OR contract_plans.process ILIKE :query OR contract_plans.object_name ILIKE :query", query: "%#{query}%")

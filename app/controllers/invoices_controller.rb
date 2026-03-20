@@ -1,6 +1,8 @@
+# frozen_string_literal: true
+
 class InvoicesController < ApplicationController
   before_action :set_supplier_contract_and_payment
-  before_action :set_invoice, only: [ :show, :edit, :update, :destroy ]
+  before_action :set_invoice, only: %i[show edit update destroy]
 
   def index
     @invoices = @payment.invoices
@@ -12,6 +14,10 @@ class InvoicesController < ApplicationController
 
   def new
     @invoice = @payment.invoices.build
+    authorize @invoice
+  end
+
+  def edit
     authorize @invoice
   end
 
@@ -28,10 +34,6 @@ class InvoicesController < ApplicationController
       @new_invoice = @invoice
       render "payments/show", status: :unprocessable_entity
     end
-  end
-
-  def edit
-    authorize @invoice
   end
 
   def update
@@ -65,9 +67,9 @@ class InvoicesController < ApplicationController
   end
 
   def invoice_params
-    params.require(:invoice).permit(
-      :invoice_number, :start_date, :end_date, :paid_value, :reference_month,
-      invoice_commitment_notes_attributes: [ :id, :commitment_note_id, :used_value, :_destroy ]
+    params.expect(
+      invoice: [ :invoice_number, :start_date, :end_date, :paid_value, :reference_month,
+                 { invoice_commitment_notes_attributes: %i[id commitment_note_id used_value _destroy] } ]
     )
   end
 end

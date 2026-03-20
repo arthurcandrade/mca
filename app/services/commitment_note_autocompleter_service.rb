@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class CommitmentNoteAutocompleterService
   def initialize(query = nil)
     @query = query

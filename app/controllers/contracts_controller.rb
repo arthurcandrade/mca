@@ -1,7 +1,10 @@
+# frozen_string_literal: true
+
 class ContractsController < ApplicationController
   include Listable
+
   before_action :set_supplier
-  before_action :set_contract, only: [ :show, :edit, :update, :destroy ]
+  before_action :set_contract, only: %i[show edit update destroy]
 
   def index
     authorize Contract
@@ -23,6 +26,11 @@ class ContractsController < ApplicationController
     authorize @contract
   end
 
+  def edit
+    @contract.management_team_members.build if @contract.management_team_members.empty?
+    authorize @contract
+  end
+
   def create
     @contract = @supplier.contracts.build(contract_params)
     authorize @contract
@@ -36,11 +44,6 @@ class ContractsController < ApplicationController
       @new_contract = @contract
       render "suppliers/show", status: :unprocessable_entity
     end
-  end
-
-  def edit
-    @contract.management_team_members.build if @contract.management_team_members.empty?
-    authorize @contract
   end
 
   def update
@@ -72,9 +75,9 @@ class ContractsController < ApplicationController
   end
 
   def contract_params
-    params.require(:contract).permit(:start_date, :end_date, :contract_type, :object_name, :description,
-                                   :total_value, :process, :notice_number, :limit_date, :monthly_value,
-                                   :additive_term_type, :contract_plan_id,
-                                   management_team_members_attributes: [ :id, :team_member_id, :contract_management_role_id, :_destroy ])
+    params.expect(contract: [ :start_date, :end_date, :contract_type, :object_name, :description,
+                              :total_value, :process, :notice_number, :limit_date, :monthly_value,
+                              :additive_term_type, :contract_plan_id,
+                              { management_team_members_attributes: %i[id team_member_id contract_management_role_id _destroy] } ])
   end
 end

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class SupplierContact < ApplicationRecord
   belongs_to :supplier
 

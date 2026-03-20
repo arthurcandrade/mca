@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class Invoice < ApplicationRecord
   belongs_to :payment
   has_many :invoice_commitment_notes, dependent: :destroy

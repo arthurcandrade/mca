@@ -1,6 +1,9 @@
+# frozen_string_literal: true
+
 class ContractPlansController < ApplicationController
   include Listable
-  before_action :set_contract_plan, only: %i[ show edit update ]
+
+  before_action :set_contract_plan, only: %i[show edit update]
 
   def index
     authorize ContractPlan
@@ -26,6 +29,11 @@ class ContractPlansController < ApplicationController
     authorize @contract_plan
   end
 
+  def edit
+    @contract_plan.planning_team_members.build if @contract_plan.planning_team_members.empty?
+    authorize @contract_plan
+  end
+
   def create
     @contract_plan = ContractPlan.new(contract_plan_params)
     authorize @contract_plan
@@ -41,11 +49,6 @@ class ContractPlansController < ApplicationController
       @contract_plans = paginate(@contract_plans)
       render :index, status: :unprocessable_entity
     end
-  end
-
-  def edit
-    @contract_plan.planning_team_members.build if @contract_plan.planning_team_members.empty?
-    authorize @contract_plan
   end
 
   def update
@@ -67,14 +70,14 @@ class ContractPlansController < ApplicationController
   end
 
   def contract_plan_params
-    params.require(:contract_plan).permit(
-      :pca_code, :pca_year, :object_name, :process,
-      :department_id, :description, :justification,
-      :estimated_value, :priority_level, :estimated_date,
-      :pendency_description, :local_description, :contract_type_id,
-      :registration_date, :status, :contract_model,
-      :step, :financial_resource_type_id,
-      planning_team_members_attributes: [ :id, :team_member_id, :plan_role, :_destroy ]
+    params.expect(
+      contract_plan: [ :pca_code, :pca_year, :object_name, :process,
+                       :department_id, :description, :justification,
+                       :estimated_value, :priority_level, :estimated_date,
+                       :pendency_description, :local_description, :contract_type_id,
+                       :registration_date, :status, :contract_model,
+                       :step, :financial_resource_type_id,
+                       { planning_team_members_attributes: %i[id team_member_id plan_role _destroy] } ]
     )
   end
 end

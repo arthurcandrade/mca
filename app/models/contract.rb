@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class Contract < ApplicationRecord
   belongs_to :supplier
   belongs_to :contract_plan, optional: true
@@ -26,7 +28,7 @@ class Contract < ApplicationRecord
   validates :description, presence: true
   validates :process, presence: true
   validates :total_value, presence: true, numericality: { greater_than: 0 }
-  validates :monthly_value, numericality: { greater_than: 0 }, if: -> { monthly_value_cents > 0 }
+  validates :monthly_value, numericality: { greater_than: 0 }, if: -> { monthly_value_cents.positive? }
 
   validate :end_date_after_start_date
   validate :additive_term_type_presence
@@ -35,12 +37,13 @@ class Contract < ApplicationRecord
   scope :in_execution, -> { where("CURRENT_DATE BETWEEN contracts.start_date AND contracts.end_date") }
   scope :finished, -> { where("CURRENT_DATE > contracts.end_date") }
 
-  scope :ordered_by_active_and_process, -> {
+  scope :ordered_by_active_and_process, lambda {
     order(Arel.sql("CASE WHEN CURRENT_DATE BETWEEN start_date AND end_date THEN 0 ELSE 1 END"), process: :desc)
   }
 
-  scope :search, ->(query) {
+  scope :search, lambda { |query|
     return all if query.blank?
+
     where("object_name ILIKE :q OR process ILIKE :q", q: "%#{query}%")
   }
 
@@ -50,6 +53,7 @@ class Contract < ApplicationRecord
 
   def active?
     return false unless start_date && end_date
+
     Date.current.between?(start_date, end_date)
   end
 
@@ -81,7 +85,7 @@ class Contract < ApplicationRecord
   end
 
   def total_value_greater_than_monthly_value
-    return unless total_value_cents > 0 && monthly_value_cents > 0 && monthly_value > total_value
+    return unless total_value_cents.positive? && monthly_value_cents.positive? && monthly_value > total_value
 
     errors.add(:monthly_value, :too_high)
   end

@@ -1,6 +1,9 @@
+# frozen_string_literal: true
+
 class TeamMembersController < ApplicationController
   include Listable
-  before_action :set_team_member, only: [ :edit, :update, :activate, :deactivate ]
+
+  before_action :set_team_member, only: %i[edit update activate deactivate]
 
   def index
     authorize TeamMember
@@ -8,14 +11,19 @@ class TeamMembersController < ApplicationController
     @team_members = apply_listing_filters(@team_members)
     @team_members = paginate(@team_members)
 
-    if params[:purpose] == "select"
-      render partial: "team_members/select_results", locals: { team_members: @team_members, frame_id: params[:frame_id], query: params[:q] }
-    end
+    return unless params[:purpose] == "select"
+
+    render partial: "team_members/select_results",
+           locals: { team_members: @team_members, frame_id: params[:frame_id], query: params[:q] }
   end
 
   def new
     authorize TeamMember
     @team_member = TeamMember.new(name: params[:name])
+  end
+
+  def edit
+    authorize @team_member
   end
 
   def create
@@ -36,10 +44,6 @@ class TeamMembersController < ApplicationController
     end
   end
 
-  def edit
-    authorize @team_member
-  end
-
   def update
     authorize @team_member
     respond_to do |format|
@@ -57,7 +61,10 @@ class TeamMembersController < ApplicationController
     authorize @team_member
     @team_member.update(active: true)
     respond_to do |format|
-      format.turbo_stream { render turbo_stream: turbo_stream.replace(view_context.dom_id(@team_member), partial: "team_members/team_member", locals: { team_member: @team_member }) }
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.replace(view_context.dom_id(@team_member), partial: "team_members/team_member",
+                                                                                     locals: { team_member: @team_member })
+      end
       format.html { redirect_to team_members_path, notice: "Colaborador ativado com sucesso." }
     end
   end
@@ -66,7 +73,10 @@ class TeamMembersController < ApplicationController
     authorize @team_member
     @team_member.update(active: false)
     respond_to do |format|
-      format.turbo_stream { render turbo_stream: turbo_stream.replace(view_context.dom_id(@team_member), partial: "team_members/team_member", locals: { team_member: @team_member }) }
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.replace(view_context.dom_id(@team_member), partial: "team_members/team_member",
+                                                                                     locals: { team_member: @team_member })
+      end
       format.html { redirect_to team_members_path, notice: "Colaborador desativado com sucesso." }
     end
   end
@@ -78,6 +88,6 @@ class TeamMembersController < ApplicationController
   end
 
   def team_member_params
-     params.require(:team_member).permit(:name, :registration, :email, :job_title_id, :department_id)
+    params.expect(team_member: %i[name registration email job_title_id department_id])
   end
 end

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class ProfilesController < ApplicationController
   def show
     @user = current_user
@@ -10,11 +12,11 @@ class ProfilesController < ApplicationController
   def update
     @user = current_user
 
-    if password_fields_present?
-      success = @user.update_with_password(profile_params_with_password)
-    else
-      success = @user.update_without_password(profile_params)
-    end
+    success = if password_fields_present?
+                @user.update_with_password(profile_params_with_password)
+              else
+                @user.update_without_password(profile_params)
+              end
 
     if success
       bypass_sign_in(@user) if password_fields_present?
@@ -35,10 +37,10 @@ class ProfilesController < ApplicationController
   end
 
   def profile_params_with_password
-    params.require(:user).permit(:name, :password, :password_confirmation, :current_password)
+    params.expect(user: %i[name password password_confirmation current_password])
   end
 
   def profile_params
-    params.require(:user).permit(:name)
+    params.expect(user: [ :name ])
   end
 end

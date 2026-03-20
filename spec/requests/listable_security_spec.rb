@@ -1,4 +1,6 @@
-require 'rails_helper'
+# frozen_string_literal: true
+
+require "rails_helper"
 
 RSpec.describe "Listable Security", type: :request do
   let(:admin_role) { create(:role, :admin) }

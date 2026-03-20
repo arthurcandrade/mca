@@ -1,7 +1,9 @@
+# frozen_string_literal: true
+
 FactoryBot.define do
   factory :invoice do
     payment
-    sequence(:invoice_number) { |n| 12345 + n }
+    sequence(:invoice_number) { |n| 12_345 + n }
     start_date { Date.current }
     end_date { Date.current + 1.month }
     reference_month { 1 }

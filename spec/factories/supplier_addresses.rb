@@ -1,6 +1,8 @@
+# frozen_string_literal: true
+
 FactoryBot.define do
   factory :supplier_address do
-    association :supplier
+    supplier
     postal_code { "12345678" }
     street_address { "Rua das Flores" }
     district { "Centro" }

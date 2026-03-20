@@ -1,4 +1,6 @@
-require 'rails_helper'
+# frozen_string_literal: true
+
+require "rails_helper"
 
 RSpec.describe CnpjSearchService, type: :service do
   let(:valid_cnpj) { "19131243000197" }
@@ -30,7 +32,7 @@ RSpec.describe CnpjSearchService, type: :service do
 
       before do
         stub_request(:get, "https://brasilapi.com.br/api/cnpj/v1/#{valid_cnpj}")
-          .to_return(status: 200, body: api_response, headers: { 'Content-Type' => 'application/json' })
+          .to_return(status: 200, body: api_response, headers: { "Content-Type" => "application/json" })
       end
 
       it "returns success and mapped fields" do
