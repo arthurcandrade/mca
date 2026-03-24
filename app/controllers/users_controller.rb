@@ -24,7 +24,7 @@ class UsersController < ApplicationController
       else
         prepare_index_data
         format.html { render :index, status: :unprocessable_content }
-        format.turbo_stream { render :index, status: :unprocessable_content }
+        format.turbo_stream { render status: :unprocessable_content }
       end
     end
   end
@@ -40,7 +40,7 @@ class UsersController < ApplicationController
         @users = paginate(@users)
         @roles = Role.order(:name)
         format.html { render :index, status: :unprocessable_content }
-        format.turbo_stream { render :index, status: :unprocessable_content }
+        format.turbo_stream { render status: :unprocessable_content }
       end
     end
   end

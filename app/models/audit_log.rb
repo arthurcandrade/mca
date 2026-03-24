@@ -40,14 +40,14 @@ class AuditLog < ApplicationRecord
     User.find_by(id: user_id)
   end
 
-  def parent_resource
+  def parent_resources
     klass = item_type.classify.safe_constantize
     return nil unless klass
 
     data = object_after.presence || object_before.presence || {}
     belongs_to_reflections = klass.reflect_on_all_associations(:belongs_to)
 
-    belongs_to_reflections.each do |reflection|
+    belongs_to_reflections.filter_map do |reflection|
       fk = reflection.foreign_key
       next if data[fk].blank?
 
@@ -59,9 +59,7 @@ class AuditLog < ApplicationRecord
       next unless parent_class
 
       parent = parent_class.find_by(id: data[fk])
-      return parent if parent
+      parent if parent
     end
-
-    nil
   end
 end

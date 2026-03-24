@@ -31,16 +31,13 @@
     <h3 class="text-lg font-medium text-gray-900 mb-4">Permissões de Acesso</h3>
 
     <div class="space-y-4">
-      <div>
-        <span class="block text-sm font-medium text-gray-700 mb-2">Perfis (Roles)</span>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 bg-gray-50 p-4 rounded-md border border-gray-200">
-          <%= f.collection_check_boxes(:role_ids, Role.order(:name), :id, :name) do |b| %>
-            <div class="flex items-center">
-              <%= b.check_box class: "h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer" %>
-              <%= b.label class: "ml-2 text-sm text-gray-700 cursor-pointer" %>
-            </div>
-          <% end %>
-        </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 bg-gray-50 p-4 rounded-md border border-gray-200">
+        <%= f.collection_check_boxes(:role_ids, Role.order(:name), :id, :name) do |b| %>
+          <div class="flex items-center">
+            <%= b.check_box class: "h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer" %>
+            <%= b.label class: "ml-2 text-sm text-gray-700 cursor-pointer" %>
+          </div>
+        <% end %>
       </div>
 
       <% if user.persisted? %>
@@ -61,8 +58,9 @@
 
   <div class="pt-4 flex items-center justify-between space-x-3 border-t border-gray-200">
     <div>
-      <% if user.persisted? && user != current_user && current_user.role?('admin') %>
-        <%= button_to "Redefinir Senha", reset_password_user_path(user), method: :patch, class: "text-sm text-yellow-600 hover:text-yellow-700 font-medium", form: { class: "inline" }, data: { turbo_confirm: "Tem certeza que deseja redefinir a senha deste usuário?" } %>
+      <% if user.persisted? && user != current_user && current_user.role?("admin") %>
+        <%= button_to "Redefinir Senha", reset_password_user_path(user), method: :patch, 
+class: "text-sm text-yellow-600 hover:text-yellow-700 font-medium", form: { class: "inline" }, data: { turbo_confirm: "Tem certeza que deseja redefinir a senha deste usuário?" } %>
       <% end %>
     </div>
     <div class="flex space-x-3">

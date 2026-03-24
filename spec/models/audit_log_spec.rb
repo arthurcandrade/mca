@@ -66,5 +66,25 @@ RSpec.describe AuditLog, type: :model do
       expect(log.item_type).to eq("users")
       expect(log.object_after.keys).not_to include("encrypted_password")
     end
+
+    it "does not log updates that only touch ignored Devise fields" do
+      user_to_update = create(:user)
+
+      expect do
+        user_to_update.update!(remember_created_at: Time.current)
+      end.not_to change(described_class, :count)
+    end
+
+    it "logs updates to normal fields but strips Devise fields from the payload" do
+      user_to_update = create(:user)
+
+      expect do
+        user_to_update.update!(name: "Novo Nome", remember_created_at: Time.current)
+      end.to change(described_class, :count).by(1)
+
+      log = described_class.where(item_type: "users", event: "UPDATE").last
+      expect(log.object_after["name"]).to eq("Novo Nome")
+      expect(log.object_after.keys).not_to include("remember_created_at", "updated_at")
+    end
   end
 end

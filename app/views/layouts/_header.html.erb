@@ -52,11 +52,17 @@
             <div class="absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 origin-top-right z-50">
               <div class="py-1" role="menu">
                 <%= link_to "Meu Perfil", profile_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
-                <% if policy(:parameter).index? %>
-                  <div class="border-t border-gray-100 mt-1 mb-1"></div>
+                <div class="border-t border-gray-100 mt-1 mb-1"></div>
+                <% if policy(:user).index? %>
+                  <%= link_to "Usuários", users_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
+                <% end %>
+                <% if policy(:team_member).index? %>
                   <%= link_to "Colaboradores", team_members_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
-                  <%= link_to "Gerenciar Usuários", users_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
+                <% end %>
+                <% if policy(:parameter).index? %>
                   <%= link_to "Parâmetros do Sistema", parameters_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
+                <% end %>
+                <% if policy(:audit_log).index? %>
                   <%= link_to "Auditoria de Logs", audit_logs_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
                 <% end %>
                 <div class="border-t border-gray-100 mt-1 mb-1"></div>

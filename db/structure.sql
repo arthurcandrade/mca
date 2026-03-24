@@ -31,27 +31,31 @@ CREATE FUNCTION public.fn_audit_record_change() RETURNS trigger
     LANGUAGE plpgsql
     AS $$
       DECLARE
-        excluded_fields text[] := ARRAY['encrypted_password', 'reset_password_token'];
+        excluded_fields text[] := ARRAY[
+          'encrypted_password', 'reset_password_token', 'remember_created_at',
+          'sign_in_count', 'current_sign_in_at', 'last_sign_in_at',
+          'current_sign_in_ip', 'last_sign_in_ip', 'updated_at', 'created_at',
+          'reset_password_sent_at', 'uid', 'provider'
+        ];
         k text;
-        v jsonb;
         obj_before jsonb;
         obj_after jsonb;
       BEGIN
         IF TG_OP = 'INSERT' THEN
-          obj_after := to_jsonb(NEW.*);
+          obj_after := to_jsonb(NEW.*) - excluded_fields;
           obj_before := NULL;
         ELSIF TG_OP = 'UPDATE' THEN
-          obj_after := to_jsonb(NEW.*);
-          obj_before := to_jsonb(OLD.*);
+          obj_after := to_jsonb(NEW.*) - excluded_fields;
+          obj_before := to_jsonb(OLD.*) - excluded_fields;
         ELSIF TG_OP = 'DELETE' THEN
           obj_after := NULL;
-          obj_before := to_jsonb(OLD.*);
+          obj_before := to_jsonb(OLD.*) - excluded_fields;
         END IF;
 
         IF obj_after IS NOT NULL THEN
           -- Remove secrets
           FOR k IN SELECT jsonb_object_keys(obj_after) LOOP
-            IF k = ANY(excluded_fields) OR k LIKE '%secret%' OR k LIKE '%key%' THEN
+            IF k LIKE '%secret%' OR k LIKE '%key%' THEN
               obj_after := obj_after - k;
             END IF;
           END LOOP;
@@ -60,7 +64,7 @@ CREATE FUNCTION public.fn_audit_record_change() RETURNS trigger
         IF obj_before IS NOT NULL THEN
           -- Remove secrets
           FOR k IN SELECT jsonb_object_keys(obj_before) LOOP
-            IF k = ANY(excluded_fields) OR k LIKE '%secret%' OR k LIKE '%key%' THEN
+            IF k LIKE '%secret%' OR k LIKE '%key%' THEN
               obj_before := obj_before - k;
             END IF;
           END LOOP;

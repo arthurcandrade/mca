@@ -16,7 +16,7 @@ class AuditLogPolicy < ApplicationPolicy
   private
 
   def admin?
-    user&.role?("admin") || user&.role?("manager")
+    user&.role?("admin")
   end
 
   class Scope < Scope

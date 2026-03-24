@@ -3,8 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "AuditLogs", type: :request do
-  let(:admin_role) { create(:role, name: "Admin", slug: "admin") }
-  let(:user_role) { create(:role, name: "User", slug: "user") }
+  let(:admin_role) { create(:role, :admin) }
+  let(:user_role) { create(:role, :analyst) }
 
   let(:admin) do
     user = create(:user)

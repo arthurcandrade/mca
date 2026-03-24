@@ -1,6 +1,9 @@
 pt-BR:
   activerecord:
     models:
+      assignment:
+        one: "Permissão de Acesso"
+        other: "Permissões de Acesso"
       user:
         one: "Usuário"
         other: "Usuários"
@@ -8,8 +11,8 @@ pt-BR:
         one: "Acesso"
         other: "Acessos"
       supplier: "Fornecedor"
-      supplier_address: "Endereço de Fornecedor"
-      supplier_contact: "Contato de Fornecedor"
+      supplier_address: "Endereço do Fornecedor"
+      supplier_contact: "Contato do Fornecedor"
       contract: "Contrato"
       payment:
         one: "Pagamento"
@@ -34,12 +37,16 @@ pt-BR:
       planning_team_member: "Membro do Planejamento"
       invoice_commitment_note: "Nota de Empenho da Fatura"
     attributes:
+      assignment:
+        role_id: "Acesso"
+        user_id: "Usuário"
       user:
         name: "Nome"
         registration: "Matrícula"
         email: "E-mail"
         password: "Senha"
         password_confirmation: "Confirmação de Senha"
+        active: "Ativo"
       role:
         name: "Nome"
         slug: "Identificador"
@@ -98,7 +105,7 @@ pt-BR:
         pca_year: "PCA (Ano)"
         process: "PROAD"
         object_name: "Objeto (Resumido)"
-        department_id: "Demandante"
+        department_id: "Departamento"
         description: "Descrição da Demanda"
         justification: "Justificativa"
         estimated_value: "Valor Estimado"
@@ -184,19 +191,19 @@ pt-BR:
         financial_resource_type_id: "Recurso Financeiro"
       department:
         name: "Nome"
-        active: "Situação"
+        active: "Ativo"
       contract_type:
         name: "Nome"
-        active: "Situação"
+        active: "Ativo"
       contract_management_role:
         name: "Nome"
-        active: "Situação"
+        active: "Ativo"
       job_title:
         name: "Nome"
-        active: "Situação"
+        active: "Ativo"
       financial_resource_type:
         name: "Nome"
-        active: "Situação"
+        active: "Ativo"
     errors:
       messages:
         blank: "não pode ficar em branco"
