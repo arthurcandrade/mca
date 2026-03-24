@@ -59,12 +59,14 @@
   <% end %>
 </div>
 
-<%= render "shared/ui_modal", id: "new-user-modal", title: "Criar Novo Usuário", max_width: "sm:max-w-2xl", show: (@user&.errors&.any? && @user&.new_record?) do %>
+<%= render "shared/ui_modal", id: "new-user-modal", title: "Criar Novo Usuário", max_width: "sm:max-w-2xl", 
+show: @user&.errors&.any? && @user&.new_record? do %>
   <%= render "form", user: @user || User.new, submit_text: "Criar Usuário" %>
 <% end %>
 
 <% @users.each do |user| %>
-  <%= render "shared/ui_modal", id: "edit-user-modal-#{user.id}", title: "Editar Usuário", max_width: "sm:max-w-2xl", show: (@user&.id == user.id && @user&.errors&.any? && @user&.persisted?) do %>
+  <%= render "shared/ui_modal", id: "edit-user-modal-#{user.id}", title: "Editar Usuário", max_width: "sm:max-w-2xl", 
+show: @user&.id == user.id && @user&.errors&.any? && @user&.persisted? do %>
     <%= render "form", user: user, submit_text: "Salvar Alterações" %>
   <% end %>
 <% end %>

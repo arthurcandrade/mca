@@ -108,7 +108,8 @@
 
       <div class="sm:col-span-1">
         <%= form.label :contract_type_id, ContractPlan.human_attribute_name(:contract_type_id), class: "block text-sm font-medium text-gray-700" %>
-        <%= form.collection_select :contract_type_id, ContractType.where(active: true).order(:name), :id, :name, { prompt: "Selecione" }, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+        <%= form.collection_select :contract_type_id, ContractType.where(active: true).order(:name), :id, :name, 
+{ prompt: "Selecione" }, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
         <% if contract_plan.errors[:contract_type].any? %><p class="mt-1 text-sm text-red-600"><%= contract_plan.errors[:contract_type].first %></p><% end %>
       </div>
     </div>
@@ -129,7 +130,7 @@
 
     <div class="px-4 py-5 sm:p-6 bg-gray-50/50">
       <template data-nested-form-target="template">
-        <%= form.fields_for :planning_team_members, PlanningTeamMember.new, child_index: 'NEW_RECORD' do |member_fields| %>
+        <%= form.fields_for :planning_team_members, PlanningTeamMember.new, child_index: "NEW_RECORD" do |member_fields| %>
           <%= render "contract_plans/planning_team_member_fields", form: member_fields %>
         <% end %>
       </template>
@@ -143,7 +144,7 @@
   </div>
 
   <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200 mt-6">
-    <% if request.path.include?('edit') || action_name == 'update' %>
+    <% if request.path.include?("edit") || action_name == "update" %>
       <%= link_to "Cancelar", contract_plan_path(contract_plan), class: "btn-back", data: { turbo_frame: dom_id(contract_plan) } %>
     <% else %>
       <button type="button" data-action="click->modal#hide@window" data-modal-id-param="new-contract-plan-modal" class="btn-back">Cancelar</button>

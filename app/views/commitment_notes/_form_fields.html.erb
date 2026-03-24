@@ -74,12 +74,15 @@
 
         <div class="sm:col-span-2">
           <%= form.label :nature_description, CommitmentNote.human_attribute_name(:nature_description), class: "block text-sm font-medium text-gray-700" %>
-          <%= form.text_area :nature_description, rows: 2, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
+          <%= form.text_area :nature_description, rows: 2, 
+class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
         </div>
 
         <div class="sm:col-span-2">
-          <%= form.label :compressed_allocation, CommitmentNote.human_attribute_name(:compressed_allocation), class: "block text-sm font-medium text-gray-700" %>
-          <%= form.text_field :compressed_allocation, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 font-mono text-sm bg-white" %>
+          <%= form.label :compressed_allocation, CommitmentNote.human_attribute_name(:compressed_allocation), 
+class: "block text-sm font-medium text-gray-700" %>
+          <%= form.text_field :compressed_allocation, 
+class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 font-mono text-sm bg-white" %>
         </div>
       </div>
     </div>

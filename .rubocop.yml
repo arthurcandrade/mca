@@ -24,6 +24,16 @@ AllCops:
 
 Style/StringLiterals:
   EnforcedStyle: double_quotes
+  Exclude:
+    - "app/views/**/*"
+
+Layout/CaseIndentation:
+  Exclude:
+    - "app/views/**/*"
+
+Layout/ElseAlignment:
+  Exclude:
+    - "app/views/**/*"
 
 Style/FrozenStringLiteralComment:
   Enabled: true
@@ -34,12 +44,19 @@ Style/Documentation:
 
 Layout/SpaceInsideArrayLiteralBrackets:
   EnforcedStyle: space
+  Exclude:
+    - "app/views/**/*"
 
 Layout/LineLength:
   Max: 120
   Exclude:
     - "spec/**/*"
     - "db/seeds.rb"
+    - "app/views/**/*"
+
+Style/RedundantConstantBase:
+  Exclude:
+    - "app/views/**/*"
 
 Metrics/MethodLength:
   Max: 15

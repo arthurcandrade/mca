@@ -1,3 +1,4 @@
 <%= turbo_stream.replace dom_id(@user), partial: "profile_show", locals: { user: @user } %>
 
-<%= turbo_stream.append "flash-messages", render(::FlashComponent.new(type: "notice", message: "Seu perfil foi atualizado com sucesso.")) %>
+<%= turbo_stream.append "flash-messages", 
+render(FlashComponent.new(type: "notice", message: "Seu perfil foi atualizado com sucesso.")) %>

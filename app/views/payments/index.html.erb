@@ -32,7 +32,8 @@
               <% @payments.each do |payment| %>
                 <tr class="hover:bg-gray-50 transition-colors">
                   <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
-                    <%= link_to payment.contract.object_name.truncate(40), [payment.contract.supplier, payment.contract], class: "hover:text-blue-600 font-medium", data: { turbo: false } %>
+                    <%= link_to payment.contract.object_name.truncate(40), [payment.contract.supplier, payment.contract], 
+class: "hover:text-blue-600 font-medium", data: { turbo: false } %>
                     <div class="text-xs text-gray-500"><%= payment.contract.supplier.name %></div>
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
@@ -42,7 +43,8 @@
                     <%= l payment.created_at.to_date %>
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                    <%= link_to "Visualizar", [payment.contract.supplier, payment.contract, payment], class: "btn-view", data: { turbo: false } %>
+                    <%= link_to "Visualizar", [ payment.contract.supplier, payment.contract, payment ], class: "btn-view", 
+data: { turbo: false } %>
                   </td>
                 </tr>
               <% end %>

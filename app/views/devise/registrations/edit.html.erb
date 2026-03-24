@@ -1,7 +1,7 @@
 <div class="max-w-2xl mx-auto mt-8">
   <div class="bg-white rounded-lg shadow-md overflow-hidden">
     <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
-      <h2 class="text-xl font-semibold text-gray-800"><%= t('.title', resource: resource.model_name.human) %></h2>
+      <h2 class="text-xl font-semibold text-gray-800"><%= t(".title", resource: resource.model_name.human) %></h2>
     </div>
 
     <div class="p-6">
@@ -57,13 +57,16 @@
           <div>
             <%= f.label :current_password, "Senha Atual", class: "block text-sm font-medium text-gray-700 mb-1" %>
             <p class="text-sm text-gray-500 mb-2">Precisamos da sua senha atual para confirmar as mudanças.</p>
-            <%= f.password_field :current_password, autocomplete: "current-password", class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+            <%= f.password_field :current_password, autocomplete: "current-password", 
+class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
           </div>
         </div>
 
         <div class="pt-4 flex items-center justify-end space-x-3">
-          <%= link_to "Cancelar", :back, class: "px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
-          <%= f.submit "Salvar Alterações", class: "px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 cursor-pointer" %>
+          <%= link_to "Cancelar", :back, 
+class: "px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
+          <%= f.submit "Salvar Alterações", 
+class: "px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 cursor-pointer" %>
         </div>
       <% end %>
     </div>

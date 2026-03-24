@@ -15,12 +15,13 @@
   </div>
 
   <div class="px-6 py-6">
-    <%= render partial: 'list', locals: { supplier: @supplier, supplier_contacts: @supplier_contacts } %>
+    <%= render partial: "list", locals: { supplier: @supplier, supplier_contacts: @supplier_contacts } %>
   </div>
 </div>
 
-<%= render "shared/ui_modal", id: "new-contact-modal", title: "Novo Contato", max_width: "sm:max-w-7xl", show: (@supplier_contact&.errors&.any? && @supplier_contact&.new_record?) do %>
-  <%= form_with model: [@supplier, @supplier_contact || @supplier.supplier_contacts.build], class: "space-y-6" do |form| %>
+<%= render "shared/ui_modal", id: "new-contact-modal", title: "Novo Contato", max_width: "sm:max-w-7xl", 
+show: @supplier_contact&.errors&.any? && @supplier_contact&.new_record? do %>
+  <%= form_with model: [ @supplier, @supplier_contact || @supplier.supplier_contacts.build ], class: "space-y-6" do |form| %>
     <%= render "form", form: form %>
   <% end %>
 <% end %>

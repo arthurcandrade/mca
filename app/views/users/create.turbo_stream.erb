@@ -6,7 +6,7 @@
   <% end %>
 <% else %>
   <%= turbo_stream.append "flash-messages" do %>
-    <%= render(::FlashComponent.new(type: "notice", message: "Usuário criado com sucesso!")) %>
+    <%= render(FlashComponent.new(type: "notice", message: "Usuário criado com sucesso!")) %>
   <% end %>
 
   <div data-controller="event-dispatcher"

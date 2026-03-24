@@ -1,5 +1,5 @@
-<%= render(::BreadcrumbComponent.new(breadcrumbs: [
-  { name: 'Planos de Contratação', url: contract_plans_path },
+<%= render(BreadcrumbComponent.new(breadcrumbs: [
+  { name: "Planos de Contratação", url: contract_plans_path },
   { name: @contract_plan.title }
 ])) %>
 

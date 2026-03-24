@@ -30,7 +30,7 @@
               <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-blue-600"><%= humanized_money_with_symbol(payment.invoices_total_paid_value) %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm font-medium flex space-x-2">
                 <% if show_delete_action %>
-                  <%= link_to "Visualizar", [payment.contract.supplier, payment.contract, payment], class: "btn-view" %>
+                  <%= link_to "Visualizar", [ payment.contract.supplier, payment.contract, payment ], class: "btn-view" %>
                   <% if policy(payment).destroy? %>
                     <button type="button"
                             class="btn-delete"
@@ -42,7 +42,7 @@
                     </button>
                   <% end %>
                 <% else %>
-                  <%= link_to "Visualizar", [payment.contract.supplier, payment.contract, payment], class: "btn-view" %>
+                  <%= link_to "Visualizar", [ payment.contract.supplier, payment.contract, payment ], class: "btn-view" %>
                 <% end %>
               </td>
             </tr>

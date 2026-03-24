@@ -12,7 +12,7 @@
   </div>
 
   <%= render "shared/search_bar", path: team_members_path, frame: "team_members",
-             statuses: [["Todos", ""], ["Ativo", "active"], ["Inativo", "inactive"]] %>
+             statuses: [ [ "Todos", "" ], [ "Ativo", "active" ], [ "Inativo", "inactive" ] ] %>
 
   <%= turbo_frame_tag "team_members" do %>
     <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-200">

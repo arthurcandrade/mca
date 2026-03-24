@@ -124,7 +124,8 @@
 
       <div class="sm:col-span-1">
         <%= form.label :pendency_description, ContractPlan.human_attribute_name(:pendency_description), class: "block text-sm font-medium text-gray-700" %>
-        <%= form.text_field :pendency_description, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
+        <%= form.text_field :pendency_description, 
+class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
       </div>
     </div>
   </div>
@@ -145,7 +146,7 @@
 
   <div class="px-4 py-5 sm:p-6 bg-gray-50/50">
     <template data-nested-form-target="template">
-      <%= form.fields_for :planning_team_members, PlanningTeamMember.new, child_index: 'NEW_RECORD' do |member_fields| %>
+      <%= form.fields_for :planning_team_members, PlanningTeamMember.new, child_index: "NEW_RECORD" do |member_fields| %>
         <%= render "contract_plans/planning_team_member_fields", form: member_fields %>
       <% end %>
     </template>

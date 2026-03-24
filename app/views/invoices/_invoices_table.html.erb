@@ -9,7 +9,7 @@
             <th>Período</th>
             <th><%= Invoice.human_attribute_name(:reference_month) %></th>
             <th><%= Invoice.human_attribute_name(:paid_value) %></th>
-            <th><%= I18n.t('activerecord.models.commitment_note', count: 2) %></th>
+            <th><%= I18n.t("activerecord.models.commitment_note", count: 2) %></th>
             <th class="text-left w-32">Ações</th>
           </tr>
         </thead>
@@ -25,7 +25,7 @@
                 <% if invoice.invoice_commitment_notes.any? %>
                   <ul>
                     <% invoice.invoice_commitment_notes.each do |icn| %>
-                      <li><%= icn.commitment_note.to_label.split(' (').first %> (<%= humanized_money_with_symbol(icn.used_value) %>)</li>
+                      <li><%= icn.commitment_note.to_label.split(" (").first %> (<%= humanized_money_with_symbol(icn.used_value) %>)</li>
                     <% end %>
                   </ul>
                 <% else %>
@@ -38,7 +38,8 @@
                     <button type="button" onclick="showModal('edit-invoice-modal-<%= invoice.id %>')" class="btn-edit">Editar</button>
                   <% end %>
                   <% if policy(invoice).destroy? %>
-                    <a href="#" class="btn-delete" onclick="showDeleteModal('<%= supplier_contract_payment_invoice_path(invoice.payment.contract.supplier, invoice.payment.contract, invoice.payment, invoice) %>', 'a fatura #<%= invoice.invoice_number %>'); return false;">Excluir</a>
+                    <a href="#" class="btn-delete" onclick="showDeleteModal('<%= supplier_contract_payment_invoice_path(invoice.payment.contract.supplier, invoice.payment.contract, invoice.payment, 
+invoice) %>', 'a fatura #<%= invoice.invoice_number %>'); return false;">Excluir</a>
                   <% end %>
                 </div>
               </td>

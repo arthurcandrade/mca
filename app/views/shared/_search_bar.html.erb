@@ -11,7 +11,8 @@
 
 <%
   show_status = local_assigns.fetch(:show_status, true)
-  statuses = local_assigns.fetch(:statuses, [["Todos", ""], ["Ativos / Em Execução", "active"], ["Inativos / Encerrados", "inactive"]])
+  statuses = local_assigns.fetch(:statuses, 
+[ [ "Todos", "" ], [ "Ativos / Em Execução", "active" ], [ "Inativos / Encerrados", "inactive" ] ])
   placeholder = local_assigns.fetch(:placeholder, "Pesquisar por termo...")
 %>
 

@@ -4,7 +4,8 @@
       <div class="mb-6 flex justify-between items-center">
         <h2 class="text-2xl font-bold text-gray-900">Visão Geral do Plano de Contratação</h2>
         <div class="flex space-x-3">
-          <%= link_to "Cancelar", contract_plan_path(@contract_plan), class: "btn-back", data: { turbo_frame: dom_id(@contract_plan) } %>
+          <%= link_to "Cancelar", contract_plan_path(@contract_plan), class: "btn-back", 
+data: { turbo_frame: dom_id(@contract_plan) } %>
           <%= form.submit "Salvar", class: "btn-success" %>
         </div>
       </div>

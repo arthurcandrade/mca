@@ -64,7 +64,8 @@
                       <% if record.active? %>
                         <%= button_to "Desativar", { controller: model_name.pluralize, action: :deactivate, id: record.id }, method: :patch, class: "btn-delete", data: { turbo_frame: "_top" } %>
                       <% else %>
-                        <%= button_to "Reativar", { controller: model_name.pluralize, action: :reactivate, id: record.id }, method: :patch, class: "btn-success", data: { turbo_frame: "_top" } %>
+                        <%= button_to "Reativar", { controller: model_name.pluralize, action: :reactivate, id: record.id }, method: :patch, 
+class: "btn-success", data: { turbo_frame: "_top" } %>
                       <% end %>
                     </div>
                   </td>
@@ -93,7 +94,8 @@
     <% end %>
 
     <% records.each do |record| %>
-      <%= render "shared/ui_modal", id: "edit-#{model_name}-modal-#{record.id}", title: "Editar #{title.singularize}", max_width: "sm:max-w-xl", show: false do %>
+      <%= render "shared/ui_modal", id: "edit-#{model_name}-modal-#{record.id}", title: "Editar #{title.singularize}", 
+max_width: "sm:max-w-xl", show: false do %>
         <%= render "parameters/form", record: record, custom_id: "#{model_name}_#{record.id}" %>
       <% end %>
     <% end %>

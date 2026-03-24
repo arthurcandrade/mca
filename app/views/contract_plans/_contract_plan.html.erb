@@ -24,7 +24,8 @@
   <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
     <div class="flex justify-end gap-3">
       <% if plan.contracts.any? %>
-        <%= link_to "Contrato", supplier_contract_path(plan.contracts.first.supplier, plan.contracts.first), class: "btn-warning", data: { turbo: false } %>
+        <%= link_to "Contrato", supplier_contract_path(plan.contracts.first.supplier, plan.contracts.first), class: "btn-warning", 
+data: { turbo: false } %>
       <% end %>
       <%= link_to "Visualizar", plan, class: "btn-view", data: { turbo: false } %>
       <% if policy(plan).edit? %>

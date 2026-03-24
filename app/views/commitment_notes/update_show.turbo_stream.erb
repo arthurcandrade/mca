@@ -1,5 +1,7 @@
-<%= turbo_stream.update "commitment-note-details", partial: "commitment_note_details", locals: { commitment_note: @commitment_note } %>
+<%= turbo_stream.update "commitment-note-details", partial: "commitment_note_details", 
+locals: { commitment_note: @commitment_note } %>
 <%= turbo_stream.append "flash-messages" do %>
   <div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>
 <% end %>
-<%= turbo_stream.append "flash-messages", render(::FlashComponent.new(type: "notice", message: "Nota de Empenho atualizada com sucesso.")) %>
+<%= turbo_stream.append "flash-messages", 
+render(FlashComponent.new(type: "notice", message: "Nota de Empenho atualizada com sucesso.")) %>

@@ -18,7 +18,8 @@
 <%= turbo_stream.replace "#{@model_name}-edit-modals" do %>
   <div id="<%= @model_name %>-edit-modals">
     <% @records.each do |record| %>
-      <%= render "shared/ui_modal", id: "edit-#{@model_name}-modal-#{record.id}", title: "Editar #{record.name}", max_width: "sm:max-w-2xl", show: false do %>
+      <%= render "shared/ui_modal", id: "edit-#{@model_name}-modal-#{record.id}", title: "Editar #{record.name}", 
+max_width: "sm:max-w-2xl", show: false do %>
         <%= render "parameters/form", record: record, custom_id: "#{@model_name}_#{record.id}" %>
       <% end %>
     <% end %>
@@ -62,7 +63,8 @@
 <%= turbo_stream.replace "reactivate-#{@model_name}-modal-container" do %>
   <div id="reactivate-<%= @model_name %>-modal-container">
     <% if @inactive_records.any? %>
-      <%= render "parameters/reactivate_modal", inactive_records: @inactive_records, model_name: @model_name, title: @model_class.model_name.human.pluralize %>
+      <%= render "parameters/reactivate_modal", inactive_records: @inactive_records, model_name: @model_name, 
+title: @model_class.model_name.human.pluralize %>
     <% end %>
   </div>
 <% end %>

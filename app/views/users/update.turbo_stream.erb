@@ -6,15 +6,17 @@
   <% end %>
 <% else %>
   <%= turbo_stream.append "flash-messages" do %>
-    <%= render(::FlashComponent.new(type: "notice", message: "Usuário atualizado com sucesso!")) %>
+    <%= render(FlashComponent.new(type: "notice", message: "Usuário atualizado com sucesso!")) %>
   <% end %>
 
-  <%= turbo_stream.append "flash-messages", %(<div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>).html_safe %>
+  <%= turbo_stream.append "flash-messages", 
+%(<div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>).html_safe %>
 
   <%= turbo_stream.replace "user_#{@user.id}", partial: "users/user", locals: { user: @user } %>
 
   <%= turbo_stream.replace "edit-user-modal-#{@user.id}" do %>
-    <%= render "shared/ui_modal", id: "edit-user-modal-#{@user.id}", title: "Editar Usuário", max_width: "sm:max-w-2xl", show: false do %>
+    <%= render "shared/ui_modal", id: "edit-user-modal-#{@user.id}", title: "Editar Usuário", max_width: "sm:max-w-2xl", 
+show: false do %>
       <%= render "form", user: @user, submit_text: "Salvar Alterações" %>
     <% end %>
   <% end %>

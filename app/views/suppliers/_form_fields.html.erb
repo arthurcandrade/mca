@@ -121,8 +121,10 @@
           </div>
 
           <div class="sm:col-span-3">
-            <%= address_form.label :complement, SupplierAddress.human_attribute_name(:complement), class: "block text-sm font-medium text-gray-700" %>
-            <%= address_form.text_field :complement, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm", data: { cnpj_search_target: "complement" } %>
+            <%= address_form.label :complement, SupplierAddress.human_attribute_name(:complement), 
+class: "block text-sm font-medium text-gray-700" %>
+            <%= address_form.text_field :complement, 
+class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm", data: { cnpj_search_target: "complement" } %>
             <% if address_form.object.errors[:complement].any? %>
               <p class="mt-1 text-sm text-red-600"><%= address_form.object.errors[:complement].first %></p>
             <% end %>

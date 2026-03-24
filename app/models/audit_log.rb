@@ -56,10 +56,8 @@ class AuditLog < ApplicationRecord
       rescue StandardError
         nil
       end
-      next unless parent_class
 
-      parent = parent_class.find_by(id: data[fk])
-      parent if parent
+      parent_class&.find_by(id: data[fk])
     end
   end
 end

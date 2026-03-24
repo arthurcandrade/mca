@@ -33,7 +33,7 @@
   <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100 h-full">
     <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
       <div>
-        <h3 class="text-lg leading-6 font-semibold text-gray-900"><%= I18n.t('activerecord.models.commitment_note', count: 2) %></h3>
+        <h3 class="text-lg leading-6 font-semibold text-gray-900"><%= I18n.t("activerecord.models.commitment_note", count: 2) %></h3>
         <p class="mt-1 max-w-2xl text-sm text-gray-700">Vínculos orçamentários do pagamento através das faturas.</p>
       </div>
     </div>
@@ -60,21 +60,23 @@
   </div>
   <div class="px-4 py-5 sm:p-6">
     <div id="invoices-container">
-      <%= render 'invoices/invoices_table', invoices: @payment.invoices.reject(&:new_record?) %>
+      <%= render "invoices/invoices_table", invoices: @payment.invoices.reject(&:new_record?) %>
     </div>
   </div>
 </div>
 
 
 
-<%= render "shared/ui_modal", id: "new-invoice-modal", title: "Nova Fatura", max_width: "sm:max-w-7xl", show: (@new_invoice&.errors&.any?) do %>
+<%= render "shared/ui_modal", id: "new-invoice-modal", title: "Nova Fatura", max_width: "sm:max-w-7xl", 
+show: @new_invoice&.errors&.any? do %>
   <%= render "invoices/form", invoice: @new_invoice || @payment.invoices.build, submit_text: "Criar Fatura" %>
 <% end %>
 
 <div id="invoice-modals">
 <% @payment.invoices.reject(&:new_record?).each do |invoice| %>
-  <% current_invoice = (@invoice&.id == invoice.id && @invoice&.errors&.any?) ? @invoice : invoice %>
-  <%= render "shared/ui_modal", id: "edit-invoice-modal-#{current_invoice.id}", title: "Editar Fatura", max_width: "sm:max-w-7xl", show: (@invoice&.id == current_invoice.id && @invoice&.errors&.any?) do %>
+  <% current_invoice = @invoice&.id == invoice.id && @invoice&.errors&.any? ? @invoice : invoice %>
+  <%= render "shared/ui_modal", id: "edit-invoice-modal-#{current_invoice.id}", title: "Editar Fatura", 
+max_width: "sm:max-w-7xl", show: @invoice&.id == current_invoice.id && @invoice&.errors&.any? do %>
     <%= render "invoices/form", invoice: current_invoice, submit_text: "Atualizar Fatura" %>
   <% end %>
 <% end %>

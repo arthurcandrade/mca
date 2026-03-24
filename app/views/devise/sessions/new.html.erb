@@ -11,7 +11,7 @@
 
   <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "mt-8 space-y-6" }) do |f| %>
     <% if alert || notice || resource.errors.any? %>
-      <div class="rounded-md p-4 <%= alert || resource.errors.any? ? 'bg-red-50 border border-red-200' : 'bg-blue-50 border border-blue-200' %>">
+      <div class="rounded-md p-4 <%= alert || resource.errors.any? ? "bg-red-50 border border-red-200" : "bg-blue-50 border border-blue-200" %>">
         <div class="flex">
           <div class="flex-shrink-0">
             <% if alert || resource.errors.any? %>
@@ -25,7 +25,7 @@
             <% end %>
           </div>
           <div class="ml-3">
-            <h3 class="text-sm font-medium <%= alert || resource.errors.any? ? 'text-red-800' : 'text-blue-800' %>">
+            <h3 class="text-sm font-medium <%= alert || resource.errors.any? ? "text-red-800" : "text-blue-800" %>">
               <%= alert || notice %>
               <% resource.errors.full_messages.each do |message| %>
                 <div class="mt-1"><%= message %></div>
@@ -50,7 +50,8 @@
     <div class="flex items-center justify-between mt-4">
       <% if devise_mapping.rememberable? %>
         <div class="flex items-center">
-          <%= f.check_box :remember_me, class: "h-4 w-4 text-blue-600 focus:ring-2 focus:ring-blue-500 border-gray-300 rounded cursor-pointer" %>
+          <%= f.check_box :remember_me, 
+class: "h-4 w-4 text-blue-600 focus:ring-2 focus:ring-blue-500 border-gray-300 rounded cursor-pointer" %>
           <%= f.label :remember_me, "Lembrar-me", class: "ml-2 block text-sm text-gray-700 cursor-pointer" %>
         </div>
       <% end %>
@@ -60,7 +61,8 @@
     </div>
 
     <div>
-      <%= f.submit "Entrar", class: "group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-xl text-white bg-blue-700 hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-600 shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer" %>
+      <%= f.submit "Entrar", 
+class: "group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-xl text-white bg-blue-700 hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-600 shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer" %>
     </div>
   <% end %>
 

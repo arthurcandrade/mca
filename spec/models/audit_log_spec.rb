@@ -15,7 +15,7 @@ RSpec.describe AuditLog, type: :model do
       ActiveRecord::Base.connection.execute("SET app.current_user_id = ''")
     end
 
-    it "creates an AuditLog on INSERT" do
+    it "creates an AuditLog on INSERT", :aggregate_failures do
       expect do
         create(:department, name: "Engenharia")
       end.to change(described_class, :count).by(1)
@@ -28,12 +28,14 @@ RSpec.describe AuditLog, type: :model do
       expect(log.metadata["user_id"]).to eq(user.id.to_s)
     end
 
-    it "creates an AuditLog on UPDATE even with update_columns" do
+    it "creates an AuditLog on UPDATE even with update_columns", :aggregate_failures do
       department = create(:department, name: "Engenharia")
 
       expect do
         # update_columns bypasses AR callbacks, so this tests the DB trigger directly
+        # rubocop:disable Rails/SkipsModelValidations
         department.update_columns(name: "Tecnologia")
+        # rubocop:enable Rails/SkipsModelValidations
       end.to change(described_class, :count).by(1)
 
       log = described_class.where(event: "UPDATE").last
@@ -43,7 +45,7 @@ RSpec.describe AuditLog, type: :model do
       expect(log.metadata["user_id"]).to eq(user.id.to_s)
     end
 
-    it "creates an AuditLog on DELETE" do
+    it "creates an AuditLog on DELETE", :aggregate_failures do
       department = create(:department)
 
       expect do

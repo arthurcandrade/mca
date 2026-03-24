@@ -4,14 +4,7 @@ class AuditLogsController < ApplicationController
   def index
     authorize :audit_log, :index?
 
-    @q = AuditLog.all
-    @q = @q.by_item_type(params[:item_type]) if params[:item_type].present?
-    @q = @q.by_user_id(params[:user_id]) if params[:user_id].present?
-    @q = filter_between_dates(@q)
-
-    @q = @q.where("metadata->>'request_id' = ?", params[:request_id]) if params[:request_id].present?
-
-    @q = @q.order(created_at: :desc)
+    @q = build_query
     @pagy, @audit_logs = pagy(@q, limit: 10)
   end
 
@@ -33,6 +26,18 @@ class AuditLogsController < ApplicationController
   end
 
   private
+
+  # rubocop:disable Metrics/AbcSize
+  def build_query
+    q = AuditLog.all
+    q = q.by_item_type(params[:item_type]) if params[:item_type].present?
+    q = q.by_user_id(params[:user_id]) if params[:user_id].present?
+    q = filter_between_dates(q)
+
+    q = q.where("metadata->>'request_id' = ?", params[:request_id]) if params[:request_id].present?
+    q.order(created_at: :desc)
+  end
+  # rubocop:enable Metrics/AbcSize
 
   def filter_between_dates(query)
     start_dt = parse_date(params[:start_date])

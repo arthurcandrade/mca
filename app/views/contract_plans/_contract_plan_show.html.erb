@@ -4,7 +4,8 @@
   <div class="flex space-x-3">
 
     <% if contract_plan.contracts.any? %>
-      <%= link_to "Contrato", supplier_contract_path(contract_plan.contracts.first.supplier, contract_plan.contracts.first), class: "btn-warning", data: { turbo_frame: "_top" } %>
+      <%= link_to "Contrato", supplier_contract_path(contract_plan.contracts.first.supplier, contract_plan.contracts.first), 
+class: "btn-warning", data: { turbo_frame: "_top" } %>
     <% end %>
     <% if policy(contract_plan).update? %>
       <%= link_to "Editar", edit_contract_plan_path(contract_plan), class: "btn-primary" %>
@@ -158,7 +159,7 @@
               <tr>
                 <td><%= member.team_member.name %></td>
                 <td><%= member.team_member.registration %></td>
-                <td><%= [member.team_member.job_title&.name, member.team_member.department&.name].compact.join(" / ").presence || "-" %></td>
+                <td><%= [ member.team_member.job_title&.name, member.team_member.department&.name ].compact.join(" / ").presence || "-" %></td>
                 <td><%= member.team_member.email %></td>
                 <td>
                   <% if member.team_member.active? %>

@@ -1,5 +1,5 @@
 <%= turbo_stream.update "invoices-container" do %>
-  <%= render 'invoices/invoices_table', invoices: @payment.invoices.reject(&:new_record?) %>
+  <%= render "invoices/invoices_table", invoices: @payment.invoices.reject(&:new_record?) %>
 <% end %>
 <%= turbo_stream.append "invoice-modals" do %>
   <%= render "shared/ui_modal", id: "edit-invoice-modal-#{@invoice.id}", title: "Editar Fatura", max_width: "sm:max-w-7xl", show: false do %>
@@ -7,6 +7,9 @@
   <% end %>
 <% end %>
 <%= turbo_stream.update "payment-total", partial: "payments/payment_total", locals: { payment: @payment } %>
-<%= turbo_stream.update "commitment-note-content", partial: "payments/commitment_notes_list", locals: { payment: @payment } %>
-<%= turbo_stream.append "flash-messages", %(<div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>).html_safe %>
-<%= turbo_stream.append "flash-messages", render(::FlashComponent.new(type: "notice", message: "Fatura criada com sucesso.")) %>
+<%= turbo_stream.update "commitment-note-content", partial: "payments/commitment_notes_list", 
+locals: { payment: @payment } %>
+<%= turbo_stream.append "flash-messages", 
+%(<div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>).html_safe %>
+<%= turbo_stream.append "flash-messages", 
+render(FlashComponent.new(type: "notice", message: "Fatura criada com sucesso.")) %>

@@ -15,7 +15,7 @@
             data-selectable-list-target="display"
             data-action="focus->selectable-list#showDropdown input->search-form#search blur->selectable-list#hideDropdown"
             data-controller="search-form"
-            data-search-form-url-value="<%= team_members_path(purpose: 'select', frame_id: unique_frame_id) %>"
+            data-search-form-url-value="<%= team_members_path(purpose: "select", frame_id: unique_frame_id) %>"
             data-search-form-frame-value="<%= unique_frame_id %>">
 
       <div class="absolute z-10 w-full bg-white shadow-lg rounded-md border border-gray-200 mt-1 hidden max-h-60 overflow-y-auto"

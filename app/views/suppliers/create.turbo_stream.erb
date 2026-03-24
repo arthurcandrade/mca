@@ -1,6 +1,7 @@
 <%= turbo_stream.append "suppliers_tbody", partial: "supplier", locals: { supplier: @supplier } %>
 <%= turbo_stream.append "suppliers" do %>
-  <%= render "shared/ui_modal", id: "edit-supplier-modal-#{@supplier.id}", title: "Editar Fornecedor", max_width: "sm:max-w-7xl", show: false do %>
+  <%= render "shared/ui_modal", id: "edit-supplier-modal-#{@supplier.id}", title: "Editar Fornecedor", 
+max_width: "sm:max-w-7xl", show: false do %>
     <%= render "form", supplier: @supplier, submit_text: "Atualizar Fornecedor" %>
   <% end %>
 <% end %>
@@ -8,4 +9,5 @@
 <%= turbo_stream.append "flash-messages" do %>
   <div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>
 <% end %>
-<%= turbo_stream.append "flash-messages", render(::FlashComponent.new(type: "notice", message: "Fornecedor criado com sucesso.")) %>
+<%= turbo_stream.append "flash-messages", 
+render(FlashComponent.new(type: "notice", message: "Fornecedor criado com sucesso.")) %>

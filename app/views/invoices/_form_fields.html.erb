@@ -45,7 +45,8 @@
 
       <div class="sm:col-span-2">
         <%= form.label :end_date, Invoice.human_attribute_name(:end_date), class: "block text-sm font-medium text-gray-700" %>
-        <%= form.date_field :end_date, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
+        <%= form.date_field :end_date, 
+class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
         <% if invoice.errors[:end_date].any? %>
           <p class="mt-1 text-sm text-red-600"><%= invoice.errors[:end_date].first %></p>
         <% end %>
@@ -69,7 +70,7 @@
 
   <div class="px-4 py-5 sm:p-6 bg-gray-50/50">
     <template data-nested-form-target="template">
-      <%= form.fields_for :invoice_commitment_notes, InvoiceCommitmentNote.new, child_index: 'NEW_RECORD' do |note_fields| %>
+      <%= form.fields_for :invoice_commitment_notes, InvoiceCommitmentNote.new, child_index: "NEW_RECORD" do |note_fields| %>
         <%= render "invoices/invoice_commitment_note_fields", form: note_fields %>
       <% end %>
     </template>

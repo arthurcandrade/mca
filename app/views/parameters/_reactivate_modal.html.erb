@@ -1,5 +1,6 @@
 <% if inactive_records.any? %>
-  <%= render "shared/ui_modal", id: "reactivate-#{model_name}-modal", title: "Reativar #{title.singularize}", max_width: "sm:max-w-2xl", show: false do %>
+  <%= render "shared/ui_modal", id: "reactivate-#{model_name}-modal", title: "Reativar #{title.singularize}", 
+max_width: "sm:max-w-2xl", show: false do %>
     <div>
       <p class="text-sm text-gray-700 mb-4">
         Selecione um <%= title.singularize.downcase %> inativo para reativar no sistema.

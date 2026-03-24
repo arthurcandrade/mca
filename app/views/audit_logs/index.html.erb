@@ -45,7 +45,8 @@
 
     <div class="flex-grow w-full flex-1 md:max-w-xs">
       <%= f.label :end_date, 'Data Final', class: "block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1" %>
-      <%= f.date_field :end_date, value: params[:end_date], class: "block w-full py-2 px-3 border border-gray-300 rounded-md leading-5 bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all" %>
+      <%= f.date_field :end_date, value: params[:end_date], 
+class: "block w-full py-2 px-3 border border-gray-300 rounded-md leading-5 bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all" %>
     </div>
 
     <div class="flex gap-2 h-[38px] items-center mt-4 md:mt-0">
@@ -81,17 +82,17 @@
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap">
                     <% bg_color = case log.event
-                       when 'INSERT' then 'bg-green-100 text-green-800 ring-green-600/20'
-                       when 'UPDATE' then 'bg-blue-100 text-blue-800 ring-blue-600/20'
-                       when 'DELETE' then 'bg-red-100 text-red-800 ring-red-600/10'
-                       else 'bg-gray-100 text-gray-800 ring-gray-600/20'
+            when "INSERT" then "bg-green-100 text-green-800 ring-green-600/20"
+            when "UPDATE" then "bg-blue-100 text-blue-800 ring-blue-600/20"
+            when "DELETE" then "bg-red-100 text-red-800 ring-red-600/10"
+                       else "bg-gray-100 text-gray-800 ring-gray-600/20"
                        end %>
                     <span class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset <%= bg_color %>"><%= log.event %></span>
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                     <span class="font-semibold text-gray-900"><%= log.item_type.classify.constantize.model_name.human rescue log.item_type.classify %></span>
                     <span class="text-xs font-normal text-gray-500">#<%= log.item_id %></span>
-                    <% if (parents = log.parent_resources) %>
+                    <% if parents = log.parent_resources %>
                       <% parents.each do |parent| %>
                         <div class="text-xs text-gray-500 mt-1">
                           ↳ <%= parent.class.model_name.human rescue parent.class.name %>: <span class="font-medium"><%= parent.respond_to?(:name) ? parent.name : "##{parent.id}" %></span>
@@ -100,13 +101,14 @@
                     <% end %>
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-sm font-normal text-gray-900">
-                    <%= log.user.present? ? "#{log.user&.name} (#{log.user&.registration})" : 'Webservice' %>
+                    <%= log.user.present? ? "#{log.user&.name} (#{log.user&.registration})" : "Webservice" %>
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                     <div class="flex items-center gap-2">
                       <button onclick="showModal('diff-modal-<%= log.id %>')" class="btn-view">Detalhes</button>
                       <% if log.metadata["request_id"].present? %>
-                        <%= link_to "Ver Transação", audit_logs_path(request_id: log.metadata["request_id"]), class: "btn-edit", data: { turbo_frame: "audit_logs_list" } %>
+                        <%= link_to "Ver Transação", audit_logs_path(request_id: log.metadata["request_id"]), class: "btn-edit", 
+data: { turbo_frame: "audit_logs_list" } %>
                       <% end %>
                     </div>
                   </td>

@@ -3,5 +3,5 @@
   <%= render "team_member", team_member: @team_member %>
 <% end %>
 <%= turbo_stream.append "flash-messages" do %>
-  <%= render(::FlashComponent.new(type: 'notice', message: flash[:notice])) %>
+  <%= render(FlashComponent.new(type: "notice", message: flash[:notice])) %>
 <% end %>

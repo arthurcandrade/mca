@@ -1,15 +1,15 @@
 <% if params[:supplier_id].present? && @supplier && @contract && @payment %>
-  <%= render(::BreadcrumbComponent.new(breadcrumbs: [
-    { name: 'Fornecedores', url: suppliers_path },
+  <%= render(BreadcrumbComponent.new(breadcrumbs: [
+    { name: "Fornecedores", url: suppliers_path },
     { name: @supplier.name, url: @supplier },
     { name: @contract.object_name, url: [@supplier, @contract] },
-    { name: 'Pagamento', url: [@supplier, @contract, @payment] },
-    { name: 'Nota de Empenho' }
+    { name: "Pagamento", url: [@supplier, @contract, @payment] },
+    { name: "Nota de Empenho" }
   ])) %>
 <% else %>
-  <%= render(::BreadcrumbComponent.new(breadcrumbs: [
-    { name: 'Notas de Empenho', url: commitment_notes_path },
-    { name: "#{@commitment_note.document_number}" }
+  <%= render(BreadcrumbComponent.new(breadcrumbs: [
+    { name: "Notas de Empenho", url: commitment_notes_path },
+    { name: @commitment_note.document_number.to_s }
   ])) %>
 <% end %>
 
@@ -42,7 +42,7 @@
     <% end %>
   <% end %>
 
-  <% if @commitment_note && @commitment_note.payments.any? %>
+  <% if @commitment_note&.payments&.any? %>
     <div class="mt-8 bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100">
       <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
         <div>
@@ -51,7 +51,7 @@
         </div>
       </div>
       <div class="px-4 py-6 sm:p-6">
-        <%= render 'payments/payments_table', payments: @commitment_note.payments.group('payments.id'), show_delete_action: false %>
+        <%= render "payments/payments_table", payments: @commitment_note.payments.group("payments.id"), show_delete_action: false %>
       </div>
     </div>
   <% end %>

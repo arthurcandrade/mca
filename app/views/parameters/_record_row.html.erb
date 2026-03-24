@@ -6,6 +6,7 @@
             class="btn-edit">
       Editar
     </button>
-    <%= button_to "Desativar", send("toggle_active_#{model_name}_path", record), method: :patch, class: "btn-warning transition-all active:scale-95" %>
+    <%= button_to "Desativar", send("toggle_active_#{model_name}_path", record), method: :patch, 
+class: "btn-warning transition-all active:scale-95" %>
   </td>
 </tr>

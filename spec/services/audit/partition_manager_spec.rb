@@ -3,8 +3,8 @@
 require "rails_helper"
 
 RSpec.describe Audit::PartitionManager do
-  # Cleanup partitions created by the tests to avoid polluting the dev/test schema permenantly
   # rubocop:disable RSpec/BeforeAfterAll
+  # Cleanup partitions created by the tests to avoid polluting the dev/test schema permenantly
   after(:all) do
     connection = ActiveRecord::Base.connection
     next_year = Date.current.year + 1

@@ -1,4 +1,4 @@
-<% if request.referer&.match?(/\/contract_plans\/\d+(?:\/edit)?$/) %>
+<% if request.referer&.match?(%r{/contract_plans/\d+(?:/edit)?$}) %>
   <%= turbo_stream.replace dom_id(@contract_plan), partial: "contract_plan_show", locals: { contract_plan: @contract_plan } %>
 <% else %>
   <%= turbo_stream.replace dom_id(@contract_plan), partial: "contract_plan", locals: { plan: @contract_plan } %>
@@ -6,4 +6,5 @@
 <%= turbo_stream.append "flash-messages" do %>
   <div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>
 <% end %>
-<%= turbo_stream.append "flash-messages", render(::FlashComponent.new(type: "notice", message: "Plano de Contratação atualizado com sucesso.")) %>
+<%= turbo_stream.append "flash-messages", 
+render(FlashComponent.new(type: "notice", message: "Plano de Contratação atualizado com sucesso.")) %>

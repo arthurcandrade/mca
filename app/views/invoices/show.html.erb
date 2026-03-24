@@ -1,9 +1,9 @@
-<%= render(::BreadcrumbComponent.new(breadcrumbs: [
-  { name: 'Fornecedores', url: suppliers_path },
+<%= render(BreadcrumbComponent.new(breadcrumbs: [
+  { name: "Fornecedores", url: suppliers_path },
   { name: @supplier.name, url: @supplier },
   { name: @contract.object_name, url: [@supplier, @contract] },
-  { name: 'Pagamento', url: [@supplier, @contract, @payment] },
-  { name: 'Fatura' }
+  { name: "Pagamento", url: [@supplier, @contract, @payment] },
+  { name: "Fatura" }
 ])) %>
 
 <div class="w-full">
@@ -12,7 +12,8 @@
       <h2 class="text-2xl font-bold text-gray-900">Visão Geral da Fatura</h2>
       <div class="flex space-x-3">
 
-        <%= link_to "Editar", edit_supplier_contract_payment_invoice_path(@supplier, @contract, @payment, @invoice), class: "btn-primary" %>
+        <%= link_to "Editar", edit_supplier_contract_payment_invoice_path(@supplier, @contract, @payment, @invoice), 
+class: "btn-primary" %>
       </div>
     </div>
 

@@ -18,7 +18,8 @@
       <!-- Management Role Selection -->
       <div class="sm:col-span-1">
         <%= form.label :contract_management_role_id, class: "block text-sm font-medium text-gray-700" %>
-        <%= form.collection_select :contract_management_role_id, ContractManagementRole.where(active: true).order(:name), :id, :name, { prompt: "Selecione o papel" }, { class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" } %>
+        <%= form.collection_select :contract_management_role_id, ContractManagementRole.where(active: true).order(:name), :id, 
+:name, { prompt: "Selecione o papel" }, { class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" } %>
 
         <% if form.object.errors[:contract_management_role].any? %>
           <p class="mt-1 text-sm text-red-600"><%= form.object.errors[:contract_management_role].first %></p>

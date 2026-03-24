@@ -2,6 +2,7 @@
 
 require "rails_helper"
 
+# rubocop:disable RSpec/MultipleMemoizedHelpers
 RSpec.describe "UI Authorization", type: :system do
   include Devise::Test::IntegrationHelpers
 
@@ -18,7 +19,7 @@ RSpec.describe "UI Authorization", type: :system do
   end
 
   describe "Header navigation" do
-    it "shows Usuários, Colaboradores, Parâmetros do Sistema and Auditoria de Logs for Admin" do
+    it "shows Usuários, Colaboradores, Parâmetros do Sistema and Auditoria de Logs for Admin", :aggregate_failures do
       sign_in admin
       visit root_path
 
@@ -28,7 +29,7 @@ RSpec.describe "UI Authorization", type: :system do
       expect(page).to have_content("Auditoria de Logs")
     end
 
-    it "shows Usuários, Colaboradores and Parâmetros do Sistema but hides Auditoria de Logs for Manager" do
+    it "shows Usuários, Colaboradores and Parâmetros do Sistema but hides Auditoria de Logs for Manager", :aggregate_failures do
       sign_in manager
       visit root_path
 
@@ -38,7 +39,7 @@ RSpec.describe "UI Authorization", type: :system do
       expect(page).to have_no_content("Auditoria de Logs")
     end
 
-    it "shows Colaboradores but hides Usuários, Parâmetros do Sistema and Auditoria de Logs for Analyst" do
+    it "shows Colaboradores but hides Usuários, Parâmetros do Sistema and Auditoria de Logs for Analyst", :aggregate_failures do
       sign_in analyst
       visit root_path
       expect(page).to have_current_path(root_path)
@@ -50,3 +51,4 @@ RSpec.describe "UI Authorization", type: :system do
     end
   end
 end
+# rubocop:enable RSpec/MultipleMemoizedHelpers

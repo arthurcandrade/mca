@@ -12,7 +12,8 @@
   <%= turbo_stream.replace "#{@model_name}-edit-modals" do %>
     <div id="<%= @model_name %>-edit-modals">
       <% @records.each do |record| %>
-        <%= render "shared/ui_modal", id: "edit-#{@model_name}-modal-#{record.id}", title: "Editar #{record.name}", max_width: "sm:max-w-2xl", show: false do %>
+        <%= render "shared/ui_modal", id: "edit-#{@model_name}-modal-#{record.id}", title: "Editar #{record.name}", 
+max_width: "sm:max-w-2xl", show: false do %>
           <%= render "parameters/form", record: record, custom_id: "#{@model_name}_#{record.id}" %>
         <% end %>
       <% end %>
@@ -23,11 +24,13 @@
     <div data-controller="event-dispatcher" data-event-dispatcher-name-value="ui:hide" data-event-dispatcher-detail-value='{"id": "<%= @model_name.pluralize %>_empty"}'></div>
   <% end %>
 
-  <%= turbo_stream.append "flash-messages", render(FlashComponent.new(type: :success, message: "#{@model_class.model_name.human} criado com sucesso.")) %>
+  <%= turbo_stream.append "flash-messages", 
+render(FlashComponent.new(type: :success, message: "#{@model_class.model_name.human} criado com sucesso.")) %>
 
   <%= turbo_stream.append "flash-messages" do %>
     <div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>
   <% end %>
 <% else %>
-  <%= turbo_stream.replace "form-#{@model_name}", render(ParameterFormComponent.new(record: @record, custom_id: @model_name)) %>
+  <%= turbo_stream.replace "form-#{@model_name}", 
+render(ParameterFormComponent.new(record: @record, custom_id: @model_name)) %>
 <% end %>
