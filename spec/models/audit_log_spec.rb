@@ -1,0 +1,70 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe AuditLog, type: :model do
+  describe "database triggers" do
+    let(:user) { create(:user) }
+
+    before do
+      # Set app.current_user_id just like the application controller
+      ActiveRecord::Base.connection.execute("SET app.current_user_id = '#{user.id}'")
+    end
+
+    after do
+      ActiveRecord::Base.connection.execute("SET app.current_user_id = ''")
+    end
+
+    it "creates an AuditLog on INSERT" do
+      expect do
+        create(:department, name: "Engenharia")
+      end.to change(described_class, :count).by(1)
+
+      log = described_class.where(event: "INSERT", item_type: "departments").last
+      expect(log.event).to eq("INSERT")
+      expect(log.item_type).to eq("departments")
+      expect(log.object_after["name"]).to eq("Engenharia")
+      expect(log.object_before).to be_nil
+      expect(log.metadata["user_id"]).to eq(user.id.to_s)
+    end
+
+    it "creates an AuditLog on UPDATE even with update_columns" do
+      department = create(:department, name: "Engenharia")
+
+      expect do
+        # update_columns bypasses AR callbacks, so this tests the DB trigger directly
+        department.update_columns(name: "Tecnologia")
+      end.to change(described_class, :count).by(1)
+
+      log = described_class.where(event: "UPDATE").last
+      expect(log.event).to eq("UPDATE")
+      expect(log.object_before["name"]).to eq("Engenharia")
+      expect(log.object_after["name"]).to eq("Tecnologia")
+      expect(log.metadata["user_id"]).to eq(user.id.to_s)
+    end
+
+    it "creates an AuditLog on DELETE" do
+      department = create(:department)
+
+      expect do
+        department.destroy
+      end.to change(described_class, :count).by(1)
+
+      log = described_class.where(event: "DELETE").last
+      expect(log.event).to eq("DELETE")
+      expect(log.object_before["id"]).to eq(department.id)
+      expect(log.object_after).to be_nil
+    end
+
+    it "filters secrets like encrypted_password" do
+      # Creating user with a password
+      expect do
+        create(:user, password: "password123")
+      end.to change(described_class, :count).by(1)
+
+      log = described_class.last
+      expect(log.item_type).to eq("users")
+      expect(log.object_after.keys).not_to include("encrypted_password")
+    end
+  end
+end

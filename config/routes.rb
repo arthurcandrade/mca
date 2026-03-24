@@ -18,6 +18,11 @@ Rails.application.routes.draw do
   resource :profile, only: [ :show, :edit, :update ]
 
   get "parameters", to: "parameters#index"
+  resources :audit_logs, only: %i[index show] do
+    collection do
+      post :purge
+    end
+  end
 
   resources :departments, except: [ :show, :destroy ] do
     member { patch :toggle_active }

@@ -1,0 +1,266 @@
+<div class="w-full">
+  <div class="sm:flex sm:items-center sm:justify-between mb-8">
+    <div>
+      <h2 class="text-3xl font-bold text-gray-900">Auditoria de Logs</h2>
+    </div>
+    <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
+      <% if policy(:audit_log).purge? %>
+        <button onclick="showModal('purge-modal')" class="btn-danger flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+          Limpar Logs Antigos
+        </button>
+      <% end %>
+    </div>
+  </div>
+
+  <%= form_with url: audit_logs_path, method: :get,
+                class: "bg-white p-4 rounded-lg shadow-sm border border-gray-100 mb-6 flex flex-col md:flex-row gap-4 items-end",
+                data: {
+                  turbo_frame: "audit_logs_list",
+                  turbo_action: "advance",
+                  controller: "search-form",
+                  action: "input->search-form#submit"
+                } do |f| %>
+
+    <div class="flex-grow w-full flex-1 md:max-w-xs">
+      <%= f.label :item_type, 'Entidade', class: "block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1" %>
+      <%= f.select :item_type,
+                   options_for_select(AuditLog.distinct.pluck(:item_type).compact.sort.map { |t| [(t.classify.constantize.model_name.human rescue t.classify), t] }, params[:item_type]),
+                   { include_blank: 'Todos' },
+                   class: "block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %>
+    </div>
+
+    <div class="flex-grow w-full flex-1 md:max-w-xs">
+      <%= f.label :user_id, 'Usuário', class: "block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1" %>
+      <%= f.select :user_id,
+                   options_for_select(User.order(:name).pluck(:name, :id), params[:user_id]),
+                   { include_blank: 'Todos' },
+                   class: "block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %>
+    </div>
+
+    <div class="flex-grow w-full flex-1 md:max-w-xs">
+      <%= f.label :start_date, 'Data Inicial', class: "block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1" %>
+      <%= f.date_field :start_date, value: params[:start_date], class: "block w-full py-2 px-3 border border-gray-300 rounded-md leading-5 bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all" %>
+    </div>
+
+    <div class="flex-grow w-full flex-1 md:max-w-xs">
+      <%= f.label :end_date, 'Data Final', class: "block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1" %>
+      <%= f.date_field :end_date, value: params[:end_date], class: "block w-full py-2 px-3 border border-gray-300 rounded-md leading-5 bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all" %>
+    </div>
+
+    <div class="flex gap-2 h-[38px] items-center mt-4 md:mt-0">
+      <%= link_to 'Limpar', audit_logs_path,
+                  class: "btn-back flex-none w-[100px] h-full flex items-center justify-center text-center whitespace-nowrap px-0",
+                  data: { turbo_frame: "audit_logs_list" } %>
+
+      <button type="submit" class="btn-primary flex-none w-[100px] h-full flex items-center justify-center whitespace-nowrap px-0 cursor-pointer">
+        Filtrar
+      </button>
+    </div>
+  <% end %>
+
+  <%= turbo_frame_tag "audit_logs_list" do %>
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-200">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data e Hora</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ação</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Entidade</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Usuário</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Alterações</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-gray-200">
+            <% if @audit_logs.any? %>
+              <% @audit_logs.each do |log| %>
+                <tr class="hover:bg-gray-50 transition-colors">
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    <%= l(log.created_at, format: :long) %>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <% bg_color = case log.event
+                       when 'INSERT' then 'bg-green-100 text-green-800 ring-green-600/20'
+                       when 'UPDATE' then 'bg-blue-100 text-blue-800 ring-blue-600/20'
+                       when 'DELETE' then 'bg-red-100 text-red-800 ring-red-600/10'
+                       else 'bg-gray-100 text-gray-800 ring-gray-600/20'
+                       end %>
+                    <span class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset <%= bg_color %>"><%= log.event %></span>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                    <span class="font-semibold text-gray-900"><%= log.item_type.classify.constantize.model_name.human rescue log.item_type.classify %></span>
+                    <span class="text-xs font-normal text-gray-500">#<%= log.item_id %></span>
+                    <% if (parent = log.parent_resource) %>
+                      <div class="text-xs text-gray-500 mt-1">
+                        ↳ <%= parent.class.model_name.human rescue parent.class.name %>: <span class="font-medium"><%= parent.respond_to?(:name) ? parent.name : "##{parent.id}" %></span>
+                      </div>
+                    <% end %>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-normal text-gray-900">
+                    <%= log.user.present? ? "#{log.user&.name} (#{log.user&.registration})" : 'Webservice' %>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                    <div class="flex items-center gap-2">
+                      <button onclick="showModal('diff-modal-<%= log.id %>')" class="btn-view">Visualizar</button>
+                      <% if log.metadata["request_id"].present? %>
+                        <%= link_to "Ver Transação", audit_logs_path(request_id: log.metadata["request_id"]), class: "btn-edit", data: { turbo_frame: "audit_logs_list" } %>
+                      <% end %>
+                    </div>
+                  </td>
+                </tr>
+              <% end %>
+            <% else %>
+              <tr>
+                <td colspan="5">
+                  <%= render "shared/empty_state", title: "Nenhum registro de auditoria encontrado" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+
+      <% if @pagy.pages > 1 %>
+        <div class="px-6 py-4 border-t border-gray-200 bg-gray-50">
+          <%== pagy_tailwind_nav(@pagy) %>
+        </div>
+      <% end %>
+    </div>
+
+    <% @audit_logs.each do |log| %>
+      <%= render "shared/ui_modal", id: "diff-modal-#{log.id}", title: 'Detalhes das Alterações', max_width: "sm:max-w-4xl" do %>
+        <% if log.object_before.present? || log.object_after.present? %>
+          <%
+            model_class = log.item_type.classify.safe_constantize
+            before_data = log.object_before&.except('created_at', 'updated_at') || {}
+            after_data = log.object_after&.except('created_at', 'updated_at') || {}
+
+            if log.event == 'UPDATE'
+              changed_keys = (before_data.keys | after_data.keys).select { |k| before_data[k] != after_data[k] }
+              before_display = before_data.slice(*changed_keys)
+              after_display = after_data.slice(*changed_keys)
+            else
+              before_display = before_data
+              after_display = after_data
+            end
+
+            show_before = log.event != 'INSERT'
+            show_after = log.event != 'DELETE'
+          %>
+          <div class="grid grid-cols-1 md:grid-cols-1 gap-4">
+            <% if show_before %>
+            <div class="bg-red-50 p-4 rounded-lg border border-red-100 overflow-x-auto">
+              <h4 class="text-sm font-semibold text-red-800 mb-2">Anterior</h4>
+              <% if before_display.any? %>
+                <table class="min-w-full divide-y divide-red-200">
+                  <thead class="bg-red-100">
+                    <tr>
+                      <th class="px-3 py-2 text-left text-xs font-medium text-red-800 uppercase tracking-wider w-1/3">Campo</th>
+                      <th class="px-3 py-2 text-left text-xs font-medium text-red-800 uppercase tracking-wider w-2/3">Valor</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-red-100 bg-red-50">
+                    <% before_display.each do |key, value| %>
+                      <tr>
+                        <td class="px-3 py-2 text-xs font-bold text-red-900"><%= model_class ? model_class.human_attribute_name(key) : key.humanize %></td>
+                        <td class="px-3 py-2 text-xs text-red-700 whitespace-pre-wrap"><%= value.nil? ? "Vazio" : value %></td>
+                      </tr>
+                    <% end %>
+                  </tbody>
+                </table>
+              <% else %>
+                <p class="text-xs text-red-500 italic">Sem alterações anteriores relevantes</p>
+              <% end %>
+            </div>
+            <% end %>
+
+            <% if show_after %>
+            <div class="bg-green-50 p-4 rounded-lg border border-green-100 overflow-x-auto">
+              <h4 class="text-sm font-semibold text-green-800 mb-2">Atual</h4>
+              <% if after_display.any? %>
+                <table class="min-w-full divide-y divide-green-200">
+                  <thead class="bg-green-100">
+                    <tr>
+                      <th class="px-3 py-2 text-left text-xs font-medium text-green-800 uppercase tracking-wider w-1/3">Campo</th>
+                      <th class="px-3 py-2 text-left text-xs font-medium text-green-800 uppercase tracking-wider w-2/3">Valor</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-green-100 bg-green-50">
+                    <% after_display.each do |key, value| %>
+                      <tr>
+                        <td class="px-3 py-2 text-xs font-bold text-green-900"><%= model_class ? model_class.human_attribute_name(key) : key.humanize %></td>
+                        <td class="px-3 py-2 text-xs text-green-700 whitespace-pre-wrap"><%= value.nil? ? "Vazio" : value %></td>
+                      </tr>
+                    <% end %>
+                  </tbody>
+                </table>
+              <% else %>
+                <p class="text-xs text-green-500 italic">Sem alterações atuais relevantes</p>
+              <% end %>
+            </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="text-gray-500 italic text-sm">Nenhum dado capturado nesta operação.</p>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+
+  <% if policy(:audit_log).purge? %>
+    <div id="purge-modal"
+         class="fixed inset-0 z-50 overflow-y-auto transition-all duration-300 opacity-0"
+         style="visibility:hidden"
+         aria-labelledby="modal-title"
+         role="dialog"
+         aria-modal="true"
+         inert
+         aria-hidden="true"
+         data-controller="modal"
+         data-modal-target="container">
+
+      <div class="fixed inset-0 bg-gray-900/75 transition-opacity"
+           aria-hidden="true"
+           data-action="click->modal#hide"></div>
+
+      <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+        <div class="relative transform overflow-visible rounded-xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg border border-gray-200">
+          <div class="bg-gray-50 px-4 py-3 sm:px-6 border-b border-gray-100 flex justify-between items-center rounded-t-xl">
+            <h3 class="text-base font-semibold leading-6 text-gray-900" id="modal-title">Confirmar Limpeza de Logs</h3>
+          </div>
+
+          <div class="px-4 py-5 sm:p-6">
+            <div class="sm:flex sm:items-start">
+              <div class="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
+                <svg class="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                </svg>
+              </div>
+              <div class="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left w-full">
+                <div class="mt-2">
+                  <p class="text-sm text-gray-900 mb-4">
+                    Selecione abaixo o ano limite. Todos os logs de auditoria ANTERIORES ao ano selecionado serão apagados do sistema irreversivelmente.
+                  </p>
+
+                  <%= form_with(url: purge_audit_logs_path, method: :post, id: "purgeForm", class: "flex items-center gap-3",
+data: { modal_target: "form" }) do |f| %>
+                    <%= f.label :cutoff_year, "Ano de Corte:", class: "font-semibold text-sm text-gray-900" %>
+                    <%= f.number_field :cutoff_year, value: Date.current.year - 5, min: 2000, max: Date.current.year,
+class: "block w-24 py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" %>
+                  <% end %>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 border-t border-gray-100 rounded-b-xl">
+            <button type="submit" form="purgeForm" class="btn-danger sm:ml-3">Limpar Logs</button>
+            <button type="button" data-action="click->modal#hide" class="btn-back">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

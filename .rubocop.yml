@@ -4,6 +4,7 @@ plugins:
   - rubocop-performance
   - rubocop-capybara
   - rubocop-factory_bot
+  - rubocop-erb
 
 AllCops:
   NewCops: enable

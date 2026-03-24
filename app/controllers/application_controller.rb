@@ -5,6 +5,8 @@ class ApplicationController < ActionController::Base
   allow_browser versions: :modern
 
   before_action :authenticate_user!
+  before_action :set_current_user
+  around_action :set_db_current_user
   include Pundit::Authorization
   include Pagy::Method
 
@@ -17,6 +19,23 @@ class ApplicationController < ActionController::Base
   end
 
   private
+
+  def set_current_user
+    Current.user = current_user
+  end
+
+  def set_db_current_user
+    user_id = Current.user&.id || ""
+    request_id = request.request_id || ""
+
+    # Using SET instead of SET LOCAL because we are outside a transaction block at the controller level
+    ActiveRecord::Base.connection.execute("SET app.current_user_id = '#{user_id}'")
+    ActiveRecord::Base.connection.execute("SET app.request_id = '#{request_id}'")
+    yield
+  ensure
+    ActiveRecord::Base.connection.execute("SET app.current_user_id = ''")
+    ActiveRecord::Base.connection.execute("SET app.request_id = ''")
+  end
 
   def redirect_with_turbo_flash(path, notice: nil, alert: nil)
     respond_to do |format|

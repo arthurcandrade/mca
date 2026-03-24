@@ -8,8 +8,8 @@ pt-BR:
         one: "Acesso"
         other: "Acessos"
       supplier: "Fornecedor"
-      supplier_address: "Endereço do Fornecedor"
-      supplier_contact: "Contato do Fornecedor"
+      supplier_address: "Endereço de Fornecedor"
+      supplier_contact: "Contato de Fornecedor"
       contract: "Contrato"
       payment:
         one: "Pagamento"
@@ -86,6 +86,7 @@ pt-BR:
         city: "Município"
         state: "UF"
       supplier_contact:
+        supplier_id: "Fornecedor"
         name: "Nome"
         position: "Cargo"
         phone_number: "Telefone"
@@ -634,3 +635,8 @@ pt-BR:
     pm: ''
   pundit:
     not_authorized: "Você não tem permissão para realizar esta ação."
+
+  audit_logs:
+    purge:
+      notice: "Limpeza agendada para logs anteriores a %{year}."
+      alert: "Ano de corte inválido."

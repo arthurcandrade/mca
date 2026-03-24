@@ -26,6 +26,7 @@ module Contratosjus
 
     # Set default locale to pt-BR
     config.i18n.default_locale = :'pt-BR'
+    config.active_record.schema_format = :sql
     config.time_zone = "Brasilia"
   end
 end
