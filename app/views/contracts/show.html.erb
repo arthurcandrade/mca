@@ -1,6 +1,6 @@
 <%= render(BreadcrumbComponent.new(breadcrumbs: [
   { name: "Fornecedores", url: suppliers_path },
-  { name: @supplier.name, url: @supplier },
+  { name: @supplier.name.truncate(40), url: @supplier },
   { name: @contract.object_name }
 ])) %>
 

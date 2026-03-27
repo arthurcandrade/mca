@@ -2,16 +2,16 @@
   <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-600">
     <span class="bg-gray-100 px-2 py-1 rounded"><%= commitment_note.process.presence || "-" %></span>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 font-mono">
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
     <%= commitment_note.document_number %>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
     <%= commitment_note.financial_resource_type.name %>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-left font-medium">
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 text-left font-medium">
     <%= humanized_money_with_symbol(commitment_note.commited_value) %>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600 text-left font-medium">
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 text-left font-medium">
     <%= humanized_money_with_symbol(commitment_note.remaining_value) %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap">

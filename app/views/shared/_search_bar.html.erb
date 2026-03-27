@@ -11,7 +11,7 @@
 
 <%
   show_status = local_assigns.fetch(:show_status, true)
-  statuses = local_assigns.fetch(:statuses, 
+  statuses = local_assigns.fetch(:statuses,
 [ [ "Todos", "" ], [ "Ativos / Em Execução", "active" ], [ "Inativos / Encerrados", "inactive" ] ])
   placeholder = local_assigns.fetch(:placeholder, "Pesquisar por termo...")
 %>
@@ -42,6 +42,15 @@
     <div class="w-full md:w-56">
       <%= f.label :status, "Situação", class: "block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1" %>
       <%= f.select :status, options_for_select(statuses, params[:status]), {},
+                   class: "block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %>
+    </div>
+  <% end %>
+
+  <% if local_assigns.fetch(:show_contract_filter, false) %>
+    <div class="w-full md:w-64">
+      <%= f.label :contract_id, "Contrato", class: "block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1" %>
+      <%= f.collection_select :contract_id, Contract.order(:object_name), :id, :object_name,
+                   { include_blank: "Todos", selected: params[:contract_id] },
                    class: "block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %>
     </div>
   <% end %>

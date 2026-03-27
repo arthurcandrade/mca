@@ -7,7 +7,7 @@ RSpec.describe Payment, type: :model do
     subject { build(:payment) }
 
     it { is_expected.to validate_presence_of(:description) }
-    it { is_expected.to validate_length_of(:description).is_at_most(100) }
+    it { is_expected.to validate_length_of(:description).is_at_most(80) }
   end
 
   describe "associations" do

@@ -1,5 +1,5 @@
 <tr id="<%= dom_id(invoice) %>" class="hover:bg-gray-50">
-  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><%= invoice.invoice_number %></td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><%= invoice.identification %></td>
   <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= invoice.reference_month %></td>
   <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= invoice.start_date.strftime("%d/%m/%Y") %> - <%= invoice.end_date.strftime("%d/%m/%Y") %></td>
   <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-blue-600"><%= humanized_money_with_symbol(invoice.paid_value) %></td>
@@ -7,7 +7,7 @@
   <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
     <div class="flex items-center space-x-3 w-[120px] justify-end flex-shrink-0">
       <% if policy(invoice).update? %>
-        <%= link_to "Editar", 
+        <%= link_to "Editar",
 edit_supplier_contract_payment_invoice_path(invoice.payment.contract.supplier, invoice.payment.contract, invoice.payment, invoice), class: "btn-edit" %>
       <% end %>
       <% if policy(invoice).destroy? %>
@@ -15,9 +15,9 @@ edit_supplier_contract_payment_invoice_path(invoice.payment.contract.supplier, i
                 class="btn-delete"
                 onclick="showModal(this.dataset.modalIdParam, { url: this.dataset.modalUrlParam, message: this.dataset.modalMessageParam })"
                 data-modal-id-param="deleteModal"
-                data-modal-url-param="<%= supplier_contract_payment_invoice_path(invoice.payment.contract.supplier, invoice.payment.contract, invoice.payment, 
+                data-modal-url-param="<%= supplier_contract_payment_invoice_path(invoice.payment.contract.supplier, invoice.payment.contract, invoice.payment,
 invoice) %>"
-                data-modal-message-param="Tem certeza que deseja excluir a fatura #<%= invoice.invoice_number %>?">
+                data-modal-message-param="Tem certeza que deseja excluir a fatura #<%= invoice.identification %>?">
           Excluir
         </button>
       <% end %>

@@ -1,8 +1,0 @@
-<%= turbo_stream.update "payments-container" do %>
-  <%= render "payments/payments_table", payments: @contract.payments, show_delete_action: true %>
-<% end %>
-<%= turbo_stream.append "flash-messages" do %>
-  <div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>
-<% end %>
-<%= turbo_stream.append "flash-messages", 
-render(FlashComponent.new(type: "notice", message: "Pagamento criado com sucesso.")) %>

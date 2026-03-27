@@ -1,11 +1,38 @@
 <div class="w-full">
-  <div class="sm:flex sm:items-center sm:justify-between mb-8">
-    <div>
-      <h2 class="text-3xl font-bold text-gray-900"><%= Payment.model_name.human(count: 2) %></h2>
-    </div>
-  </div>
+  <% if @contract.present? %>
+    <%= render(BreadcrumbComponent.new(breadcrumbs: [
+      { name: "Fornecedores", url: suppliers_path },
+      { name: @supplier.name.truncate(40), url: @supplier },
+      { name: @contract.object_name.truncate(40), url: [@supplier, @contract] },
+      { name: "Pagamentos" }
+    ])) %>
 
-  <%= render "shared/search_bar", path: payments_path, frame: "payments", show_status: false %>
+    <div class="sm:flex sm:items-center sm:justify-between mb-8 mt-6">
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900">Pagamentos de <%= @contract.object_name %></h2>
+      </div>
+      <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
+        <button type="button" class="btn-success" onclick="showModal('new-payment-modal')">
+          Adicionar Pagamento
+        </button>
+      </div>
+    </div>
+
+    <%= render "shared/search_bar", path: contract_payments_path(@contract), frame: "payments", show_status: false %>
+
+    <%= render "shared/ui_modal", id: "new-payment-modal", title: "Novo Pagamento", max_width: "sm:max-w-2xl", show: @payment&.errors&.any? do %>
+      <%= render "payments/form", payment: @payment, submit_text: "Salvar" %>
+    <% end %>
+
+  <% else %>
+    <div class="sm:flex sm:items-center sm:justify-between mb-8">
+      <div>
+        <h2 class="text-3xl font-bold text-gray-900">Pagamentos</h2>
+      </div>
+    </div>
+
+    <%= render "shared/search_bar", path: payments_path, frame: "payments", show_status: false, show_contract_filter: true %>
+  <% end %>
 
   <%= turbo_frame_tag "payments" do %>
     <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-200">
@@ -13,45 +40,59 @@
         <table class="min-w-full divide-y divide-gray-200">
           <thead class="bg-gray-50">
             <tr>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                <%= sort_link "contract_id", "Contrato", frame: "payments" %>
-              </th>
+              <% unless @contract.present? %>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Contrato
+                </th>
+              <% end %>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                 Descrição
               </th>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                Faturas
+              </th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                Total
+              </th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                 <%= sort_link "created_at", "Data", frame: "payments" %>
               </th>
-              <th class="relative px-6 py-3">
-                <span class="sr-only">Ações</span>
-              </th>
+              <th></th>
             </tr>
           </thead>
           <tbody class="bg-white divide-y divide-gray-200">
             <% if @payments.any? %>
               <% @payments.each do |payment| %>
                 <tr class="hover:bg-gray-50 transition-colors">
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
-                    <%= link_to payment.contract.object_name.truncate(40), [payment.contract.supplier, payment.contract], 
+                  <% unless @contract.present? %>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                      <%= link_to payment.contract.object_name.truncate(40), [payment.contract.supplier, payment.contract],
 class: "hover:text-blue-600 font-medium", data: { turbo: false } %>
-                    <div class="text-xs text-gray-500"><%= payment.contract.supplier.name %></div>
-                  </td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      <div class="text-xs text-gray-500"><%= payment.contract.supplier.name.truncate(40) %></div>
+                    </td>
+                  <% end %>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                     <%= payment.description.presence || "Sem descrição" %>
                   </td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                    <%= payment.invoices.count %>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                    <%= humanized_money_with_symbol(payment.invoices_total_paid_value) %>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
                     <%= l payment.created_at.to_date %>
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                    <%= link_to "Visualizar", [ payment.contract.supplier, payment.contract, payment ], class: "btn-view", 
+                    <%= link_to "Visualizar", [ payment.contract.supplier, payment.contract, payment ], class: "btn-view",
 data: { turbo: false } %>
                   </td>
                 </tr>
               <% end %>
             <% else %>
               <tr>
-                <td colspan="4">
-                  <%= render "shared/empty_state" %>
+                <td colspan="<%= @contract.present? ? 5 : 6 %>">
+                  <%= render "shared/empty_state", title: "Nenhum pagamento encontrado" %>
                 </td>
               </tr>
             <% end %>

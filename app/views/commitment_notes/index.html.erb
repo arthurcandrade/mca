@@ -34,7 +34,7 @@
                 <%= sort_link "commited_value_cents", "Valor Empenhado", frame: "commitment_notes" %>
               </th>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Valor Restante
+                <%= sort_link "remaining_value_cents", "Valor Disponível", frame: "commitment_notes" %>
               </th>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                 Situação
@@ -67,13 +67,13 @@
   <% end %>
 </div>
 
-<%= render "shared/ui_modal", id: "new-commitment-note-modal", title: "Nova Nota de Empenho", max_width: "sm:max-w-7xl", 
+<%= render "shared/ui_modal", id: "new-commitment-note-modal", title: "Nova Nota de Empenho", max_width: "sm:max-w-7xl",
 show: @commitment_note&.errors&.any? && @commitment_note&.new_record? do %>
   <%= render "form", commitment_note: @commitment_note || CommitmentNote.new, submit_text: "Criar Nota de Empenho" %>
 <% end %>
 
 <% @commitment_notes.each do |note| %>
-  <%= render "shared/ui_modal", id: "edit-commitment-note-modal-#{note.id}", title: "Editar Nota de Empenho", 
+  <%= render "shared/ui_modal", id: "edit-commitment-note-modal-#{note.id}", title: "Editar Nota de Empenho",
 max_width: "sm:max-w-7xl", show: @commitment_note&.id == note.id && @commitment_note&.errors&.any? && @commitment_note&.persisted? do %>
     <%= render "form", commitment_note: note, submit_text: "Atualizar Nota de Empenho" %>
   <% end %>

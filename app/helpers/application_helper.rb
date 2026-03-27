@@ -10,7 +10,7 @@ module ApplicationHelper
     icon = if column == params[:sort]
              direction == "asc" ? "↓" : "↑"
            else
-             ""
+             "↑↓"
            end
 
     link_to safe_join([ title, icon ], " "),

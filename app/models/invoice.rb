@@ -13,7 +13,7 @@ class Invoice < ApplicationRecord
     julho: 7, agosto: 8, setembro: 9, outubro: 10, novembro: 11, dezembro: 12
   }
 
-  validates :invoice_number, presence: true, uniqueness: true
+  validates :identification, presence: true, uniqueness: true, length: { maximum: 64 }
   validates :start_date, presence: true
   validates :end_date, presence: true
   validates :reference_month, presence: true

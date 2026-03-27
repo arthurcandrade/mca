@@ -1,3 +1,8 @@
+<%= render(BreadcrumbComponent.new(breadcrumbs: [
+  { name: "Fornecedores", url: suppliers_path },
+  { name: @supplier.name.truncate(40), url: @supplier },
+  { name: "Contatos" }
+])) %>
 
 <div class="bg-white rounded-lg shadow-sm border border-gray-200">
   <div class="px-6 py-4 border-b border-gray-200">
@@ -19,7 +24,7 @@
   </div>
 </div>
 
-<%= render "shared/ui_modal", id: "new-contact-modal", title: "Novo Contato", max_width: "sm:max-w-7xl", 
+<%= render "shared/ui_modal", id: "new-contact-modal", title: "Novo Contato", max_width: "sm:max-w-7xl",
 show: @supplier_contact&.errors&.any? && @supplier_contact&.new_record? do %>
   <%= form_with model: [ @supplier, @supplier_contact || @supplier.supplier_contacts.build ], class: "space-y-6" do |form| %>
     <%= render "form", form: form %>

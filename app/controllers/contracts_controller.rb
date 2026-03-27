@@ -75,10 +75,11 @@ class ContractsController < ApplicationController
   end
 
   def contract_params
-    params.expect(contract: [ :start_date, :end_date, :contract_type, :object_name, :description,
-                              :total_value, :process, :notice_number, :limit_date, :monthly_value,
-                              :additive_term_type, :contract_plan_id,
-                              { management_team_members_attributes: %i[id team_member_id
-                                                                       contract_management_role_id _destroy] } ])
+    params.require(:contract).permit(
+      :start_date, :end_date, :contract_type, :object_name, :description,
+      :total_value, :process, :notice_number, :limit_date, :monthly_value,
+      :additive_term_type, :contract_plan_id,
+      management_team_members_attributes: %i[id team_member_id contract_management_role_id _destroy]
+    )
   end
 end

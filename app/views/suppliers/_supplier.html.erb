@@ -3,7 +3,7 @@
     <div class="text-sm font-medium text-gray-900"><%= supplier.name %></div>
     <div class="text-xs text-gray-500"><%= supplier.trade %></div>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 font-mono">
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
     <%= supplier.formatted_document_identifier %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap">
@@ -15,8 +15,8 @@
   </td>
   <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
     <div class="flex justify-end gap-3">
-      <%= link_to "Contatos", supplier_supplier_contacts_path(supplier), class: "btn-warning", data: { turbo: false } %>
       <%= link_to "Visualizar", supplier, class: "btn-view", data: { turbo: false } %>
+      <%= link_to "Contatos", supplier_supplier_contacts_path(supplier), class: "btn-warning", data: { turbo: false } %>
       <% if policy(supplier).edit? %>
         <button onclick="showModal('edit-supplier-modal-<%= supplier.id %>')" class="btn-edit">
           Editar

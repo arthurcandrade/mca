@@ -1,7 +1,7 @@
 <%= render(BreadcrumbComponent.new(breadcrumbs: [
   { name: "Fornecedores", url: suppliers_path },
-  { name: @supplier.name, url: @supplier },
-  { name: @contract.object_name, url: [@supplier, @contract] },
+  { name: @supplier.name.truncate(40), url: @supplier },
+  { name: @contract.object_name.truncate(40), url: [@supplier, @contract] },
   { name: "Pagamento", url: [@supplier, @contract, @payment] },
   { name: "Fatura" }
 ])) %>
@@ -12,7 +12,7 @@
       <h2 class="text-2xl font-bold text-gray-900">Visão Geral da Fatura</h2>
       <div class="flex space-x-3">
 
-        <%= link_to "Editar", edit_supplier_contract_payment_invoice_path(@supplier, @contract, @payment, @invoice), 
+        <%= link_to "Editar", edit_supplier_contract_payment_invoice_path(@supplier, @contract, @payment, @invoice),
 class: "btn-primary" %>
       </div>
     </div>
@@ -28,8 +28,8 @@ class: "btn-primary" %>
       <div class="px-4 py-5 sm:p-6">
         <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
           <div class="sm:col-span-2">
-            <dt class="text-sm font-medium text-gray-700"><%= Invoice.human_attribute_name(:invoice_number) %></dt>
-            <dd class="mt-1 text-base font-semibold text-gray-900 font-mono tracking-wide bg-gray-100 inline-flex px-2 py-1 rounded"><%= @invoice.invoice_number %></dd>
+            <dt class="text-sm font-medium text-gray-700"><%= Invoice.human_attribute_name(:identification) %></dt>
+            <dd class="mt-1 text-base font-semibold text-gray-900 font-mono tracking-wide bg-gray-100 inline-flex px-2 py-1 rounded"><%= @invoice.identification %></dd>
           </div>
 
           <div class="sm:col-span-2">

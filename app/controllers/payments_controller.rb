@@ -10,8 +10,12 @@ class PaymentsController < ApplicationController
     authorize Payment
     @payments = policy_scope(Payment).includes(contract: :supplier)
 
-    # Filter by contract if provided (works for both nested route and query param)
-    @payments = @payments.where(contract_id: params[:contract_id]) if params[:contract_id].present?
+    if params[:contract_id].present?
+      @contract = Contract.find(params[:contract_id])
+      @supplier = @contract.supplier
+      @payments = @payments.where(contract_id: @contract.id)
+      @payment = @contract.payments.build
+    end
 
     @payments = apply_listing_filters(@payments)
     @payments = paginate(@payments)
@@ -36,12 +40,11 @@ class PaymentsController < ApplicationController
     authorize @payment
 
     if @payment.save
-      respond_to do |format|
-        format.html { redirect_to [ @supplier, @contract, @payment ], notice: t(".success") }
-        format.turbo_stream
-      end
+      redirect_to contract_payments_path(@contract), notice: t(".success")
     else
-      render "contracts/show", status: :unprocessable_content
+      @payments = apply_listing_filters(@contract.payments.includes(:supplier))
+      @payments = paginate(@payments)
+      render :index, status: :unprocessable_content
     end
   end
 

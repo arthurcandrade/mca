@@ -6,13 +6,13 @@ class CommitmentNote < ApplicationRecord
   has_many :invoices, through: :invoice_commitment_notes
   has_many :payments, through: :invoices
 
-  validates :process, presence: true
-  validates :source_number, presence: true
-  validates :action_identifier, presence: true
-  validates :document_number, presence: true, uniqueness: true
+  validates :process, presence: true, length: { maximum: 16 }
+  validates :source_number, presence: true, length: { maximum: 64 }
+  validates :action_identifier, presence: true, length: { maximum: 64 }
+  validates :document_number, presence: true, uniqueness: true, length: { maximum: 64 }
   validates :commited_value, presence: true, numericality: { greater_than: 0 }
-  validates :expense_nature, presence: true
-  validates :nature_description, presence: true
+  validates :expense_nature, presence: true, length: { maximum: 64 }
+  validates :nature_description, presence: true, length: { maximum: 256 }
 
   scope :search, lambda { |query|
     return all if query.blank?

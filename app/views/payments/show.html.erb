@@ -1,8 +1,9 @@
 <%= render(::BreadcrumbComponent.new(breadcrumbs: [
   { name: 'Fornecedores', url: suppliers_path },
-  { name: @supplier.name, url: @supplier },
-  { name: @contract.object_name, url: [@supplier, @contract] },
-  { name: 'Pagamento' }
+  { name: @supplier.name.truncate(40), url: @supplier },
+  { name: @contract.object_name.truncate(40), url: [@supplier, @contract] },
+  { name: 'Pagamentos', url: contract_payments_path(@contract) },
+  { name: @payment.description.truncate(40) }
 ])) %>
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start mb-8">
@@ -12,6 +13,11 @@
         <h3 class="text-lg leading-6 font-semibold text-gray-900">Detalhes do Pagamento</h3>
         <p class="mt-1 max-w-2xl text-sm text-gray-700">Informações principais associadas à liquidação.</p>
       </div>
+      <% if policy(@payment).update? %>
+        <button type="button" class="btn-primary" onclick="showModal('edit-payment-modal')">
+          Editar
+        </button>
+      <% end %>
     </div>
     <div class="px-4 py-5 sm:p-6">
       <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
@@ -67,7 +73,7 @@
 
 
 
-<%= render "shared/ui_modal", id: "new-invoice-modal", title: "Nova Fatura", max_width: "sm:max-w-7xl", 
+<%= render "shared/ui_modal", id: "new-invoice-modal", title: "Nova Fatura", max_width: "sm:max-w-7xl",
 show: @new_invoice&.errors&.any? do %>
   <%= render "invoices/form", invoice: @new_invoice || @payment.invoices.build, submit_text: "Criar Fatura" %>
 <% end %>
@@ -75,9 +81,13 @@ show: @new_invoice&.errors&.any? do %>
 <div id="invoice-modals">
 <% @payment.invoices.reject(&:new_record?).each do |invoice| %>
   <% current_invoice = @invoice&.id == invoice.id && @invoice&.errors&.any? ? @invoice : invoice %>
-  <%= render "shared/ui_modal", id: "edit-invoice-modal-#{current_invoice.id}", title: "Editar Fatura", 
+  <%= render "shared/ui_modal", id: "edit-invoice-modal-#{current_invoice.id}", title: "Editar Fatura",
 max_width: "sm:max-w-7xl", show: @invoice&.id == current_invoice.id && @invoice&.errors&.any? do %>
     <%= render "invoices/form", invoice: current_invoice, submit_text: "Atualizar Fatura" %>
   <% end %>
 <% end %>
 </div>
+
+<%= render "shared/ui_modal", id: "edit-payment-modal", title: "Editar Pagamento", max_width: "sm:max-w-2xl", show: @payment.errors.any? do %>
+  <%= render "payments/form", payment: @payment, submit_text: "Atualizar" %>
+<% end %>

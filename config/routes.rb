@@ -45,7 +45,9 @@ Rails.application.routes.draw do
   get "search_cnpj", to: "cnpjs#search"
 
   resources :contract_plans
-  resources :contracts, only: [ :index ]
+  resources :contracts, only: [ :index ] do
+    resources :payments, only: [ :index ], controller: "payments"
+  end
   resources :payments, only: [ :index ]
 
   resources :suppliers, except: [ :destroy ] do

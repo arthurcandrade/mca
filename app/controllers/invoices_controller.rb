@@ -67,9 +67,9 @@ class InvoicesController < ApplicationController
   end
 
   def invoice_params
-    params.expect(
-      invoice: [ :invoice_number, :start_date, :end_date, :paid_value, :reference_month,
-                 { invoice_commitment_notes_attributes: %i[id commitment_note_id used_value _destroy] } ]
+    params.require(:invoice).permit(
+      :identification, :start_date, :end_date, :paid_value, :reference_month,
+      invoice_commitment_notes_attributes: %i[id commitment_note_id used_value _destroy]
     )
   end
 end

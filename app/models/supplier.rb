@@ -23,7 +23,8 @@ class Supplier < ApplicationRecord
 
   before_validation :clean_document_identifier, if: :document_identifier_changed?
 
-  validates :name, presence: true
+  validates :name, presence: true, length: { maximum: 255 }
+  validates :trade, length: { maximum: 255 }
   validates :document_identifier, presence: true, uniqueness: true, format: { with: /\A\d{14}\z/, message: :invalid }
 
   def formatted_document_identifier

@@ -119,10 +119,10 @@ CREATE TABLE public.ar_internal_metadata (
 
 CREATE TABLE public.assignments (
     id bigint NOT NULL,
-    created_at timestamp(6) without time zone NOT NULL,
+    user_id bigint NOT NULL,
     role_id bigint NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL,
-    user_id bigint NOT NULL
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
 );
 
 
@@ -200,19 +200,19 @@ CREATE TABLE public.audit_logs_2027 (
 
 CREATE TABLE public.commitment_notes (
     id bigint NOT NULL,
+    source_number character varying,
     action_identifier character varying,
+    document_number character varying,
+    reference character varying,
+    compressed_allocation character varying,
     commited_value_cents bigint DEFAULT 0 NOT NULL,
     commited_value_currency character varying DEFAULT 'BRL'::character varying NOT NULL,
-    compressed_allocation character varying,
-    created_at timestamp(6) without time zone NOT NULL,
-    document_number character varying,
     expense_nature character varying,
-    financial_resource_type_id bigint,
-    nature_description character varying,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL,
     process character varying,
-    reference character varying,
-    source_number character varying,
-    updated_at timestamp(6) without time zone NOT NULL
+    nature_description character varying,
+    financial_resource_type_id bigint
 );
 
 
@@ -241,9 +241,9 @@ ALTER SEQUENCE public.commitment_notes_id_seq OWNED BY public.commitment_notes.i
 
 CREATE TABLE public.contract_management_roles (
     id bigint NOT NULL,
+    name character varying,
     active boolean DEFAULT true,
     created_at timestamp(6) without time zone NOT NULL,
-    name character varying,
     updated_at timestamp(6) without time zone NOT NULL
 );
 
@@ -273,26 +273,26 @@ ALTER SEQUENCE public.contract_management_roles_id_seq OWNED BY public.contract_
 
 CREATE TABLE public.contract_plans (
     id bigint NOT NULL,
-    contract_model integer DEFAULT 0,
-    contract_type_id bigint,
-    created_at timestamp(6) without time zone NOT NULL,
-    department_id bigint,
-    description character varying,
-    estimated_date date,
-    estimated_value_cents bigint DEFAULT 0 NOT NULL,
-    estimated_value_currency character varying DEFAULT 'BRL'::character varying NOT NULL,
-    financial_resource_type_id bigint NOT NULL,
-    justification character varying,
-    local_description character varying,
-    object_name character varying,
     pca_code character varying,
     pca_year character varying,
-    pendency_description character varying,
-    priority_level integer DEFAULT 0,
+    object_name character varying,
     process character varying,
+    department_id bigint,
+    description character varying,
+    justification character varying,
+    estimated_value_cents bigint DEFAULT 0 NOT NULL,
+    estimated_value_currency character varying DEFAULT 'BRL'::character varying NOT NULL,
+    priority_level integer DEFAULT 0,
+    estimated_date date,
+    pendency_description character varying,
+    local_description character varying,
+    contract_type_id bigint,
     registration_date date,
     status integer DEFAULT 0,
+    contract_model integer DEFAULT 0,
     step integer DEFAULT 0,
+    financial_resource_type_id bigint NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
 
@@ -322,9 +322,9 @@ ALTER SEQUENCE public.contract_plans_id_seq OWNED BY public.contract_plans.id;
 
 CREATE TABLE public.contract_types (
     id bigint NOT NULL,
+    name character varying,
     active boolean DEFAULT true,
     created_at timestamp(6) without time zone NOT NULL,
-    name character varying,
     updated_at timestamp(6) without time zone NOT NULL
 );
 
@@ -354,23 +354,23 @@ ALTER SEQUENCE public.contract_types_id_seq OWNED BY public.contract_types.id;
 
 CREATE TABLE public.contracts (
     id bigint NOT NULL,
-    additive_term_type integer,
-    contract_plan_id bigint,
-    contract_type integer DEFAULT 1,
-    created_at timestamp(6) without time zone NOT NULL,
-    description text,
+    start_date date,
     end_date date,
+    object_name character varying,
+    total_value_cents bigint DEFAULT 0 NOT NULL,
+    total_value_currency character varying DEFAULT 'BRL'::character varying NOT NULL,
+    process character varying,
+    notice_number character varying,
     limit_date date,
     monthly_value_cents bigint DEFAULT 0 NOT NULL,
     monthly_value_currency character varying DEFAULT 'BRL'::character varying NOT NULL,
-    notice_number character varying,
-    object_name character varying,
-    process character varying,
-    start_date date,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL,
     supplier_id bigint NOT NULL,
-    total_value_cents bigint DEFAULT 0 NOT NULL,
-    total_value_currency character varying DEFAULT 'BRL'::character varying NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    description text,
+    contract_plan_id bigint,
+    additive_term_type integer,
+    contract_type integer DEFAULT 1
 );
 
 
@@ -399,9 +399,9 @@ ALTER SEQUENCE public.contracts_id_seq OWNED BY public.contracts.id;
 
 CREATE TABLE public.departments (
     id bigint NOT NULL,
+    name character varying,
     active boolean DEFAULT true,
     created_at timestamp(6) without time zone NOT NULL,
-    name character varying,
     updated_at timestamp(6) without time zone NOT NULL
 );
 
@@ -431,9 +431,9 @@ ALTER SEQUENCE public.departments_id_seq OWNED BY public.departments.id;
 
 CREATE TABLE public.financial_resource_types (
     id bigint NOT NULL,
+    name character varying,
     active boolean DEFAULT true,
     created_at timestamp(6) without time zone NOT NULL,
-    name character varying,
     updated_at timestamp(6) without time zone NOT NULL
 );
 
@@ -463,12 +463,12 @@ ALTER SEQUENCE public.financial_resource_types_id_seq OWNED BY public.financial_
 
 CREATE TABLE public.invoice_commitment_notes (
     id bigint NOT NULL,
-    commitment_note_id bigint NOT NULL,
-    created_at timestamp(6) without time zone NOT NULL,
     invoice_id bigint NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL,
+    commitment_note_id bigint NOT NULL,
     used_value_cents bigint DEFAULT 0 NOT NULL,
-    used_value_currency character varying DEFAULT 'BRL'::character varying NOT NULL
+    used_value_currency character varying DEFAULT 'BRL'::character varying NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
 );
 
 
@@ -497,12 +497,12 @@ ALTER SEQUENCE public.invoice_commitment_notes_id_seq OWNED BY public.invoice_co
 
 CREATE TABLE public.invoices (
     id bigint NOT NULL,
-    created_at timestamp(6) without time zone NOT NULL,
-    end_date date,
-    invoice_number bigint,
     payment_id bigint NOT NULL,
-    reference_month integer,
+    identification character varying,
     start_date date,
+    end_date date,
+    reference_month integer,
+    created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
 
@@ -532,9 +532,9 @@ ALTER SEQUENCE public.invoices_id_seq OWNED BY public.invoices.id;
 
 CREATE TABLE public.job_titles (
     id bigint NOT NULL,
+    name character varying,
     active boolean DEFAULT true,
     created_at timestamp(6) without time zone NOT NULL,
-    name character varying,
     updated_at timestamp(6) without time zone NOT NULL
 );
 
@@ -565,9 +565,9 @@ ALTER SEQUENCE public.job_titles_id_seq OWNED BY public.job_titles.id;
 CREATE TABLE public.management_team_members (
     id bigint NOT NULL,
     contract_id bigint NOT NULL,
+    team_member_id bigint NOT NULL,
     contract_management_role_id bigint NOT NULL,
     created_at timestamp(6) without time zone NOT NULL,
-    team_member_id bigint NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
 
@@ -598,8 +598,8 @@ ALTER SEQUENCE public.management_team_members_id_seq OWNED BY public.management_
 CREATE TABLE public.payments (
     id bigint NOT NULL,
     contract_id bigint NOT NULL,
+    description character varying,
     created_at timestamp(6) without time zone NOT NULL,
-    description character varying(100),
     updated_at timestamp(6) without time zone NOT NULL
 );
 
@@ -630,9 +630,9 @@ ALTER SEQUENCE public.payments_id_seq OWNED BY public.payments.id;
 CREATE TABLE public.planning_team_members (
     id bigint NOT NULL,
     contract_plan_id bigint NOT NULL,
-    created_at timestamp(6) without time zone NOT NULL,
-    plan_role integer,
     team_member_id bigint NOT NULL,
+    plan_role integer,
+    created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
 
@@ -662,9 +662,9 @@ ALTER SEQUENCE public.planning_team_members_id_seq OWNED BY public.planning_team
 
 CREATE TABLE public.roles (
     id bigint NOT NULL,
-    created_at timestamp(6) without time zone NOT NULL,
     name character varying NOT NULL,
     slug character varying NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
 
@@ -703,14 +703,14 @@ CREATE TABLE public.schema_migrations (
 
 CREATE TABLE public.supplier_addresses (
     id bigint NOT NULL,
+    supplier_id bigint NOT NULL,
+    postal_code character varying,
+    street_address character varying,
+    district character varying,
     city character varying,
+    state character varying,
     complement character varying,
     created_at timestamp(6) without time zone NOT NULL,
-    district character varying,
-    postal_code character varying,
-    state character varying,
-    street_address character varying,
-    supplier_id bigint NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
 
@@ -740,12 +740,12 @@ ALTER SEQUENCE public.supplier_addresses_id_seq OWNED BY public.supplier_address
 
 CREATE TABLE public.supplier_contacts (
     id bigint NOT NULL,
-    created_at timestamp(6) without time zone NOT NULL,
-    email_address character varying,
-    name character varying,
-    phone_number character varying,
-    "position" character varying,
     supplier_id bigint NOT NULL,
+    name character varying,
+    "position" character varying,
+    phone_number character varying,
+    email_address character varying,
+    created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
 
@@ -775,10 +775,10 @@ ALTER SEQUENCE public.supplier_contacts_id_seq OWNED BY public.supplier_contacts
 
 CREATE TABLE public.suppliers (
     id bigint NOT NULL,
-    created_at timestamp(6) without time zone NOT NULL,
-    document_identifier character varying,
     name character varying,
     trade character varying,
+    document_identifier character varying,
+    created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
 
@@ -808,13 +808,13 @@ ALTER SEQUENCE public.suppliers_id_seq OWNED BY public.suppliers.id;
 
 CREATE TABLE public.team_members (
     id bigint NOT NULL,
-    active boolean DEFAULT true NOT NULL,
-    created_at timestamp(6) without time zone NOT NULL,
-    department_id bigint NOT NULL,
-    email character varying,
-    job_title_id bigint NOT NULL,
     name character varying,
     registration character varying,
+    email character varying,
+    active boolean DEFAULT true NOT NULL,
+    job_title_id bigint NOT NULL,
+    department_id bigint NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
 
@@ -844,18 +844,18 @@ ALTER SEQUENCE public.team_members_id_seq OWNED BY public.team_members.id;
 
 CREATE TABLE public.users (
     id bigint NOT NULL,
-    active boolean DEFAULT true,
-    created_at timestamp(6) without time zone NOT NULL,
     email character varying DEFAULT ''::character varying NOT NULL,
     encrypted_password character varying DEFAULT ''::character varying NOT NULL,
-    name character varying NOT NULL,
-    provider character varying,
-    registration character varying NOT NULL,
-    remember_created_at timestamp(6) without time zone,
-    reset_password_sent_at timestamp(6) without time zone,
     reset_password_token character varying,
+    reset_password_sent_at timestamp(6) without time zone,
+    remember_created_at timestamp(6) without time zone,
+    name character varying NOT NULL,
+    registration character varying NOT NULL,
     uid character varying,
-    updated_at timestamp(6) without time zone NOT NULL
+    provider character varying,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL,
+    active boolean DEFAULT true
 );
 
 
@@ -1247,6 +1247,13 @@ CREATE INDEX index_assignments_on_user_id ON public.assignments USING btree (use
 
 
 --
+-- Name: index_assignments_on_user_id_and_role_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_assignments_on_user_id_and_role_id ON public.assignments USING btree (user_id, role_id);
+
+
+--
 -- Name: index_commitment_notes_on_document_number; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -1296,6 +1303,13 @@ CREATE INDEX index_contracts_on_supplier_id ON public.contracts USING btree (sup
 
 
 --
+-- Name: index_invoice_comm_notes_on_invoice_and_note; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_invoice_comm_notes_on_invoice_and_note ON public.invoice_commitment_notes USING btree (invoice_id, commitment_note_id);
+
+
+--
 -- Name: index_invoice_commitment_notes_on_commitment_note_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -1310,10 +1324,10 @@ CREATE INDEX index_invoice_commitment_notes_on_invoice_id ON public.invoice_comm
 
 
 --
--- Name: index_invoices_on_invoice_number; Type: INDEX; Schema: public; Owner: -
+-- Name: index_invoices_on_identification; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE UNIQUE INDEX index_invoices_on_invoice_number ON public.invoices USING btree (invoice_number);
+CREATE UNIQUE INDEX index_invoices_on_identification ON public.invoices USING btree (identification);
 
 
 --
@@ -1321,6 +1335,13 @@ CREATE UNIQUE INDEX index_invoices_on_invoice_number ON public.invoices USING bt
 --
 
 CREATE INDEX index_invoices_on_payment_id ON public.invoices USING btree (payment_id);
+
+
+--
+-- Name: index_invoices_on_payment_id_and_identification; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_invoices_on_payment_id_and_identification ON public.invoices USING btree (payment_id, identification);
 
 
 --
@@ -1359,6 +1380,13 @@ CREATE INDEX index_planning_team_members_on_contract_plan_id ON public.planning_
 
 
 --
+-- Name: index_planning_team_members_on_plan_and_member; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_planning_team_members_on_plan_and_member ON public.planning_team_members USING btree (contract_plan_id, team_member_id);
+
+
+--
 -- Name: index_planning_team_members_on_team_member_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -1394,6 +1422,13 @@ CREATE INDEX index_supplier_contacts_on_supplier_id ON public.supplier_contacts 
 
 
 --
+-- Name: index_suppliers_on_document_identifier; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_suppliers_on_document_identifier ON public.suppliers USING btree (document_identifier);
+
+
+--
 -- Name: index_team_members_on_department_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -1401,10 +1436,24 @@ CREATE INDEX index_team_members_on_department_id ON public.team_members USING bt
 
 
 --
+-- Name: index_team_members_on_email; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_team_members_on_email ON public.team_members USING btree (email);
+
+
+--
 -- Name: index_team_members_on_job_title_id; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX index_team_members_on_job_title_id ON public.team_members USING btree (job_title_id);
+
+
+--
+-- Name: index_team_members_on_registration; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_team_members_on_registration ON public.team_members USING btree (registration);
 
 
 --
@@ -1769,7 +1818,6 @@ INSERT INTO "schema_migrations" (version) VALUES
 ('20260226142657'),
 ('20260226142655'),
 ('20260226133936'),
-('20260210000002'),
 ('20260209212749'),
 ('20260206174741'),
 ('20251105200136'),

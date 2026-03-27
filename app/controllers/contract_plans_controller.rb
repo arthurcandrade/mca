@@ -70,14 +70,14 @@ class ContractPlansController < ApplicationController
   end
 
   def contract_plan_params
-    params.expect(
-      contract_plan: [ :pca_code, :pca_year, :object_name, :process,
-                       :department_id, :description, :justification,
-                       :estimated_value, :priority_level, :estimated_date,
-                       :pendency_description, :local_description, :contract_type_id,
-                       :registration_date, :status, :contract_model,
-                       :step, :financial_resource_type_id,
-                       { planning_team_members_attributes: %i[id team_member_id plan_role _destroy] } ]
+    params.require(:contract_plan).permit(
+      :pca_code, :pca_year, :object_name, :process,
+      :department_id, :description, :justification,
+      :estimated_value, :priority_level, :estimated_date,
+      :pendency_description, :local_description, :contract_type_id,
+      :registration_date, :status, :contract_model,
+      :step, :financial_resource_type_id,
+      planning_team_members_attributes: %i[id team_member_id plan_role _destroy]
     )
   end
 end

@@ -13,7 +13,7 @@ class Payment < ApplicationRecord
     where("description ILIKE :q", q: "%#{query}%")
   }
 
-  validates :description, presence: true, length: { maximum: 100 }
+  validates :description, presence: true, length: { maximum: 64 }
 
   def invoices_total_paid_value
     Money.new(invoice_commitment_notes.sum(:used_value_cents), "BRL")

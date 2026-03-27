@@ -39,9 +39,7 @@
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                 <%= sort_link "estimated_value_cents", ContractPlan.human_attribute_name(:estimated_value), frame: "contract_plans" %>
               </th>
-              <th class="relative px-6 py-3 text-right">
-                <span class="sr-only">Ações</span>
-              </th>
+              <th></th>
             </tr>
           </thead>
           <tbody id="contract_plans_tbody" class="bg-white divide-y divide-gray-200">
@@ -65,14 +63,14 @@
   <% end %>
 </div>
 
-<%= render "shared/ui_modal", id: "new-contract-plan-modal", title: "Novo Plano de Contratação", 
+<%= render "shared/ui_modal", id: "new-contract-plan-modal", title: "Novo Plano de Contratação",
 max_width: "sm:max-w-7xl", show: @contract_plan&.errors&.any? && @contract_plan&.new_record? do %>
   <%= render "modal_form", contract_plan: @contract_plan || ContractPlan.new(pca_year: Time.current.year) %>
 <% end %>
 
 <% if @contract_plans.any? %>
   <% @contract_plans.each do |plan| %>
-    <%= render "shared/ui_modal", id: "edit-contract-plan-modal-#{plan.id}", title: "Editar Plano de Contratação", 
+    <%= render "shared/ui_modal", id: "edit-contract-plan-modal-#{plan.id}", title: "Editar Plano de Contratação",
 max_width: "sm:max-w-7xl", show: @contract_plan&.id == plan.id && @contract_plan&.errors&.any? && @contract_plan&.persisted? do %>
       <%= render "modal_form", contract_plan: plan %>
     <% end %>

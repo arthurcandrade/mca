@@ -63,9 +63,9 @@ class SuppliersController < ApplicationController
   end
 
   def supplier_params
-    params.expect(
-      supplier: [ :name, :trade, :document_identifier,
-                  { supplier_address_attributes: %i[id postal_code street_address district city state complement] } ]
+    params.require(:supplier).permit(
+      :name, :trade, :document_identifier,
+      supplier_address_attributes: %i[id postal_code street_address district city state complement]
     )
   end
 end
