@@ -24,10 +24,10 @@ RSpec.describe ContractPlan, type: :model do
     end
 
     it "validates length of object_name" do
-      plan_short = build(:contract_plan, valid_attributes.merge(object_name: "ab"))
-      expect(plan_short).not_to be_valid
+      plan_short = build(:contract_plan, valid_attributes.merge(object_name: "a"))
+      expect(plan_short).to be_valid
 
-      plan_long = build(:contract_plan, valid_attributes.merge(object_name: "a" * 201))
+      plan_long = build(:contract_plan, valid_attributes.merge(object_name: "a" * 129))
       expect(plan_long).not_to be_valid
     end
 

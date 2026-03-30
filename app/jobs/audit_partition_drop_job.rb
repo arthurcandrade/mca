@@ -13,8 +13,9 @@ class AuditPartitionDropJob < ApplicationJob
     ActiveRecord::Base.connection.transaction do
       # In PostgreSQL, DETACH PARTITION makes it independent, then we DROP it.
       # This is safer and holds fewer locks on the parent table than a direct DROP.
-      ActiveRecord::Base.connection.execute("ALTER TABLE audit_logs DETACH PARTITION #{table_name};")
-      ActiveRecord::Base.connection.execute("DROP TABLE IF EXISTS #{table_name};")
+      quoted_table = ActiveRecord::Base.connection.quote_table_name(table_name)
+      ActiveRecord::Base.connection.execute("ALTER TABLE audit_logs DETACH PARTITION #{quoted_table};")
+      ActiveRecord::Base.connection.execute("DROP TABLE IF EXISTS #{quoted_table};")
     end
   end
 end

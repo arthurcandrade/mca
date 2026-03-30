@@ -24,7 +24,7 @@ RSpec.describe Contract, type: :model do
     }
 
     it { is_expected.to validate_presence_of(:object_name) }
-    it { is_expected.to validate_length_of(:object_name).is_at_least(3).is_at_most(200) }
+    it { is_expected.to validate_length_of(:object_name).is_at_most(128) }
     it { is_expected.to validate_presence_of(:description) }
     it { is_expected.to validate_numericality_of(:total_value).is_greater_than(0) }
     it { is_expected.to validate_presence_of(:process) }

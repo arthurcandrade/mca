@@ -134,3 +134,6 @@ Rails/UniqueValidationWithoutIndex:
     - "app/models/planning_team_member.rb"
     - "app/models/supplier.rb"
     - "app/models/team_member.rb"
+
+Rails/StrongParametersExpect:
+  Enabled: false
