@@ -1,12 +1,44 @@
 <% if payment.commitment_notes.any? %>
-  <ul class="divide-y divide-gray-200">
-    <% payment.commitment_notes.distinct.each do |note| %>
-      <li class="py-3 flex justify-between items-center">
-        <span class="text-sm font-medium text-gray-900"><%= note.to_label %></span>
-        <%= link_to "Visualizar", note, class: "btn-view" %>
-      </li>
-    <% end %>
-  </ul>
+  <div class="overflow-x-auto">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-50 border-b border-gray-200">
+        <tr>
+          <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Empenho</th>
+          <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <%= CommitmentNote.human_attribute_name(:commited_value) %>
+          </th>
+          <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Total Disponível
+          </th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+        <% payment.commitment_notes.distinct.each do |note| %>
+          <tr class="hover:bg-gray-50 transition-colors">
+            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">
+              <%= note.to_label %>
+            </td>
+            <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-700">
+              <%= note.commited_value.format %>
+            </td>
+            <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-700">
+              <%= note.remaining_value.format %>
+            </td>
+            <td class="px-4 py-3 whitespace-nowrap text-right text-sm font-medium">
+              <%= link_to "Visualizar", note, class: "btn-view", data: { turbo: false } %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
 <% else %>
-  <p class="text-sm text-gray-500 italic">Nenhuma nota de empenho associada.</p>
+  <div class="flex flex-col items-center justify-center py-8">
+    <svg class="h-12 w-12 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+    </svg>
+    <h3 class="mt-2 text-sm text-gray-900 text-center">Nenhuma nota de empenho associada</h3>
+  </div>
 <% end %>
+

@@ -10,28 +10,28 @@
     <div class="px-4 py-5 sm:p-6">
       <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
         <div class="sm:col-span-2">
-          <dt class="text-sm font-medium text-gray-700"><%= CommitmentNote.human_attribute_name(:document_number) %></dt>
-          <dd class="mt-1 text-sm font-semibold text-gray-900 tracking-wide"><%= commitment_note.document_number %></dd>
+          <dt class="text-sm text-gray-700"><%= CommitmentNote.human_attribute_name(:document_number) %></dt>
+          <dd class="mt-1 text-sm text-gray-900 tracking-wide"><%= commitment_note.document_number %></dd>
         </div>
 
         <div class="sm:col-span-1">
-          <dt class="text-sm font-medium text-gray-700"><%= CommitmentNote.human_attribute_name(:process) %></dt>
-          <dd class="mt-1 text-sm font-semibold text-gray-900"><%= commitment_note.process %></dd>
+          <dt class="text-sm text-gray-700"><%= CommitmentNote.human_attribute_name(:process) %></dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= commitment_note.process %></dd>
         </div>
 
         <div class="sm:col-span-1">
-          <dt class="text-sm font-medium text-gray-700"><%= CommitmentNote.human_attribute_name(:financial_resource_type_id) %></dt>
-          <dd class="mt-1 text-sm font-semibold text-gray-900"><%= commitment_note.financial_resource_type.name %></dd>
+          <dt class="text-sm text-gray-700"><%= CommitmentNote.human_attribute_name(:financial_resource_type_id) %></dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= commitment_note.financial_resource_type.name %></dd>
         </div>
 
         <div class="sm:col-span-1">
-          <dt class="text-sm font-medium text-gray-700"><%= CommitmentNote.human_attribute_name(:commited_value) %></dt>
-          <dd class="mt-1 text-sm font-semibold text-gray-900"><%= humanized_money_with_symbol(commitment_note.commited_value) %></dd>
+          <dt class="text-sm text-gray-700"><%= CommitmentNote.human_attribute_name(:commited_value) %></dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= humanized_money_with_symbol(commitment_note.commited_value) %></dd>
         </div>
 
         <div class="sm:col-span-1">
-          <dt class="text-sm font-medium text-gray-700">Valor Disponível</dt>
-          <dd class="mt-1 text-sm font-semibold text-gray-900"><%= humanized_money_with_symbol(commitment_note.remaining_value) %></dd>
+          <dt class="text-sm text-gray-700">Total Disponível</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= humanized_money_with_symbol(commitment_note.remaining_value) %></dd>
         </div>
       </dl>
     </div>
@@ -46,37 +46,37 @@
     <div class="px-4 py-5 sm:p-6">
       <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
         <div class="sm:col-span-1">
-          <dt class="text-sm font-medium text-gray-700"><%= CommitmentNote.human_attribute_name(:source_number) %></dt>
-          <dd class="mt-1 text-sm font-semibold text-gray-900"><%= commitment_note.source_number %></dd>
+          <dt class="text-sm text-gray-700"><%= CommitmentNote.human_attribute_name(:source_number) %></dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= commitment_note.source_number %></dd>
         </div>
 
         <div class="sm:col-span-1">
-          <dt class="text-sm font-medium text-gray-700"><%= CommitmentNote.human_attribute_name(:action_identifier) %></dt>
-          <dd class="mt-1 text-sm font-semibold text-gray-900"><%= commitment_note.action_identifier %></dd>
+          <dt class="text-sm text-gray-700"><%= CommitmentNote.human_attribute_name(:action_identifier) %></dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= commitment_note.action_identifier %></dd>
         </div>
 
         <div class="sm:col-span-1">
-          <dt class="text-sm font-medium text-gray-700"><%= CommitmentNote.human_attribute_name(:reference) %></dt>
-          <dd class="mt-1 text-sm font-semibold text-gray-900"><%= commitment_note.reference %></dd>
+          <dt class="text-sm text-gray-700"><%= CommitmentNote.human_attribute_name(:reference) %></dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= commitment_note.reference %></dd>
         </div>
 
         <div class="sm:col-span-1">
-          <dt class="text-sm font-medium text-gray-700"><%= CommitmentNote.human_attribute_name(:expense_nature) %></dt>
-          <dd class="mt-1 text-sm font-semibold text-gray-900"><%= commitment_note.expense_nature %></dd>
+          <dt class="text-sm text-gray-700"><%= CommitmentNote.human_attribute_name(:expense_nature) %></dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= commitment_note.expense_nature %></dd>
         </div>
 
         <div class="sm:col-span-2">
-          <dt class="text-sm font-medium text-gray-700"><%= CommitmentNote.human_attribute_name(:nature_description) %></dt>
-          <dd class="mt-1 text-sm font-semibold text-gray-900 bg-gray-50 rounded-md p-3 border border-gray-100"><%= commitment_note.nature_description %></dd>
+          <dt class="text-sm text-gray-700"><%= CommitmentNote.human_attribute_name(:nature_description) %></dt>
+          <dd class="mt-1 text-sm text-gray-900 bg-gray-50 rounded-md p-3 border border-gray-100"><%= commitment_note.nature_description %></dd>
         </div>
 
         <div class="sm:col-span-1">
-          <dt class="text-sm font-medium text-gray-700"><%= CommitmentNote.human_attribute_name(:compressed_allocation) %></dt>
-          <dd class="mt-1 text-sm font-semibold text-gray-900"><%= commitment_note.compressed_allocation %></dd>
+          <dt class="text-sm text-gray-700"><%= CommitmentNote.human_attribute_name(:compressed_allocation) %></dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= commitment_note.compressed_allocation %></dd>
         </div>
 
         <div class="sm:col-span-1">
-          <dt class="text-sm font-medium text-gray-700">Criado em</dt>
+          <dt class="text-sm text-gray-700">Criado em</dt>
           <dd class="mt-1 text-sm text-gray-900"><%= commitment_note.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>
         </div>
       </dl>

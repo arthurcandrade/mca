@@ -1,11 +1,15 @@
 # frozen_string_literal: true
 
 class SupplierContactsController < ApplicationController
+  include Listable
+
   before_action :set_supplier
   before_action :set_supplier_contact, only: %i[edit update destroy]
 
   def index
-    @supplier_contacts = @supplier.supplier_contacts.order(:name)
+    contacts = @supplier.supplier_contacts.order(:name)
+    contacts = contacts.search(params[:q]) if params[:q].present? && contacts.respond_to?(:search)
+    @supplier_contacts = paginate(contacts)
   end
 
   def new
@@ -28,7 +32,8 @@ class SupplierContactsController < ApplicationController
         end
       end
     else
-      @supplier_contacts = @supplier.supplier_contacts.order(:name)
+      contacts = @supplier.supplier_contacts.order(:name)
+      @supplier_contacts = paginate(contacts)
       render :index, status: :unprocessable_content
     end
   end
@@ -43,7 +48,8 @@ class SupplierContactsController < ApplicationController
         end
       end
     else
-      @supplier_contacts = @supplier.supplier_contacts.order(:name)
+      contacts = @supplier.supplier_contacts.order(:name)
+      @supplier_contacts = paginate(contacts)
       render :index, status: :unprocessable_content
     end
   end
@@ -73,11 +79,14 @@ class SupplierContactsController < ApplicationController
   end
 
   def render_turbo_flash(message)
+    @pagy, supplier_contacts = pagy(@supplier.supplier_contacts.order(:name))
+    frame_html = helpers.render(
+      partial: "supplier_contacts/contacts_frame",
+      locals: { supplier: @supplier, supplier_contacts: supplier_contacts, pagy: @pagy },
+      formats: [ :html ]
+    )
     render turbo_stream: [
-      turbo_stream.replace("supplier_contacts_list",
-                           partial: "supplier_contacts/list",
-                           locals: { supplier: @supplier,
-                                     supplier_contacts: @supplier.supplier_contacts.order(:name) }),
+      turbo_stream.update("supplier_contacts", frame_html),
       turbo_stream.append("flash-messages",
                           helpers.render(::FlashComponent.new(type: "notice", message: message))),
       turbo_stream.append("flash-messages",

@@ -21,7 +21,7 @@ RSpec.describe CommitmentNote, type: :model do
         allow(note).to receive(:reserved_value).and_return(Money.from_amount(200))
 
         expect(note).not_to be_valid
-        expect(note.errors[:reserved_value]).to include("Valor reservado não pode ser maior que o valor empenhado")
+        expect(note.errors[:reserved_value]).to include("Valor reservado não pode ser maior que o total empenhado")
       end
     end
   end

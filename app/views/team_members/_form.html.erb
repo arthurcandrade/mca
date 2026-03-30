@@ -1,4 +1,4 @@
-<%= form_with model: team_member, class: "space-y-6" do |form| %>
+<%= form_with model: team_member, class: "space-y-6", data: { turbo_frame: "_top" } do |form| %>
   <%= hidden_field_tag :return_to, params[:return_to] %>
   <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-2">
     <div class="sm:col-span-2">
@@ -27,7 +27,7 @@
 
     <div class="sm:col-span-1">
       <%= form.label :job_title_id, class: "block text-sm font-medium text-gray-700" %>
-      <%= form.collection_select :job_title_id, JobTitle.where(active: true).order(:name), :id, :name, 
+      <%= form.collection_select :job_title_id, JobTitle.where(active: true).order(:name), :id, :name,
 { prompt: "Selecione o cargo" }, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" %>
       <% if team_member.errors[:job_title_id].any? %>
         <p class="mt-1 text-sm text-red-600"><%= team_member.errors[:job_title_id].first %></p>
@@ -36,7 +36,7 @@
 
     <div class="sm:col-span-1">
       <%= form.label :department_id, class: "block text-sm font-medium text-gray-700" %>
-      <%= form.collection_select :department_id, Department.where(active: true).order(:name), :id, :name, 
+      <%= form.collection_select :department_id, Department.where(active: true).order(:name), :id, :name,
 { prompt: "Selecione a unidade" }, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" %>
       <% if team_member.errors[:department_id].any? %>
         <p class="mt-1 text-sm text-red-600"><%= team_member.errors[:department_id].first %></p>

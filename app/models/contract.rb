@@ -3,7 +3,9 @@
 class Contract < ApplicationRecord
   belongs_to :supplier
   belongs_to :contract_plan, optional: true
-  has_many :management_team_members, dependent: :destroy
+  has_many :management_team_members, lambda {
+    order(:contract_management_role_id, :team_member_id)
+  }, dependent: :destroy, inverse_of: :contract
   accepts_nested_attributes_for :management_team_members, allow_destroy: true, reject_if: :all_blank
 
   has_many :payments, dependent: :destroy

@@ -1,5 +1,5 @@
 <%= turbo_stream.remove "team-member-modal" %>
-<%= turbo_stream.remove "no-team-members" %>
+<%= turbo_stream.remove "team-members-empty-state" %>
 <%= turbo_stream.prepend "team_members_tbody" do %>
   <%= render "team_member", team_member: @team_member %>
 <% end %>

@@ -30,19 +30,23 @@ RSpec.describe AuditPartitionDropJob, type: :job do
     it "skips execution and logs error when table_name is invalid" do
       invalid_table = "users; DROP TABLE users; --"
 
-      expect(Rails.logger).to receive(:error).with(/Invalid partition table name/)
+      allow(Rails.logger).to receive(:error)
 
       expect do
         described_class.new.perform(invalid_table)
       end.not_to raise_error
+
+      expect(Rails.logger).to have_received(:error).with(/Invalid partition table name/)
     end
 
     it "skips execution when table_name does not match pattern" do
       invalid_table = "other_table"
 
-      expect(Rails.logger).to receive(:error).with(/Invalid partition table name/)
+      allow(Rails.logger).to receive(:error)
 
       described_class.new.perform(invalid_table)
+
+      expect(Rails.logger).to have_received(:error).with(/Invalid partition table name/)
     end
   end
 end

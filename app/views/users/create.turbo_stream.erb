@@ -13,9 +13,6 @@
        data-event-dispatcher-name-value="modal:hide"
        data-event-dispatcher-detail-value='{"id": "new-user-modal"}'></div>
 
-  <% if @users && @users.empty? %>
-    <%= turbo_stream.remove "no-users" %>
-  <% end %>
-
+  <%= turbo_stream.remove "users-empty-state" %>
   <%= turbo_stream.prepend "users_tbody", partial: "users/user", locals: { user: @user } %>
 <% end %>

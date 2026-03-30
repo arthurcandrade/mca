@@ -4,7 +4,7 @@ class InvoiceCommitmentNote < ApplicationRecord
   belongs_to :invoice
   belongs_to :commitment_note
 
-  validates :used_value, presence: true, numericality: { greater_than: 0 }
+  validates :used_value, presence: true, numericality: { greater_than_or_equal_to: 0 }
   validates :commitment_note_id, uniqueness: { scope: :invoice_id, message: :already_linked }
   validate :check_nested_uniqueness_in_memory
   validate :commitment_note_must_belong_to_same_contract

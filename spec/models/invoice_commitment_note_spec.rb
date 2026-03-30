@@ -6,7 +6,7 @@ RSpec.describe InvoiceCommitmentNote, type: :model do
   describe "validations" do
     subject(:link) { build(:invoice_commitment_note) }
 
-    it { is_expected.to validate_numericality_of(:used_value).is_greater_than(0) }
+    it { is_expected.to validate_numericality_of(:used_value).is_greater_than_or_equal_to(0) }
 
     describe "uniqueness" do
       subject(:new_link) { create(:invoice_commitment_note) }
@@ -58,7 +58,7 @@ RSpec.describe InvoiceCommitmentNote, type: :model do
       it "adds error when used_value is greater than remaining_value on creation" do
         icn = build(:invoice_commitment_note, invoice: invoice, commitment_note: commitment_note, used_value: 1001)
         expect(icn).not_to be_valid
-        expect(icn.errors[:used_value]).to include("não pode ser maior que o valor disponível da nota de empenho")
+        expect(icn.errors[:used_value]).to include("não pode ser maior que o total disponível da nota de empenho")
       end
 
       it "allows update when the difference keeps the new total within the remaining limit" do
@@ -71,7 +71,7 @@ RSpec.describe InvoiceCommitmentNote, type: :model do
         icn = create(:invoice_commitment_note, invoice: invoice, commitment_note: commitment_note, used_value: 500)
         icn.used_value = 1001
         expect(icn).not_to be_valid
-        expect(icn.errors[:used_value]).to include("não pode ser maior que o valor disponível da nota de empenho")
+        expect(icn.errors[:used_value]).to include("não pode ser maior que o total disponível da nota de empenho")
       end
     end
   end

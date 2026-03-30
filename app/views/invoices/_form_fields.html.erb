@@ -62,9 +62,7 @@ class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue
       <p class="mt-1 max-w-2xl text-sm text-gray-700">Valores utilizados das Notas de Empenho nesta fatura.</p>
     </div>
     <div>
-      <button type="button" data-action="nested-form#add" class="btn-success text-xs px-3 py-1.5">
-        + Adicionar Nota
-      </button>
+      <button type="button" data-action="nested-form#add" class="btn-success text-xs px-3 py-1.5">Adicionar Nota</button>
     </div>
   </div>
 
@@ -80,5 +78,8 @@ class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue
         <%= render "invoices/invoice_commitment_note_fields", form: note_fields %>
       <% end %>
     </div>
+    <% if form.object.errors[:invoice_commitment_notes].any? %>
+      <p class="mt-1 text-sm text-red-600"><%= form.object.errors[:invoice_commitment_notes].first %></p>
+    <% end %>
   </div>
 </div>

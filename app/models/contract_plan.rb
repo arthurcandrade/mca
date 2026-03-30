@@ -6,7 +6,9 @@ class ContractPlan < ApplicationRecord
 
   belongs_to :financial_resource_type
 
-  has_many :planning_team_members, dependent: :destroy
+  has_many :planning_team_members, lambda {
+    order(:plan_role, :team_member_id)
+  }, dependent: :destroy, inverse_of: :contract_plan
   accepts_nested_attributes_for :planning_team_members, allow_destroy: true, reject_if: :all_blank
 
   has_many :contracts, dependent: :restrict_with_error

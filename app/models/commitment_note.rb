@@ -41,7 +41,7 @@ class CommitmentNote < ApplicationRecord
   end
 
   def to_label
-    "#{document_number}.#{source_number} (#{commited_value.format})"
+    "#{document_number}.#{source_number}"
   end
 
   private

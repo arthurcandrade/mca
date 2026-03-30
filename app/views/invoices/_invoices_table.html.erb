@@ -20,7 +20,7 @@
               <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><%= invoice.identification %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= invoice.start_date.strftime("%d/%m/%Y") %> - <%= invoice.end_date.strftime("%d/%m/%Y") %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= invoice.reference_month.capitalize %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-blue-600"><%= humanized_money_with_symbol(invoice.paid_value) %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900"><%= humanized_money_with_symbol(invoice.paid_value) %></td>
               <td class="px-6 py-4 text-sm text-gray-700">
                 <% if invoice.invoice_commitment_notes.any? %>
                   <ul>
@@ -52,6 +52,6 @@ invoice) %>', 'a fatura <%= invoice.identification %>'); return false;">Excluir<
     <svg class="mx-auto h-12 w-12 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
     </svg>
-    <h3 class="mt-2 text-sm font-semibold text-gray-700 text-center">Nenhuma fatura cadastrada.</h3>
+    <h3 class="mt-2 text-sm text-gray-900 text-center">Nenhuma fatura cadastrada</h3>
   <% end %>
 </div>

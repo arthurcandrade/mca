@@ -4,7 +4,7 @@
   <div class="flex space-x-3">
 
     <% if contract_plan.contracts.any? %>
-      <%= link_to "Contrato", supplier_contract_path(contract_plan.contracts.first.supplier, contract_plan.contracts.first), 
+      <%= link_to "Contrato", supplier_contract_path(contract_plan.contracts.first.supplier, contract_plan.contracts.first),
 class: "btn-warning", data: { turbo_frame: "_top" } %>
     <% end %>
     <% if policy(contract_plan).update? %>
@@ -146,32 +146,26 @@ class: "btn-warning", data: { turbo_frame: "_top" } %>
         <table class="modern-table">
           <thead>
             <tr>
-              <th>Nome</th>
-              <th>Matrícula</th>
+              <th>Papel no Planejamento</th>
+              <th>Nome (Matrícula)</th>
               <th>Cargo / Departamento</th>
               <th>E-mail</th>
               <th>Situação</th>
-              <th>Papel no Planejamento</th>
             </tr>
           </thead>
           <tbody>
             <% contract_plan.planning_team_members.reject(&:new_record?).each do |member| %>
               <tr>
-                <td><%= member.team_member.name %></td>
-                <td><%= member.team_member.registration %></td>
-                <td><%= [ member.team_member.job_title&.name, member.team_member.department&.name ].compact.join(" / ").presence || "-" %></td>
-                <td><%= member.team_member.email %></td>
+                <td class="text-sm text-gray-900"><%= member.plan_role.humanize %></td>
+                <td class="text-sm text-gray-900"><%= member.team_member.name %> (<%= member.team_member.registration %>)</td>
+                <td class="text-sm text-gray-700"><%= [ member.team_member.job_title&.name, member.team_member.department&.name ].compact.join(" / ").presence || "-" %></td>
+                <td class="text-sm text-gray-700"><%= member.team_member.email %></td>
                 <td>
                   <% if member.team_member.active? %>
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Ativo</span>
                   <% else %>
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">Inativo</span>
                   <% end %>
-                </td>
-                <td>
-                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                    <%= I18n.t("activerecord.attributes.planning_team_member.plan_roles.#{member.plan_role}") %>
-                  </span>
                 </td>
               </tr>
             <% end %>

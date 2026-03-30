@@ -29,32 +29,26 @@ data: { turbo_frame: "_top" } %>
           <table class="modern-table">
             <thead>
               <tr>
-                <th>Nome</th>
-                <th>Matrícula</th>
+                <th>Papel na Gestão</th>
+                <th>Nome (Matrícula)</th>
                 <th>Cargo / Departamento</th>
                 <th>E-mail</th>
                 <th>Situação</th>
-                <th>Papel na Gestão</th>
               </tr>
             </thead>
             <tbody>
               <% contract.management_team_members.reject(&:new_record?).each do |member| %>
                 <tr>
-                  <td><%= member.team_member.name %></td>
-                  <td><%= member.team_member.registration %></td>
-                  <td><%= [ member.team_member.job_title&.name, member.team_member.department&.name ].compact.join(" / ").presence || "-" %></td>
-                  <td><%= member.team_member.email %></td>
+                  <td class="text-sm text-gray-900"><%= member.contract_management_role.name %></td>
+                  <td class="text-sm text-gray-900"><%= member.team_member.name %> (<%= member.team_member.registration %>)</td>
+                  <td class="text-sm text-gray-700"><%= [ member.team_member.job_title&.name, member.team_member.department&.name ].compact.join(" / ").presence || "-" %></td>
+                  <td class="text-sm text-gray-700"><%= member.team_member.email %></td>
                   <td>
                     <% if member.team_member.active? %>
                       <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Ativo</span>
                     <% else %>
                       <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">Inativo</span>
                     <% end %>
-                  </td>
-                  <td>
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                      <%= member.contract_management_role.name %>
-                    </span>
                   </td>
                 </tr>
               <% end %>

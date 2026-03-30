@@ -1,8 +1,8 @@
-<%= turbo_stream.append "commitment_notes_tbody", partial: "commitment_note", 
+<%= turbo_stream.append "commitment_notes_tbody", partial: "commitment_note",
 locals: { commitment_note: @commitment_note } %>
-<%= turbo_stream.remove "empty-state" %>
+<%= turbo_stream.remove "commitment-notes-empty-state" %>
 <%= turbo_stream.append "flash-messages" do %>
   <div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>
 <% end %>
-<%= turbo_stream.append "flash-messages", 
+<%= turbo_stream.append "flash-messages",
 render(FlashComponent.new(type: "notice", message: "Nota de Empenho criada com sucesso.")) %>

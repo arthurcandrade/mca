@@ -184,7 +184,7 @@ pt-BR:
         document_number: "Número do Documento"
         reference: "Referência"
         compressed_allocation: "Dotação Compactada"
-        commited_value: "Valor Empenhado"
+        commited_value: "Total Empenhado"
         reserved_value: "Valor Reservado"
         expense_nature: "Código"
         nature_description: "Descrição da Natureza"
@@ -213,7 +213,7 @@ pt-BR:
         accepted: "deve ser aceito"
         already_linked: "já está vinculada a esta fatura"
         different_contract: "não pode pertencer a um contrato diferente do pagamento da fatura"
-        greater_than_remaining: "não pode ser maior que o valor disponível da nota de empenho"
+        greater_than_remaining: "não pode ser maior que o total disponível da nota de empenho"
         after_start_date: "deve ser posterior à data de início"
         too_long: "é muito longo (máximo: %{count} caracteres)"
         too_short: "é muito curto (mínimo: %{count} caracteres)"
@@ -223,7 +223,7 @@ pt-BR:
         invalid_cnpj: "CNPJ inválido"
         timeout: "Tempo de resposta esgotado. Tente novamente."
         not_an_integer: "não é um número inteiro"
-        less_than_or_equal_to_commited_value: "não pode ser maior que o valor empenhado"
+        less_than_or_equal_to_commited_value: "não pode ser maior que o total empenhado"
         invalid_for_base: "não deve ser preenchido para Contrato Base"
         required_for_additive: "deve ser informado para Termos Aditivos"
         too_high: "não pode ser maior que o valor total"
@@ -290,10 +290,10 @@ pt-BR:
             document_number:
               blank: "O número do documento é obrigatório"
             commited_value:
-              blank: "O valor empenhado é obrigatório"
-              greater_than: "O valor empenhado deve ser maior que zero"
+              blank: "O total empenhado é obrigatório"
+              greater_than: "O total empenhado deve ser maior que zero"
             reserved_value:
-              less_than_or_equal_to_commited_value: "Valor reservado não pode ser maior que o valor empenhado"
+              less_than_or_equal_to_commited_value: "Valor reservado não pode ser maior que o total empenhado"
             nature_description:
               blank: "A descrição da natureza é obrigatória"
         department:
@@ -454,7 +454,7 @@ pt-BR:
     messages:
       already_linked: "já está vinculada a esta fatura"
       different_contract: "não pode pertencer a um contrato diferente do pagamento da fatura"
-      greater_than_remaining: "não pode ser maior que o valor disponível da nota de empenho"
+      greater_than_remaining: "não pode ser maior que o total disponível da nota de empenho"
       invalid_cnpj: "CNPJ inválido"
       timeout: "Tempo de resposta esgotado. Tente novamente."
       search_error: "Erro ao consultar CNPJ"

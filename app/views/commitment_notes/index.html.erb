@@ -31,10 +31,10 @@
                 Recurso
               </th>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                <%= sort_link "commited_value_cents", "Valor Empenhado", frame: "commitment_notes" %>
+                <%= sort_link "commited_value_cents", "Total Empenhado", frame: "commitment_notes" %>
               </th>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                <%= sort_link "remaining_value_cents", "Valor Disponível", frame: "commitment_notes" %>
+                <%= sort_link "remaining_value_cents", "Total Disponível", frame: "commitment_notes" %>
               </th>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                 Situação
@@ -48,7 +48,7 @@
             <% if @commitment_notes.any? %>
               <%= render @commitment_notes %>
             <% else %>
-              <tr>
+              <tr id="commitment-notes-empty-state">
                 <td colspan="7">
                   <%= render "shared/empty_state", title: "Nenhuma nota de empenho encontrada" %>
                 </td>

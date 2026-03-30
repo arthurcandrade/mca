@@ -113,7 +113,7 @@
       <div class="sm:col-span-1">
         <%= form.label :monthly_value, Contract.human_attribute_name(:monthly_value), class: "block text-sm font-medium text-gray-700" %>
         <div class="mt-1 relative rounded-md shadow-sm w-full">
-          <%= currency_field(form, :monthly_value, 
+          <%= currency_field(form, :monthly_value,
 class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white") %>
         </div>
         <% if contract.errors[:monthly_value].any? %>
@@ -133,9 +133,7 @@ class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 
       <p class="mt-1 max-w-2xl text-sm text-gray-700">Equipe responsável por acompanhar e executar este contrato.</p>
     </div>
     <div>
-      <button type="button" data-action="nested-form#add" class="btn-success text-xs px-3 py-1.5">
-        + Adicionar Membro
-      </button>
+      <button type="button" data-action="nested-form#add" class="btn-success text-xs px-3 py-1.5">Adicionar Membro</button>
     </div>
   </div>
 

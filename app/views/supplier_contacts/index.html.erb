@@ -1,27 +1,28 @@
-<%= render(BreadcrumbComponent.new(breadcrumbs: [
-  { name: "Fornecedores", url: suppliers_path },
-  { name: @supplier.name.truncate(40), url: @supplier },
-  { name: "Contatos" }
-])) %>
+<div class="w-full">
+  <%= render(BreadcrumbComponent.new(breadcrumbs: [
+    { name: "Fornecedores", url: suppliers_path },
+    { name: @supplier.name.truncate(40), url: @supplier },
+    { name: "Contatos" }
+  ])) %>
 
-<div class="bg-white rounded-lg shadow-sm border border-gray-200">
-  <div class="px-6 py-4 border-b border-gray-200">
-    <div class="flex justify-between items-center mt-2">
-      <h1 class="text-2xl font-semibold text-gray-900">Contatos de <%= @supplier.name %></h1>
+  <div class="sm:flex sm:items-center sm:justify-between mb-8 mt-6">
+    <div>
+      <h2 class="text-2xl font-bold text-gray-900">Contatos de <%= @supplier.name %></h2>
+    </div>
+    <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
       <% if policy(SupplierContact).create? %>
-        <button type="button"
-                onclick="showModal(this.dataset.modalIdParam, { url: this.dataset.modalUrlParam, message: this.dataset.modalMessageParam })"
-                data-modal-id-param="new-contact-modal"
-                class="btn-success transition-all active:scale-95">
+        <button type="button" class="btn-success" onclick="showModal('new-contact-modal')">
           Novo Contato
         </button>
       <% end %>
     </div>
   </div>
 
-  <div class="px-6 py-6">
-    <%= render partial: "list", locals: { supplier: @supplier, supplier_contacts: @supplier_contacts } %>
-  </div>
+  <%= render "shared/search_bar", path: supplier_supplier_contacts_path(@supplier), frame: "supplier_contacts", show_status: false %>
+
+  <%= turbo_frame_tag "supplier_contacts" do %>
+    <%= render "contacts_frame", supplier: @supplier, supplier_contacts: @supplier_contacts, pagy: @pagy %>
+  <% end %>
 </div>
 
 <%= render "shared/ui_modal", id: "new-contact-modal", title: "Novo Contato", max_width: "sm:max-w-7xl",
@@ -30,4 +31,3 @@ show: @supplier_contact&.errors&.any? && @supplier_contact&.new_record? do %>
     <%= render "form", form: form %>
   <% end %>
 <% end %>
-
