@@ -80,9 +80,9 @@
         </div>
 
         <div class="sm:col-span-1">
-          <%= form.label :estimated_date, ContractPlan.human_attribute_name(:estimated_date), 
+          <%= form.label :estimated_date, ContractPlan.human_attribute_name(:estimated_date),
 class: "block text-sm font-medium text-gray-700" %>
-          <%= form.date_field :estimated_date, 
+          <%= form.date_field :estimated_date,
 class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
           <% if contract_plan.errors[:estimated_date].any? %><p class="mt-1 text-sm text-red-600"><%= contract_plan.errors[:estimated_date].first %></p><% end %>
         </div>
@@ -91,11 +91,7 @@ class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue
   </div>
 
   <div class="flex justify-end space-x-3 mt-6">
-    <button type="button"
-            onclick="hideModal(this.closest('[id^=\'new-contract-plan-modal\'], [id^=\'edit-contract-plan-modal\']').id)"
-            class="btn-back">
-      Cancelar
-    </button>
-    <%= form.submit "Criar Plano", class: "btn-success" %>
+    <button type="button" data-action="click->modal#hide" class="btn-back">Cancelar</button>
+    <%= form.submit contract_plan.persisted? ? "Atualizar Plano" : "Criar Plano", class: "btn-success" %>
   </div>
 <% end %>

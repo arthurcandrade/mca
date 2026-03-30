@@ -17,6 +17,7 @@ class PaymentsController < ApplicationController
       @payment = @contract.payments.build
     end
 
+    @payments = filter_by_invoice_dates(@payments)
     @payments = apply_listing_filters(@payments)
     @payments = paginate(@payments)
   end
@@ -77,5 +78,16 @@ class PaymentsController < ApplicationController
 
   def payment_params
     params.expect(payment: [ :description ])
+  end
+
+  def filter_by_invoice_dates(query)
+    start_dt = params[:start_date]
+    end_dt = params[:end_date]
+    return query if start_dt.blank? && end_dt.blank?
+
+    query = query.joins(:invoices)
+    query = query.where(invoices: { start_date: start_dt.. }) if start_dt.present?
+    query = query.where(invoices: { end_date: ..end_dt }) if end_dt.present?
+    query.distinct
   end
 end

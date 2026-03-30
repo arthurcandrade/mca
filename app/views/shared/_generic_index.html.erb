@@ -35,7 +35,7 @@
                 <%= sort_link "name", model.human_attribute_name(:name), frame: frame %>
               </th>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Situação
+                Status
               </th>
               <th class="relative px-6 py-3">
                 <span class="sr-only">Ações</span>
@@ -64,7 +64,7 @@
                       <% if record.active? %>
                         <%= button_to "Desativar", { controller: model_name.pluralize, action: :deactivate, id: record.id }, method: :patch, class: "btn-delete", data: { turbo_frame: "_top" } %>
                       <% else %>
-                        <%= button_to "Reativar", { controller: model_name.pluralize, action: :reactivate, id: record.id }, method: :patch, 
+                        <%= button_to "Reativar", { controller: model_name.pluralize, action: :reactivate, id: record.id }, method: :patch,
 class: "btn-success", data: { turbo_frame: "_top" } %>
                       <% end %>
                     </div>
@@ -94,7 +94,7 @@ class: "btn-success", data: { turbo_frame: "_top" } %>
     <% end %>
 
     <% records.each do |record| %>
-      <%= render "shared/ui_modal", id: "edit-#{model_name}-modal-#{record.id}", title: "Editar #{title.singularize}", 
+      <%= render "shared/ui_modal", id: "edit-#{model_name}-modal-#{record.id}", title: "Editar #{title.singularize}",
 max_width: "sm:max-w-xl", show: false do %>
         <%= render "parameters/form", record: record, custom_id: "#{model_name}_#{record.id}" %>
       <% end %>

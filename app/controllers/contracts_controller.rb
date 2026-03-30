@@ -13,6 +13,11 @@ class ContractsController < ApplicationController
 
     @contracts = apply_listing_filters(@contracts)
     @contracts = paginate(@contracts)
+
+    return unless params[:purpose] == "select"
+
+    render partial: "contracts/select_results",
+           locals: { contracts: @contracts, frame_id: params[:frame_id], query: params[:q] }
   end
 
   def show

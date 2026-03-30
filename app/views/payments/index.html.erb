@@ -18,7 +18,16 @@
       </div>
     </div>
 
-    <%= render "shared/search_bar", path: contract_payments_path(@contract), frame: "payments", show_status: false %>
+    <%= render "shared/search_bar", path: contract_payments_path(@contract), frame: "payments", show_status: false do |f| %>
+      <div class="w-full md:w-40">
+        <%= f.label :start_date, "Data Inicial Fatura", class: "block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1" %>
+        <%= f.date_field :start_date, value: params[:start_date], class: "block w-full py-2 px-3 border border-gray-300 rounded-md leading-5 bg-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all" %>
+      </div>
+      <div class="w-full md:w-40">
+        <%= f.label :end_date, "Data Final Fatura", class: "block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1" %>
+        <%= f.date_field :end_date, value: params[:end_date], class: "block w-full py-2 px-3 border border-gray-300 rounded-md leading-5 bg-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all" %>
+      </div>
+    <% end %>
 
     <%= render "shared/ui_modal", id: "new-payment-modal", title: "Novo Pagamento", max_width: "sm:max-w-2xl", show: @payment&.errors&.any? do %>
       <%= render "payments/form", payment: @payment, submit_text: "Salvar" %>
@@ -31,7 +40,24 @@
       </div>
     </div>
 
-    <%= render "shared/search_bar", path: payments_path, frame: "payments", show_status: false, show_contract_filter: true %>
+    <%= render "shared/search_bar", path: payments_path, frame: "payments", show_status: false do |f| %>
+      <div class="w-full md:w-64">
+        <%
+          entered_contract_name = Contract.find_by(id: params[:contract_id])&.object_name
+        %>
+        <%= render "contracts/autocompleter", form: f, field_name: :contract_id, label_text: "Contrato",
+                   selected_id: params[:contract_id], entered_value: entered_contract_name,
+                   label_class: "block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1" %>
+      </div>
+      <div class="w-full md:w-40">
+        <%= f.label :start_date, "Data Inicial Fatura", class: "block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1" %>
+        <%= f.date_field :start_date, value: params[:start_date], class: "block w-full py-2 px-3 border border-gray-300 rounded-md leading-5 bg-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all" %>
+      </div>
+      <div class="w-full md:w-40">
+        <%= f.label :end_date, "Data Final Fatura", class: "block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1" %>
+        <%= f.date_field :end_date, value: params[:end_date], class: "block w-full py-2 px-3 border border-gray-300 rounded-md leading-5 bg-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all" %>
+      </div>
+    <% end %>
   <% end %>
 
   <%= turbo_frame_tag "payments" do %>

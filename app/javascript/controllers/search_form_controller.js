@@ -14,6 +14,13 @@ export default class extends Controller {
     }, this.delayValue)
   }
 
+  submit(event) {
+    clearTimeout(this.timeout)
+    this.timeout = setTimeout(() => {
+      this.element.requestSubmit()
+    }, this.delayValue)
+  }
+
   performSearch(query) {
     const frame = document.getElementById(this.frameValue)
     if (!frame) return

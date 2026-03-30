@@ -301,31 +301,31 @@ pt-BR:
             name:
               blank: "O nome é obrigatório"
             active:
-              inclusion: "A situação não está incluída na lista"
+              inclusion: "O status não está incluída na lista"
         contract_type:
           attributes:
             name:
               blank: "O nome é obrigatório"
             active:
-              inclusion: "A situação não está incluída na lista"
+              inclusion: "O status não está incluída na lista"
         contract_management_role:
           attributes:
             name:
               blank: "O nome é obrigatório"
             active:
-              inclusion: "A situação não está incluída na lista"
+              inclusion: "O status não está incluída na lista"
         job_title:
           attributes:
             name:
               blank: "O nome é obrigatório"
             active:
-              inclusion: "A situação não está incluída na lista"
+              inclusion: "O status não está incluída na lista"
         financial_resource_type:
           attributes:
             name:
               blank: "O nome é obrigatório"
             active:
-              inclusion: "A situação não está incluída na lista"
+              inclusion: "O status não está incluída na lista"
         contract_plan:
           attributes:
             department:

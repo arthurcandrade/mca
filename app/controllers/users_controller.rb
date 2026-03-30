@@ -12,6 +12,11 @@ class UsersController < ApplicationController
     @users = policy_scope(User).includes(:roles)
     @users = apply_listing_filters(@users)
     @users = paginate(@users)
+
+    return unless params[:purpose] == "select"
+
+    render partial: "users/select_results",
+           locals: { users: @users, frame_id: params[:frame_id], query: params[:q] }
   end
 
   def create

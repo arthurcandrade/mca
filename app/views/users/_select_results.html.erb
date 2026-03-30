@@ -1,0 +1,24 @@
+<%= turbo_frame_tag frame_id do %>
+  <% if users.any? %>
+    <ul class="max-h-60 overflow-y-auto">
+      <% users.each do |user| %>
+        <li>
+          <button type="button"
+                  class="w-full text-left px-4 py-2 hover:bg-gray-100 focus:bg-gray-100"
+                  data-action="click->selectable-list#select"
+                  data-id="<%= user.id %>"
+                  data-label="<%= user.name %>">
+            <div class="flex flex-col">
+              <span class="text-sm font-medium text-gray-900"><%= user.name %></span>
+              <span class="text-xs text-gray-500"><%= user.email %></span>
+            </div>
+          </button>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="text-center text-sm text-gray-700 py-4">
+      Nenhum usuário encontrado<% if query.present? %> para "<%= query %>"<% end %>
+    </div>
+  <% end %>
+<% end %>

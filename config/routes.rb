@@ -40,7 +40,7 @@ Rails.application.routes.draw do
     member { patch :toggle_active }
   end
 
-  root "suppliers#index"
+  root "contract_plans#index"
 
   get "search_cnpj", to: "cnpjs#search"
 

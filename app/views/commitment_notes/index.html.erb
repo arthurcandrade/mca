@@ -13,7 +13,8 @@
   </div>
 
   <%= render "shared/search_bar", path: commitment_notes_path, frame: "commitment_notes",
-             statuses: [["Todos", ""], ["Em Execução", "in_execution"], ["Encerradas", "finished"]] %>
+             status_label: "Status do Contrato",
+             statuses: [["Todos", ""], ["Vigente", "in_execution"], ["Não Vigente", "finished"]] %>
 
   <%= turbo_frame_tag "commitment_notes" do %>
     <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-200">
@@ -37,7 +38,7 @@
                 <%= sort_link "remaining_value_cents", "Total Disponível", frame: "commitment_notes" %>
               </th>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Situação
+                Status
               </th>
               <th class="relative px-6 py-3 text-right">
                 <span class="sr-only">Ações</span>
