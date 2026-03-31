@@ -1,6 +1,6 @@
 <div id="invoices_list">
   <% if invoices.any? %>
-    <div class="table-container">
+    <div class="table-container border-0 shadow-none rounded-none">
       <table class="modern-table">
         <thead>
           <tr>
@@ -9,7 +9,7 @@
             <th>Período</th>
             <th><%= Invoice.human_attribute_name(:reference_month) %></th>
             <th><%= Invoice.human_attribute_name(:paid_value) %></th>
-            <th><%= I18n.t("activerecord.models.commitment_note", count: 2) %></th>
+            <th><%= I18n.t("activerecord.models.commitment_note", count: 2) %> (Valor Utilizado)</th>
             <th class="text-left w-32">Ações</th>
           </tr>
         </thead>
@@ -49,9 +49,11 @@ invoice) %>', 'a fatura <%= invoice.identification %>'); return false;">Excluir<
       </table>
     </div>
   <% else %>
-    <svg class="mx-auto h-12 w-12 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-    </svg>
-    <h3 class="mt-2 text-sm text-gray-900 text-center">Nenhuma fatura cadastrada</h3>
+    <div class="py-8 px-4">
+      <svg class="mx-auto h-12 w-12 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+      </svg>
+      <h3 class="mt-2 text-sm text-gray-900 text-center">Nenhuma fatura cadastrada</h3>
+    </div>
   <% end %>
 </div>

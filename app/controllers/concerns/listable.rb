@@ -81,8 +81,8 @@ module Listable
   end
 
   def paginate(relation)
-    # Using explicit syntax for Pagy v43+
-    @pagy, records = pagy(relation)
+    limit = params[:items].presence || 10
+    @pagy, records = pagy(relation, limit: limit)
     records
   end
 end

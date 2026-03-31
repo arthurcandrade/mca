@@ -5,7 +5,8 @@ class AuditLogsController < ApplicationController
     authorize :audit_log, :index?
 
     @q = build_query
-    @pagy, @audit_logs = pagy(@q, limit: 10)
+    limit = params[:items].presence || 10
+    @pagy, @audit_logs = pagy(@q, limit: limit)
   end
 
   def show

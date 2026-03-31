@@ -50,7 +50,7 @@
           <p class="mt-1 max-w-2xl text-sm text-gray-700">Histórico de pagamentos vinculados a este empenho.</p>
         </div>
       </div>
-      <div class="px-4 py-6 sm:p-6">
+      <div>
         <%= render "payments/payments_table", payments: @commitment_note.payments.group("payments.id"), show_delete_action: false %>
       </div>
     </div>

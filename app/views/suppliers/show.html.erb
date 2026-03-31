@@ -23,14 +23,14 @@
       </div>
     </div>
 
-    <div class="px-4 py-6 sm:p-6">
-      <%= render partial: "contracts/list", 
+    <div>
+      <%= render partial: "contracts/list",
 locals: { contracts: @supplier.contracts.ordered_by_active_and_process.reject(&:new_record?) } %>
     </div>
   </div>
 
   <% if policy(Contract).create? %>
-    <%= render "shared/ui_modal", id: "new-contract-modal", title: "Novo Contrato", subtitle: "Fornecedor: #{@supplier.name}", 
+    <%= render "shared/ui_modal", id: "new-contract-modal", title: "Novo Contrato", subtitle: "Fornecedor: #{@supplier.name}",
 max_width: "sm:max-w-7xl", show: @new_contract&.errors&.any? do %>
       <%= render "contracts/form", contract: @new_contract || @supplier.contracts.build, submit_text: "Criar Contrato" %>
     <% end %>

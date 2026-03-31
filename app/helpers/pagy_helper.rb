@@ -4,23 +4,31 @@ module PagyHelper
   def pagy_tailwind_nav(pagy)
     return "" if pagy.pages <= 1
 
-    content_tag(:nav, class: "flex items-center justify-between border-t border-gray-200 px-4 sm:px-0 mt-8",
-                      aria: { label: "pagination" }) do
-      concat(pagy_previous_div(pagy))
-      concat(pagy_series_div(pagy))
-      concat(pagy_next_div(pagy))
+    content_tag(:nav, class: "flex justify-center sm:justify-end", aria: { label: "pagination" }) do
+      content_tag(:ul, class: "inline-flex items-center -space-x-px shadow-sm rounded-md") do
+        concat(pagy_previous_div(pagy))
+        pagy.send(:series).each { |item| concat pagy_item_link(pagy, item) }
+        concat(pagy_next_div(pagy))
+      end
     end
   end
 
   private
 
   def pagy_previous_div(pagy)
-    content_tag(:div, class: "-mt-px flex w-0 flex-1") do
-      if pagy.previous
+    if pagy.previous
+      content_tag(:li) do
         link_to(pagy_url_for(pagy, pagy.previous),
-                class: "inline-flex items-center border-t-2 border-transparent pr-1 pt-4 text-sm font-medium " \
-                       "text-gray-500 hover:border-gray-300 hover:text-gray-700 transition-colors",
+                class: "relative inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-l-md hover:bg-gray-50 focus:z-10 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition-colors",
                 data: { turbo_action: "advance" }) do
+          concat(pagy_nav_prev_icon)
+          concat("Anterior")
+        end
+      end
+    else
+      content_tag(:li) do
+        content_tag(:span,
+                    class: "relative inline-flex items-center px-3 py-2 text-sm font-medium text-gray-300 bg-gray-50 border border-gray-300 rounded-l-md cursor-not-allowed") do
           concat(pagy_nav_prev_icon)
           concat("Anterior")
         end
@@ -29,11 +37,7 @@ module PagyHelper
   end
 
   def pagy_series_div(pagy)
-    content_tag(:div, class: "hidden md:-mt-px md:flex") do
-      pagy.send(:series).each do |item|
-        concat pagy_item_link(pagy, item)
-      end
-    end
+    # Not used anymore
   end
 
   def pagy_item_link(pagy, item)
@@ -45,32 +49,42 @@ module PagyHelper
   end
 
   def pagy_page_link(pagy, item)
-    link_to(item.to_s, pagy_url_for(pagy, item),
-            class: "inline-flex items-center border-t-2 border-transparent px-4 pt-4 text-sm font-medium " \
-                   "text-gray-500 hover:border-gray-300 hover:text-gray-700 transition-colors",
-            data: { turbo_action: "advance" })
+    content_tag(:li) do
+      link_to(item.to_s, pagy_url_for(pagy, item),
+              class: "relative hidden sm:inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 focus:z-10 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition-colors",
+              data: { turbo_action: "advance" })
+    end
   end
 
   def pagy_current_page_tag(item)
-    content_tag(:a, item,
-                class: "inline-flex items-center border-t-2 border-indigo-500 px-4 pt-4 text-sm font-medium " \
-                       "text-indigo-600",
-                aria: { current: "page" })
+    content_tag(:li) do
+      content_tag(:span, item,
+                  class: "relative inline-flex items-center px-4 py-2 text-sm font-semibold text-blue-600 bg-blue-50 border border-blue-500 z-10",
+                  aria: { current: "page" })
+    end
   end
 
   def pagy_gap_tag
-    content_tag(:span, "...",
-                class: "inline-flex items-center border-t-2 border-transparent px-4 pt-4 text-sm font-medium " \
-                       "text-gray-500")
+    content_tag(:li) do
+      content_tag(:span, "...",
+                  class: "relative hidden sm:inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 cursor-default")
+    end
   end
 
   def pagy_next_div(pagy)
-    content_tag(:div, class: "-mt-px flex w-0 flex-1 justify-end") do
-      if pagy.next
+    if pagy.next
+      content_tag(:li) do
         link_to(pagy_url_for(pagy, pagy.next),
-                class: "inline-flex items-center border-t-2 border-transparent pl-1 pt-4 text-sm font-medium " \
-                       "text-gray-500 hover:border-gray-300 hover:text-gray-700 transition-colors",
+                class: "relative inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-r-md hover:bg-gray-50 focus:z-10 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition-colors",
                 data: { turbo_action: "advance" }) do
+          concat("Próximo")
+          concat(pagy_nav_next_icon)
+        end
+      end
+    else
+      content_tag(:li) do
+        content_tag(:span,
+                    class: "relative inline-flex items-center px-3 py-2 text-sm font-medium text-gray-300 bg-gray-50 border border-gray-300 rounded-r-md cursor-not-allowed") do
           concat("Próximo")
           concat(pagy_nav_next_icon)
         end

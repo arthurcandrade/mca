@@ -60,11 +60,11 @@ class: "group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-10
                 <% if policy(:team_member).index? %>
                   <%= link_to "Colaboradores", team_members_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
                 <% end %>
-                <% if policy(:parameter).index? %>
-                  <%= link_to "Parâmetros do Sistema", parameters_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
-                <% end %>
                 <% if policy(:audit_log).index? %>
                   <%= link_to "Auditoria de Logs", audit_logs_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
+                <% end %>
+                <% if policy(:parameter).index? %>
+                  <%= link_to "Parâmetros do Sistema", parameters_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
                 <% end %>
                 <div class="border-t border-gray-100 mt-1 mb-1"></div>
                 <%= button_to "Sair", destroy_user_session_path, method: :delete,

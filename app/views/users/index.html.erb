@@ -2,7 +2,6 @@
   <div class="sm:flex sm:items-center sm:justify-between mb-8">
     <div>
       <h2 class="text-3xl font-bold text-gray-900"><%= t("activerecord.models.user.other") %></h2>
-      <p class="text-sm text-gray-500 mt-1">Gerenciamento de acessos do sistema</p>
     </div>
     <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
       <button onclick="showModal('new-user-modal')" class="btn-success">
@@ -50,11 +49,7 @@
         </table>
       </div>
 
-      <% if @pagy.pages > 1 %>
-        <div class="px-6 py-4 border-t border-gray-200 bg-gray-50">
-          <%== pagy_tailwind_nav(@pagy) %>
-        </div>
-      <% end %>
+      <%= render "shared/pagination", pagy: @pagy %>
     </div>
   <% end %>
 </div>

@@ -79,7 +79,8 @@ class SupplierContactsController < ApplicationController
   end
 
   def render_turbo_flash(message)
-    @pagy, supplier_contacts = pagy(@supplier.supplier_contacts.order(:name))
+    limit = params[:items].presence || 10
+    @pagy, supplier_contacts = pagy(@supplier.supplier_contacts.order(:name), limit: limit)
     frame_html = helpers.render(
       partial: "supplier_contacts/contacts_frame",
       locals: { supplier: @supplier, supplier_contacts: supplier_contacts, pagy: @pagy },

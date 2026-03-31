@@ -1,6 +1,6 @@
 <div id="payments_list">
   <% if payments.any? %>
-    <div class="table-container">
+    <div class="table-container border-0 shadow-none rounded-none">
       <table class="modern-table">
         <thead>
           <tr>
@@ -47,6 +47,6 @@ class: "hover:text-blue-600", data: { turbo: false } %>
       </table>
     </div>
   <% else %>
-    <p class="text-gray-700 text-center py-8">Nenhum pagamento cadastrado.</p>
+    <p class="text-gray-700 text-center py-8 px-4">Nenhum pagamento cadastrado.</p>
   <% end %>
 </div>
