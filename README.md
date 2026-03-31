@@ -1,5 +1,5 @@
 
-# contratosjus
+# arca
 
 Instruções para configurar e executar este projeto em um ambiente Ubuntu (WSL recomendado).
 
@@ -45,8 +45,8 @@ sudo service postgresql start
 # criar um role com o mesmo nome do usuário WSL (facilita permissões)
 sudo -u postgres createuser --superuser $USER || true
 # criar os bancos de desenvolvimento e teste
-sudo -u postgres createdb contratosjus_development || true
-sudo -u postgres createdb contratosjus_test || true
+sudo -u postgres createdb arca_development || true
+sudo -u postgres createdb arca_test || true
 ```
 
 ## Observação sobre usuário do banco
@@ -93,11 +93,11 @@ Instalar o `rails` globalmente pode ser útil para scaffolds rápidos, mas pode 
 
 4) Instalar bundler e gems do projeto
 
-No diretório do projeto (recomendo clonar o repositório dentro do WSL, por exemplo em `~/projects/contratosjus`):
+No diretório do projeto (recomendo clonar o repositório dentro do WSL, por exemplo em `~/projects/arca`):
 
 ```bash
 gem install bundler
-cd ~/projects/contratosjus   # ou o caminho para o repo em /mnt/c/... se não clonou dentro do WSL
+cd ~/projects/arca   # ou o caminho para o repo em /mnt/c/... se não clonou dentro do WSL
 bundle config set path 'vendor/bundle'   # opcional, isola gems do projeto
 bundle install
 ```
@@ -123,8 +123,8 @@ psql -h "$DATABASE_HOST" -p "$DATABASE_PORT" -U "$DATABASE_USERNAME" -d postgres
 Se o usuário não tiver os privilégios necessários para criar bancos ou rodar migrations, crie os bancos manualmente ou ajuste os privilégios. Exemplo para criar bancos com o superuser `postgres`:
 
 ```bash
-sudo -u postgres createdb contratosjus_development || true
-sudo -u postgres createdb contratosjus_test || true
+sudo -u postgres createdb arca_development || true
+sudo -u postgres createdb arca_test || true
 ```
 
 6) Preparar o banco de dados e rodar setup
@@ -151,11 +151,11 @@ Se preferir usar Docker em vez de instalar Postgres localmente, você pode criar
 
 ```bash
 # rodar Postgres temporário
-docker run --name contratosjus-postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_USER=postgres \
+docker run --name arca-postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_USER=postgres \
 	-p 5432:5432 -d postgres:15
 
 # export DATABASE_URL para o container
-export DATABASE_URL=postgres://postgres:postgres@localhost:5432/contratosjus_development
+export DATABASE_URL=postgres://postgres:postgres@localhost:5432/arca_development
 
 # então rodar bundle, db:prepare e bin/dev localmente
 ```
@@ -167,7 +167,7 @@ Resolução de problemas comuns
 - Se o projeto não iniciar e acusar problemas de versão do Ruby, verifique `.ruby-version` e reinstale a versão exata (3.4.7).
 
 Notas finais
-- Recomendo clonar o repositório dentro do WSL (ex.: `~/projects/contratosjus`) para melhor performance e menos problemas com permissões/arquivos quando comparado ao uso direto de `/mnt/c`.
+- Recomendo clonar o repositório dentro do WSL (ex.: `~/projects/arca`) para melhor performance e menos problemas com permissões/arquivos quando comparado ao uso direto de `/mnt/c`.
 - O script `bin/setup` automatiza as etapas de preparação do ambiente (gems + db). Use `--skip-server` se quiser evitar que ele inicie o servidor automaticamente.
 
 Se algo falhar durante os passos acima, cole aqui a saída do erro (especialmente o trecho final do `bundle install` ou de `rbenv install`) e eu auxilio a corrigir especificamente.
