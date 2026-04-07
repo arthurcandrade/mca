@@ -1,0 +1,16 @@
+<%= turbo_frame_tag dom_id(invoice) do %>
+  <div class="mb-6 flex justify-between items-center">
+    <h2 class="text-2xl font-bold text-gray-900">Visão Geral da Fatura</h2>
+    <div class="flex space-x-3">
+      <button type="button" class="btn-primary" onclick="showModal('edit-invoice-modal-<%= invoice.id %>')">
+        Editar
+      </button>
+    </div>
+  </div>
+
+  <%= render "invoice_details", invoice: invoice %>
+
+  <%= render "shared/ui_modal", id: "edit-invoice-modal-#{invoice.id}", title: "Editar Fatura", max_width: "sm:max-w-7xl", show: invoice.errors.any? do %>
+    <%= render "invoices/form", invoice: invoice, submit_text: "Atualizar Fatura" %>
+  <% end %>
+<% end %>

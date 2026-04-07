@@ -1,7 +1,10 @@
-<%= turbo_stream.replace dom_id(@commitment_note), partial: "commitment_note", 
-locals: { commitment_note: @commitment_note } %>
+<% if request.referer&.match?(%r{/commitment_notes/\d+(?:/edit)?$}) %>
+  <%= turbo_stream.replace dom_id(@commitment_note), partial: "commitment_note_show", locals: { commitment_note: @commitment_note } %>
+<% else %>
+  <%= turbo_stream.replace dom_id(@commitment_note), partial: "commitment_note", locals: { commitment_note: @commitment_note } %>
+<% end %>
 <%= turbo_stream.append "flash-messages" do %>
   <div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>
 <% end %>
-<%= turbo_stream.append "flash-messages", 
+<%= turbo_stream.append "flash-messages",
 render(FlashComponent.new(type: "notice", message: "Nota de Empenho atualizada com sucesso.")) %>

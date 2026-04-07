@@ -14,45 +14,5 @@
 <% end %>
 
 <div class="w-full">
-  <%= turbo_frame_tag dom_id(@commitment_note) do %>
-    <div class="mb-6 flex justify-between items-center">
-      <h2 class="text-2xl font-bold text-gray-900">Visão Geral da Nota de Empenho</h2>
-      <div class="flex space-x-3">
-
-        <% if @commitment_note&.id && policy(@commitment_note).update? %>
-          <%= link_to "Editar", edit_commitment_note_path(@commitment_note), class: "btn-primary" %>
-        <% end %>
-      </div>
-    </div>
-
-    <% if @commitment_note.nil? %>
-      <div class="text-center py-12">
-        <p class="text-gray-700 text-lg">Nota de Empenho não encontrada</p>
-      </div>
-    <% else %>
-      <% if params[:supplier_id].present? && @contract %>
-        <div class="mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
-          <h3 class="text-sm font-semibold text-gray-900 mb-2">Informações do Contrato Referência</h3>
-          <p class="text-sm text-gray-600">Fornecedor: <span class="font-medium text-gray-900"><%= @supplier.name %></span></p>
-          <p class="text-sm text-gray-600">Objeto: <span class="font-medium text-gray-900"><%= @contract.object_name %></span></p>
-        </div>
-      <% end %>
-
-      <%= render "commitment_note_details", commitment_note: @commitment_note %>
-    <% end %>
-  <% end %>
-
-  <% if @commitment_note&.payments&.any? %>
-    <div class="mt-8 bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100">
-      <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
-        <div>
-          <h2 class="text-lg leading-6 font-semibold text-gray-900">Pagamentos Associados</h2>
-          <p class="mt-1 max-w-2xl text-sm text-gray-700">Histórico de pagamentos vinculados a este empenho.</p>
-        </div>
-      </div>
-      <div>
-        <%= render "payments/payments_table", payments: @commitment_note.payments.group("payments.id"), show_delete_action: false %>
-      </div>
-    </div>
-  <% end %>
+  <%= render "commitment_note_show", commitment_note: @commitment_note %>
 </div>

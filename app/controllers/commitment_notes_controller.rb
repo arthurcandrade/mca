@@ -59,7 +59,7 @@ class CommitmentNotesController < ApplicationController
     if @commitment_note.update(commitment_note_params)
       respond_to do |format|
         format.html { redirect_to update_success_path, notice: t(".success") }
-        format.turbo_stream { render_update_stream }
+        format.turbo_stream
       end
     else
       render :edit, status: :unprocessable_content
@@ -139,10 +139,6 @@ class CommitmentNotesController < ApplicationController
     else
       render :select, status: :unprocessable_content
     end
-  end
-
-  def render_update_stream
-    request.referer&.match?(%r{/commitment_notes/\d+}) ? render(:update_show) : render(:update)
   end
 
   def prepare_index_data

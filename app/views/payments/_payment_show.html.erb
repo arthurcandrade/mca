@@ -1,0 +1,55 @@
+<div class="w-full">
+  <div class="mb-6 flex justify-between items-center">
+    <h2 class="text-2xl font-bold text-gray-900">Visão Geral do Pagamento</h2>
+    <div class="flex space-x-3">
+      <% if policy(payment).update? %>
+        <button type="button" class="btn-primary" onclick="showModal('edit-payment-modal')">
+          Editar
+        </button>
+      <% end %>
+    </div>
+  </div>
+
+  <%= render "payment_details", payment: payment %>
+
+  <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100">
+    <div class="bg-gray-50 px-4 py-5 sm:px-6 border-b border-gray-200 flex justify-between items-center">
+      <div>
+        <h3 class="text-lg leading-6 font-semibold text-gray-900"><%= Invoice.model_name.human.pluralize %></h3>
+        <p class="mt-1 max-w-2xl text-sm text-gray-700">Relatórios de faturas relacionadas a este pagamento.</p>
+      </div>
+      <% if policy(Invoice).create? %>
+        <button type="button"
+                onclick="showModal(this.dataset.modalIdParam, { url: this.dataset.modalUrlParam, message: this.dataset.modalMessageParam })"
+                data-modal-id-param="new-invoice-modal"
+                class="btn-success transition-all active:scale-95">
+          Nova Fatura
+        </button>
+      <% end %>
+    </div>
+    <div>
+      <div id="invoices-container">
+        <%= render "invoices/invoices_table", invoices: payment.invoices.reject(&:new_record?) %>
+      </div>
+    </div>
+  </div>
+
+  <%= render "shared/ui_modal", id: "new-invoice-modal", title: "Nova Fatura", max_width: "sm:max-w-7xl",
+  show: @new_invoice&.errors&.any? do %>
+    <%= render "invoices/form", invoice: @new_invoice || payment.invoices.build, submit_text: "Criar Fatura" %>
+  <% end %>
+
+  <div id="invoice-modals">
+  <% payment.invoices.reject(&:new_record?).each do |invoice| %>
+    <% current_invoice = @invoice&.id == invoice.id && @invoice&.errors&.any? ? @invoice : invoice %>
+    <%= render "shared/ui_modal", id: "edit-invoice-modal-#{current_invoice.id}", title: "Editar Fatura",
+  max_width: "sm:max-w-7xl", show: @invoice&.id == current_invoice.id && @invoice&.errors&.any? do %>
+      <%= render "invoices/form", invoice: current_invoice, submit_text: "Atualizar Fatura" %>
+    <% end %>
+  <% end %>
+  </div>
+
+  <%= render "shared/ui_modal", id: "edit-payment-modal", title: "Editar Pagamento", max_width: "sm:max-w-2xl", show: payment.errors.any? do %>
+    <%= render "payments/form", payment: payment, submit_text: "Atualizar" %>
+  <% end %>
+</div>

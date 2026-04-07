@@ -165,6 +165,7 @@ pt-BR:
 
       payment:
         created_at: "Criado em"
+        updated_at: "Atualizado em"
         commitment_note: "Nota de Empenho"
         invoice: "Fatura"
         description: "Descrição"
