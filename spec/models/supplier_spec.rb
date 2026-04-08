@@ -11,7 +11,7 @@ RSpec.describe Supplier, type: :model do
     it { is_expected.to validate_length_of(:trade).is_at_most(255) }
     it { is_expected.to validate_presence_of(:document_identifier) }
 
-    context "uniqueness" do
+    context "when validating uniqueness" do
       before { create(:supplier, document_identifier: "12345678901234") }
 
       it { is_expected.to validate_uniqueness_of(:document_identifier).case_insensitive }

@@ -53,7 +53,7 @@ Rails.application.routes.draw do
   resources :suppliers, except: [ :destroy ] do
     resources :contracts, except: [ :destroy ] do
       resources :payments do
-        resources :invoices
+        resources :invoices, except: %i[index show]
         resource :commitment_note
       end
     end

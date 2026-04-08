@@ -2,15 +2,7 @@
 
 class InvoicesController < ApplicationController
   before_action :set_supplier_contract_and_payment
-  before_action :set_invoice, only: %i[show edit update destroy]
-
-  def index
-    @invoices = @payment.invoices
-  end
-
-  def show
-    authorize @invoice
-  end
+  before_action :set_invoice, only: %i[edit update destroy]
 
   def new
     @invoice = @payment.invoices.build

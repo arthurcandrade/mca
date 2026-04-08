@@ -130,6 +130,13 @@ RSpec.describe Contract, type: :model do
     let!(:active_contract) { create(:contract, start_date: 1.month.ago, end_date: 1.month.from_now) }
     let!(:finished_contract) { create(:contract, start_date: 2.months.ago, end_date: 1.month.ago) }
 
+    describe ".in_execution" do
+      it "returns only contracts in execution" do
+        expect(described_class.in_execution).to include(active_contract)
+        expect(described_class.in_execution).not_to include(finished_contract)
+      end
+    end
+
     describe ".search" do
       it "returns contracts matching the object name" do
         contract = create(:contract, object_name: "Limpeza")

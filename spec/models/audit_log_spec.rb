@@ -93,7 +93,7 @@ RSpec.describe AuditLog, type: :model do
   describe "instance methods" do
     let(:user) { create(:user) }
     let(:department) { create(:department) }
-    let(:log) { FactoryBot.create(:audit_log, item_id: department.id.to_s, item_type: "departments", event: "INSERT", metadata: { user_id: user.id }) }
+    let(:log) { create(:audit_log, item_id: department.id.to_s, item_type: "departments", event: "INSERT", metadata: { user_id: user.id }) }
 
     it "#readonly? returns true for persisted records" do
       expect(log.readonly?).to be true
@@ -114,21 +114,21 @@ RSpec.describe AuditLog, type: :model do
   end
 
   describe "scopes" do
-    let!(:log1) { create(:audit_log, item_type: "users", event: "INSERT", created_at: 10.days.ago) }
-    let!(:log2) { create(:audit_log, item_type: "contracts", event: "UPDATE", created_at: 5.days.ago) }
+    let!(:old_log) { create(:audit_log, item_type: "users", event: "INSERT", created_at: 10.days.ago) }
+    let!(:new_log) { create(:audit_log, item_type: "contracts", event: "UPDATE", created_at: 5.days.ago) }
 
     it ".by_item_type" do
-      expect(described_class.by_item_type("users")).to include(log1)
+      expect(described_class.by_item_type("users")).to include(old_log)
     end
 
     it ".by_event" do
-      expect(described_class.by_event("INSERT")).to include(log1)
-      expect(described_class.by_event("INSERT")).not_to include(log2)
+      expect(described_class.by_event("INSERT")).to include(old_log)
+      expect(described_class.by_event("INSERT")).not_to include(new_log)
     end
 
     it ".created_between" do
-      expect(described_class.created_between(12.days.ago, 8.days.ago)).to include(log1)
-      expect(described_class.created_between(12.days.ago, 8.days.ago)).not_to include(log2)
+      expect(described_class.created_between(12.days.ago, 8.days.ago)).to include(old_log)
+      expect(described_class.created_between(12.days.ago, 8.days.ago)).not_to include(new_log)
     end
   end
 end

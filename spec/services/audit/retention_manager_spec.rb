@@ -13,12 +13,13 @@ RSpec.describe Audit::RetentionManager do
     end
 
     it "enqueues a job to drop partitions older than the cutoff year" do
-      # In our mock: 2023 is older than 2024
-      expect(AuditPartitionDropJob).to receive(:perform_later).with("audit_logs_2023")
-      expect(AuditPartitionDropJob).not_to receive(:perform_later).with("audit_logs_2024")
-      expect(AuditPartitionDropJob).not_to receive(:perform_later).with("audit_logs_2025")
+      allow(AuditPartitionDropJob).to receive(:perform_later)
 
       described_class.prune_to_year(cutoff_year)
+
+      expect(AuditPartitionDropJob).to have_received(:perform_later).with("audit_logs_2023")
+      expect(AuditPartitionDropJob).not_to have_received(:perform_later).with("audit_logs_2024")
+      expect(AuditPartitionDropJob).not_to have_received(:perform_later).with("audit_logs_2025")
     end
   end
 end

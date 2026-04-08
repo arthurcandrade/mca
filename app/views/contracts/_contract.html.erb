@@ -1,29 +1,29 @@
-<tr id="<%= dom_id(contract) %>" class="hover:bg-blue-50/50 transition-colors">
+<tr id="<%= dom_id(contract) %>" class="hover:bg-gray-50 transition-colors">
   <td class="px-6 py-4 whitespace-nowrap">
-    <div class="text-sm text-gray-600 font-mono bg-gray-100 px-2 py-1 rounded inline-flex"><%= contract.process %></div>
+    <div class="text-sm text-gray-700 font-mono bg-gray-100 px-2 py-1 rounded inline-flex"><%= contract.process %></div>
   </td>
   <td class="px-6 py-4">
-    <div class="text-sm font-medium text-gray-900"><%= contract.object_name.truncate(60) %></div>
+    <div class="text-sm font-medium text-gray-900 leading-tight"><%= contract.object_name.truncate(80) %></div>
+    <div class="text-xs text-gray-700 mt-1"><%= contract.supplier.name %></div>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-left">
-    <div class="text-sm text-gray-900">
-      <%= contract.full_contract_type_name %>
-    </div>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+    <%= contract.full_contract_type_name %>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-left">
-    <div class="text-sm font-semibold text-green-600"><%= humanized_money_with_symbol(contract.total_value) %></div>
+  <td class="px-6 py-4 whitespace-nowrap">
+    <div class="text-sm font-medium text-gray-700"><%= humanized_money_with_symbol(contract.total_value) %></div>
+    <div class="text-xs text-gray-500">Pago: <%= humanized_money_with_symbol(contract.paid_value) %></div>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-left">
-    <div class="text-sm font-semibold text-blue-600"><%= humanized_money_with_symbol(contract.paid_value) %></div>
-  </td>
-  <td class="px-6 py-4 whitespace-nowrap text-left">
+  <td class="px-6 py-4 whitespace-nowrap">
     <% if contract.active? %>
       <span class="inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20">Vigente</span>
     <% else %>
       <span class="inline-flex items-center rounded-md bg-red-50 px-2 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/10">Não Vigente</span>
     <% end %>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-left text-sm font-medium">
-    <%= link_to "Visualizar", supplier_contract_path(contract.supplier, contract), class: "btn-view" %>
+  <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+    <div class="flex justify-end gap-3">
+      <%= link_to "Visualizar", [ contract.supplier, contract ], class: "btn-view", data: { turbo: false } %>
+      <%= link_to "Pagamentos", contract_payments_path(contract), class: "btn-success", data: { turbo: false } %>
+    </div>
   </td>
 </tr>
