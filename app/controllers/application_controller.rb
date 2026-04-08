@@ -44,6 +44,24 @@ class ApplicationController < ActionController::Base
     end
   end
 
+  def format_save_success(format, path = nil)
+    notice = t("#{controller_name}.#{action_name}.success",
+               default: t("flash.actions.#{action_name}.success", default: "Operação realizada com sucesso."))
+    redirect_path = path
+    redirect_path ||= if @record&.persisted?
+                        begin
+                          url_for(action: :show, id: @record.id)
+                        rescue StandardError
+                          nil
+                        end
+                      end
+
+    redirect_path ||= root_path
+
+    format.html { redirect_to redirect_path, notice: notice }
+    format.turbo_stream
+  end
+
   def render_turbo_flash(notice, alert)
     render turbo_stream: [
       turbo_stream.update("modal", ""),

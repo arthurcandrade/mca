@@ -62,6 +62,11 @@ class ContractsController < ApplicationController
     redirect_to [ @supplier, :contracts ], notice: t(".success")
   end
 
+  def render_create_failure
+    @contract.management_team_members.build if @contract.management_team_members.empty?
+    render :new, status: :unprocessable_content
+  end
+
   private
 
   def set_supplier

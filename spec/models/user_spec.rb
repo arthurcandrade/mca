@@ -62,4 +62,30 @@ RSpec.describe User, type: :model do
       expect(user.inactive_message).to eq(:account_inactive)
     end
   end
+
+  describe "scopes" do
+    let!(:active_user) { create(:user, name: "Zeno", active: true) }
+    let!(:inactive_user) { create(:user, name: "Alpha", active: false) }
+
+    it ".active" do
+      expect(described_class.active).to include(active_user)
+      expect(described_class.active).not_to include(inactive_user)
+    end
+
+    it ".inactive" do
+      expect(described_class.inactive).to include(inactive_user)
+      expect(described_class.inactive).not_to include(active_user)
+    end
+
+    it ".search" do
+      expect(described_class.search("Zeno")).to include(active_user)
+      expect(described_class.search("Alpha")).to include(inactive_user)
+    end
+
+    it ".ordered_by_active_and_name" do
+      # Active first, then name.
+      # Alpha is inactive, Zeno is active. So Zeno should be first.
+      expect(described_class.ordered_by_active_and_name.to_a).to eq([ active_user, inactive_user ])
+    end
+  end
 end

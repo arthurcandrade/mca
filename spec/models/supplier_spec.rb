@@ -7,7 +7,20 @@ RSpec.describe Supplier, type: :model do
     subject { build(:supplier) }
 
     it { is_expected.to validate_presence_of(:name) }
+    it { is_expected.to validate_length_of(:name).is_at_most(255) }
+    it { is_expected.to validate_length_of(:trade).is_at_most(255) }
     it { is_expected.to validate_presence_of(:document_identifier) }
+
+    context "uniqueness" do
+      before { create(:supplier, document_identifier: "12345678901234") }
+
+      it { is_expected.to validate_uniqueness_of(:document_identifier).case_insensitive }
+    end
+
+    it "validates format of document_identifier (CNPJ)" do
+      expect(build(:supplier, document_identifier: "1234567890123")).not_to be_valid
+      expect(build(:supplier, document_identifier: "12345678901234")).to be_valid
+    end
   end
 
   describe "scopes" do
@@ -47,8 +60,24 @@ RSpec.describe Supplier, type: :model do
     end
   end
 
+  describe "#clean_document_identifier" do
+    it "removes non-digit characters before validation" do
+      supplier = build(:supplier, document_identifier: "12.345.678/0001-90")
+      supplier.validate
+      expect(supplier.document_identifier).to eq("12345678000190")
+    end
+  end
+
+  describe "#formatted_document_identifier" do
+    it "returns the CNPJ formatted with mask" do
+      supplier = build(:supplier, document_identifier: "12345678000190")
+      expect(supplier.formatted_document_identifier).to eq("12.345.678/0001-90")
+    end
+  end
+
   describe "associations" do
     it { is_expected.to have_many(:contracts) }
     it { is_expected.to have_many(:supplier_contacts) }
+    it { is_expected.to have_one(:supplier_address) }
   end
 end

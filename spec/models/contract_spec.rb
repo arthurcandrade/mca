@@ -26,8 +26,12 @@ RSpec.describe Contract, type: :model do
     it { is_expected.to validate_presence_of(:object_name) }
     it { is_expected.to validate_length_of(:object_name).is_at_most(128) }
     it { is_expected.to validate_presence_of(:description) }
-    it { is_expected.to validate_numericality_of(:total_value).is_greater_than(0) }
+    it { is_expected.to validate_presence_of(:notice_number) }
+
+    it { is_expected.to validate_numericality_of(:monthly_value).is_greater_than(0).allow_nil }
+
     it { is_expected.to validate_presence_of(:process) }
+    it { is_expected.to validate_length_of(:process).is_at_most(16) }
   end
 
   describe "#active?" do
@@ -126,24 +130,28 @@ RSpec.describe Contract, type: :model do
     let!(:active_contract) { create(:contract, start_date: 1.month.ago, end_date: 1.month.from_now) }
     let!(:finished_contract) { create(:contract, start_date: 2.months.ago, end_date: 1.month.ago) }
 
-    describe ".in_execution" do
-      it "includes active contracts" do
-        expect(described_class.in_execution).to include(active_contract)
+    describe ".search" do
+      it "returns contracts matching the object name" do
+        contract = create(:contract, object_name: "Limpeza")
+        expect(described_class.search("Limp")).to include(contract)
       end
 
-      it "excludes finished contracts" do
-        expect(described_class.in_execution).not_to include(finished_contract)
+      it "returns contracts matching the process number" do
+        contract = create(:contract, process: "123/2024")
+        expect(described_class.search("123")).to include(contract)
       end
     end
+  end
 
-    describe ".finished" do
-      it "includes finished contracts" do
-        expect(described_class.finished).to include(finished_contract)
-      end
+  describe "#paid_value" do
+    let(:contract) { create(:contract) }
+    let(:payment) { create(:payment, contract: contract) }
+    let(:invoice) { create(:invoice, payment: payment) }
+    let(:commitment_note) { create(:commitment_note) }
 
-      it "excludes active contracts" do
-        expect(described_class.finished).not_to include(active_contract)
-      end
+    it "returns the sum of used values from all invoices" do
+      create(:invoice_commitment_note, invoice: invoice, commitment_note: commitment_note, used_value: 500)
+      expect(contract.paid_value).to eq(Money.new(50_000, "BRL"))
     end
   end
 

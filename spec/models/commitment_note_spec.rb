@@ -13,7 +13,13 @@ RSpec.describe CommitmentNote, type: :model do
     it { is_expected.to validate_uniqueness_of(:document_number) }
     it { is_expected.to validate_numericality_of(:commited_value).is_greater_than(0) }
     it { is_expected.to validate_presence_of(:expense_nature) }
+    it { is_expected.to validate_length_of(:expense_nature).is_at_most(64) }
     it { is_expected.to validate_presence_of(:nature_description) }
+    it { is_expected.to validate_length_of(:nature_description).is_at_most(256) }
+    it { is_expected.to validate_length_of(:process).is_at_most(16) }
+    it { is_expected.to validate_length_of(:source_number).is_at_most(64) }
+    it { is_expected.to validate_length_of(:action_identifier).is_at_most(64) }
+    it { is_expected.to validate_length_of(:document_number).is_at_most(64) }
 
     context "with custom validations" do
       it "validates that reserved_value cannot be greater than commited_value" do
@@ -67,6 +73,25 @@ RSpec.describe CommitmentNote, type: :model do
       it "excludes notes linked to active contracts" do
         expect(described_class.finished).not_to include(note_active)
       end
+    end
+
+    describe ".search" do
+      it "filters by document_number" do
+        expect(described_class.search(note_active.document_number)).to include(note_active)
+      end
+
+      it "filters by source_number" do
+        expect(described_class.search(note_active.source_number)).to include(note_active)
+      end
+    end
+  end
+
+  describe "#remaining_value" do
+    let(:commitment_note) { create(:commitment_note, commited_value: 1000) }
+
+    it "subtracts reserved_value from commited_value" do
+      allow(commitment_note).to receive(:reserved_value).and_return(Money.from_amount(300))
+      expect(commitment_note.remaining_value).to eq(Money.from_amount(700))
     end
   end
 

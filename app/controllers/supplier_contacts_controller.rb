@@ -26,18 +26,18 @@ class SupplierContactsController < ApplicationController
     authorize @supplier_contact
 
     if @supplier_contact.save
-      handle_save_success(t(".success"))
+      render_turbo_flash(t(".success"))
     else
-      handle_save_failure
+      render_turbo_flash(nil, @supplier_contact.errors.full_messages.to_sentence)
     end
   end
 
   def update
     authorize @supplier_contact
     if @supplier_contact.update(supplier_contact_params)
-      handle_save_success(t(".success"))
+      render_turbo_flash(t(".success"))
     else
-      handle_save_failure
+      render_turbo_flash(nil, @supplier_contact.errors.full_messages.to_sentence)
     end
   end
 

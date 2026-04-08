@@ -49,6 +49,17 @@ class InvoicesController < ApplicationController
 
   private
 
+  def render_invoice_failure
+    @invoice.invoice_commitment_notes.build if @invoice.invoice_commitment_notes.empty?
+    render "payments/show", status: :unprocessable_content
+  end
+
+  def format_save_success(format)
+    notice = t(".success")
+    format.html { redirect_to [ @supplier, @contract, @payment ], notice: notice }
+    format.turbo_stream
+  end
+
   def set_supplier_contract_and_payment
     @supplier = Supplier.find(params[:supplier_id])
     @contract = @supplier.contracts.find(params[:contract_id])

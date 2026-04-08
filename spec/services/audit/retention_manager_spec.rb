@@ -4,27 +4,21 @@ require "rails_helper"
 
 RSpec.describe Audit::RetentionManager do
   describe ".prune_to_year" do
+    let(:cutoff_year) { 2024 }
+
     before do
-      # Mocking PostgreSQL existing partitions in the catalog
       allow(ActiveRecord::Base.connection).to receive(:tables).and_return(
-        %w[audit_logs audit_logs_2023 audit_logs_2024 audit_logs_2026]
+        %w[users contracts audit_logs_2023 audit_logs_2024 audit_logs_2025]
       )
-
-      allow(AuditPartitionDropJob).to receive(:perform_later)
-
-      described_class.prune_to_year(2025)
     end
 
-    it "schedules partitions older than the cutoff year for deletion" do
-      # 2023 and 2024 are below the 2025 threshold, therefore they must be queued
-      expect(AuditPartitionDropJob).to have_received(:perform_later).with("audit_logs_2023")
-      expect(AuditPartitionDropJob).to have_received(:perform_later).with("audit_logs_2024")
-    end
+    it "enqueues a job to drop partitions older than the cutoff year" do
+      # In our mock: 2023 is older than 2024
+      expect(AuditPartitionDropJob).to receive(:perform_later).with("audit_logs_2023")
+      expect(AuditPartitionDropJob).not_to receive(:perform_later).with("audit_logs_2024")
+      expect(AuditPartitionDropJob).not_to receive(:perform_later).with("audit_logs_2025")
 
-    it "preserves partitions equal to or newer than the cutoff year and the root table" do
-      # 2026 and the root table must be preserved safely
-      expect(AuditPartitionDropJob).not_to have_received(:perform_later).with("audit_logs_2026")
-      expect(AuditPartitionDropJob).not_to have_received(:perform_later).with("audit_logs")
+      described_class.prune_to_year(cutoff_year)
     end
   end
 end

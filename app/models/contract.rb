@@ -31,7 +31,7 @@ class Contract < ApplicationRecord
   validates :process, presence: true, length: { maximum: 16 }
   validates :notice_number, presence: true, length: { maximum: 16 }
   validates :total_value, presence: true, numericality: { greater_than: 0 }
-  validates :monthly_value, numericality: { greater_than: 0 }, if: -> { monthly_value_cents.positive? }
+  validates :monthly_value, numericality: { greater_than: 0 }, allow_nil: true
 
   validate :end_date_after_start_date
   validate :additive_term_type_presence
