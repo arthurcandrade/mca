@@ -3,22 +3,17 @@
 module Audit
   class PartitionManager
     def self.create_partition_for(year)
-      quoted = partition_quotes(year)
-      sql = <<-SQL.squish
-        CREATE TABLE IF NOT EXISTS #{quoted[:table]} PARTITION OF audit_logs
-        FOR VALUES FROM (#{quoted[:start]}) TO (#{quoted[:end]});
-      SQL
+      year_val = year.to_i
+      connection = ActiveRecord::Base.connection
+      table_name = connection.quote_table_name("audit_logs_#{year_val}")
+      start_date = connection.quote("#{year_val}-01-01")
+      end_date = connection.quote("#{year_val + 1}-01-01")
 
-      ActiveRecord::Base.connection.execute(sql)
-      Rails.logger.info("AuditLog partition for #{year} verified/created: audit_logs_#{year}")
-    end
+      sql = "CREATE TABLE IF NOT EXISTS #{table_name} PARTITION OF audit_logs " \
+            "FOR VALUES FROM (#{start_date}) TO (#{end_date})"
 
-    def self.partition_quotes(year)
-      {
-        table: ActiveRecord::Base.connection.quote_table_name("audit_logs_#{year}"),
-        start: ActiveRecord::Base.connection.quote("#{year}-01-01"),
-        end: ActiveRecord::Base.connection.quote("#{year + 1}-01-01")
-      }
+      connection.execute(sql)
+      Rails.logger.info("AuditLog partition for #{year_val} verified/created: audit_logs_#{year_val}")
     end
 
     def self.ensure_next_year_partition!
