@@ -39,41 +39,52 @@ class ContractPlansController < ApplicationController
     authorize @contract_plan
 
     if @contract_plan.save
-      respond_to do |format|
-        format.html { redirect_to @contract_plan, notice: t(".success") }
-        format.turbo_stream
-      end
+      respond_to_create_success
     else
-      @contract_plan.planning_team_members.build if @contract_plan.planning_team_members.empty?
-      @contract_plans = policy_scope(ContractPlan).includes(:department, :contract_type, :financial_resource_type)
-      @contract_plans = apply_listing_filters(@contract_plans)
-      @contract_plans = paginate(@contract_plans)
-      render :index, status: :unprocessable_content
+      handle_create_error
     end
   end
 
   def update
     authorize @contract_plan
     if @contract_plan.update(contract_plan_params)
-      respond_to do |format|
-        format.html { redirect_to @contract_plan, notice: t(".success") }
-        format.turbo_stream
-      end
+      respond_to_create_success
     else
-      @contract_plan.planning_team_members.build if @contract_plan.planning_team_members.empty?
-
-      if request.referer&.match?(%r{/contract_plans(/\?.*|)$})
-        @contract_plans = policy_scope(ContractPlan).includes(:department, :contract_type, :financial_resource_type)
-        @contract_plans = apply_listing_filters(@contract_plans)
-        @contract_plans = paginate(@contract_plans)
-        render :index, status: :unprocessable_content
-      else
-        render :edit, status: :unprocessable_content
-      end
+      handle_update_error
     end
   end
 
   private
+
+  def respond_to_create_success
+    respond_to do |format|
+      format.html { redirect_to @contract_plan, notice: t(".success") }
+      format.turbo_stream
+    end
+  end
+
+  def handle_create_error
+    @contract_plan.planning_team_members.build if @contract_plan.planning_team_members.empty?
+    load_contract_plans
+    render :index, status: :unprocessable_content
+  end
+
+  def load_contract_plans
+    @contract_plans = policy_scope(ContractPlan).includes(:department, :contract_type, :financial_resource_type)
+    @contract_plans = apply_listing_filters(@contract_plans)
+    @contract_plans = paginate(@contract_plans)
+  end
+
+  def handle_update_error
+    @contract_plan.planning_team_members.build if @contract_plan.planning_team_members.empty?
+
+    if request.referer&.match?(%r{/contract_plans(/\?.*|)$})
+      load_contract_plans
+      render :index, status: :unprocessable_content
+    else
+      render :edit, status: :unprocessable_content
+    end
+  end
 
   def set_contract_plan
     @contract_plan = ContractPlan.find(params[:id])
@@ -87,12 +98,13 @@ class ContractPlansController < ApplicationController
       :pendency_description, :local_description, :contract_type_id,
       :registration_date, :status, :contract_model,
       :step, :financial_resource_type_id,
-      :dod_step, :dod_step_range,
-      :etp_step, :etp_step_range,
-      :ar_step, :ar_step_range,
-      :tr_step, :tr_step_range,
-      :am_step, :am_step_range,
+      *step_fields,
       planning_team_members_attributes: %i[id team_member_id plan_role _destroy]
     )
+  end
+
+  def step_fields
+    %i[dod_step dod_step_range etp_step etp_step_range ar_step ar_step_range
+       tr_step tr_step_range am_step am_step_range]
   end
 end

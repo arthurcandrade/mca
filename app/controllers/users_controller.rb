@@ -21,38 +21,25 @@ class UsersController < ApplicationController
 
   def create
     initialize_user_with_password
-    respond_to do |format|
-      if @user.save
-        assign_roles
-        format.html { redirect_to users_path, notice: t(".create_success") }
-        format.turbo_stream
-      else
-        prepare_index_data
-        format.html { render :index, status: :unprocessable_content }
-        format.turbo_stream { render status: :unprocessable_content }
-      end
+    if @user.save
+      assign_roles
+      respond_to_save_success(users_path, t(".create_success"))
+    else
+      handle_create_failure
     end
   end
 
   def update
-    respond_to do |format|
-      if @user.update(user_params)
-        format.html { redirect_to users_path, notice: t(".success") }
-        format.turbo_stream
-      else
-        @users = policy_scope(User).includes(:roles)
-        @users = apply_listing_filters(@users)
-        @users = paginate(@users)
-        @roles = Role.order(:name)
-        format.html { render :index, status: :unprocessable_content }
-        format.turbo_stream { render status: :unprocessable_content }
-      end
+    if @user.update(user_params)
+      respond_to_save_success(users_path, t(".success"))
+    else
+      handle_create_failure
     end
   end
 
   def activate
     if @user.role?("admin") && !current_user.role?("admin")
-      redirect_to users_path, alert: t(".cannot_activate_admin")
+      redirect_to_on_failure(t(".cannot_activate_admin"))
     else
       @user.update(active: true)
       redirect_to users_path, notice: t(".activated")
@@ -61,9 +48,9 @@ class UsersController < ApplicationController
 
   def deactivate
     if @user == current_user
-      redirect_to users_path, alert: t(".cannot_deactivate_self")
+      redirect_to_on_failure(t(".cannot_deactivate_self"))
     elsif @user.role?("admin") && !current_user.role?("admin")
-      redirect_to users_path, alert: t(".cannot_deactivate_admin")
+      redirect_to_on_failure(t(".cannot_deactivate_admin"))
     else
       @user.update(active: false)
       redirect_to users_path, notice: t(".deactivated")
@@ -80,6 +67,25 @@ class UsersController < ApplicationController
   end
 
   private
+
+  def redirect_to_on_failure(message)
+    redirect_to users_path, alert: message
+  end
+
+  def respond_to_save_success(path, notice)
+    respond_to do |format|
+      format.html { redirect_to path, notice: notice }
+      format.turbo_stream
+    end
+  end
+
+  def handle_create_failure
+    prepare_index_data
+    respond_to do |format|
+      format.html { render :index, status: :unprocessable_content }
+      format.turbo_stream { render status: :unprocessable_content }
+    end
+  end
 
   def authorize_manager!
     return if current_user.role?("manager") || current_user.role?("admin")
@@ -105,6 +111,10 @@ class UsersController < ApplicationController
 
   def initialize_user_with_password
     @user = User.new(user_params.except(:role_id))
+    set_default_password
+  end
+
+  def set_default_password
     prefix = @user.email.to_s.split("@").first
     @user.password = prefix
     @user.password_confirmation = prefix

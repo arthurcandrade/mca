@@ -10,12 +10,7 @@ class PaymentsController < ApplicationController
     authorize Payment
     @payments = policy_scope(Payment).includes(contract: :supplier)
 
-    if params[:contract_id].present?
-      @contract = Contract.find(params[:contract_id])
-      @supplier = @contract.supplier
-      @payments = @payments.where(contract_id: @contract.id)
-      @payment = @contract.payments.build
-    end
+    set_contract_context if params[:contract_id].present?
 
     @payments = filter_by_invoice_dates(@payments)
     @payments = apply_listing_filters(@payments)
@@ -67,6 +62,13 @@ class PaymentsController < ApplicationController
   end
 
   private
+
+  def set_contract_context
+    @contract = Contract.find(params[:contract_id])
+    @supplier = @contract.supplier
+    @payments = @payments.where(contract_id: @contract.id)
+    @payment = @contract.payments.build
+  end
 
   def set_supplier_and_contract
     @supplier = Supplier.find(params[:supplier_id])

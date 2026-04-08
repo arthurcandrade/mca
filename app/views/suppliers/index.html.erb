@@ -57,7 +57,7 @@ show: @supplier&.errors&.any? && @supplier&.new_record? do %>
 <% end %>
 
 <% @suppliers.each do |supplier| %>
-  <% modal_supplier = (@supplier&.id == supplier.id) ? @supplier : supplier %>
+  <% modal_supplier = @supplier&.id == supplier.id ? @supplier : supplier %>
   <%= render "shared/ui_modal", id: "edit-supplier-modal-#{supplier.id}", title: "Editar Fornecedor: #{supplier.trade}",
 max_width: "sm:max-w-7xl", show: modal_supplier.errors.any? && modal_supplier.persisted? do %>
     <%= render "form", supplier: modal_supplier, submit_text: "Atualizar Fornecedor" %>

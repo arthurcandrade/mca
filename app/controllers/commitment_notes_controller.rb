@@ -56,12 +56,26 @@ class CommitmentNotesController < ApplicationController
     authorize @commitment_note
     return handle_association if @payment
 
+    perform_update
+  end
+
+  def perform_update
     if @commitment_note.update(commitment_note_params)
-      respond_to do |format|
-        format.html { redirect_to update_success_path, notice: t(".success") }
-        format.turbo_stream
-      end
-    elsif request.referer&.match?(%r{/commitment_notes(/\?.*|)$})
+      respond_to_update_success
+    else
+      handle_update_failure
+    end
+  end
+
+  def respond_to_update_success
+    respond_to do |format|
+      format.html { redirect_to update_success_path, notice: t(".success") }
+      format.turbo_stream
+    end
+  end
+
+  def handle_update_failure
+    if request.referer&.match?(%r{/commitment_notes(/\?.*|)$})
       prepare_index_data
       render :index, status: :unprocessable_content
     else

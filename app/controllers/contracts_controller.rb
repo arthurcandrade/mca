@@ -41,23 +41,16 @@ class ContractsController < ApplicationController
     authorize @contract
 
     if @contract.save
-      respond_to do |format|
-        format.html { redirect_to [ @supplier, @contract ], notice: t(".success") }
-        format.turbo_stream
-      end
+      respond_to { |format| format_save_success(format, [ @supplier, @contract ]) }
     else
-      @new_contract = @contract
-      render "suppliers/show", status: :unprocessable_content
+      render_create_failure
     end
   end
 
   def update
     authorize @contract
     if @contract.update(contract_params)
-      respond_to do |format|
-        format.html { redirect_to [ @supplier, @contract ], notice: t(".success") }
-        format.turbo_stream
-      end
+      respond_to { |format| format_save_success(format, [ @supplier, @contract ]) }
     else
       render :edit, status: :unprocessable_content
     end

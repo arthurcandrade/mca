@@ -60,7 +60,7 @@ show: @user&.errors&.any? && @user&.new_record? do %>
 <% end %>
 
 <% @users.each do |user| %>
-  <% modal_user = (@user&.id == user.id) ? @user : user %>
+  <% modal_user = @user&.id == user.id ? @user : user %>
   <%= render "shared/ui_modal", id: "edit-user-modal-#{user.id}", title: "Editar Usuário", max_width: "sm:max-w-2xl",
 show: modal_user.errors.any? && modal_user.persisted? do %>
     <%= render "form", user: modal_user, submit_text: "Salvar Alterações" %>

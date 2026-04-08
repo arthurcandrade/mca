@@ -32,36 +32,42 @@ class SuppliersController < ApplicationController
     authorize @supplier
 
     if @supplier.save
-      respond_to do |format|
-        format.html { redirect_to @supplier, notice: t(".success") }
-        format.turbo_stream
-      end
+      respond_to_save_success(@supplier)
     else
-      @suppliers = policy_scope(Supplier)
-      @suppliers = apply_listing_filters(@suppliers)
-      @suppliers = paginate(@suppliers)
-      render :index, status: :unprocessable_content
+      render_index_failure
     end
   end
 
   def update
     authorize @supplier
     if @supplier.update(supplier_params)
-      respond_to do |format|
-        format.html { redirect_to suppliers_path, notice: t(".success") }
-        format.turbo_stream
-      end
-    elsif request.referer&.match?(%r{/suppliers(/\?.*|)$})
-      @suppliers = policy_scope(Supplier)
-      @suppliers = apply_listing_filters(@suppliers)
-      @suppliers = paginate(@suppliers)
-      render :index, status: :unprocessable_content
+      respond_to_save_success(suppliers_path)
+    else
+      handle_update_failure
+    end
+  end
+
+  private
+
+  def handle_update_failure
+    if request.referer&.match?(%r{/suppliers(/\?.*|)$})
+      render_index_failure
     else
       render :edit, status: :unprocessable_content
     end
   end
 
-  private
+  def respond_to_save_success(target)
+    respond_to do |format|
+      format.html { redirect_to target, notice: t(".success") }
+      format.turbo_stream
+    end
+  end
+
+  def render_index_failure
+    @suppliers = paginate(apply_listing_filters(policy_scope(Supplier)))
+    render :index, status: :unprocessable_content
+  end
 
   def set_supplier
     @supplier = Supplier.find(params[:id])

@@ -59,7 +59,7 @@ Style/RedundantConstantBase:
     - "app/views/**/*"
 
 Metrics/MethodLength:
-  Max: 15
+  Max: 10
   Exclude:
     - "db/migrate/*"
 
@@ -72,10 +72,13 @@ Metrics/BlockLength:
     - "config/environments/*"
 
 Metrics/ClassLength:
-  Max: 150
+  Max: 200
+
+Metrics/ModuleLength:
+  Max: 200
 
 Metrics/AbcSize:
-  Max: 20
+  Max: 17
   Exclude:
     - "db/migrate/*"
 

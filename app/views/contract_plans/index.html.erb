@@ -77,7 +77,7 @@ max_width: "sm:max-w-7xl", show: @contract_plan&.errors&.any? && @contract_plan&
   <% @contract_plans.each do |plan| %>
     <%= render "shared/ui_modal", id: "edit-contract-plan-modal-#{plan.id}", title: "Editar Plano de Contratação",
 max_width: "sm:max-w-7xl", show: @contract_plan&.id == plan.id && @contract_plan&.errors&.any? && @contract_plan&.persisted? do %>
-      <%= render "form", contract_plan: (@contract_plan&.id == plan.id) ? @contract_plan : plan %>
+      <%= render "form", contract_plan: @contract_plan&.id == plan.id ? @contract_plan : plan %>
     <% end %>
   <% end %>
 <% end %>

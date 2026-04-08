@@ -28,17 +28,20 @@ class AuditLogsController < ApplicationController
 
   private
 
-  # rubocop:disable Metrics/AbcSize
   def build_query
     q = AuditLog.all
     q = q.by_item_type(params[:item_type]) if params[:item_type].present?
     q = q.by_user_id(params[:user_id]) if params[:user_id].present?
     q = filter_between_dates(q)
-
-    q = q.where("metadata->>'request_id' = ?", params[:request_id]) if params[:request_id].present?
+    q = filter_by_request_id(q)
     q.order(created_at: :desc)
   end
-  # rubocop:enable Metrics/AbcSize
+
+  def filter_by_request_id(query)
+    return query if params[:request_id].blank?
+
+    query.where("metadata->>'request_id' = ?", params[:request_id])
+  end
 
   def filter_between_dates(query)
     start_dt = parse_date(params[:start_date])

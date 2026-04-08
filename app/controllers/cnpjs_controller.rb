@@ -6,15 +6,15 @@ class CnpjsController < ApplicationController
 
     if cnpj.blank?
       render json: { success: false, error: "CNPJ não informado" }, status: :bad_request
-      return
-    end
-
-    service_result = CnpjSearchService.new(cnpj).call
-
-    if service_result[:success]
-      render json: service_result
     else
-      render json: service_result, status: :not_found
+      render_cnpj_result(CnpjSearchService.new(cnpj).call)
     end
+  end
+
+  private
+
+  def render_cnpj_result(result)
+    status = result[:success] ? :ok : :not_found
+    render json: result, status: status
   end
 end

@@ -16,22 +16,15 @@ class AuditLogDiffComponent < ViewComponent::Base
 
   def generate_diff(before, after)
     keys = (before.keys + after.keys).uniq
-    diffs = []
-
-    keys.each do |key|
-      val_before = before[key]
-      val_after = after[key]
-
-      next unless val_before != val_after
-
-      diffs << {
-        key: key,
-        before: val_before,
-        after: val_after
-      }
+    keys.filter_map do |key|
+      build_diff_item(key, before[key], after[key])
     end
+  end
 
-    diffs
+  def build_diff_item(key, val_before, val_after)
+    return nil if val_before == val_after
+
+    { key: key, before: val_before, after: val_after }
   end
 
   def format_value(value)

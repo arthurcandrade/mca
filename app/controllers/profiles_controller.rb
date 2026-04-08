@@ -11,26 +11,34 @@ class ProfilesController < ApplicationController
 
   def update
     @user = current_user
-
-    success = if password_fields_present?
-                @user.update_with_password(profile_params_with_password)
-              else
-                @user.update_without_password(profile_params)
-              end
-
-    if success
+    if perform_profile_update
       bypass_sign_in(@user) if password_fields_present?
-
-      respond_to do |format|
-        format.html { redirect_to profile_path, notice: t(".success") }
-        format.turbo_stream
-      end
+      respond_to_profile_success
     else
       render :edit, status: :unprocessable_content
     end
   end
 
   private
+
+  def handle_successful_update
+    bypass_sign_in(@user) if password_fields_present?
+  end
+
+  def perform_profile_update
+    if password_fields_present?
+      @user.update_with_password(profile_params_with_password)
+    else
+      @user.update_without_password(profile_params)
+    end
+  end
+
+  def respond_to_profile_success
+    respond_to do |format|
+      format.html { redirect_to profile_path, notice: t(".success") }
+      format.turbo_stream
+    end
+  end
 
   def password_fields_present?
     params[:user][:password].present? || params[:user][:password_confirmation].present?

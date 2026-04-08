@@ -24,33 +24,20 @@ class SupplierContactsController < ApplicationController
   def create
     @supplier_contact = @supplier.supplier_contacts.new(supplier_contact_params)
     authorize @supplier_contact
+
     if @supplier_contact.save
-      respond_to do |format|
-        format.turbo_stream { render_create_success }
-        format.html do
-          redirect_to supplier_supplier_contacts_path(@supplier), notice: t(".success")
-        end
-      end
+      handle_save_success(t(".success"))
     else
-      contacts = @supplier.supplier_contacts.order(:name)
-      @supplier_contacts = paginate(contacts)
-      render :index, status: :unprocessable_content
+      handle_save_failure
     end
   end
 
   def update
     authorize @supplier_contact
     if @supplier_contact.update(supplier_contact_params)
-      respond_to do |format|
-        format.turbo_stream { render_update_success }
-        format.html do
-          redirect_to supplier_supplier_contacts_path(@supplier), notice: t(".success")
-        end
-      end
+      handle_save_success(t(".success"))
     else
-      contacts = @supplier.supplier_contacts.order(:name)
-      @supplier_contacts = paginate(contacts)
-      render :index, status: :unprocessable_content
+      handle_save_failure
     end
   end
 
@@ -79,21 +66,38 @@ class SupplierContactsController < ApplicationController
   end
 
   def render_turbo_flash(message)
-    limit = params[:items].presence || 10
-    @pagy, supplier_contacts = pagy(@supplier.supplier_contacts.order(:name), limit: limit)
-    frame_html = helpers.render(
-      partial: "supplier_contacts/contacts_frame",
-      locals: { supplier: @supplier, supplier_contacts: supplier_contacts, pagy: @pagy },
-      formats: [ :html ]
-    )
+    prepare_contacts_data
+    frame_html = build_frame_html(@supplier_contacts)
+
     render turbo_stream: [
       turbo_stream.update("supplier_contacts", frame_html),
-      turbo_stream.append("flash-messages",
-                          helpers.render(::FlashComponent.new(type: "notice", message: message))),
-      turbo_stream.append("flash-messages",
-                          helpers.content_tag(:div, nil, data: { controller: "event-dispatcher",
-                                                                 event_dispatcher_name_value: "modal:hide-all" }))
+      turbo_stream_flash(message),
+      turbo_stream_hide_modal
     ]
+  end
+
+  def prepare_contacts_data
+    limit = params[:items].presence || 10
+    @pagy, @supplier_contacts = pagy(@supplier.supplier_contacts.order(:name), limit: limit)
+  end
+
+  def turbo_stream_flash(message)
+    turbo_stream.append("flash-messages",
+                        helpers.render(::FlashComponent.new(type: "notice", message: message)))
+  end
+
+  def turbo_stream_hide_modal
+    turbo_stream.append("flash-messages",
+                        helpers.content_tag(:div, nil, data: { controller: "event-dispatcher",
+                                                               event_dispatcher_name_value: "modal:hide-all" }))
+  end
+
+  def build_frame_html(contacts)
+    helpers.render(
+      partial: "supplier_contacts/contacts_frame",
+      locals: { supplier: @supplier, supplier_contacts: contacts, pagy: @pagy },
+      formats: [ :html ]
+    )
   end
 
   def supplier_contact_params

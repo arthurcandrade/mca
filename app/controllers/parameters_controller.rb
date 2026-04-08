@@ -9,16 +9,9 @@ class ParametersController < ApplicationController
 
   def index
     if controller_name == "parameters"
-      @departments = Department.order(:name)
-      @contract_types = ContractType.order(:name)
-      @contract_management_roles = ContractManagementRole.order(:name)
-      @job_titles = JobTitle.order(:name)
-      @financial_resource_types = FinancialResourceType.order(:name)
+      index_all_parameters
     else
-      @records = policy_scope(@model_class)
-      @records = apply_listing_filters(@records)
-      @records = paginate(@records)
-      instance_variable_set("@#{controller_name}", @records)
+      index_specific_parameter
     end
   end
 
@@ -63,17 +56,32 @@ class ParametersController < ApplicationController
 
   private
 
+  def index_all_parameters
+    @departments = Department.order(:name)
+    @contract_types = ContractType.order(:name)
+    @contract_management_roles = ContractManagementRole.order(:name)
+    @job_titles = JobTitle.order(:name)
+    @financial_resource_types = FinancialResourceType.order(:name)
+  end
+
+  def index_specific_parameter
+    @records = paginate(apply_listing_filters(policy_scope(@model_class)))
+    instance_variable_set("@#{controller_name}", @records)
+  end
+
   def respond_with_turbo_stream
     @records = @model_class.active.order(:name)
     @inactive_records = @model_class.inactive.order(:name)
     respond_to do |format|
       format.turbo_stream { render :toggle_active }
-      format.html do
-        status_pt = @record.active? ? "ativado" : "desativado"
-        prefix = @model_class == FinancialResourceType ? "Tipo de Recurso Financeiro" : @model_class.model_name.human
-        redirect_to parameters_path, notice: "#{prefix} #{status_pt} com sucesso."
-      end
+      format.html { redirect_to_parameters_with_notice }
     end
+  end
+
+  def redirect_to_parameters_with_notice
+    status_pt = @record.active? ? "ativado" : "desativado"
+    prefix = @model_class == FinancialResourceType ? "Tipo de Recurso Financeiro" : @model_class.model_name.human
+    redirect_to parameters_path, notice: "#{prefix} #{status_pt} com sucesso."
   end
 
   def set_model

@@ -30,27 +30,40 @@ class TeamMembersController < ApplicationController
     authorize TeamMember
     @team_member = TeamMember.new(team_member_params)
 
+    if @team_member.save
+      respond_to_save_success(team_members_return_path, t(".create.success"))
+    else
+      respond_to_save_failure(:new)
+    end
+  end
+
+  def respond_to_save_success(path, message)
     respond_to do |format|
-      if @team_member.save
-        format.turbo_stream { flash.now[:notice] = t(".create.success") }
-        format.html { redirect_to team_members_return_path, notice: t(".create.success") }
-      else
-        format.turbo_stream { render :new, status: :unprocessable_content }
-        format.html { render :new, status: :unprocessable_content }
-      end
+      format.turbo_stream { flash.now[:notice] = message }
+      format.html { redirect_to path, notice: message }
+    end
+  end
+
+  def respond_to_save_failure(template)
+    respond_to do |format|
+      format.turbo_stream { render template, status: :unprocessable_content }
+      format.html { render template, status: :unprocessable_content }
     end
   end
 
   def update
     authorize @team_member
+    if @team_member.update(team_member_params)
+      respond_to_update_success
+    else
+      respond_to_save_failure(:edit)
+    end
+  end
+
+  def respond_to_update_success
     respond_to do |format|
-      if @team_member.update(team_member_params)
-        format.turbo_stream { flash.now[:notice] = t(".update.success") }
-        format.html { redirect_to team_members_path, notice: t(".update.success") }
-      else
-        format.turbo_stream { render :edit, status: :unprocessable_content }
-        format.html { render :edit, status: :unprocessable_content }
-      end
+      format.turbo_stream { flash.now[:notice] = t(".update.success") }
+      format.html { redirect_to team_members_path, notice: t(".update.success") }
     end
   end
 
@@ -58,13 +71,7 @@ class TeamMembersController < ApplicationController
     authorize @team_member
     @team_member.update(active: true)
     respond_to do |format|
-      format.turbo_stream do
-        render turbo_stream: turbo_stream.replace(
-          view_context.dom_id(@team_member),
-          partial: "team_members/team_member",
-          locals: { team_member: @team_member }
-        )
-      end
+      format.turbo_stream { render_record_replace }
       format.html { redirect_to team_members_path, notice: t(".activate.success") }
     end
   end
@@ -73,18 +80,20 @@ class TeamMembersController < ApplicationController
     authorize @team_member
     @team_member.update(active: false)
     respond_to do |format|
-      format.turbo_stream do
-        render turbo_stream: turbo_stream.replace(
-          view_context.dom_id(@team_member),
-          partial: "team_members/team_member",
-          locals: { team_member: @team_member }
-        )
-      end
+      format.turbo_stream { render_record_replace }
       format.html { redirect_to team_members_path, notice: t(".deactivate.success") }
     end
   end
 
   private
+
+  def render_record_replace
+    render turbo_stream: turbo_stream.replace(
+      view_context.dom_id(@team_member),
+      partial: "team_members/team_member",
+      locals: { team_member: @team_member }
+    )
+  end
 
   def set_team_member
     @team_member = TeamMember.find(params[:id])

@@ -26,23 +26,16 @@ class InvoicesController < ApplicationController
     authorize @invoice
 
     if @invoice.save
-      respond_to do |format|
-        format.html { redirect_to [ @supplier, @contract, @payment ], notice: t(".success") }
-        format.turbo_stream
-      end
+      respond_to { |format| format_save_success(format) }
     else
-      @new_invoice = @invoice
-      render "payments/show", status: :unprocessable_content
+      render_invoice_failure
     end
   end
 
   def update
     authorize @invoice
     if @invoice.update(invoice_params)
-      respond_to do |format|
-        format.html { redirect_to [ @supplier, @contract, @payment ], notice: t(".success") }
-        format.turbo_stream
-      end
+      respond_to { |format| format_save_success(format) }
     else
       render "payments/show", status: :unprocessable_content
     end

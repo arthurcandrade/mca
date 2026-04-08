@@ -46,7 +46,7 @@
 
     <div id="contact-modals">
       <% supplier_contacts.each do |contact| %>
-        <% modal_contact = (defined?(@supplier_contact) && @supplier_contact&.id == contact.id) ? @supplier_contact : contact %>
+        <% modal_contact = defined?(@supplier_contact) && @supplier_contact&.id == contact.id ? @supplier_contact : contact %>
         <%= render "shared/ui_modal", id: "edit-contact-modal-#{contact.id}", title: "Editar Contato", max_width: "sm:max-w-7xl",
 show: modal_contact.errors.any? && modal_contact.persisted? do %>
           <%= form_with model: [ supplier, modal_contact ], class: "space-y-6" do |form| %>
