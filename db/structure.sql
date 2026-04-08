@@ -293,7 +293,18 @@ CREATE TABLE public.contract_plans (
     step integer DEFAULT 0,
     financial_resource_type_id bigint NOT NULL,
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    loa_reference character varying(64),
+    dod_step integer,
+    dod_step_range integer,
+    etp_step integer,
+    etp_step_range integer,
+    ar_step integer,
+    ar_step_range integer,
+    tr_step integer,
+    tr_step_range integer,
+    am_step integer,
+    am_step_range integer
 );
 
 
@@ -1798,6 +1809,7 @@ ALTER TABLE ONLY public.contract_plans
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260407212113'),
 ('20260323195135'),
 ('20260316213047'),
 ('20260311182835'),

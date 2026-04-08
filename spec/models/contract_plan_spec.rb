@@ -8,6 +8,7 @@ RSpec.describe ContractPlan, type: :model do
       {
         pca_code: "123", pca_year: "2026", object_name: "Test Object",
         description: "Test Demanda", justification: "Test Justification",
+        loa_reference: "Lei Orçamentária Anual № 24.019, de 06 de janeiro de 2026.",
         estimated_value: 1000.50, estimated_date: Date.tomorrow,
         department: build(:department),
         contract_model: "contratacao",

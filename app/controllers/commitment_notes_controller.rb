@@ -61,6 +61,9 @@ class CommitmentNotesController < ApplicationController
         format.html { redirect_to update_success_path, notice: t(".success") }
         format.turbo_stream
       end
+    elsif request.referer&.match?(%r{/commitment_notes(/\?.*|)$})
+      prepare_index_data
+      render :index, status: :unprocessable_content
     else
       render :edit, status: :unprocessable_content
     end

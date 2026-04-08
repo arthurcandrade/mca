@@ -51,6 +51,11 @@ class SuppliersController < ApplicationController
         format.html { redirect_to suppliers_path, notice: t(".success") }
         format.turbo_stream
       end
+    elsif request.referer&.match?(%r{/suppliers(/\?.*|)$})
+      @suppliers = policy_scope(Supplier)
+      @suppliers = apply_listing_filters(@suppliers)
+      @suppliers = paginate(@suppliers)
+      render :index, status: :unprocessable_content
     else
       render :edit, status: :unprocessable_content
     end

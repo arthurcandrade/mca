@@ -54,6 +54,7 @@ class PaymentsController < ApplicationController
     if @payment.update(payment_params)
       redirect_to [ @supplier, @contract, @payment ], notice: t(".success")
     else
+      @payment.reload
       @new_invoice = @payment.invoices.build
       render :show, status: :unprocessable_content
     end

@@ -108,6 +108,7 @@ pt-BR:
         department_id: "Departamento"
         description: "Descrição da Demanda"
         justification: "Justificativa"
+        loa_reference: "Alinhamento com a LOA"
         estimated_value: "Valor Estimado"
         financial_resource_type_id: "Recurso Financeiro"
         contract_model: "Modelo de Contrato"

@@ -44,6 +44,7 @@ class ContractPlansController < ApplicationController
         format.turbo_stream
       end
     else
+      @contract_plan.planning_team_members.build if @contract_plan.planning_team_members.empty?
       @contract_plans = policy_scope(ContractPlan).includes(:department, :contract_type, :financial_resource_type)
       @contract_plans = apply_listing_filters(@contract_plans)
       @contract_plans = paginate(@contract_plans)
@@ -59,7 +60,16 @@ class ContractPlansController < ApplicationController
         format.turbo_stream
       end
     else
-      render :edit, status: :unprocessable_content
+      @contract_plan.planning_team_members.build if @contract_plan.planning_team_members.empty?
+
+      if request.referer&.match?(%r{/contract_plans(/\?.*|)$})
+        @contract_plans = policy_scope(ContractPlan).includes(:department, :contract_type, :financial_resource_type)
+        @contract_plans = apply_listing_filters(@contract_plans)
+        @contract_plans = paginate(@contract_plans)
+        render :index, status: :unprocessable_content
+      else
+        render :edit, status: :unprocessable_content
+      end
     end
   end
 
@@ -72,11 +82,16 @@ class ContractPlansController < ApplicationController
   def contract_plan_params
     params.require(:contract_plan).permit(
       :pca_code, :pca_year, :object_name, :process,
-      :department_id, :description, :justification,
+      :department_id, :description, :justification, :loa_reference,
       :estimated_value, :priority_level, :estimated_date,
       :pendency_description, :local_description, :contract_type_id,
       :registration_date, :status, :contract_model,
       :step, :financial_resource_type_id,
+      :dod_step, :dod_step_range,
+      :etp_step, :etp_step_range,
+      :ar_step, :ar_step_range,
+      :tr_step, :tr_step_range,
+      :am_step, :am_step_range,
       planning_team_members_attributes: %i[id team_member_id plan_role _destroy]
     )
   end

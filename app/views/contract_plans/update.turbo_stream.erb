@@ -6,5 +6,5 @@
 <%= turbo_stream.append "flash-messages" do %>
   <div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>
 <% end %>
-<%= turbo_stream.append "flash-messages", 
+<%= turbo_stream.append "flash-messages",
 render(FlashComponent.new(type: "notice", message: "Plano de Contratação atualizado com sucesso.")) %>

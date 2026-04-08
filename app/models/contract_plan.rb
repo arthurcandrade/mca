@@ -31,6 +31,17 @@ class ContractPlan < ApplicationRecord
     assinatura_contrato: 11
   }, prefix: true
 
+  attribute :dod_step, :integer, default: 0
+  attribute :dod_step_range, :integer, default: 3
+  attribute :etp_step, :integer, default: 0
+  attribute :etp_step_range, :integer, default: 13
+  attribute :ar_step, :integer, default: 0
+  attribute :ar_step_range, :integer, default: 7
+  attribute :tr_step, :integer, default: 0
+  attribute :tr_step_range, :integer, default: 2
+  attribute :am_step, :integer, default: 0
+  attribute :am_step_range, :integer, default: 3
+
   scope :search, lambda { |query|
     return all if query.blank?
 
@@ -55,6 +66,15 @@ class ContractPlan < ApplicationRecord
 
   validates :estimated_value, numericality: { greater_than: 0 }, presence: true
   validates :priority_level, :description, :justification, :estimated_date, presence: true
+  validates :loa_reference, presence: true, length: { maximum: 64 }
+
+  validates :dod_step, :dod_step_range, :etp_step, :etp_step_range, :ar_step, :ar_step_range, :tr_step, :tr_step_range,
+            :am_step, :am_step_range, presence: true, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
+  validates :dod_step, comparison: { less_than_or_equal_to: :dod_step_range, allow_nil: true }
+  validates :etp_step, comparison: { less_than_or_equal_to: :etp_step_range, allow_nil: true }
+  validates :ar_step, comparison: { less_than_or_equal_to: :ar_step_range, allow_nil: true }
+  validates :tr_step, comparison: { less_than_or_equal_to: :tr_step_range, allow_nil: true }
+  validates :am_step, comparison: { less_than_or_equal_to: :am_step_range, allow_nil: true }
 
   def title
     "#{pca_code}/#{pca_year} - #{process} - #{object_name}"

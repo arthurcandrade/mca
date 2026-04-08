@@ -3,7 +3,7 @@
 <%= turbo_stream.append "contract_plans" do %>
   <%= render "shared/ui_modal", id: "edit-contract-plan-modal-#{@contract_plan.id}", title: "Editar Plano de Contratação",
 max_width: "sm:max-w-7xl", show: false do %>
-    <%= render "modal_form", contract_plan: @contract_plan %>
+    <%= render "form", contract_plan: @contract_plan %>
   <% end %>
 <% end %>
 <%= turbo_stream.append "flash-messages" do %>

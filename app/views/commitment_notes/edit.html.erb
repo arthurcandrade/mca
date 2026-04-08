@@ -11,5 +11,19 @@
 
       <%= render "form_fields", form: form, commitment_note: @commitment_note %>
     <% end %>
+
+    <% if @commitment_note&.payments&.any? %>
+      <div class="mt-8 bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100">
+        <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+          <div>
+            <h2 class="text-lg leading-6 font-semibold text-gray-900">Pagamentos Associados</h2>
+            <p class="mt-1 max-w-2xl text-sm text-gray-700">Histórico de pagamentos vinculados a este empenho.</p>
+          </div>
+        </div>
+        <div>
+          <%= render "payments/payments_table", payments: @commitment_note.payments.group("payments.id"), show_delete_action: false %>
+        </div>
+      </div>
+    <% end %>
   <% end %>
 </div>
