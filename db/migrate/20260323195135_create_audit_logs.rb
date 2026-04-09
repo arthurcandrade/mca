@@ -1,14 +1,11 @@
 class CreateAuditLogs < ActiveRecord::Migration[8.1]
   def up
-    # Enable pgcrypto if not already enabled for gen_random_uuid()
-    enable_extension 'pgcrypto' unless extension_enabled?('pgcrypto')
-
     # Create the partitioned table
     execute <<-SQL
       CREATE TABLE audit_logs (
-        id uuid NOT NULL DEFAULT gen_random_uuid(),
+        id bigserial NOT NULL,
         item_type varchar NOT NULL,
-        item_id varchar NOT NULL,
+        item_id bigint NOT NULL,
         event varchar NOT NULL,
         object_before jsonb,
         object_after jsonb,
@@ -29,6 +26,11 @@ class CreateAuditLogs < ActiveRecord::Migration[8.1]
       CREATE TABLE audit_logs_#{current_year + 1} PARTITION OF audit_logs
       FOR VALUES FROM ('#{current_year + 1}-01-01') TO ('#{current_year + 2}-01-01');
     SQL
+
+    # Add indices for performance
+    execute "CREATE INDEX index_audit_logs_on_item ON audit_logs (item_type, item_id);"
+    execute "CREATE INDEX index_audit_logs_on_created_at ON audit_logs (created_at DESC);"
+    execute "CREATE INDEX index_audit_logs_on_user_id ON audit_logs ((metadata->>'user_id'));"
 
     # Create the generic PL/pgSQL audit trigger function
     execute <<-SQL
@@ -75,11 +77,10 @@ class CreateAuditLogs < ActiveRecord::Migration[8.1]
 
         -- Only insert if there is a difference or it's not an UPDATE
         IF TG_OP != 'UPDATE' OR obj_before IS DISTINCT FROM obj_after THEN
-          INSERT INTO audit_logs (id, item_type, item_id, event, object_before, object_after, metadata, created_at)
+          INSERT INTO audit_logs (item_type, item_id, event, object_before, object_after, metadata, created_at)
           VALUES (
-            gen_random_uuid(),
             TG_TABLE_NAME,
-            COALESCE(NEW.id, OLD.id)::varchar,
+            COALESCE(NEW.id, OLD.id),
             TG_OP,
             obj_before,
             obj_after,

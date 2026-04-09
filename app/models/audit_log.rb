@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
 class AuditLog < ApplicationRecord
-  self.primary_key = :id # Specify composite key or id for Rails to understand
-
   # AuditLog is immutable from the application side
   def readonly?
     !new_record?

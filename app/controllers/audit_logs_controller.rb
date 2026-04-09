@@ -31,6 +31,7 @@ class AuditLogsController < ApplicationController
   def build_query
     q = AuditLog.all
     q = q.by_item_type(params[:item_type]) if params[:item_type].present?
+    q = q.where(item_id: params[:item_id]) if params[:item_id].present?
     q = q.by_user_id(params[:user_id]) if params[:user_id].present?
     q = filter_between_dates(q)
     q = filter_by_request_id(q)

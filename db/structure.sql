@@ -10,20 +10,6 @@ SET client_min_messages = warning;
 SET row_security = off;
 
 --
--- Name: pgcrypto; Type: EXTENSION; Schema: -; Owner: -
---
-
-CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA public;
-
-
---
--- Name: EXTENSION pgcrypto; Type: COMMENT; Schema: -; Owner: -
---
-
-COMMENT ON EXTENSION pgcrypto IS 'cryptographic functions';
-
-
---
 -- Name: fn_audit_record_change(); Type: FUNCTION; Schema: public; Owner: -
 --
 
@@ -72,11 +58,10 @@ CREATE FUNCTION public.fn_audit_record_change() RETURNS trigger
 
         -- Only insert if there is a difference or it's not an UPDATE
         IF TG_OP != 'UPDATE' OR obj_before IS DISTINCT FROM obj_after THEN
-          INSERT INTO audit_logs (id, item_type, item_id, event, object_before, object_after, metadata, created_at)
+          INSERT INTO audit_logs (item_type, item_id, event, object_before, object_after, metadata, created_at)
           VALUES (
-            gen_random_uuid(),
             TG_TABLE_NAME,
-            COALESCE(NEW.id, OLD.id)::varchar,
+            COALESCE(NEW.id, OLD.id),
             TG_OP,
             obj_before,
             obj_after,
@@ -150,9 +135,9 @@ ALTER SEQUENCE public.assignments_id_seq OWNED BY public.assignments.id;
 --
 
 CREATE TABLE public.audit_logs (
-    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    id bigint NOT NULL,
     item_type character varying NOT NULL,
-    item_id character varying NOT NULL,
+    item_id bigint NOT NULL,
     event character varying NOT NULL,
     object_before jsonb,
     object_after jsonb,
@@ -163,13 +148,32 @@ PARTITION BY RANGE (created_at);
 
 
 --
+-- Name: audit_logs_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.audit_logs_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: audit_logs_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.audit_logs_id_seq OWNED BY public.audit_logs.id;
+
+
+--
 -- Name: audit_logs_2026; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.audit_logs_2026 (
-    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    id bigint DEFAULT nextval('public.audit_logs_id_seq'::regclass) NOT NULL,
     item_type character varying NOT NULL,
-    item_id character varying NOT NULL,
+    item_id bigint NOT NULL,
     event character varying NOT NULL,
     object_before jsonb,
     object_after jsonb,
@@ -183,9 +187,9 @@ CREATE TABLE public.audit_logs_2026 (
 --
 
 CREATE TABLE public.audit_logs_2027 (
-    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    id bigint DEFAULT nextval('public.audit_logs_id_seq'::regclass) NOT NULL,
     item_type character varying NOT NULL,
-    item_id character varying NOT NULL,
+    item_id bigint NOT NULL,
     event character varying NOT NULL,
     object_before jsonb,
     object_after jsonb,
@@ -912,6 +916,13 @@ ALTER TABLE ONLY public.assignments ALTER COLUMN id SET DEFAULT nextval('public.
 
 
 --
+-- Name: audit_logs id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.audit_logs ALTER COLUMN id SET DEFAULT nextval('public.audit_logs_id_seq'::regclass);
+
+
+--
 -- Name: commitment_notes id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -1245,6 +1256,69 @@ ALTER TABLE ONLY public.users
 
 
 --
+-- Name: index_audit_logs_on_created_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_audit_logs_on_created_at ON ONLY public.audit_logs USING btree (created_at DESC);
+
+
+--
+-- Name: audit_logs_2026_created_at_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX audit_logs_2026_created_at_idx ON public.audit_logs_2026 USING btree (created_at DESC);
+
+
+--
+-- Name: index_audit_logs_on_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_audit_logs_on_user_id ON ONLY public.audit_logs USING btree (((metadata ->> 'user_id'::text)));
+
+
+--
+-- Name: audit_logs_2026_expr_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX audit_logs_2026_expr_idx ON public.audit_logs_2026 USING btree (((metadata ->> 'user_id'::text)));
+
+
+--
+-- Name: index_audit_logs_on_item; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_audit_logs_on_item ON ONLY public.audit_logs USING btree (item_type, item_id);
+
+
+--
+-- Name: audit_logs_2026_item_type_item_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX audit_logs_2026_item_type_item_id_idx ON public.audit_logs_2026 USING btree (item_type, item_id);
+
+
+--
+-- Name: audit_logs_2027_created_at_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX audit_logs_2027_created_at_idx ON public.audit_logs_2027 USING btree (created_at DESC);
+
+
+--
+-- Name: audit_logs_2027_expr_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX audit_logs_2027_expr_idx ON public.audit_logs_2027 USING btree (((metadata ->> 'user_id'::text)));
+
+
+--
+-- Name: audit_logs_2027_item_type_item_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX audit_logs_2027_item_type_item_id_idx ON public.audit_logs_2027 USING btree (item_type, item_id);
+
+
+--
 -- Name: index_assignments_on_role_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -1497,10 +1571,52 @@ CREATE UNIQUE INDEX index_users_on_reset_password_token ON public.users USING bt
 
 
 --
+-- Name: audit_logs_2026_created_at_idx; Type: INDEX ATTACH; Schema: public; Owner: -
+--
+
+ALTER INDEX public.index_audit_logs_on_created_at ATTACH PARTITION public.audit_logs_2026_created_at_idx;
+
+
+--
+-- Name: audit_logs_2026_expr_idx; Type: INDEX ATTACH; Schema: public; Owner: -
+--
+
+ALTER INDEX public.index_audit_logs_on_user_id ATTACH PARTITION public.audit_logs_2026_expr_idx;
+
+
+--
+-- Name: audit_logs_2026_item_type_item_id_idx; Type: INDEX ATTACH; Schema: public; Owner: -
+--
+
+ALTER INDEX public.index_audit_logs_on_item ATTACH PARTITION public.audit_logs_2026_item_type_item_id_idx;
+
+
+--
 -- Name: audit_logs_2026_pkey; Type: INDEX ATTACH; Schema: public; Owner: -
 --
 
 ALTER INDEX public.audit_logs_pkey ATTACH PARTITION public.audit_logs_2026_pkey;
+
+
+--
+-- Name: audit_logs_2027_created_at_idx; Type: INDEX ATTACH; Schema: public; Owner: -
+--
+
+ALTER INDEX public.index_audit_logs_on_created_at ATTACH PARTITION public.audit_logs_2027_created_at_idx;
+
+
+--
+-- Name: audit_logs_2027_expr_idx; Type: INDEX ATTACH; Schema: public; Owner: -
+--
+
+ALTER INDEX public.index_audit_logs_on_user_id ATTACH PARTITION public.audit_logs_2027_expr_idx;
+
+
+--
+-- Name: audit_logs_2027_item_type_item_id_idx; Type: INDEX ATTACH; Schema: public; Owner: -
+--
+
+ALTER INDEX public.index_audit_logs_on_item ATTACH PARTITION public.audit_logs_2027_item_type_item_id_idx;
 
 
 --

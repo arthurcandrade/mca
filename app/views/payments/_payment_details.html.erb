@@ -19,7 +19,10 @@
         </div>
         <div class="sm:col-span-1">
           <dt class="text-sm font-medium text-gray-700"><%= Payment.human_attribute_name(:updated_at) %></dt>
-          <dd class="mt-1 text-sm text-gray-900"><%= payment.updated_at.strftime("%d/%m/%Y às %H:%M") %></dd>
+          <dd class="mt-1 text-sm text-gray-900 flex items-center">
+            <%= payment.updated_at.strftime("%d/%m/%Y às %H:%M") %>
+            <%= render_audit_log_link(payment) %>
+          </dd>
         </div>
       </dl>
     </div>

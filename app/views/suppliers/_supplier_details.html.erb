@@ -31,7 +31,10 @@
 
         <div class="sm:col-span-1">
           <dt class="text-sm font-medium text-gray-700">Atualizado em</dt>
-          <dd class="mt-1 text-sm text-gray-900"><%= supplier.updated_at.strftime("%d/%m/%Y às %H:%M") %></dd>
+          <dd class="mt-1 text-sm text-gray-900 flex items-center">
+            <%= supplier.updated_at.strftime("%d/%m/%Y às %H:%M") %>
+            <%= render_audit_log_link(supplier) %>
+          </dd>
         </div>
       </dl>
     </div>
