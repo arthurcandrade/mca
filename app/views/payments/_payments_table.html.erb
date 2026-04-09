@@ -5,7 +5,9 @@
         <thead>
           <tr>
             <th>#</th>
-            <th><%= Contract.model_name.human %></th>
+            <% unless local_assigns[:hide_contract] %>
+              <th><%= Contract.model_name.human %></th>
+            <% end %>
             <th><%= Payment.human_attribute_name(:description) %></th>
             <th><%= Invoice.model_name.human.pluralize %></th>
             <th>Total</th>
@@ -16,17 +18,19 @@
           <% payments.each_with_index do |payment, index| %>
             <tr id="<%= dom_id(payment) %>" class="hover:bg-gray-50">
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">#<%= index + 1 %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
-                <%= link_to payment.contract.object_name.truncate(60), [payment.contract.supplier, payment.contract],
-class: "hover:text-blue-600", data: { turbo: false } %>
-                <div class="text-xs text-gray-500"><%= payment.contract.supplier.name.truncate(60) %></div>
-              </td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-left text-gray-900"><%= payment.description.truncate(60) %></td>
+              <% unless local_assigns[:hide_contract] %>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                  <%= link_to payment.contract.object_name.truncate(60), [payment.contract.supplier, payment.contract],
+  class: "hover:text-blue-600", data: { turbo: false } %>
+                  <div class="text-xs text-gray-500"><%= payment.contract.supplier.name.truncate(60) %></div>
+                </td>
+              <% end %>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-left text-gray-900"><%= payment.description %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-left text-gray-700"><%= payment.invoices.count %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-700"><%= humanized_money_with_symbol(payment.invoices_total_paid_value) %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm flex space-x-2">
                 <% if show_delete_action %>
-                  <%= link_to "Visualizar", [ payment.contract.supplier, payment.contract, payment ], class: "btn-view" %>
+                  <%= link_to "Visualizar", [ payment.contract.supplier, payment.contract, payment ], class: "btn-view", data: { turbo_frame: "_top" } %>
                   <% if policy(payment).destroy? %>
                     <button type="button"
                             class="btn-delete"
@@ -38,7 +42,7 @@ class: "hover:text-blue-600", data: { turbo: false } %>
                     </button>
                   <% end %>
                 <% else %>
-                  <%= link_to "Visualizar", [ payment.contract.supplier, payment.contract, payment ], class: "btn-view" %>
+                  <%= link_to "Visualizar", [ payment.contract.supplier, payment.contract, payment ], class: "btn-view", data: { turbo_frame: "_top" } %>
                 <% end %>
               </td>
             </tr>

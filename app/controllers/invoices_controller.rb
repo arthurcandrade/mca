@@ -43,6 +43,7 @@ class InvoicesController < ApplicationController
 
   def render_invoice_failure
     @invoice.invoice_commitment_notes.build if @invoice.invoice_commitment_notes.empty?
+    @new_invoice = @invoice
     render "payments/show", status: :unprocessable_content
   end
 

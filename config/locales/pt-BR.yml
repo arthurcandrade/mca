@@ -180,6 +180,7 @@ pt-BR:
         paid_value: "Valor Pago"
         reference_month: "Referência"
       commitment_note:
+        contract_id: "Contrato"
         process: "PROAD"
         source_number: "Fonte"
         action_identifier: "Ação"
@@ -214,7 +215,7 @@ pt-BR:
         confirmation: "não confere"
         accepted: "deve ser aceito"
         already_linked: "já está vinculada a esta fatura"
-        different_contract: "não pode pertencer a um contrato diferente do pagamento da fatura"
+        different_contract: "não pode pertencer a um contrato diferente"
         greater_than_remaining: "não pode ser maior que o total disponível da nota de empenho"
         after_start_date: "deve ser posterior à data de início"
         too_long: "é muito longo (máximo: %{count} caracteres)"

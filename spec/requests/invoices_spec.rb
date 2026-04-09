@@ -17,7 +17,7 @@ RSpec.describe "Invoices", type: :request do
   describe "POST /create" do
     context "with valid parameters" do
       it "creates a new Invoice" do
-        commitment_note = create(:commitment_note)
+        commitment_note = create(:commitment_note, contract: contract)
         valid_attributes = attributes_for(:invoice).merge(
           reference_month: "janeiro",
           invoice_commitment_notes_attributes: [

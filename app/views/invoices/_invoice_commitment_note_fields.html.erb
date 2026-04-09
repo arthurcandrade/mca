@@ -8,7 +8,8 @@
             field_name: :commitment_note_id,
             label_text: "Nota de Empenho",
             entered_value: form.object.commitment_note&.to_label,
-            selected_id: form.object.commitment_note_id %>
+            selected_id: form.object.commitment_note_id,
+            contract_id: @contract&.id %>
 
         <% if form.object.errors[:commitment_note].any? %>
           <p class="mt-1 text-sm text-red-600"><%= form.object.errors[:commitment_note].first %></p>

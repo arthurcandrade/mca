@@ -10,12 +10,9 @@ class CommitmentNotesController < ApplicationController
     authorize CommitmentNote
 
     if params[:purpose] == "select"
-      @commitment_notes = CommitmentNoteAutocompleterService.new(params[:q]).call
-      render partial: "list_for_select", locals: { commitment_notes: @commitment_notes }
+      render_autocompleter
     else
-      @commitment_notes = policy_scope(CommitmentNote).includes(invoices: { payment: { contract: :supplier } })
-      @commitment_notes = apply_listing_filters(@commitment_notes)
-      @commitment_notes = paginate(@commitment_notes)
+      render_index
     end
   end
 
@@ -91,6 +88,19 @@ class CommitmentNotesController < ApplicationController
 
   private
 
+  def render_autocompleter
+    @commitment_notes = CommitmentNoteAutocompleterService.new(params[:q], contract_id: params[:contract_id]).call
+    render partial: "list_for_select", locals: { commitment_notes: @commitment_notes }
+  end
+
+  def render_index
+    @commitment_notes = policy_scope(CommitmentNote).includes(:contract, :financial_resource_type)
+    @commitment_notes = apply_listing_filters(@commitment_notes)
+    @commitment_notes = @commitment_notes.where(contract_id: params[:contract_id]) if params[:contract_id].present?
+    @commitment_notes = paginate(@commitment_notes)
+    @searched_contract = Contract.find_by(id: params[:contract_id]) if params[:contract_id].present?
+  end
+
   def set_supplier_contract_and_payment
     @supplier = Supplier.find(params[:supplier_id])
     @contract = @supplier.contracts.find(params[:contract_id])
@@ -159,9 +169,11 @@ class CommitmentNotesController < ApplicationController
   end
 
   def prepare_index_data
-    @commitment_notes = policy_scope(CommitmentNote).includes(:financial_resource_type)
+    @commitment_notes = policy_scope(CommitmentNote).includes(:financial_resource_type, :contract)
     @commitment_notes = apply_listing_filters(@commitment_notes)
+    @commitment_notes = @commitment_notes.where(contract_id: params[:contract_id]) if params[:contract_id].present?
     @commitment_notes = paginate(@commitment_notes)
+    @searched_contract = Contract.find_by(id: params[:contract_id]) if params[:contract_id].present?
   end
 
   def commitment_note_params
@@ -170,7 +182,7 @@ class CommitmentNotesController < ApplicationController
     else
       params.expect(commitment_note: %i[process source_number action_identifier document_number
                                         reference compressed_allocation commited_value expense_nature
-                                        nature_description financial_resource_type_id])
+                                        nature_description financial_resource_type_id contract_id])
     end
   end
 end

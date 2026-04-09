@@ -34,6 +34,7 @@ RSpec.describe CommitmentNote, type: :model do
 
   describe "associations" do
     it { is_expected.to belong_to(:financial_resource_type) }
+    it { is_expected.to belong_to(:contract) }
     it { is_expected.to have_many(:invoice_commitment_notes).dependent(:destroy) }
     it { is_expected.to have_many(:invoices).through(:invoice_commitment_notes) }
     it { is_expected.to have_many(:payments).through(:invoices) }
@@ -41,19 +42,10 @@ RSpec.describe CommitmentNote, type: :model do
 
   describe "scopes" do
     let(:supplier) { create(:supplier) }
-    let!(:note_active) { create(:commitment_note) }
-    let!(:note_finished) { create(:commitment_note) }
-
-    before do
-      active_contract = create(:contract, supplier: supplier, start_date: 1.month.ago, end_date: 1.month.from_now)
-      finished_contract = create(:contract, supplier: supplier, start_date: 2.months.ago, end_date: 1.month.ago)
-
-      invoice_active = create(:invoice, payment: create(:payment, contract: active_contract))
-      invoice_finished = create(:invoice, payment: create(:payment, contract: finished_contract))
-
-      create(:invoice_commitment_note, invoice: invoice_active, commitment_note: note_active)
-      create(:invoice_commitment_note, invoice: invoice_finished, commitment_note: note_finished)
-    end
+    let(:active_contract) { create(:contract, supplier: supplier, start_date: 1.month.ago, end_date: 1.month.from_now) }
+    let(:finished_contract) { create(:contract, supplier: supplier, start_date: 2.months.ago, end_date: 1.month.ago) }
+    let!(:note_active) { create(:commitment_note, contract: active_contract) }
+    let!(:note_finished) { create(:commitment_note, contract: finished_contract) }
 
     describe ".in_execution" do
       it "includes notes linked to active contracts" do

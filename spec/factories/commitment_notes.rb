@@ -12,5 +12,6 @@ FactoryBot.define do
     sequence(:nature_description) { |n| "Descrição da Natureza #{n}" }
     process { "PROC#{rand(1000..9999)}" } # Added based on validation requirements
     financial_resource_type
+    contract
   end
 end

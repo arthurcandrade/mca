@@ -24,7 +24,7 @@ RSpec.describe Contract, type: :model do
     }
 
     it { is_expected.to validate_presence_of(:object_name) }
-    it { is_expected.to validate_length_of(:object_name).is_at_most(128) }
+    it { is_expected.to validate_length_of(:object_name).is_at_most(80) }
     it { is_expected.to validate_presence_of(:description) }
     it { is_expected.to validate_presence_of(:notice_number) }
 
@@ -154,7 +154,7 @@ RSpec.describe Contract, type: :model do
     let(:contract) { create(:contract) }
     let(:payment) { create(:payment, contract: contract) }
     let(:invoice) { create(:invoice, payment: payment) }
-    let(:commitment_note) { create(:commitment_note) }
+    let(:commitment_note) { create(:commitment_note, contract: contract) }
 
     it "returns the sum of used values from all invoices" do
       create(:invoice_commitment_note, invoice: invoice, commitment_note: commitment_note, used_value: 500)

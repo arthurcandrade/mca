@@ -2,11 +2,11 @@
   <div class="mb-6 flex justify-between items-center">
     <h2 class="text-2xl font-bold text-gray-900">Visão Geral do Contrato</h2>
     <div class="flex space-x-3">
-      <%= link_to "Pagamentos", contract_payments_path(contract), class: "btn-success", data: { turbo: false } %>
       <% if contract.contract_plan.present? %>
         <%= link_to "Plano de Contratação", contract_plan_path(contract.contract_plan), class: "btn-warning",
 data: { turbo_frame: "_top" } %>
       <% end %>
+      <%= link_to "Pagamentos", contract_payments_path(contract), class: "btn-success", data: { turbo: false } %>
       <% if policy(contract).update? %>
         <%= link_to "Editar", edit_supplier_contract_path(contract.supplier, contract), class: "btn-primary" %>
       <% end %>

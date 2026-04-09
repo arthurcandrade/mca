@@ -2,6 +2,7 @@
 
 class CommitmentNote < ApplicationRecord
   belongs_to :financial_resource_type
+  belongs_to :contract
   has_many :invoice_commitment_notes, dependent: :destroy
   has_many :invoices, through: :invoice_commitment_notes
   has_many :payments, through: :invoices
@@ -21,11 +22,11 @@ class CommitmentNote < ApplicationRecord
   }
 
   scope :in_execution, lambda {
-    joins(invoices: { payment: :contract }).merge(Contract.in_execution).distinct
+    joins(:contract).merge(Contract.in_execution).distinct
   }
 
   scope :finished, lambda {
-    joins(invoices: { payment: :contract }).merge(Contract.finished).distinct
+    joins(:contract).merge(Contract.finished).distinct
   }
 
   validate :reserved_value_cannot_be_greater_than_commited_value

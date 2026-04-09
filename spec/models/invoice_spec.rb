@@ -30,8 +30,8 @@ RSpec.describe Invoice, type: :model do
 
   describe "#paid_value" do
     let(:invoice) { create(:invoice) }
-    let(:first_note) { create(:commitment_note) }
-    let(:second_note) { create(:commitment_note) }
+    let(:first_note) { create(:commitment_note, contract: invoice.payment.contract) }
+    let(:second_note) { create(:commitment_note, contract: invoice.payment.contract) }
 
     it "returns the sum of used_values of its commitment notes" do
       create(:invoice_commitment_note, invoice: invoice, commitment_note: first_note, used_value: 100)

@@ -52,7 +52,15 @@ module Listable
     if sort_column == "status"
       apply_status_sorting(relation)
     else
-      relation.order("#{sort_column} #{sort_direction}")
+      relation.order(build_sort_string(relation, sort_column, sort_direction))
+    end
+  end
+
+  def build_sort_string(relation, column, direction)
+    if relation.model.column_names.include?(column)
+      "#{relation.model.table_name}.#{column} #{direction}"
+    else
+      "#{column} #{direction}"
     end
   end
 

@@ -24,19 +24,18 @@ RSpec.describe InvoiceCommitmentNote, type: :model do
     let(:contract) { create(:contract) }
     let(:payment) { create(:payment, contract: contract) }
     let(:invoice) { create(:invoice, payment: payment) }
-    let(:commitment_note) { create(:commitment_note, commited_value: 1000) }
+    let(:commitment_note) { create(:commitment_note, contract: contract, commited_value: 1000) }
 
     context "when commitment_note belongs to a different contract" do
       it "adds error if commitment_note belongs to a different contract" do
         other_contract = create(:contract)
         other_payment = create(:payment, contract: other_contract)
         other_invoice = create(:invoice, payment: other_payment)
-        create(:invoice_commitment_note, invoice: other_invoice, commitment_note: commitment_note, used_value: 100)
 
-        icn = build(:invoice_commitment_note, invoice: invoice, commitment_note: commitment_note, used_value: 100)
+        icn = build(:invoice_commitment_note, invoice: other_invoice, commitment_note: commitment_note, used_value: 100)
 
         expect(icn).not_to be_valid
-        expect(icn.errors[:commitment_note_id]).to include("não pode pertencer a um contrato diferente do pagamento da fatura")
+        expect(icn.errors[:commitment_note_id]).to include("não pode pertencer a um contrato diferente")
       end
 
       it "is valid if commitment_note belongs to the same contract" do

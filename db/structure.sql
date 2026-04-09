@@ -212,7 +212,8 @@ CREATE TABLE public.commitment_notes (
     updated_at timestamp(6) without time zone NOT NULL,
     process character varying,
     nature_description character varying,
-    financial_resource_type_id bigint
+    financial_resource_type_id bigint,
+    contract_id bigint
 );
 
 
@@ -1265,6 +1266,13 @@ CREATE UNIQUE INDEX index_assignments_on_user_id_and_role_id ON public.assignmen
 
 
 --
+-- Name: index_commitment_notes_on_contract_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_commitment_notes_on_contract_id ON public.commitment_notes USING btree (contract_id);
+
+
+--
 -- Name: index_commitment_notes_on_document_number; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -1651,6 +1659,14 @@ ALTER TABLE ONLY public.assignments
 
 
 --
+-- Name: commitment_notes fk_rails_037016046d; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.commitment_notes
+    ADD CONSTRAINT fk_rails_037016046d FOREIGN KEY (contract_id) REFERENCES public.contracts(id);
+
+
+--
 -- Name: contracts fk_rails_1f8a9dfdaa; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -1809,6 +1825,7 @@ ALTER TABLE ONLY public.contract_plans
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260408230256'),
 ('20260407212113'),
 ('20260323195135'),
 ('20260316213047'),

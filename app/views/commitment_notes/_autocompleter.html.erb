@@ -16,12 +16,12 @@
             data-selectable-list-target="display"
             data-action="focus->selectable-list#showDropdown input->search-form#search blur->selectable-list#hideDropdown"
             data-controller="search-form"
-            data-search-form-url-value="<%= commitment_notes_path %>"
+            data-search-form-url-value="<%= local_assigns[:contract_id] ? commitment_notes_path(contract_id: local_assigns[:contract_id]) : commitment_notes_path %>"
             data-search-form-frame-value="<%= unique_frame_id %>">
 
       <div class="absolute z-10 w-full bg-white shadow-lg rounded-md border border-gray-200 mt-1 hidden"
            data-selectable-list-target="dropdown">
-        <%= turbo_frame_tag unique_frame_id, src: commitment_notes_path(purpose: "select", frame_id: unique_frame_id) do %>
+        <%= turbo_frame_tag unique_frame_id, src: commitment_notes_path(purpose: "select", frame_id: unique_frame_id, contract_id: local_assigns[:contract_id]) do %>
             <div class="text-center text-sm text-gray-700 py-4">
             Digite para buscar...
             </div>

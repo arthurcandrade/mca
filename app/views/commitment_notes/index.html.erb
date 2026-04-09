@@ -14,7 +14,11 @@
 
   <%= render "shared/search_bar", path: commitment_notes_path, frame: "commitment_notes",
              status_label: "Status do Contrato",
-             statuses: [["Todos", ""], ["Vigente", "in_execution"], ["Não Vigente", "finished"]] %>
+             statuses: [["Todos", ""], ["Vigente", "in_execution"], ["Não Vigente", "finished"]] do |f| %>
+    <div class="w-full md:w-64">
+      <%= render "contracts/autocompleter", form: f, field_name: :contract_id, label_text: "Contrato", entered_value: @searched_contract&.object_name, selected_id: params[:contract_id], label_class: "block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1" %>
+    </div>
+  <% end %>
 
   <%= turbo_frame_tag "commitment_notes" do %>
     <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-200">
