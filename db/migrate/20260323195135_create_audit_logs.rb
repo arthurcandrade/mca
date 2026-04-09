@@ -1,7 +1,9 @@
+# frozen_string_literal: true
+
 class CreateAuditLogs < ActiveRecord::Migration[8.1]
   def up
     # Create the partitioned table
-    execute <<-SQL
+    execute <<-SQL.squish
       CREATE TABLE audit_logs (
         id bigserial NOT NULL,
         item_type varchar NOT NULL,
@@ -17,12 +19,12 @@ class CreateAuditLogs < ActiveRecord::Migration[8.1]
 
     # Create partitions for the current and next year for safe window
     current_year = Date.current.year
-    execute <<-SQL
+    execute <<-SQL.squish
       CREATE TABLE audit_logs_#{current_year} PARTITION OF audit_logs
       FOR VALUES FROM ('#{current_year}-01-01') TO ('#{current_year + 1}-01-01');
     SQL
 
-    execute <<-SQL
+    execute <<-SQL.squish
       CREATE TABLE audit_logs_#{current_year + 1} PARTITION OF audit_logs
       FOR VALUES FROM ('#{current_year + 1}-01-01') TO ('#{current_year + 2}-01-01');
     SQL
@@ -102,9 +104,9 @@ class CreateAuditLogs < ActiveRecord::Migration[8.1]
     SQL
 
     # Apply trigger to all tables
-    tables = ActiveRecord::Base.connection.tables.reject { |t| t.start_with?('audit_logs') || t == 'schema_migrations' || t == 'ar_internal_metadata' }
+    tables = ActiveRecord::Base.connection.tables.reject { |t| t.start_with?("audit_logs") || t == "schema_migrations" || t == "ar_internal_metadata" }
     tables.each do |table|
-      execute <<-SQL
+      execute <<-SQL.squish
         CREATE TRIGGER audit_trigger_#{table}
         AFTER INSERT OR UPDATE OR DELETE ON #{table}
         FOR EACH ROW EXECUTE FUNCTION fn_audit_record_change();
