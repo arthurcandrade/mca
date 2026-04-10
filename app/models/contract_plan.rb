@@ -31,6 +31,8 @@ class ContractPlan < ApplicationRecord
     assinatura_contrato: 11
   }, prefix: true
 
+  before_save :set_step_updated_at, if: :should_update_step_timestamp?
+
   attribute :dod_step, :integer, default: 0
   attribute :dod_step_range, :integer, default: 3
   attribute :etp_step, :integer, default: 0
@@ -78,5 +80,29 @@ class ContractPlan < ApplicationRecord
 
   def title
     "#{pca_code}/#{pca_year} - #{process} - #{object_name}"
+  end
+
+  def departments
+    Department.where(id: planning_team_members.joins(:team_member).select("team_members.department_id")).distinct
+  end
+
+  def department_names
+    departments.pluck(:name)
+  end
+
+  def days_since_last_step_update
+    return 0 unless step_updated_at
+
+    (Date.current - step_updated_at.to_date).to_i
+  end
+
+  private
+
+  def set_step_updated_at
+    self.step_updated_at = Time.current
+  end
+
+  def should_update_step_timestamp?
+    will_save_change_to_step? || (new_record? && step_updated_at.nil?)
   end
 end

@@ -309,7 +309,8 @@ CREATE TABLE public.contract_plans (
     tr_step integer,
     tr_step_range integer,
     am_step integer,
-    am_step_range integer
+    am_step_range integer,
+    step_updated_at timestamp(6) without time zone
 );
 
 
@@ -1941,6 +1942,7 @@ ALTER TABLE ONLY public.contract_plans
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260410203840'),
 ('20260408230256'),
 ('20260407212113'),
 ('20260323195135'),

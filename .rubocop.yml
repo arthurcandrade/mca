@@ -103,6 +103,9 @@ Rails/Output:
 RSpec/MultipleExpectations:
   Max: 3
 
+RSpec/MultipleMemoizedHelpers:
+  Max: 10
+
 RSpec/ExampleLength:
   Max: 15
 

@@ -103,4 +103,76 @@ RSpec.describe ContractPlan, type: :model do
       expect(described_class.search(nil)).to include(plan_a, plan_b)
     end
   end
+
+  describe "step_updated_at tracking" do
+    let(:contract_plan) { create(:contract_plan, step: :indefinido) }
+
+    it "sets step_updated_at on creation if step is present" do
+      expect(contract_plan.step_updated_at).to be_present
+    end
+
+    it "updates step_updated_at when step changes" do
+      initial_time = contract_plan.step_updated_at
+      travel_to 1.day.from_now do
+        contract_plan.update!(step: :planejamento_diligencia)
+        expect(contract_plan.step_updated_at).to be > initial_time
+      end
+    end
+
+    it "does not update step_updated_at when other fields change" do
+      initial_time = contract_plan.step_updated_at
+      travel_to 1.day.from_now do
+        contract_plan.update!(object_name: "New Name")
+        expect(contract_plan.step_updated_at).to eq(initial_time)
+      end
+    end
+  end
+
+  describe "#days_since_last_step_update" do
+    it "returns 0 when step_updated_at is nil" do
+      contract_plan = build(:contract_plan, step_updated_at: nil)
+      expect(contract_plan.days_since_last_step_update).to eq(0)
+    end
+
+    it "returns the correct number of days" do
+      contract_plan = build(:contract_plan, step_updated_at: 5.days.ago)
+      expect(contract_plan.days_since_last_step_update).to eq(5)
+    end
+  end
+
+  describe "#departments" do
+    let(:dept_a) { create(:department, name: "Dept A") }
+    let(:dept_b) { create(:department, name: "Dept B") }
+    let(:contract_plan) { create(:contract_plan) }
+    let(:member_a) { create(:team_member, department: dept_a) }
+    let(:member_b) { create(:team_member, department: dept_b) }
+    let(:member_c) { create(:team_member, department: dept_a) }
+
+    before do
+      create(:planning_team_member, contract_plan: contract_plan, team_member: member_a)
+      create(:planning_team_member, contract_plan: contract_plan, team_member: member_b)
+      create(:planning_team_member, contract_plan: contract_plan, team_member: member_c)
+    end
+
+    it "returns unique departments from planning team members" do
+      expect(contract_plan.departments).to contain_exactly(dept_a, dept_b)
+    end
+  end
+
+  describe "#department_names" do
+    let(:dept_a) { create(:department, name: "Financeiro") }
+    let(:dept_b) { create(:department, name: "Jurídico") }
+    let(:contract_plan) { create(:contract_plan) }
+    let(:member_a) { create(:team_member, department: dept_a) }
+    let(:member_b) { create(:team_member, department: dept_b) }
+
+    before do
+      create(:planning_team_member, contract_plan: contract_plan, team_member: member_a)
+      create(:planning_team_member, contract_plan: contract_plan, team_member: member_b)
+    end
+
+    it "returns only the names of the departments" do
+      expect(contract_plan.department_names).to contain_exactly("Financeiro", "Jurídico")
+    end
+  end
 end
