@@ -2,7 +2,6 @@
 
 require "rails_helper"
 
-# rubocop:disable RSpec/MultipleMemoizedHelpers
 RSpec.describe "UI Authorization", type: :system do
   include Devise::Test::IntegrationHelpers
 
@@ -51,4 +50,3 @@ RSpec.describe "UI Authorization", type: :system do
     end
   end
 end
-# rubocop:enable RSpec/MultipleMemoizedHelpers

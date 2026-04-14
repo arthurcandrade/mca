@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMPA</title>
+    <%= favicon_link_tag asset_path('sampa_icon.png') %>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+@keyframes blink-bg {
+    0%, 49% { background-color: transparent; color: inherit; }
+    50%, 100% { background-color: var(--tone); color: #ffffffff; }
+}
+.blink-bg {
+    animation: blink-bg 1.2s infinite;
+}
+body {
+    font-family: 'Roboto', sans-serif;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden; /* Prevent body from scrolling */
+}
+
+.page-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f0f2f5;
+    margin: 0; /* Use full screen width */
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+}
+.title-container {
+    padding-top: 0.5rem;
+}
+.title-container h1 {
+    font-weight: 700;
+    font-size: 1.8rem;
+    margin-bottom: 0;
+}
+.title-container h2 {
+    font-weight: 500;
+    font-size: 1.5rem;
+    color: #2c3e50; /* Medium gray */
+}
+/* Improved banner/title design */
+.title-banner {
+    background: transparent; /* Cleaner look */
+    border-radius: 0;
+    border-bottom: 1px solid #e5e7eb; /* Light gray border */
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+.sampa-highlight {
+    color: #AA0000; /* Energetic Teal */
+}
+.kanban-board {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    flex-grow: 1;
+    min-height: 0;
+    position: relative; /* For continuous line */
+}
+
+.kanban-board::after {
+    content: '';
+    position: absolute;
+    height: 2px;
+    background-color: #d1d5db;
+    /* Start/end in the middle of the first/last columns */
+    left: calc((100% / 11) / 2);
+    right: calc((100% / 11) / 2);
+    bottom: 6.5rem; /* Vertically align with icons */
+    z-index: 0; /* Behind icons, but in front of board background */
+}
+
+.kanban-board p {
+    width: 100%;
+    text-align: center;
+    font-size: 1.2rem;
+    color: #95a5a6;
+}
+.kanban-column {
+    flex: 1 1 0; /* Grow and shrink equally */
+    border-radius: 0.5rem;
+    padding: none;
+    border: 1px solid transparent; /* Border color will be on specific columns */
+    display: flex;
+    flex-direction: column;
+}
+.kanban-column-selecao { background-color: #fef3c7; border-color: #fcd34d; }
+.kanban-column-gestao { background-color: #d1fae5; border-color: #6ee7b7; }
+.kanban-column-planejamento { background-color: #e0e7ff; border-color: #a5b4fc; }
+
+.kanban-column h2 {
+    font-size: 1rem;
+    display: flex;
+    flex-direction: column; /* put icon above title */
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 600;
+    justify-content: center;
+    text-align: center;
+    flex-shrink: 0;
+    order: 2;
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.kanban-column h2 span.icon {
+    font-size: 1.5rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    transform: none;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.12));
+    position: relative;
+    z-index: 1; /* Above the board line */
+    border-radius: 50%;
+    color: white;
+}
+
+/* Icon background colors */
+.kanban-column-default-0 .icon { background-color: #f59e0b; }
+.kanban-column-default-1 .icon { background-color: #10b981; }
+.kanban-column-default-2 .icon { background-color: #3b82f6; }
+.kanban-column-default-3 .icon { background-color: #ef4444; }
+.kanban-column-default-4 .icon { background-color: #8b5cf6; }
+.kanban-column-default-5 .icon { background-color: #d946ef; }
+.kanban-column-default-6 .icon { background-color: #0ea5e9; }
+.kanban-column-default-7 .icon { background-color: #65a30d; }
+.kanban-column-default-8 .icon { background-color: #f59e0b; }
+.kanban-column-default-9 .icon { background-color: #10b981; }
+.kanban-column-default-10 .icon { background-color: #3b82f6; }
+
+
+.kanban-column h2 span.col-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    word-break: break-word;
+    position: relative;
+    z-index: 1;
+}
+
+.kanban-cards-container {
+    overflow-y: auto;
+    flex-grow: 1;
+    order: 1;
+    display: flex;
+    flex-direction: column-reverse;
+}
+.kanban-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    box-shadow: 0 2px 0 0 #e5e7eb, 0 3px 5px rgba(0,0,0,0.07);
+    margin-bottom: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+    position: relative;
+    border-top-color: #ffffff;
+}
+
+/* Card Colors by Type mapping to ContractPlansHelper colors */
+.kanban-card-contratacao { --tone: #166534; background-color: #dcfce7; border-color: #10b981; color: #166534; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.kanban-card-prorrogacao { --tone: #854d0e; background-color: #fef9c3; border-color: #f59e0b; color: #854d0e; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.kanban-card-aditivo { --tone: #1e40af; background-color: #dbeafe; border-color: #3b82f6; color: #1e40af; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.kanban-card-outro { --tone: #991b1b; background-color: #fee2e2; border-color: #ef4444; color: #991b1b; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.kanban-card-indefinido { --tone: #1f2937; background-color: #ffffff; border-color: #9ca3af; color: #1f2937; }
+
+/* Arrows (Triangle) matching border color */
+.kanban-card-contratacao::after { border-top-color: #10b981 !important; }
+.kanban-card-prorrogacao::after { border-top-color: #f59e0b !important; }
+.kanban-card-aditivo::after { border-top-color: #3b82f6 !important; }
+.kanban-card-outro::after { border-top-color: #ef4444 !important; }
+.kanban-card-indefinido::after { border-top-color: #9ca3af !important; }
+
+.kanban-card a, .kanban-card strong { color: inherit !important; }
+.kanban-card .duration-badge { background-color: transparent; border: none; color: inherit; opacity: 0.9; font-weight: 600; }
+
+.kanban-card-header, .kanban-card-body, .kanban-card-footer, .kanban-card-details, .expand-btn {
+    background-color: transparent !important;
+    border-color: rgba(0,0,0,0.08) !important;
+}
+
+
+.kanban-card::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid;
+    border-top-color: inherit;
+    filter: brightness(95%);
+}
+
+.kanban-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 0 0 #e5e7eb, 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 50;
+}
+.kanban-card-header {
+    padding: 0 0.5rem;
+    border-bottom: none;
+    background-color: transparent;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.kanban-card-header[data-tooltip]:not([data-tooltip=""]):hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #000;
+    color: #fff;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 400;
+    z-index: 9999;
+    width: max-content;
+    max-width: 250px;
+    text-align: center;
+    pointer-events: none;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    margin-bottom: 8px;
+    line-height: 1.2;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+.kanban-card-header[data-tooltip]:not([data-tooltip=""]):hover::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: #000 transparent transparent transparent;
+    z-index: 9999;
+    margin-bottom: -2px; /* slight overlap with the box */
+}
+.kanban-card-header a {
+    text-decoration: none;
+}
+.kanban-card-header a:hover strong {
+    opacity: 0.8;
+}
+.kanban-card-header strong {
+    font-weight: 700;
+    color: inherit;
+    font-size: 1.3rem;
+    transition: color 0.2s ease-in-out;
+}
+.duration-badge {
+    color: #374151;
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+.kanban-card-body {
+    padding: 0 0.5rem;
+    flex-grow: 1;
+    font-size: 0.9rem;
+}
+.kanban-card-footer {
+    padding: 0.1rem 0.5rem 0.3rem;
+    border-top: none;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    color: inherit;
+}
+.kanban-card-footer span:first-child {
+    font-size: 0.65rem;
+}
+.status-badge {
+    padding: 0.15rem 0.5rem;
+    border-radius: 1rem;
+    font-weight: 500;
+    font-size: 0.6rem;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+/* Status colors */
+.status-concluída { background-color: #10b981; } /* Vibrant Green */
+.status-em-atividade { background-color: #3b82f6; } /* Vibrant Blue */
+.status-não-iniciada {
+    background-color: #e5e7eb; /* Light gray background */
+    color: #374151; /* Dark gray text for high contrast */
+    border: 1px solid #d1d5db; /* Subtle border to define it */
+}
+.kanban-card-details {
+    display: none; /* Initially hidden */
+    grid-template-columns: 50% 50%;
+    gap: 0.4rem 0.8rem;
+    padding: 0.6rem;
+    background-color: #f9fafb;
+    border-top: 1px solid #e5e7eb;
+}
+.detail-item {
+    display: contents; /* Allows the children to be direct grid items */
+}
+.detail-key {
+    font-weight: 500;
+    color: #374151;
+    text-align: left;
+    font-size: 0.7rem;
+}
+.detail-value {
+    color: #1f2937;
+    font-size: 0.7rem;
+}
+.expand-btn {
+    cursor: pointer;
+    text-align: center;
+    padding: 0.2rem;
+    background-color: #f9fafb;
+    border-top: 1px solid #e5e7eb;
+    font-size: 0.7rem;
+    color: #6b7280;
+}
+.expand-btn:hover {
+    background-color: #f3f4f6;
+}
+/* Footer */
+.site-footer {
+    padding: 0.1rem 0.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #660000;
+    color: #d1d5db;
+}
+.site-footer a.github-link {
+    color: #f9fafb;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+}
+.site-footer a.github-link svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+/* Theme Switcher */
+.title-banner {
+    position: relative;
+}
+
+.theme-switcher-container {
+}
+
+.theme-toggle-btn {
+    background-color: #660000;
+    border: 1px solid #660000;
+    border-radius: 1rem;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+    border-color: white;
+}
+
+.theme-toggle-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: white;
+    transition: fill 0.2s ease;
+}
+
+/* Hide light icon by default */
+.theme-toggle-btn #theme-toggle-light-icon {
+    display: none;
+}
+
+/* --- Dark Theme Styles --- */
+body.dark-theme {
+    background-color: #2c3e50; /* Very dark cool gray */
+    color: #f9fafb; /* Off-white text */
+}
+
+body.dark-theme .page-container {
+    background-color: #111827;
+    border: 1px solid #374151;
+    box-shadow: 0 5px 0 #0b101a, 0 8px 15px rgba(0,0,0,0.2);
+}
+
+body.dark-theme .kanban-board::after {
+    background-color: #4b5563;
+}
+
+body.dark-theme .title-container h2 {
+    color: #f0f2f5; /* Lighter gray */
+}
+
+body.dark-theme .title-banner {
+    background: transparent;
+    border-bottom: 1px solid #374151; /* Dark gray border */
+}
+
+body.dark-theme .kanban-column-selecao { background-color: #423c1d; border-color: #b45309; }
+body.dark-theme .kanban-column-gestao { background-color: #144238; border-color: #10b981; }
+body.dark-theme .kanban-column-planejamento { background-color: #28325a; border-color: #6366f1; }
+
+body.dark-theme .kanban-column h2 { color: #f9fafb; }
+
+body.dark-theme .kanban-card {
+    background-color: #1f2937;
+    border: 1px solid #374151;
+    box-shadow: 0 2px 0 0 #111827, 0 3px 5px rgba(0,0,0,0.2);
+    border-top-color: #1f2937;
+}
+
+body.dark-theme .kanban-card-contratacao { --tone: #10b981; background-color: #064e3b; border-color: #10b981; color: #dcfce7; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+body.dark-theme .kanban-card-prorrogacao { --tone: #f59e0b; background-color: #422006; border-color: #f59e0b; color: #fef9c3; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+body.dark-theme .kanban-card-aditivo { --tone: #3b82f6; background-color: #1e3a8a; border-color: #3b82f6; color: #dbeafe; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+body.dark-theme .kanban-card-outro { --tone: #ef4444; background-color: #7f1d1d; border-color: #ef4444; color: #fee2e2; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+body.dark-theme .kanban-card-indefinido { --tone: #9ca3af; background-color: #1f2937; border-color: #9ca3af; color: #f9fafb; }
+
+body.dark-theme .kanban-card .duration-badge { background-color: transparent !important; border: none; }
+body.dark-theme .kanban-card a, body.dark-theme .kanban-card strong { color: inherit !important; }
+
+body.dark-theme .kanban-card-header, body.dark-theme .kanban-card-body, body.dark-theme .kanban-card-footer, body.dark-theme .kanban-card-details, body.dark-theme .expand-btn {
+    background-color: transparent !important;
+    border-color: rgba(255,255,255,0.1) !important;
+}
+
+
+body.dark-theme .kanban-card::after {
+    border-top-color: inherit;
+}
+
+body.dark-theme .kanban-card:hover {
+    /* transform is inherited from light theme */
+    box-shadow: 0 2px 0 0 #111827, 0 8px 20px rgba(0,0,0,0.3);
+}
+
+body.dark-theme .kanban-card-header { border-bottom: none; background-color: transparent; }
+body.dark-theme .kanban-card-header a:hover strong { color: inherit; opacity: 0.8; }
+body.dark-theme .kanban-card-header strong { color: inherit; }
+body.dark-theme .duration-badge { background-color: #526179; color: #d1d5db; }
+body.dark-theme .kanban-card-body { color: #d1d5db; }
+body.dark-theme .kanban-card-footer { border-top: 1px solid #374151; color: #9ca3af; }
+body.dark-theme .status-não-iniciada {
+    background-color: #9ca3af; /* High-contrast light gray background */
+    color: #111827; /* High-contrast dark text */
+    border: none; /* Reset border from light mode */
+}
+body.dark-theme .kanban-card-details { background-color: #1f2937; border-top: 1px solid #374151; }
+body.dark-theme .detail-key { color: #9ca3af; }
+body.dark-theme .detail-value { color: #f9fafb; }
+body.dark-theme .expand-btn { background-color: #374151; border-top: 1px solid #4b5563; color: #9ca3af; }
+body.dark-theme .expand-btn:hover { background-color: #4b5563; }
+
+body.dark-theme .site-footer a.github-link { color: #f9fafb; }
+body.dark-theme .site-footer a.github-link svg { fill: #f9fafb; }
+
+/* Show/hide icons in dark mode */
+body.dark-theme .theme-toggle-btn #theme-toggle-dark-icon {
+    display: none;
+}
+
+body.dark-theme .theme-toggle-btn #theme-toggle-light-icon {
+    display: block;
+}
+
+
+/* Styles from 404.html */
+.page-404-container {
+  margin: 10px auto;
+  max-width: 600px;
+  text-align: center;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.page-404-container h1 {
+  margin: 30px 0;
+  font-size: 4em;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+
+#andamentos-view {
+    display: flex;
+    flex-grow: 1;
+    min-height: 0;
+}
+
+
+
+.footer-tabs {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.tab-button {
+    background: none;
+    border: none;
+    color: #d1d5db;
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: color 0.2s ease-in-out, border-bottom 0.2s ease-in-out;
+    border-bottom: 2px solid transparent;
+}
+
+.tab-button.active {
+    color: #f9fafb;
+    border-bottom: 2px solid #f9fafb;
+}
+
+.atividades-list {
+    padding: 1rem;
+    height: 100%;
+    overflow-y: auto;
+}
+
+#atividades-view {
+    flex-grow: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.atividades-item {
+    display: flex;
+    align-items: stretch;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px; /* Softer corners */
+    margin-bottom: 1.5rem; /* More space between items */
+    padding: 0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* Soft shadow */
+    transition: box-shadow 0.2s ease-in-out;
+}
+
+.atividades-item:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.atividade-item-left {
+    flex-basis: 10%;
+    padding: 1rem;
+    border-right: 1px solid #f3f4f6;
+}
+
+.atividade-item-middle-left {
+    flex-basis: 30%;
+    padding: 1rem;
+    border-right: 1px solid #f3f4f6;
+}
+
+.atividade-item-middle-right {
+    flex-basis: 50%;
+    padding: 1rem;
+    border-right: 1px solid #f3f4f6;
+}
+
+.atividade-item-right {
+    flex-basis: 10%;
+    padding: 1rem;
+}
+
+.atividade-item-square {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.atividade-item-square-top {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid #f3f4f6;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #0d638e;
+    padding: 0.5rem;
+    text-align: center;
+}
+
+.atividade-item-square-top a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.atividade-item-square-top a:hover {
+    text-decoration: none;
+     color: #14b8a6;
+}
+
+.atividade-item-square-bottom {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #0d638e;
+}
+
+.atividade-item-square-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #6c757d;
+    margin-bottom: 0.5rem;
+}
+
+.atividade-item-summary {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.integrante-badge {
+    display: inline-flex;
+    align-items: center;
+    background-color: rgb(13, 99, 142);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin: 2px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.integrante-badge i {
+    margin-right: 4px;
+    font-size: 0.8rem;
+}
+
+.integrantes-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+
+
+.atividade-item-demanda {
+    font-size: 0.9rem;
+    color: #4b5563;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+.atividade-item-progress-bar {
+    height: 22px; /* Thinner bar */
+    width: 100%;
+    background-color: #e5e7eb;
+    border-radius: 4px; /* Sharper corners */
+    margin-bottom: 1rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.1);
+}
+
+.atividade-item-progress {
+    height: 100%;
+    background-color: #10b981;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    transition: width 1s ease-in-out;
+    box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.1);
+}
+
+.atividade-item-progress.completed {
+    background-color: #5bc0de; /* Light Blue */
+    animation: none; /* Remove animation for 100% */
+}
+
+.atividade-item-progress:not(.completed) {
+    background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.15) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.15) 75%, transparent 75%, transparent);
+    background-size: 40px 40px;
+    animation: progress-bar-stripes 1s linear infinite;
+}
+
+@keyframes progress-bar-stripes {
+    from {
+        background-position: 40px 0;
+    }
+    to {
+        background-position: 0 0;
+    }
+}
+
+.atividade-item-progress span {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 1.4rem;
+}
+
+.atividade-item-fields {
+    font-size: 0.9rem;
+}
+
+body.dark-theme .atividades-item {
+    background-color: #1f2937;
+    border-color: #374151;
+    color: #d1d5db;
+}
+
+body.dark-theme .atividade-item-left,
+body.dark-theme .atividade-item-middle-left,
+body.dark-theme .atividade-item-middle-right {
+    border-right-color: #374151;
+}
+
+body.dark-theme .atividade-item-square-title {
+    color: #9ca3af;
+}
+
+body.dark-theme .atividade-item-summary {
+    color: #f9fafb;
+}
+
+body.dark-theme .atividade-item-demanda {
+    color: #d1d5db;
+}
+
+body.dark-theme .atividade-item-square-top {
+    color: #f9fafb;
+}
+
+body.dark-theme .atividade-item-square-top a:hover {
+     color: #14b8a6;
+}
+
+body.dark-theme .atividade-item-square-bottom {
+    color: #f9fafb;
+}
+
+body.dark-theme .atividade-item-progress-bar {
+    background-color: #6b7280;
+}
+
+/* --- Mobile Responsiveness --- */
+
+@media (max-width: 1210px) {
+    /* GENERAL LAYOUT: Make footer sticky and content scrollable */
+    html, body {
+        height: 100%;
+        overflow: auto; /* Allow scrolling on mobile */
+    }
+    .page-container {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+    #andamentos-view, #atividades-view {
+        flex-grow: 1;
+        overflow-y: auto; /* Allow vertical scroll for content */
+    }
+    .site-footer {
+        position: relative; /* Ensure footer is visible and part of flow */
+        width: 100%;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        flex-shrink: 0;
+        display: flex;
+    }
+
+    .site-footer a.github-link {
+        display: none;
+    }
+
+    /* PAGE TITLE: Reduce size on mobile */
+    .title-container h1 {
+        font-size: 1rem;
+    }
+    .title-container h2 {
+        font-size: 1rem;
+        padding: 0 1rem;
+    }
+
+    /* ANDAMENTOS VIEW: Restore horizontal scrolling and center columns */
+    .kanban-board {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        align-items: stretch;
+    }
+    .kanban-board::after {
+        display: none;
+    }
+    .kanban-column {
+        flex: 0 0 100%;
+        scroll-snap-align: center;
+    }
+    .kanban-cards-container {
+        flex-direction: column;
+        order: 2;
+    }
+    .kanban-column h2 {
+        order: 1;
+    }
+
+    /* ATIVIDADES VIEW: Force wide layout and reduce font/padding */
+    .atividades-list {
+        overflow-x: auto;
+        padding: 1rem;
+    }
+    .atividades-item {
+        width: 1920px;
+    }
+    .atividade-item-left,
+    .atividade-item-middle-left,
+    .atividade-item-middle-right,
+    .atividade-item-right {
+        padding: 1rem; /* Reduce padding */
+    }
+    .atividade-item-summary,
+    .atividade-item-square-top,
+    .atividade-item-square-bottom {
+        font-size: 1.1rem; /* Reduce large font sizes */
+    }
+
+    /* MISC STYLES */
+    .kanban-card-header strong {
+        font-size: 1rem;
+    }
+    .kanban-card-body {
+        font-size: 0.9rem;
+    }
+    .theme-switcher-container {
+        top: 0.75rem;
+        right: 0.75rem;
+    }
+    .detail-item {
+        font-size: 0.8rem;
+    }
+}
+
+/* Custom Scrollbar Styles */
+.kanban-cards-container::-webkit-scrollbar {
+    width: 4px;
+}
+
+.kanban-cards-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.kanban-cards-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.kanban-cards-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.kanban-cards-container {
+    scrollbar-width: thin;
+    scrollbar-color: #888 #f1f1f1;
+}
+
+
+.status-group-label {
+    width: 180px;
+    flex-shrink: 0;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.status-items-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.status-item {
+    width: 45px;
+    height: 20px;
+    border-radius: 3px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    cursor: default;
+    flex-shrink: 0; /* Prevent items from shrinking */
+    line-height: 1; /* Ensure text is centered vertically */
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+    overflow: hidden; /* Hide overflowing text */
+    text-overflow: ellipsis; /* Add ellipsis for overflowing text */
+    white-space: nowrap; /* Prevent text from wrapping */
+}
+
+.status-item.attended {
+    background-color: #28a745; /* Green */
+}
+
+.status-item.unattended {
+    background-color: #e0e0e0; /* Gray */
+    color: #6c757d; /* Darker text for gray background */
+}
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="title-banner">
+            <div class="title-container my-2 text-center">
+                <h1><span class="sampa-highlight">SAMPA</span> Sistema de Análise e Monitoramento do Planejamento de Aquisições</h1>
+            </div>
+        </div>
+
+        <div id="andamentos-view">
+          <div id="kanban-board" class="kanban-board">
+          </div>
+        </div>
+
+        <div id="atividades-view">
+          <div id="atividades-list" class="atividades-list">
+            <!-- Content will be generated by main.js -->
+          </div>
+        </div>
+
+        <footer class="site-footer">
+            <!-- <a class="github-link" href="https://github.com/arthurdelarge/sampa" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.758-1.333-1.758-1.089-.744.083-.729.083-.729 1.205.084 1.839 1.236 1.839 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.775.418-1.305.762-1.605-2.665-.305-5.466-1.332-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.29-1.552 3.296-1.23 3.296-1.23.655 1.653.243 2.874.12 3.176.77.84 1.234 1.911 1.234 3.221 0 4.61-2.807 5.624-5.48 5.92.43.372.823 1.102.823 2.222v3.293c0 .319.218.694.825.576C20.565 22.092 24 17.592 24 12.297 24 5.67 18.627.297 12 .297z"></path></svg>
+                GitHub
+            </a> -->
+            <div class="footer-tabs">
+                <button id="andamentos-tab" class="tab-button active">Andamentos</button>
+                <button id="atividades-tab" class="tab-button">Atividades</button>
+            </div>
+            <div class="theme-switcher-container">
+                <button id="theme-toggle" class="theme-toggle-btn" title="Alternar tema">
+                    <svg id="theme-toggle-dark-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    <svg id="theme-toggle-light-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 5.05A1 1 0 003.636 6.464l.707.707a1 1 0 001.414-1.414l-.707-.707zM3 11a1 1 0 100-2H2a1 1 0 100 2h1zm7.536 2.464a1 1 0 01-1.414 0l-.707-.707a1 1 0 011.414-1.414l.707.707a1 1 0 010 1.414zM13.536 6.464a1 1 0 010-1.414l.707-.707a1 1 0 011.414 1.414l-.707.707a1 1 0 01-1.414 0z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                </button>
+            </div>
+        </footer>
+    </div>
+    <script>
+const apiUrl = '/sampa/data';
+const kanbanBoard = document.getElementById('kanban-board');
+
+let allData = []; // To store all fetched data
+
+const columns = {
+    "planejamento_diligencia": [],
+    "apuracao_indice_reajuste": [],
+    "atesto_conveniencia_oportunidade": [],
+    "orcamento_mapa_estimativo": [],
+    "relatorio_contratacao": [],
+    "disponibilidade_orcamentaria": [],
+    "minuta_edital": [],
+    "parecer_autorizacao": [],
+    "selecao_fornecedor": [],
+    "emissao_empenho": [],
+    "assinatura_contrato": []
+};
+
+const columnDetails = {
+    "planejamento_diligencia": { title: "<h5>CCA / Gestor</h5>Planejamento<br>Diligência", icon: 'bi-clipboard-check', className: 'kanban-column-default-0' },
+    "apuracao_indice_reajuste": { title: "<h5>Financeira</h5>Apuração<br>Índice Reajuste", icon: 'bi-calculator', className: 'kanban-column-default-1' },
+    "atesto_conveniencia_oportunidade": { title: "<h5>Geral</h5>Atesto<br>Conv/Oport", icon: 'bi-file-earmark-text', className: 'kanban-column-default-2' },
+    "orcamento_mapa_estimativo": { title: "<h5>Contratações</h5>Orçamento<br>Mapa Estimativo", icon: 'bi-cash-stack', className: 'kanban-column-default-3' },
+    "relatorio_contratacao": { title: "<h5>Geral</h5>Relatório<br>Contratação", icon: 'bi-journal-text', className: 'kanban-column-default-4' },
+    "disponibilidade_orcamentaria": { title: "<h5>Financeira</h5>Disponibilidade<br>Orçamentária", icon: 'bi-bank', className: 'kanban-column-default-5' },
+    "minuta_edital": { title: "<h5>Editais</h5>Minuta<br>Edital", icon: 'bi-pencil-square', className: 'kanban-column-default-6' },
+    "parecer_autorizacao": { title: "<h5>Geral</h5>Parecer/<br>Autorização", icon: 'bi-check2-square', className: 'kanban-column-default-7' },
+    "selecao_fornecedor": { title: "<h5>Licitação</h5>Seleção<br>Fornecedor", icon: 'bi-trophy', className: 'kanban-column-default-8' },
+    "emissao_empenho": { title: "<h5>Financeira</h5>Emissão<br>Empenho", icon: 'bi-receipt', className: 'kanban-column-default-9' },
+    "assinatura_contrato": { title: "<h5>Geral/Financeira</h5>Contrato/Extrato<br>ContratosGOV", icon: 'bi-pen', className: 'kanban-column-default-10' }
+};
+
+async function fetchData(isInitialLoad = false) {
+    const cachedData = localStorage.getItem('kanbanData');
+
+    if (isInitialLoad && cachedData) {
+        try {
+            const data = JSON.parse(cachedData);
+            allData = data;
+            renderBoard(data);
+        } catch (e) {
+            console.error("Error parsing cached data:", e);
+            localStorage.removeItem('kanbanData'); // Clear potentially corrupted cache
+        }
+    }
+
+    try {
+        const response = await fetch(apiUrl);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        allData = data;
+        const dataString = JSON.stringify(data);
+
+        if (cachedData !== dataString) {
+            localStorage.setItem('kanbanData', dataString);
+            renderBoard(data);
+            renderAtividades();
+        }
+    } catch (error) {
+        console.error('Error fetching data:', error);
+        if (!localStorage.getItem('kanbanData')) {
+            kanbanBoard.innerHTML = '<p>Erro ao carregar dados. Tente novamente mais tarde.</p>';
+        }
+    }
+}
+
+function formatProcesso(processo) {
+    if (!processo) return '';
+    const s = String(processo);
+    const formatted = s.length > 6 ? s.substring(6) : s;
+    return formatted.replace(/^0+/, '');
+}
+
+function formatDate(dateString) {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    if (isNaN(date)) return dateString;
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const year = date.getFullYear();
+    return `${day}/${month}/${year}`;
+}
+
+function formatCurrency(value) {
+    const num = parseFloat(value);
+    if (isNaN(num)) return value;
+    return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(num);
+}
+
+function getStatusClass(status) {
+    if (!status) return 'status-default';
+    return `status-${status.toLowerCase().replace(/\s+/g, '-')}`;
+}
+
+function isCurrency(key) {
+    const lowerKey = key.toLowerCase();
+    return lowerKey.includes('valor') || lowerKey.includes('investimento') || lowerKey.includes('estimativa') || lowerKey.includes('empenhado') || lowerKey.includes('custeio');
+}
+
+function renderBoard(data) {
+    const fragment = document.createDocumentFragment();
+    for (const column in columns) {
+        columns[column] = [];
+    }
+
+    if (Array.isArray(data)) {
+        data.forEach(item => {
+            if (columns.hasOwnProperty(item["Categoria/Etapa"])) {
+                columns[item["Categoria/Etapa"]].push(item);
+            }
+        });
+    }
+
+    for (const columnName in columns) {
+        columns[columnName].sort((a, b) => {
+            const getFirstSanitizedProcessNumber = (item) => {
+                const processoOriginal = item["Processo Administrativo"];
+                if (!processoOriginal) return Infinity;
+                const firstPart = String(processoOriginal).trim().split(/\s+/)[0];
+                // const sanitized = formatProcesso(firstPart);
+                const sanitized = firstPart;
+                const num = parseInt(sanitized, 10);
+                return isNaN(num) ? Infinity : num;
+            };
+            const numA = getFirstSanitizedProcessNumber(a);
+            const numB = getFirstSanitizedProcessNumber(b);
+            return numA - numB;
+        });
+    }
+
+    for (const columnName in columns) {
+        const columnEl = document.createElement('div');
+        const details = columnDetails[columnName];
+        if (!details) {
+            console.warn(`Column details not found for: ${columnName}`);
+            continue;
+        }
+        columnEl.className = `kanban-column ${details.className}`;
+
+        const titleEl = document.createElement('h2');
+        titleEl.innerHTML = `<span class="icon"><i class="bi ${details.icon}"></i></span> <span class="col-title">${details.title}</span>`;
+        columnEl.appendChild(titleEl);
+
+        const cardsContainer = document.createElement('div');
+        cardsContainer.className = 'kanban-cards-container';
+        columnEl.appendChild(cardsContainer);
+
+        columns[columnName].forEach(item => {
+            const cardEl = document.createElement('div');
+            const tipo = item["Tipo"] || "indefinido";
+            cardEl.className = `kanban-card kanban-card-${tipo}`;
+            const duracaoVal = item["Duração (dias)"];
+
+            const processoOriginal = item["Processo Administrativo"];
+            let sanitizedParts = [];
+            let processoLinksHtml = '';
+            if (processoOriginal) {
+                const parts = String(processoOriginal).trim().split(/\s+/);
+                // sanitizedParts = parts.map(p => formatProcesso(p)).filter(Boolean);
+                sanitizedParts = parts;
+                processoLinksHtml = sanitizedParts.map(sp => {
+                    const url = `https://proad-v2.tjgo.jus.br/proad/processo/cadastro?id=${encodeURIComponent(sp)}`;
+                    return `<a href="${url}" target="_blank"><strong>${sp}</strong></a>`;
+                }).join('<br>');
+            }
+
+            const status = item["Status"] || '';
+            let iconClass = '';
+            if (status === 'sobrestado') {
+                iconClass = 'bi-pause-fill';
+            } else if (status === 'gestao' || status === 'andamento') {
+                iconClass = 'bi-play-fill';
+            } else if (status === 'arquivo') {
+                iconClass = 'bi-stop-fill';
+            }
+
+            const duracao = (duracaoVal !== null && duracaoVal >= 0) ? `<i class="bi ${iconClass} me-1"></i>${duracaoVal} d` : '';
+
+            const mesmaEtapaVal = item["Mesma Etapa (dias)"];
+            let mesmaEtapaText = (mesmaEtapaVal === 0) ? "hoje" : `${mesmaEtapaVal} d`;
+            const mesmaEtapaBlink = (mesmaEtapaVal > 4) ? 'blink-bg' : '';
+
+            const summary = item["Andamento - Objeto resumido"] || '';
+            const parts = summary.split(' - ');
+            const displaySummary = parts.length > 1 ? parts.slice(1).join(' - ') : summary;
+
+            const dateStr = item["Mesma Etapa"];
+            let displayDate = "";
+            if (dateStr) {
+                const d = new Date(dateStr);
+                // Adjust for TZ if needed, but for DD/MM usually toDateString part is fine
+                const day = String(d.getDate()).padStart(2, '0');
+                const month = String(d.getMonth() + 1).padStart(2, '0');
+                displayDate = `${day}/${month}`;
+            }
+
+            const pendencia = (item["Pendência"] || '').replace(/"/g, '&quot;');
+            cardEl.innerHTML = `
+                <div class="kanban-card-header" data-tooltip="${pendencia}">
+                    ${processoLinksHtml ? `<div class="processo-links">${processoLinksHtml}</div>` : ''}
+                    ${duracao ? `<span class="duration-badge">${duracao}</span>` : ''}
+                </div>
+                <div class="kanban-card-body" style="display: flex; align-items: flex-end; gap: 4px; padding-bottom: 4px; margin-top: -2px;">
+                    <div style="flex: 1; min-width: 0;">
+                        <a href="/contract_plans/${item["ID"]}" target="_blank" style="text-decoration: none; color: inherit;">${displaySummary}</a>
+                    </div>
+                    <div style="flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; padding-bottom: 4px">
+                        <span style="font-size: 0.6rem; opacity: 0.8; padding-right: 2px; padding-bottom: 4px">${displayDate}</span>
+                        <span class="mesma-etapa-badge ${mesmaEtapaBlink}" style="font-size: 0.65rem; padding: 2px 4px; border: 1px solid var(--tone); border-radius: 4px; opacity: 0.8; white-space: nowrap; display: inline-block;">
+                            ${mesmaEtapaText}
+                        </span>
+                    </div>
+                </div>
+            `;
+            cardsContainer.appendChild(cardEl);
+        });
+
+        fragment.appendChild(columnEl);
+    }
+
+    kanbanBoard.innerHTML = '';
+    kanbanBoard.appendChild(fragment);
+}
+
+const statusConfig = {
+    "OD": { prefix: 'OD', label: 'Oficialização de Demanda' },
+    "ETP": { prefix: 'ETP', label: 'Estudo Técnico Preliminar' },
+    "AR": { prefix: 'AR', label: 'Mapa de Riscos' },
+    "TR": { prefix: 'TR', label: 'Termo de Referência' },
+    "AM": { prefix: 'AM', label: 'Análise de Mercado' }
+};
+
+function calculateProgress(item) {
+    let attendedCount = 0;
+    let totalCount = 0;
+
+    for (const key in statusConfig) {
+        const config = statusConfig[key];
+        totalCount += item[key][1];
+        const value = item[key][0];
+        attendedCount += value;
+    }
+
+    if (totalCount === 0) return 0;
+    return Math.round((attendedCount / totalCount) * 100);
+}
+
+function createStatusItems(item) {
+    let html = '<table class="status-items-table" style="width: 100%; border-spacing: 0 0.5rem; border-collapse: separate; margin-top: 1rem;">';
+    for (const key in statusConfig) {
+        const config = statusConfig[key];
+        const value = item[key][0];
+        const attendedLevel = value;
+
+        html += '<tr>';
+        html += `<td class="status-group-label" style="vertical-align: middle; padding: 0;">${config.label}:</td>`;
+        html += `<td class="status-items-wrapper" style="display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0;">`;
+        for (let i = 1; i <= item[key][1]; i++) {
+            const statusClass = i <= attendedLevel ? 'attended' : 'unattended';
+            html += `<div class="status-item ${statusClass}" title="${config.prefix}${i}">${config.prefix}${i}</div>`;
+        }
+        html += '</td></tr>';
+    }
+    html += '</table>';
+    return html;
+}
+
+function renderAtividades() {
+    const atividadesList = document.getElementById('atividades-list');
+    const fragment = document.createDocumentFragment();
+
+    if (Array.isArray(allData)) {
+        allData.forEach(item => {
+            const itemEl = document.createElement('div');
+            itemEl.className = 'atividades-item';
+
+            const processoOriginal = item["Processo Administrativo"];
+            let sanitizedParts = [];
+            let processoLinksHtml = '';
+            if (processoOriginal) {
+                const parts = String(processoOriginal).trim().split(/\s+/);
+                // sanitizedParts = parts.map(p => formatProcesso(p)).filter(Boolean);
+                sanitizedParts = parts;
+                processoLinksHtml = sanitizedParts.map(sp => {
+                    const url = `https://proad-v2.tjgo.jus.br/proad/processo/cadastro?id=${encodeURIComponent(sp)}`;
+                    return `<a href="${url}" target="_blank"><strong>${sp}</strong></a>`;
+                }).join('<br>');
+            }
+
+            const itemPlanoContratacoes = item["Item no Plano de Contratações"] || '';
+
+            const summary = item["Andamento - Objeto resumido"] || '';
+            const parts = summary.split(' - ');
+            const displaySummary = parts.length > 1 ? parts.slice(1).join(' - ') : summary;
+            const demanda = item["Demanda"] || '';
+
+            const percentage = calculateProgress(item);
+            const statusItemsHtml = createStatusItems(item);
+
+            const progressClass = percentage === 100 ? 'completed' : '';
+
+            const previsaoConclusao = item["Data Prevista"];
+            const integrantes = Array.isArray(item["Integrantes"]) ? item["Integrantes"] : [];
+            const integrantesHtml = integrantes.map(name =>
+                `<span class="integrante-badge"><i class="bi bi-person"></i> ${name}</span>`
+            ).join("");
+
+            itemEl.innerHTML = `
+                <div class="atividade-item-left">
+                    <div class="atividade-item-square">
+                        <div class="atividade-item-square-top">
+                            <div class="atividade-item-square-title">PROAD</div>
+                            ${processoLinksHtml}
+                        </div>
+                        <div class="atividade-item-square-bottom">
+                            <div class="atividade-item-square-title">PCA</div>
+                            ${itemPlanoContratacoes}
+                        </div>
+                    </div>
+                </div>
+                <div class="atividade-item-middle-left">
+                    <div class="atividade-item-summary">
+                        <a href="/contract_plans/${item["ID"]}" target="_blank" style="text-decoration: none; color: inherit;">${displaySummary}</a>
+                    </div>
+                    <div class="atividade-item-demanda">${demanda}</div>
+                </div>
+                <div class="atividade-item-middle-right">
+                    <div class="atividade-item-progress-bar">
+                        <div class="atividade-item-progress ${progressClass}" style="width: ${percentage}%;">
+                            <span>${percentage >= 1 ? percentage + '%' : ''}</span>
+                        </div>
+                    </div>
+                    <div class="atividade-item-fields">
+                        ${statusItemsHtml}
+                    </div>
+                </div>
+                <div class="atividade-item-right">
+                    <div class="atividade-item-square">
+                        <div class="atividade-item-square-top">
+                            <div class="atividade-item-square-title">Previsão / Conclusão</div>
+                            <div>${previsaoConclusao}</div>
+                        </div>
+                        <div class="atividade-item-square-bottom">
+                            <div class="atividade-item-square-title"">Depto(s). Planejamento</div>
+                            <div class="integrantes-container">${integrantesHtml}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            fragment.appendChild(itemEl);
+        });
+    }
+
+    atividadesList.innerHTML = '';
+    atividadesList.appendChild(fragment);
+}
+
+function setupEventListeners() {
+    const andamentosView = document.getElementById('andamentos-view');
+    const atividadesView = document.getElementById('atividades-view');
+    const andamentosTab = document.getElementById('andamentos-tab');
+    const atividadesTab = document.getElementById('atividades-tab');
+
+    andamentosTab.addEventListener('click', () => {
+        andamentosView.style.display = 'flex';
+        atividadesView.style.display = 'none';
+        andamentosTab.classList.add('active');
+        atividadesTab.classList.remove('active');
+    });
+
+    atividadesTab.addEventListener('click', () => {
+        andamentosView.style.display = 'none';
+        atividadesView.style.display = 'flex';
+        atividadesTab.classList.add('active');
+        andamentosTab.classList.remove('active');
+        renderAtividades(); // Render the list when tab is clicked
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const andamentosView = document.getElementById('andamentos-view');
+    const atividadesView = document.getElementById('atividades-view');
+    andamentosView.style.display = 'flex';
+    atividadesView.style.display = 'none';
+
+    const themeToggleButton = document.getElementById('theme-toggle');
+    const body = document.body;
+
+    const applyTheme = (theme) => {
+        if (theme === 'dark') {
+            body.classList.add('dark-theme');
+        } else {
+            body.classList.remove('dark-theme');
+        }
+    };
+
+    const toggleTheme = () => {
+        const newTheme = body.classList.contains('dark-theme') ? 'light' : 'dark';
+        localStorage.setItem('theme', newTheme);
+        applyTheme(newTheme);
+    };
+
+    if (themeToggleButton) {
+        themeToggleButton.addEventListener('click', toggleTheme);
+    }
+
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+    applyTheme(initialTheme);
+
+    setupEventListeners();
+    fetchData(true);
+    setInterval(() => fetchData(false), 10000);
+});
+
+    </script>
+</body>
+</html>

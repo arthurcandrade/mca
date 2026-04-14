@@ -46,8 +46,17 @@ class TeamMembersController < ApplicationController
 
   def respond_to_save_failure(template)
     respond_to do |format|
-      format.turbo_stream { render template, status: :unprocessable_content }
       format.html { render template, status: :unprocessable_content }
+      format.turbo_stream do
+        if request.headers["Turbo-Frame"] == "team_member_form"
+          render turbo_stream: turbo_stream.replace("team_member_form",
+                                                    partial: "form",
+                                                    locals: { team_member: @team_member }),
+                 status: :unprocessable_content
+        else
+          render template, status: :unprocessable_content, formats: [ :html ]
+        end
+      end
     end
   end
 

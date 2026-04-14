@@ -40,6 +40,9 @@ Rails.application.routes.draw do
     member { patch :toggle_active }
   end
 
+  get "sampa", to: "sampa#index"
+  get "sampa/data", to: "sampa#data"
+
   root "contract_plans#index"
 
   get "search_cnpj", to: "cnpjs#search"

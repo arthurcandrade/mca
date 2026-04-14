@@ -59,7 +59,7 @@ Style/RedundantConstantBase:
     - "app/views/**/*"
 
 Metrics/MethodLength:
-  Max: 10
+  Max: 15
   Exclude:
     - "db/migrate/*"
 

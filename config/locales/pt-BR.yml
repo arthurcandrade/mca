@@ -133,6 +133,8 @@ pt-BR:
           indefinido: "Indefinido"
           contratacao: "Nova Contratação"
           prorrogacao: "Prorrogação"
+          aditivo: "Aditivo"
+          outro: "Outro"
         steps:
           indefinido: "Indefinido"
           planejamento_diligencia: "01 - CCA / Gestor - Planejamento/Diligência"
@@ -352,7 +354,7 @@ pt-BR:
               not_a_number: "O valor estimado não é um número válido"
               greater_than: "O valor estimado deve ser maior que zero"
             description:
-              blank: "A demanda é obrigatória"
+              blank: "A descrição é obrigatória"
             justification:
               blank: "A justificativa é obrigatória"
             estimated_date:

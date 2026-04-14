@@ -15,7 +15,7 @@ class ContractPlan < ApplicationRecord
 
   enum :priority_level, { indefinido: 0, baixo: 1, medio: 2, alto: 3 }
   enum :status, { indefinido: 0, andamento: 1, sobrestado: 2, gestao: 3, arquivo: 4 }, prefix: true
-  enum :contract_model, { indefinido: 0, contratacao: 1, prorrogacao: 2 }, prefix: true
+  enum :contract_model, { indefinido: 0, contratacao: 1, prorrogacao: 2, aditivo: 3, outro: 4 }, prefix: true
   enum :step, {
     indefinido: 0,
     planejamento_diligencia: 1,
@@ -58,7 +58,7 @@ class ContractPlan < ApplicationRecord
   validates :pca_year, format: { with: /\A\d+\z/, message: :invalid }, presence: true, length: { maximum: 4 }
   validates :process, presence: true, length: { maximum: 16 }
   validates :object_name, presence: true, length: { maximum: 80 }
-  validates :description, presence: true, length: { maximum: 1024 }
+  validates :description, length: { maximum: 1024 }
   validates :justification, presence: true, length: { maximum: 1024 }
   validates :estimated_date, presence: true
   validates :pendency_description, length: { maximum: 128 }
@@ -67,7 +67,7 @@ class ContractPlan < ApplicationRecord
   monetize :estimated_value_cents
 
   validates :estimated_value, numericality: { greater_than: 0 }, presence: true
-  validates :priority_level, :description, :justification, :estimated_date, presence: true
+  validates :priority_level, presence: true
   validates :loa_reference, presence: true, length: { maximum: 64 }
 
   validates :dod_step, :dod_step_range, :etp_step, :etp_step_range, :ar_step, :ar_step_range, :tr_step, :tr_step_range,
@@ -88,6 +88,12 @@ class ContractPlan < ApplicationRecord
 
   def department_names
     departments.pluck(:name)
+  end
+
+  def days_since_registration
+    return 0 unless registration_date
+
+    (Date.current - registration_date.to_date).to_i
   end
 
   def days_since_last_step_update

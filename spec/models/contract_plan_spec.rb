@@ -58,7 +58,7 @@ RSpec.describe ContractPlan, type: :model do
     it "requires new mandatory modal fields" do
       plan = described_class.new
       expect(plan).not_to be_valid
-      expect(plan.errors.attribute_names).to include(:pca_code, :pca_year, :description, :justification,
+      expect(plan.errors.attribute_names).to include(:pca_code, :pca_year, :justification,
                                                      :estimated_date, :estimated_value)
     end
   end
