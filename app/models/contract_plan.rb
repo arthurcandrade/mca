@@ -28,7 +28,8 @@ class ContractPlan < ApplicationRecord
     parecer_autorizacao: 8,
     selecao_fornecedor: 9,
     emissao_empenho: 10,
-    assinatura_contrato: 11
+    assinatura_contrato: 11,
+    gestao_arquivo: 12
   }, prefix: true
 
   before_save :set_step_updated_at, if: :should_update_step_timestamp?

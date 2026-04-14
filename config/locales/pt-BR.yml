@@ -148,6 +148,7 @@ pt-BR:
           selecao_fornecedor: "09 - Licitação - Seleção de Fornecedor"
           emissao_empenho: "10 - Financeira - Emissão Empenho"
           assinatura_contrato: "11 - Geral/Financeira - Assinatura Contrato / Publicação Extrato / Cadastro"
+          gestao_arquivo: "Gestão/Arquivo"
         financial_resource_type: "Recurso Financeiro"
       team_member:
         name: "Nome"

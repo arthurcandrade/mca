@@ -17,7 +17,7 @@ class SampaController < ApplicationController
   private
 
   def load_contract_plans
-    ContractPlan.where.not(step: 0)
+    ContractPlan.where.not(step: [ 0, 12 ])
                 .includes(:department, planning_team_members: { team_member: :department })
                 .order(:step, :estimated_date)
   end

@@ -1168,10 +1168,12 @@ function renderBoard(data) {
             let iconClass = '';
             if (status === 'sobrestado') {
                 iconClass = 'bi-pause-fill';
-            } else if (status === 'gestao' || status === 'andamento') {
+            } else if (status === 'gestao' ) {
+                iconClass = 'bi-check2-square';
+            } else if (status === 'andamento') {
                 iconClass = 'bi-play-fill';
             } else if (status === 'arquivo') {
-                iconClass = 'bi-stop-fill';
+                iconClass = 'bi-folder-fill';
             }
 
             const duracao = (duracaoVal !== null && duracaoVal >= 0) ? `<i class="bi ${iconClass} me-1"></i>${duracaoVal} d` : '';
