@@ -104,7 +104,7 @@ pt-BR:
         pca_code: "PCA"
         pca_year: "PCA (Ano)"
         process: "PROAD"
-        object_name: "Objeto (Resumido)"
+        object_name: "Objeto"
         department_id: "Departamento"
         description: "Descrição da Demanda"
         justification: "Justificativa"

@@ -274,7 +274,7 @@ html, body {
 .kanban-card-header strong {
     font-weight: 700;
     color: inherit;
-    font-size: 1.3rem;
+    font-size: 1.4rem;
     transition: color 0.2s ease-in-out;
 }
 .duration-badge {
@@ -626,12 +626,14 @@ body.dark-theme .theme-toggle-btn #theme-toggle-light-icon {
     text-align: center;
 }
 
-.atividade-item-square-top a {
+.atividade-item-square-top a,
+.atividade-item-square-bottom a {
     text-decoration: none;
     color: inherit;
 }
 
-.atividade-item-square-top a:hover {
+.atividade-item-square-top a:hover,
+.atividade-item-square-bottom a:hover {
     text-decoration: none;
      color: #14b8a6;
 }
@@ -780,7 +782,8 @@ body.dark-theme .atividade-item-square-top {
     color: #f9fafb;
 }
 
-body.dark-theme .atividade-item-square-top a:hover {
+body.dark-theme .atividade-item-square-top a:hover,
+body.dark-theme .atividade-item-square-bottom a:hover {
      color: #14b8a6;
 }
 
@@ -847,13 +850,6 @@ body.dark-theme .atividade-item-progress-bar {
     .kanban-column {
         flex: 0 0 100%;
         scroll-snap-align: center;
-    }
-    .kanban-cards-container {
-        flex-direction: column;
-        order: 2;
-    }
-    .kanban-column h2 {
-        order: 1;
     }
 
     /* ATIVIDADES VIEW: Force wide layout and reduce font/padding */
@@ -1290,6 +1286,10 @@ function renderAtividades() {
             }
 
             const itemPlanoContratacoes = item["Item no Plano de Contratações"] || '';
+            let planLinkHtml = itemPlanoContratacoes;
+            if (itemPlanoContratacoes && item["ID"]) {
+                planLinkHtml = `<a href="/contract_plans/${item["ID"]}" target="_blank"><strong>${itemPlanoContratacoes}</strong></a>`;
+            }
 
             const summary = item["Andamento - Objeto resumido"] || '';
             const parts = summary.split(' - ');
@@ -1316,13 +1316,13 @@ function renderAtividades() {
                         </div>
                         <div class="atividade-item-square-bottom">
                             <div class="atividade-item-square-title">PCA</div>
-                            ${itemPlanoContratacoes}
+                            ${planLinkHtml}
                         </div>
                     </div>
                 </div>
                 <div class="atividade-item-middle-left">
                     <div class="atividade-item-summary">
-                        <a href="/contract_plans/${item["ID"]}" target="_blank" style="text-decoration: none; color: inherit;">${displaySummary}</a>
+                        ${displaySummary}
                     </div>
                     <div class="atividade-item-demanda">${demanda}</div>
                 </div>
