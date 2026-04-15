@@ -44,14 +44,14 @@
 
   <div id="<%= @model_name %>-edit-modals">
     <% @records.each do |record| %>
-      <%= render "shared/ui_modal", id: "edit-#{@model_name}-modal-#{record.id}", title: "Editar #{record.name}", 
+      <%= render "shared/ui_modal", id: "edit-#{@model_name}-modal-#{record.id}", title: "Editar #{record.name}",
 max_width: "sm:max-w-2xl", show: false do %>
         <%= render "parameters/form", record: record, custom_id: "#{@model_name}_#{record.id}" %>
       <% end %>
     <% end %>
   </div>
 
-  <%= render "shared/ui_modal", id: "new-#{@model_name}-modal", title: "Novo #{@title.singularize}", 
+  <%= render "shared/ui_modal", id: "new-#{@model_name}-modal", title: "Novo #{@model_class.model_name.human}",
 max_width: "sm:max-w-2xl", show: false do %>
     <%= render "parameters/form", record: @model_class.new, custom_id: @model_name %>
   <% end %>

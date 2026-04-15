@@ -6,6 +6,7 @@ RSpec.shared_examples "a parameters controller" do
   let(:admin) { create(:user) }
   let(:model_name) { described_class.controller_name.singularize }
   let(:model_class) { model_name.classify.constantize }
+  let(:valid_attributes) { { name: "New Unique Name" } }
   let!(:record) { create(model_name.to_sym, active: true) }
 
   before do
@@ -25,7 +26,7 @@ RSpec.shared_examples "a parameters controller" do
       it "creates a new record" do
         expect do
           post send("#{described_class.controller_name}_path"),
-               params: { model_name => { name: "New Unique Name" } },
+               params: { model_name => valid_attributes },
                as: :turbo_stream
         end.to change(model_class, :count).by(1)
       end

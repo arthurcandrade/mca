@@ -443,6 +443,41 @@ ALTER SEQUENCE public.departments_id_seq OWNED BY public.departments.id;
 
 
 --
+-- Name: external_services; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.external_services (
+    id bigint NOT NULL,
+    name character varying NOT NULL,
+    slug character varying,
+    url character varying NOT NULL,
+    category integer DEFAULT 0 NOT NULL,
+    active boolean DEFAULT true NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: external_services_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.external_services_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: external_services_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.external_services_id_seq OWNED BY public.external_services.id;
+
+
+--
 -- Name: financial_resource_types; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -966,6 +1001,13 @@ ALTER TABLE ONLY public.departments ALTER COLUMN id SET DEFAULT nextval('public.
 
 
 --
+-- Name: external_services id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.external_services ALTER COLUMN id SET DEFAULT nextval('public.external_services_id_seq'::regclass);
+
+
+--
 -- Name: financial_resource_types id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -1142,6 +1184,14 @@ ALTER TABLE ONLY public.contracts
 
 ALTER TABLE ONLY public.departments
     ADD CONSTRAINT departments_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: external_services external_services_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.external_services
+    ADD CONSTRAINT external_services_pkey PRIMARY KEY (id);
 
 
 --
@@ -1394,6 +1444,27 @@ CREATE INDEX index_contracts_on_contract_plan_id ON public.contracts USING btree
 --
 
 CREATE INDEX index_contracts_on_supplier_id ON public.contracts USING btree (supplier_id);
+
+
+--
+-- Name: index_external_services_on_active_and_category; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_external_services_on_active_and_category ON public.external_services USING btree (active, category);
+
+
+--
+-- Name: index_external_services_on_name; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_external_services_on_name ON public.external_services USING btree (name);
+
+
+--
+-- Name: index_external_services_on_slug; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_external_services_on_slug ON public.external_services USING btree (slug);
 
 
 --
@@ -1677,6 +1748,13 @@ CREATE TRIGGER audit_trigger_departments AFTER INSERT OR DELETE OR UPDATE ON pub
 
 
 --
+-- Name: external_services audit_trigger_external_services; Type: TRIGGER; Schema: public; Owner: -
+--
+
+CREATE TRIGGER audit_trigger_external_services AFTER INSERT OR DELETE OR UPDATE ON public.external_services FOR EACH ROW EXECUTE FUNCTION public.fn_audit_record_change();
+
+
+--
 -- Name: financial_resource_types audit_trigger_financial_resource_types; Type: TRIGGER; Schema: public; Owner: -
 --
 
@@ -1942,6 +2020,7 @@ ALTER TABLE ONLY public.contract_plans
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260415180759'),
 ('20260410203840'),
 ('20260408230256'),
 ('20260407212113'),

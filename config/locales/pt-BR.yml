@@ -36,6 +36,9 @@ pt-BR:
       management_team_member: "Membro da Gestão"
       planning_team_member: "Membro do Planejamento"
       invoice_commitment_note: "Nota de Empenho da Fatura"
+      external_service:
+        one: "Serviço Externo"
+        other: "Serviços Externos"
     attributes:
       assignment:
         role_id: "Acesso"
@@ -81,6 +84,16 @@ pt-BR:
       financial_resource_type:
         name: "Nome"
         active: "Ativo"
+      external_service:
+        name: "Nome"
+        url: "URL"
+        category: "Categoria"
+        active: "Ativo"
+        categories:
+          hidden: "Oculto"
+          planning: "Planejamento"
+          execution: "Execução"
+          other: "Externo"
       supplier:
         name: "Razão Social"
         document_identifier: "CNPJ"
@@ -435,6 +448,11 @@ pt-BR:
       success: "Colaborador ativado com sucesso."
     deactivate:
       success: "Colaborador desativado com sucesso."
+  external_services:
+    create:
+      success: "Serviço Externo criado com sucesso."
+    update:
+      success: "Serviço Externo atualizado com sucesso."
   users:
     create:
       create_success: "Usuário criado com sucesso com a senha padrão."

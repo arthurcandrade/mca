@@ -39,6 +39,9 @@ Rails.application.routes.draw do
   resources :financial_resource_types, except: [ :show, :destroy ] do
     member { patch :toggle_active }
   end
+  resources :external_services, except: [ :show, :destroy ] do
+    member { patch :toggle_active }
+  end
 
   get "sampa", to: "sampa#index"
   get "sampa/data", to: "sampa#data"

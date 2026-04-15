@@ -6,6 +6,7 @@ class ApplicationController < ActionController::Base
 
   before_action :authenticate_user!
   before_action :set_current_user
+  before_action :load_active_external_services
   around_action :set_db_current_user
   include Pundit::Authorization
   include Pagy::Method
@@ -19,6 +20,10 @@ class ApplicationController < ActionController::Base
   end
 
   private
+
+  def load_active_external_services
+    @grouped_external_services = ExternalService.active.order(:name).group_by(&:category)
+  end
 
   def set_current_user
     Current.user = current_user
