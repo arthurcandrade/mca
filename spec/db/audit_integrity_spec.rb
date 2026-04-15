@@ -29,7 +29,7 @@ RSpec.describe "Database Audit Integrity", type: :model do
 
   def audit_triggers_by_table
     connection = ActiveRecord::Base.connection
-    triggers = connection.select_all(<<-SQL.squish)
+    triggers = connection.select_all(<<~SQL.squish)
       SELECT event_object_table AS table_name, trigger_name
       FROM information_schema.triggers
       WHERE trigger_name LIKE 'audit_trigger_%'
