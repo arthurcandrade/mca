@@ -5,6 +5,8 @@ services:
       extra_hosts:
         - "deb.debian.org:151.101.194.132"
         - "cdn-fastly.deb.debian.org:151.101.194.132"
+        - "rubygems.org:151.101.1.227"
+        - "index.rubygems.org:151.101.1.227"
     ports:
       - "80:80"
     restart: unless-stopped
