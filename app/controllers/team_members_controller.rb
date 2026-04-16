@@ -6,15 +6,18 @@ class TeamMembersController < ApplicationController
   before_action :set_team_member, only: %i[edit update activate deactivate]
 
   def index
-    authorize TeamMember
     @team_members = policy_scope(TeamMember).includes(:job_title, :department)
     @team_members = apply_listing_filters(@team_members)
-    @team_members = paginate(@team_members)
 
-    return unless params[:purpose] == "select"
-
-    render partial: "team_members/select_results",
-           locals: { team_members: @team_members, frame_id: params[:frame_id], query: params[:q] }
+    if params[:purpose] == "select"
+      authorize TeamMember, :select?
+      @team_members = @team_members.limit(20)
+      render partial: "team_members/select_results",
+             locals: { team_members: @team_members, frame_id: params[:frame_id], query: params[:q] }
+    else
+      authorize TeamMember
+      @team_members = paginate(@team_members)
+    end
   end
 
   def new

@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
 class PaymentPolicy < ApplicationPolicy
-  def index?
-    true
-  end
-
-  class Scope < Scope
+  class Scope < ApplicationPolicy::Scope
     def resolve
       scope.all
     end
+  end
+
+  def index?
+    true
   end
 end

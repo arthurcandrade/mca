@@ -239,6 +239,7 @@ pt-BR:
         wrong_length: "não possui o tamanho esperado (%{count} caracteres)"
         not_a_number: "não é um número"
         already_added: "já está cadastrado neste plano"
+        forbidden_team_member_destroy: "Apenas gerentes ou administradores podem remover membros da equipe"
         invalid_cnpj: "CNPJ inválido"
         timeout: "Tempo de resposta esgotado. Tente novamente."
         not_an_integer: "não é um número inteiro"

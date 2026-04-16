@@ -14,15 +14,19 @@ class TeamMemberPolicy < ApplicationPolicy
   end
 
   def index?
-    true
+    manager_or_admin?
   end
 
   def show?
+    manager_or_admin?
+  end
+
+  def select?
     true
   end
 
   def create?
-    user.role?("manager") || user.role?("analyst")
+    manager_or_admin?
   end
 
   def new?
@@ -38,10 +42,16 @@ class TeamMemberPolicy < ApplicationPolicy
   end
 
   def activate?
-    user.role?("manager")
+    update?
   end
 
   def deactivate?
-    user.role?("manager")
+    update?
+  end
+
+  private
+
+  def manager_or_admin?
+    user.role?("manager") || user.role?("admin")
   end
 end

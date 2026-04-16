@@ -1,6 +1,12 @@
 # frozen_string_literal: true
 
 class ParameterPolicy < ApplicationPolicy
+  class Scope < ApplicationPolicy::Scope
+    def resolve
+      scope.all
+    end
+  end
+
   def index?
     admin?
   end
@@ -22,26 +28,20 @@ class ParameterPolicy < ApplicationPolicy
   end
 
   def toggle_active?
-    admin?
+    update?
   end
 
   def reactivate?
-    admin?
+    update?
   end
 
   def deactivate?
-    admin?
+    update?
   end
 
   private
 
   def admin?
-    user&.role?("admin") || user&.role?("manager")
-  end
-
-  class Scope < Scope
-    def resolve
-      scope.all
-    end
+    user&.role?("admin")
   end
 end

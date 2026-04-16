@@ -31,15 +31,20 @@ RSpec.describe ApplicationPolicy do
   describe "Manager User" do
     let(:policy) { described_class.new(users[:manager], record) }
 
-    it "permits all actions" do
-      expect(policy.destroy?).to be true
+    it "permits most actions" do
+      expect(policy.index?).to be true
+      expect(policy.show?).to be true
+    end
+
+    it "forbids destroy" do
+      expect(policy.destroy?).to be false
     end
   end
 
   describe "Admin User" do
     let(:policy) { described_class.new(users[:admin], record) }
 
-    it "permits all actions" do
+    it "permits destroy" do
       expect(policy.destroy?).to be true
     end
   end

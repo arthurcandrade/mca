@@ -7,6 +7,30 @@ RSpec.describe ManagementTeamMember, type: :model do
     it "is valid with valid attributes" do
       expect(build(:management_team_member)).to be_valid
     end
+
+    describe "destroy permission" do
+      let(:admin) { create(:user) }
+      let(:analyst) { create(:user) }
+      let(:mtm) { create(:management_team_member) }
+
+      before do
+        create(:assignment, user: admin, role: create(:role, slug: "admin"))
+        create(:assignment, user: analyst, role: create(:role, slug: "analyst"))
+      end
+
+      it "allows destruction by admin" do
+        Current.user = admin
+        mtm.mark_for_destruction
+        expect(mtm).to be_valid
+      end
+
+      it "disallows destruction by analyst" do
+        Current.user = analyst
+        mtm.mark_for_destruction
+        expect(mtm).not_to be_valid
+        expect(mtm.errors[:base]).to include(I18n.t("activerecord.errors.messages.forbidden_team_member_destroy"))
+      end
+    end
   end
 
   describe "associations" do

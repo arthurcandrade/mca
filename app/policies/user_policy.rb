@@ -1,33 +1,43 @@
 # frozen_string_literal: true
 
 class UserPolicy < ApplicationPolicy
-  def index?
-    user.role?("manager") || user.role?("admin")
-  end
-
   class Scope < ApplicationPolicy::Scope
     def resolve
       scope.all
     end
   end
 
+  def index?
+    manager_or_admin?
+  end
+
   def create?
-    user.role?("admin")
+    admin?
   end
 
   def update?
-    user.role?("admin")
+    admin?
   end
 
   def activate?
-    user.role?("admin")
+    admin?
   end
 
   def deactivate?
-    user.role?("admin")
+    admin?
   end
 
   def reset_password?
+    admin?
+  end
+
+  private
+
+  def manager_or_admin?
+    user.role?("manager") || user.role?("admin")
+  end
+
+  def admin?
     user.role?("admin")
   end
 end

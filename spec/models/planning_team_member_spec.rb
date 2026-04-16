@@ -21,6 +21,30 @@ RSpec.describe PlanningTeamMember, type: :model do
       expect(duplicate).not_to be_valid
       expect(duplicate.errors[:team_member_id]).to include("já está cadastrado neste plano")
     end
+
+    describe "destroy permission" do
+      let(:admin) { create(:user) }
+      let(:analyst) { create(:user) }
+      let(:ptm) { create(:planning_team_member) }
+
+      before do
+        create(:assignment, user: admin, role: create(:role, slug: "admin"))
+        create(:assignment, user: analyst, role: create(:role, slug: "analyst"))
+      end
+
+      it "allows destruction by admin" do
+        Current.user = admin
+        ptm.mark_for_destruction
+        expect(ptm).to be_valid
+      end
+
+      it "disallows destruction by analyst" do
+        Current.user = analyst
+        ptm.mark_for_destruction
+        expect(ptm).not_to be_valid
+        expect(ptm.errors[:base]).to include(I18n.t("activerecord.errors.messages.forbidden_team_member_destroy"))
+      end
+    end
   end
 
   describe "associations" do

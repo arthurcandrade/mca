@@ -8,10 +8,13 @@ class ManagementTeamMemberPolicy < ApplicationPolicy
   # https://gist.github.com/Burgestrand/4b4bc22f31c8a95c425fc0e30d7ef1f5
 
   class Scope < ApplicationPolicy::Scope
+    def resolve
+      scope.all
+    end
   end
 
   def create?
-    user.role?("analyst") || user.role?("manager") || user.role?("admin")
+    analyst_manager_or_admin?
   end
 
   def update?
@@ -19,6 +22,16 @@ class ManagementTeamMemberPolicy < ApplicationPolicy
   end
 
   def destroy?
+    manager_or_admin?
+  end
+
+  private
+
+  def analyst_manager_or_admin?
+    user.role?("analyst") || user.role?("manager") || user.role?("admin")
+  end
+
+  def manager_or_admin?
     user.role?("manager") || user.role?("admin")
   end
 end
