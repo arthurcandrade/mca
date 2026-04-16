@@ -81,8 +81,9 @@ production:
   primary: &primary_production
     <<: *default
     database: arca_production
-    username: arca
+    username: <%= ENV.fetch("ARCA_DATABASE_USERNAME", "arca") %>
     password: <%= ENV["ARCA_DATABASE_PASSWORD"] %>
+    host: <%= ENV.fetch("DB_HOST", "localhost") %>
   cache:
     <<: *primary_production
     database: arca_production_cache
