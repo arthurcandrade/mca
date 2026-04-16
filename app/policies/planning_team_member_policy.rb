@@ -14,7 +14,7 @@ class PlanningTeamMemberPolicy < ApplicationPolicy
   end
 
   def create?
-    user.role?("analyst") || user.role?("manager") || user.role?("admin")
+    user.role?(:analyst) || user.role?(:manager) || user.role?(:admin)
   end
 
   def update?
@@ -22,6 +22,6 @@ class PlanningTeamMemberPolicy < ApplicationPolicy
   end
 
   def destroy?
-    user.role?("manager") || user.role?("admin")
+    user.role?(:manager) || user.role?(:admin)
   end
 end

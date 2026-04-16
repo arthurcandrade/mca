@@ -3,49 +3,49 @@
 require "rails_helper"
 
 RSpec.describe ApplicationPolicy do
-  let(:users) do
-    {
-      analyst: create(:user).tap { |u| u.roles << create(:role, :analyst) },
-      manager: create(:user).tap { |u| u.roles << create(:role, :manager) },
-      admin: create(:user).tap { |u| u.roles << create(:role, :admin) }
-    }
-  end
+  subject(:policy) { described_class }
 
+  let(:admin) { create(:user) }
+  let(:manager) { create(:user) }
+  let(:analyst) { create(:user) }
+  let(:guest) { create(:user) }
   let(:record) { instance_double(Object) }
 
-  describe "Analyst User" do
-    let(:policy) { described_class.new(users[:analyst], record) }
+  before do
+    create(:assignment, user: admin, role: create(:role, slug: "admin"))
+    create(:assignment, user: manager, role: create(:role, slug: "manager"))
+    create(:assignment, user: analyst, role: create(:role, slug: "analyst"))
+  end
 
-    it { expect(policy.index?).to be true }
-    it { expect(policy.show?).to be true }
-    it { expect(policy.new?).to be true }
-    it { expect(policy.create?).to be true }
-    it { expect(policy.edit?).to be true }
-    it { expect(policy.update?).to be true }
-
-    it "forbids destroy" do
-      expect(policy.destroy?).to be false
+  describe "General access (index, show)" do
+    it "permits everyone", :aggregate_failures do
+      [ admin, manager, analyst, guest ].each do |user|
+        expect(policy.new(user, record).index?).to be true
+        expect(policy.new(user, record).show?).to be true
+      end
     end
   end
 
-  describe "Manager User" do
-    let(:policy) { described_class.new(users[:manager], record) }
-
-    it "permits most actions" do
-      expect(policy.index?).to be true
-      expect(policy.show?).to be true
+  describe "Mutations (create, update)" do
+    it "permits any user with a role", :aggregate_failures do
+      [ admin, manager, analyst ].each do |user|
+        expect(policy.new(user, record).create?).to be true
+        expect(policy.new(user, record).update?).to be true
+      end
     end
 
-    it "forbids destroy" do
-      expect(policy.destroy?).to be false
+    it "denies guest" do
+      expect(policy.new(guest, record).create?).to be false
+      expect(policy.new(guest, record).update?).to be false
     end
   end
 
-  describe "Admin User" do
-    let(:policy) { described_class.new(users[:admin], record) }
-
-    it "permits destroy" do
-      expect(policy.destroy?).to be true
+  describe "Destruction" do
+    it "permits only admin", :aggregate_failures do
+      expect(policy.new(admin, record).destroy?).to be true
+      expect(policy.new(manager, record).destroy?).to be false
+      expect(policy.new(analyst, record).destroy?).to be false
+      expect(policy.new(guest, record).destroy?).to be false
     end
   end
 end

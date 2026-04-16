@@ -34,10 +34,10 @@ class UserPolicy < ApplicationPolicy
   private
 
   def manager_or_admin?
-    user.role?("manager") || user.role?("admin")
+    user.role?(:manager) || user.role?(:admin)
   end
 
   def admin?
-    user.role?("admin")
+    user.role?(:admin)
   end
 end

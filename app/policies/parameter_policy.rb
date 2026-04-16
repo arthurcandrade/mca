@@ -42,6 +42,6 @@ class ParameterPolicy < ApplicationPolicy
   private
 
   def admin?
-    user&.role?("admin")
+    user&.role?(:admin)
   end
 end

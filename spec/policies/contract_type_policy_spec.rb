@@ -3,7 +3,5 @@
 require "rails_helper"
 
 RSpec.describe ContractTypePolicy do
-  it "inherits from ParameterPolicy" do
-    expect(described_class.superclass).to eq(ParameterPolicy)
-  end
+  it_behaves_like "a parameter policy"
 end

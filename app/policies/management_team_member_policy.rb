@@ -28,10 +28,10 @@ class ManagementTeamMemberPolicy < ApplicationPolicy
   private
 
   def analyst_manager_or_admin?
-    user.role?("analyst") || user.role?("manager") || user.role?("admin")
+    user.role?(:analyst) || user.role?(:manager) || user.role?(:admin)
   end
 
   def manager_or_admin?
-    user.role?("manager") || user.role?("admin")
+    user.role?(:manager) || user.role?(:admin)
   end
 end

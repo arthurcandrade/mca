@@ -2,7 +2,7 @@
 
 class InvoicePolicy < ApplicationPolicy
   def destroy?
-    user.role?("manager") || user.role?("admin")
+    user.role?(:manager) || user.role?(:admin)
   end
 
   class Scope < ApplicationPolicy::Scope

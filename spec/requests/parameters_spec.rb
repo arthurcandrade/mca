@@ -6,7 +6,7 @@ RSpec.describe "Parameters", type: :request do
   let(:user) { create(:user) }
 
   before do
-    user.roles << create(:role, slug: "manager")
+    user.roles << create(:role, slug: "admin")
     sign_in user
   end
 

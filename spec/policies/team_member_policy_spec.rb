@@ -8,6 +8,7 @@ RSpec.describe TeamMemberPolicy do
   let(:admin) { create(:user) }
   let(:manager) { create(:user) }
   let(:analyst) { create(:user) }
+  let(:guest) { create(:user) }
   let(:team_member) { build_stubbed(:team_member) }
 
   before do
@@ -24,30 +25,36 @@ RSpec.describe TeamMemberPolicy do
       expect(policy.new(manager, team_member).show?).to be true
     end
 
-    it "denies analyst", :aggregate_failures do
+    it "denies analyst and guest", :aggregate_failures do
       expect(policy.new(analyst, TeamMember).index?).to be false
+      expect(policy.new(guest, TeamMember).index?).to be false
       expect(policy.new(analyst, team_member).show?).to be false
+      expect(policy.new(guest, team_member).show?).to be false
     end
   end
 
   describe "select?" do
-    it "permits everyone" do
-      expect(policy.new(analyst, TeamMember).select?).to be true
+    it "permits everyone", :aggregate_failures do
+      expect(policy.new(admin, TeamMember).select?).to be true
       expect(policy.new(manager, TeamMember).select?).to be true
+      expect(policy.new(analyst, TeamMember).select?).to be true
+      expect(policy.new(guest, TeamMember).select?).to be true
     end
   end
 
   describe "modifications" do
     it "permits admin and manager", :aggregate_failures do
-      expect(policy.new(admin, team_member).create?).to be true
-      expect(policy.new(manager, team_member).create?).to be true
-      expect(policy.new(admin, team_member).update?).to be true
-      expect(policy.new(manager, team_member).update?).to be true
+      %i[create? update? activate? deactivate?].each do |action|
+        expect(policy.new(admin, team_member).send(action)).to be true
+        expect(policy.new(manager, team_member).send(action)).to be true
+      end
     end
 
-    it "denies analyst", :aggregate_failures do
-      expect(policy.new(analyst, team_member).create?).to be false
-      expect(policy.new(analyst, team_member).update?).to be false
+    it "denies analyst and guest", :aggregate_failures do
+      %i[create? update? activate? deactivate?].each do |action|
+        expect(policy.new(analyst, team_member).send(action)).to be false
+        expect(policy.new(guest, team_member).send(action)).to be false
+      end
     end
   end
 end

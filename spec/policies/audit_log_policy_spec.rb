@@ -5,27 +5,26 @@ require "rails_helper"
 RSpec.describe AuditLogPolicy do
   subject(:policy) { described_class }
 
-  let(:admin_user) { create(:user) }
-  let(:regular_user) { create(:user) }
-  let(:admin_role) { create(:role, :admin) }
-  let(:regular_role) { create(:role, :analyst) }
+  let(:admin) { create(:user) }
+  let(:manager) { create(:user) }
+  let(:analyst) { create(:user) }
+  let(:guest) { create(:user) }
+  let(:record) { AuditLog }
 
   before do
-    admin_user.roles << admin_role
-    regular_user.roles << regular_role
+    create(:assignment, user: admin, role: create(:role, slug: "admin"))
+    create(:assignment, user: manager, role: create(:role, slug: "manager"))
+    create(:assignment, user: analyst, role: create(:role, slug: "analyst"))
   end
 
-  describe "authorization rules" do
-    it "grants index?, show? and purge? to admin users" do
-      expect(policy.new(admin_user, AuditLog).index?).to be true
-      expect(policy.new(admin_user, AuditLog).show?).to be true
-      expect(policy.new(admin_user, AuditLog).purge?).to be true
-    end
-
-    it "denies access if user is not an admin" do
-      expect(policy.new(regular_user, AuditLog).index?).to be false
-      expect(policy.new(regular_user, AuditLog).show?).to be false
-      expect(policy.new(regular_user, AuditLog).purge?).to be false
+  describe "Access rules" do
+    it "permits only admin", :aggregate_failures do
+      %i[index? show? purge?].each do |action|
+        expect(policy.new(admin, record).send(action)).to be true
+        expect(policy.new(manager, record).send(action)).to be false
+        expect(policy.new(analyst, record).send(action)).to be false
+        expect(policy.new(guest, record).send(action)).to be false
+      end
     end
   end
 end

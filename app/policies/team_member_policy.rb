@@ -52,6 +52,6 @@ class TeamMemberPolicy < ApplicationPolicy
   private
 
   def manager_or_admin?
-    user.role?("manager") || user.role?("admin")
+    user.role?(:manager) || user.role?(:admin)
   end
 end
