@@ -2,7 +2,9 @@ services:
   web:
     build:
       context: .
-      network: host
+      extra_hosts:
+        - "deb.debian.org:151.101.194.132"
+        - "cdn-fastly.deb.debian.org:151.101.194.132"
     ports:
       - "80:80"
     restart: unless-stopped
