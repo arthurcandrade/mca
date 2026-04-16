@@ -45,6 +45,9 @@ RUN bundle install && \
 # Copy application code
 COPY . .
 
+# Fix potential Windows CRLF issues in the executables
+RUN sed -i 's/\r$//' bin/*
+
 # Precompile bootsnap code for faster boot times
 RUN bundle exec bootsnap precompile app/ lib/
 
