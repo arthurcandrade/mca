@@ -14,6 +14,9 @@ FROM public.ecr.aws/docker/library/ruby:$RUBY_VERSION-slim AS base
 # Rails app lives here
 WORKDIR /rails
 
+# Force HTTPS for Debian APT Repos to bypass Corporate DPI Firewall
+RUN sed -i 's/http:/https:/g' /etc/apt/sources.list.d/debian.sources
+
 # Install base packages
 RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y curl libjemalloc2 libvips postgresql-client && \
