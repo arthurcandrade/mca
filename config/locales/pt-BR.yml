@@ -132,10 +132,10 @@ pt-BR:
         priority_level: "Grau de Prioridade"
         registration_date: "Data de Autuação"
         priority_levels:
-          indefinido: "Indefinido"
-          baixo: "Baixo"
-          medio: "Médio"
-          alto: "Alto"
+          indefinido: "Indefinida"
+          baixo: "Baixa"
+          medio: "Média"
+          alto: "Alta"
         statuses:
           indefinido: "Indefinido"
           andamento: "Andamento"
