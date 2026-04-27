@@ -15,7 +15,7 @@ RSpec.describe CommitmentNote, type: :model do
     it { is_expected.to validate_presence_of(:expense_nature) }
     it { is_expected.to validate_length_of(:expense_nature).is_at_most(64) }
     it { is_expected.to validate_presence_of(:nature_description) }
-    it { is_expected.to validate_length_of(:nature_description).is_at_most(256) }
+    it { is_expected.to validate_length_of(:nature_description).is_at_most(64) }
     it { is_expected.to validate_length_of(:process).is_at_most(16) }
     it { is_expected.to validate_length_of(:source_number).is_at_most(64) }
     it { is_expected.to validate_length_of(:action_identifier).is_at_most(64) }

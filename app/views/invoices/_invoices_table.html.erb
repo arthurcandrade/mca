@@ -20,7 +20,7 @@
               <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><%= invoice.identification %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= invoice.start_date.strftime("%d/%m/%Y") %> - <%= invoice.end_date.strftime("%d/%m/%Y") %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= invoice.reference_month.capitalize %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900"><%= humanized_money_with_symbol(invoice.paid_value) %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= humanized_money_with_symbol(invoice.paid_value) %></td>
               <td class="px-6 py-4 text-sm text-gray-700">
                 <% if invoice.invoice_commitment_notes.any? %>
                   <ul>

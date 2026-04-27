@@ -13,7 +13,7 @@ class CommitmentNote < ApplicationRecord
   validates :document_number, presence: true, uniqueness: true, length: { maximum: 64 }
   validates :commited_value, presence: true, numericality: { greater_than: 0 }
   validates :expense_nature, presence: true, length: { maximum: 64 }
-  validates :nature_description, presence: true, length: { maximum: 256 }
+  validates :nature_description, presence: true, length: { maximum: 64 }
 
   scope :search, lambda { |query|
     return all if query.blank?

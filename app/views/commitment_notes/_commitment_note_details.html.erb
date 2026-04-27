@@ -31,12 +31,12 @@
 
         <div class="sm:col-span-1">
           <dt class="text-sm text-gray-700"><%= CommitmentNote.human_attribute_name(:commited_value) %></dt>
-          <dd class="mt-1 text-sm text-gray-900"><%= humanized_money_with_symbol(commitment_note.commited_value) %></dd>
+          <dd class="mt-1 text-sm font-semibold text-green-700"><%= humanized_money_with_symbol(commitment_note.commited_value) %></dd>
         </div>
 
         <div class="sm:col-span-1">
           <dt class="text-sm text-gray-700">Total Disponível</dt>
-          <dd class="mt-1 text-sm text-gray-900"><%= humanized_money_with_symbol(commitment_note.remaining_value) %></dd>
+          <dd class="mt-1 text-sm font-semibold text-blue-700"><%= humanized_money_with_symbol(commitment_note.remaining_value) %></dd>
         </div>
 
         <div class="sm:col-span-1">
@@ -83,12 +83,12 @@
           <dd class="mt-1 text-sm text-gray-900"><%= commitment_note.expense_nature %></dd>
         </div>
 
-        <div class="sm:col-span-1">
+        <div class="sm:col-span-2">
           <dt class="text-sm text-gray-700"><%= CommitmentNote.human_attribute_name(:nature_description) %></dt>
-          <dd class="mt-1 text-sm text-gray-90"><%= commitment_note.nature_description %></dd>
+          <dd class="mt-1 text-sm text-gray-900"><%= commitment_note.nature_description %></dd>
         </div>
 
-        <div class="sm:col-span-1">
+        <div class="sm:col-span-2">
           <dt class="text-sm text-gray-700"><%= CommitmentNote.human_attribute_name(:compressed_allocation) %></dt>
           <dd class="mt-1 text-sm text-gray-900"><%= commitment_note.compressed_allocation %></dd>
         </div>
