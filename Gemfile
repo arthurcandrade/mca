@@ -88,3 +88,5 @@ gem "money-rails", "~> 3.0"
 gem "view_component"
 
 gem "pagy", "~> 43.5"
+
+gem "jwt", "~> 3.1"

@@ -50,7 +50,9 @@ Rails.application.routes.draw do
 
   get "search_cnpj", to: "cnpjs#search"
 
-  resources :contract_plans
+  resources :contract_plans do
+    resources :simpatic_sessions, only: [ :create ], module: :contract_plans
+  end
   resources :contracts, only: [ :index ] do
     resources :payments, only: [ :index ], controller: "payments"
   end
