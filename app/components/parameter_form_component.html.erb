@@ -5,7 +5,8 @@
       readonly: @record.respond_to?(:slug) && @record.slug.present?,
       class: "mt-1 block w-full rounded-lg border shadow-sm " \
              "focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 " \
-             "#{'bg-slate-100 text-slate-500 cursor-not-allowed' if @record.respond_to?(:slug) && @record.slug.present?}",
+             "#{'bg-slate-100 text-slate-500 cursor-not-allowed' if
+                @record.respond_to?(:slug) && @record.slug.present?}",
       placeholder: "Insira o nome..." %>
     <% if @record.errors[:name].any? %>
       <p class="text-red-500 text-xs mt-1"><%= @record.errors[:name].join(", ") %></p>
