@@ -1,7 +1,7 @@
 <div class="w-full">
   <div class="sm:flex sm:items-center sm:justify-between mb-8">
     <div>
-      <h2 class="text-3xl font-bold text-gray-900"><%= t("activerecord.models.user.other") %></h2>
+      <h2 class="text-3xl font-bold text-slate-900"><%= t("activerecord.models.user.other") %></h2>
     </div>
     <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
       <button onclick="showModal('new-user-modal')" class="btn-success">
@@ -14,28 +14,28 @@
              statuses: [["Todos", ""], ["Ativo", "active"], ["Inativo", "inactive"]] %>
 
   <%= turbo_frame_tag "users" do %>
-    <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-200">
+    <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-gray-200">
-          <thead class="bg-gray-50">
+        <table class="min-w-full divide-y divide-slate-100">
+          <thead class="bg-slate-50/80">
             <tr>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <%= sort_link "name", "Usuário", frame: "users" %>
               </th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <%= sort_link "email", "Email", frame: "users" %>
               </th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <%= sort_link "registration", "Matrícula", frame: "users" %>
               </th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"><%= t("activerecord.models.role.other") %></th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider"><%= t("activerecord.models.role.other") %></th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <%= sort_link "status", "Status", frame: "users" %>
               </th>
               <th></th>
             </tr>
           </thead>
-          <tbody id="users_tbody" class="bg-white divide-y divide-gray-200">
+          <tbody id="users_tbody" class="bg-white divide-y divide-slate-100">
             <% if @users.any? %>
               <%= render @users %>
             <% else %>

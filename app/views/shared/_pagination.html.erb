@@ -1,7 +1,7 @@
 <% if pagy.pages > 1 || pagy.count > 10 %>
-  <div class="px-4 py-3 border-t border-gray-200 bg-gray-50 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-b-lg w-full">
+  <div class="px-4 py-3 border-t border-slate-200 bg-slate-50/50 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-b-xl w-full">
     <div class="flex items-center gap-3 w-full sm:w-auto justify-center sm:justify-start">
-      <span class="text-sm text-gray-700 font-medium whitespace-nowrap">Exibir</span>
+      <span class="text-sm text-slate-600 font-medium whitespace-nowrap">Exibir</span>
       <%= form_with url: request.path, method: :get, data: { turbo_frame: local_assigns[:frame] || "_top", turbo_action: "advance" }, class: "inline-block m-0" do |f| %>
         <% request.query_parameters.except(:items, :page).each do |key, value| %>
           <% if value.is_a?(Array) %>
@@ -12,9 +12,9 @@
             <%= f.hidden_field key, value: value %>
           <% end %>
         <% end %>
-        <%= f.select :items, [10, 20, 50, 100], { selected: params[:items] || (pagy.respond_to?(:vars) ? pagy.vars[:limit] : nil) || (pagy.respond_to?(:limit) ? pagy.limit : 10) }, { onchange: "this.form.requestSubmit()", class: "block w-20 rounded-md border-0 py-1.5 pl-3 pr-8 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-blue-600 sm:text-sm font-medium shadow-sm transition-colors cursor-pointer" } %>
+        <%= f.select :items, [10, 20, 50, 100], { selected: params[:items] || (pagy.respond_to?(:vars) ? pagy.vars[:limit] : nil) || (pagy.respond_to?(:limit) ? pagy.limit : 10) }, { onchange: "this.form.requestSubmit()", class: "block w-20 rounded-lg border-0 py-1.5 pl-3 pr-8 text-slate-900 ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-indigo-500 sm:text-sm font-medium shadow-sm transition-colors cursor-pointer" } %>
       <% end %>
-      <span class="text-sm text-gray-700 font-medium whitespace-nowrap">de <%= pagy.count %> registros</span>
+      <span class="text-sm text-slate-600 font-medium whitespace-nowrap">de <%= pagy.count %> registros</span>
     </div>
 
     <% if pagy.pages > 1 %>

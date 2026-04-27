@@ -1,14 +1,14 @@
-<tr id="<%= dom_id(user) %>" class="hover:bg-gray-50 transition-colors">
+<tr id="<%= dom_id(user) %>" class="hover:bg-slate-50 transition-colors">
   <td class="px-6 py-4 whitespace-nowrap">
-    <div class="text-sm font-medium text-gray-900"><%= user.name %></div>
+    <div class="text-sm font-medium text-slate-900"><%= user.name %></div>
   </td>
   <td class="px-6 py-4 whitespace-nowrap">
-    <div class="text-sm text-gray-700"><%= user.email %></div>
+    <div class="text-sm text-slate-700"><%= user.email %></div>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
     <%= user.registration %>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
     <div class="flex flex-wrap gap-1">
       <% user.roles.each do |role| %>
         <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800">

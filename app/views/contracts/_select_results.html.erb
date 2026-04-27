@@ -4,20 +4,20 @@
       <% contracts.each do |contract| %>
         <li>
           <button type="button"
-                  class="w-full text-left px-4 py-2 hover:bg-gray-100 focus:bg-gray-100 flex items-center justify-between"
+                  class="w-full text-left px-4 py-2 hover:bg-slate-100 focus:bg-slate-100 flex items-center justify-between"
                   data-action="click->selectable-list#select"
                   data-id="<%= contract.id %>"
                   data-label="<%= contract.object_name.truncate(50) %>">
             <div>
-              <div class="text-sm font-medium text-gray-900"><%= contract.object_name.truncate(60) %></div>
-              <div class="text-xs text-gray-500"><%= contract.supplier.name.truncate(60) %></div>
+              <div class="text-sm font-medium text-slate-900"><%= contract.object_name.truncate(60) %></div>
+              <div class="text-xs text-slate-500"><%= contract.supplier.name.truncate(60) %></div>
             </div>
           </button>
         </li>
       <% end %>
     </ul>
   <% else %>
-    <div class="text-center text-sm text-gray-700 py-4">
+    <div class="text-center text-sm text-slate-700 py-4">
       Nenhum contrato encontrado<% if query.present? %> para "<%= query %>"<% end %>
     </div>
   <% end %>

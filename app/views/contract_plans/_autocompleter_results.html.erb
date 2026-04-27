@@ -1,7 +1,7 @@
 <%= turbo_frame_tag frame_id do %>
   <div class="max-h-60 overflow-y-auto">
     <% if contract_plans.any? %>
-      <ul class="divide-y divide-gray-100">
+      <ul class="divide-y divide-slate-100">
         <% contract_plans.each do |plan| %>
           <li>
             <button type="button"
@@ -13,10 +13,10 @@
                     data-action="click->selectable-list#select">
               <div class="flex justify-between items-start">
                 <div>
-                  <div class="text-sm font-semibold text-gray-900"><%= plan.title %></div>
-                  <div class="text-xs text-gray-500 mt-0.5"><%= plan.object_name.truncate(80) %></div>
+                  <div class="text-sm font-semibold text-slate-900"><%= plan.title %></div>
+                  <div class="text-xs text-slate-500 mt-0.5"><%= plan.object_name.truncate(80) %></div>
                 </div>
-                <div class="text-xs font-mono bg-gray-100 px-1.5 py-0.5 rounded text-gray-600">
+                <div class="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-600">
                   <%= plan.process %>
                 </div>
               </div>
@@ -26,7 +26,7 @@
       </ul>
     <% else %>
       <div class="px-4 py-6 text-center">
-        <p class="text-sm text-gray-500 italic">Nenhum plano encontrado...</p>
+        <p class="text-sm text-slate-500 italic">Nenhum plano encontrado...</p>
       </div>
     <% end %>
   </div>

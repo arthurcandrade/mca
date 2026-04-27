@@ -1,20 +1,20 @@
 <%= turbo_frame_tag frame_id do %>
   <% if team_members.any? %>
-    <ul class="divide-y divide-gray-100 max-h-60 overflow-y-auto bg-white rounded-md border border-gray-100 shadow-sm">
+    <ul class="divide-y divide-slate-100 max-h-60 overflow-y-auto bg-white rounded-md border border-slate-100 shadow-sm">
       <% team_members.each do |tm| %>
         <li class="px-4 py-3 hover:bg-blue-50/50 transition-colors cursor-pointer flex justify-between items-center group"
             data-action="mousedown->selectable-list#select"
             data-id="<%= tm.id %>"
             data-label="<%= tm.name %>">
           <div class="truncate">
-             <div class="text-sm font-medium text-gray-900 group-hover:text-blue-700 transition-colors truncate"><%= tm.name %></div>
-             <div class="text-xs text-gray-500 truncate"><%= tm.registration %> • <%= tm.job_title&.name %> • <%= tm.department&.name %></div>
+             <div class="text-sm font-medium text-slate-900 group-hover:text-blue-700 transition-colors truncate"><%= tm.name %></div>
+             <div class="text-xs text-slate-500 truncate"><%= tm.registration %> • <%= tm.job_title&.name %> • <%= tm.department&.name %></div>
           </div>
         </li>
       <% end %>
     </ul>
   <% else %>
-    <div class="py-4 px-3 text-sm text-center text-gray-500">
+    <div class="py-4 px-3 text-sm text-center text-slate-500">
       <% if query.present? %>
         <p>Nenhum colaborador encontrado com <strong>"<%= query %>"</strong>.</p>
 

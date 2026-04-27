@@ -1,14 +1,14 @@
-<tr id="<%= dom_id(team_member) %>" class="hover:bg-gray-50 transition-colors">
+<tr id="<%= dom_id(team_member) %>" class="hover:bg-slate-50 transition-colors">
   <td class="px-6 py-4 whitespace-nowrap">
-    <div class="text-sm font-medium text-gray-900"><%= team_member.name %></div>
+    <div class="text-sm font-medium text-slate-900"><%= team_member.name %></div>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
     <%= team_member.registration %>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 text-left">
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700 text-left">
     <%= [team_member.job_title&.name, team_member.department&.name].compact.join(" / ").presence || "-" %>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
     <%= team_member.email %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap">

@@ -1,9 +1,9 @@
-<div class="bg-white shadow overflow-visible sm:rounded-lg mb-8 border border-gray-100"
+<div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-visible mb-8"
      data-controller="contract-form">
-  <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+  <div class="bg-slate-50/50 px-6 py-4 flex justify-between items-center border-b border-slate-100">
     <div>
-      <h3 class="text-lg leading-6 font-semibold text-gray-900">Detalhes do Contrato</h3>
-      <p class="mt-1 max-w-2xl text-sm text-gray-700">Informações principais e de escopo.</p>
+      <h3 class="text-lg leading-6 font-semibold text-slate-900">Detalhes do Contrato</h3>
+      <p class="mt-1 max-w-2xl text-sm text-slate-700">Informações principais e de escopo.</p>
     </div>
   </div>
 
@@ -22,37 +22,37 @@
       </div>
 
       <div class="sm:col-span-4">
-        <%= form.label :object_name, Contract.human_attribute_name(:object_name), class: "block text-sm font-medium text-gray-700" %>
-        <%= form.text_area :object_name, rows: 2, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-base font-medium bg-white", data: { contract_form_target: "objectName" } %>
+        <%= form.label :object_name, Contract.human_attribute_name(:object_name), class: "block text-sm font-medium text-slate-700" %>
+        <%= form.text_area :object_name, rows: 2, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-base font-medium bg-white", data: { contract_form_target: "objectName" } %>
         <% if contract.errors[:object_name].any? %>
           <p class="mt-1 text-sm text-red-600"><%= contract.errors[:object_name].first %></p>
         <% end %>
       </div>
 
       <div class="sm:col-span-4">
-        <%= form.label :description, Contract.human_attribute_name(:description), class: "block text-sm font-medium text-gray-700" %>
-        <%= form.text_area :description, rows: 4, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-gray-50 p-3 border-gray-200", data: { contract_form_target: "description" } %>
+        <%= form.label :description, Contract.human_attribute_name(:description), class: "block text-sm font-medium text-slate-700" %>
+        <%= form.text_area :description, rows: 4, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-slate-50 p-3 border-slate-200", data: { contract_form_target: "description" } %>
         <% if contract.errors[:description].any? %>
           <p class="mt-1 text-sm text-red-600"><%= contract.errors[:description].first %></p>
         <% end %>
       </div>
 
       <div class="sm:col-span-1">
-        <%= form.label :process, Contract.human_attribute_name(:process), class: "block text-sm font-medium text-gray-700" %>
-        <%= form.text_field :process, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm font-semibold uppercase tracking-wide bg-white" %>
+        <%= form.label :process, Contract.human_attribute_name(:process), class: "block text-sm font-medium text-slate-700" %>
+        <%= form.text_field :process, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm font-semibold uppercase tracking-wide bg-white" %>
         <% if contract.errors[:process].any? %>
           <p class="mt-1 text-sm text-red-600"><%= contract.errors[:process].first %></p>
         <% end %>
       </div>
 
       <div class="sm:col-span-1">
-        <%= form.label :notice_number, Contract.human_attribute_name(:notice_number), class: "block text-sm font-medium text-gray-700" %>
-        <%= form.text_field :notice_number, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
+        <%= form.label :notice_number, Contract.human_attribute_name(:notice_number), class: "block text-sm font-medium text-slate-700" %>
+        <%= form.text_field :notice_number, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white" %>
       </div>
 
       <div class="sm:col-span-1">
-        <%= form.label :contract_type, Contract.human_attribute_name(:contract_type), class: "block text-sm font-medium text-gray-700" %>
-        <%= form.select :contract_type, Contract.contract_types.keys.map { |type| [I18n.t("enums.contract.contract_type.#{type}"), type] }, {}, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-xs font-semibold bg-white", data: { action: "change->contract-form#toggleAdditiveTermType" } %>
+        <%= form.label :contract_type, Contract.human_attribute_name(:contract_type), class: "block text-sm font-medium text-slate-700" %>
+        <%= form.select :contract_type, Contract.contract_types.keys.map { |type| [I18n.t("enums.contract.contract_type.#{type}"), type] }, {}, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-xs font-semibold bg-white", data: { action: "change->contract-form#toggleAdditiveTermType" } %>
         <% if contract.errors[:contract_type].any? %>
           <p class="mt-1 text-sm text-red-600"><%= contract.errors[:contract_type].first %></p>
         <% end %>
@@ -62,8 +62,8 @@
            id="additive_term_container_<%= contract.id || "new" %>"
            style="<%= contract.contrato_base? ? "display: none;" : "" %>"
            data-contract-form-target="additiveTermContainer">
-        <%= form.label :additive_term_type, Contract.human_attribute_name(:additive_term_type), class: "block text-sm font-medium text-gray-700" %>
-        <%= form.select :additive_term_type, Contract.additive_term_types.keys.map { |type| [I18n.t("enums.contract.additive_term_type.#{type}"), type] }, { prompt: "Selecione o Tipo do Aditivo" }, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-xs font-semibold bg-white", disabled: contract.contrato_base?, data: { contract_form_target: "additiveTermSelect" } %>
+        <%= form.label :additive_term_type, Contract.human_attribute_name(:additive_term_type), class: "block text-sm font-medium text-slate-700" %>
+        <%= form.select :additive_term_type, Contract.additive_term_types.keys.map { |type| [I18n.t("enums.contract.additive_term_type.#{type}"), type] }, { prompt: "Selecione o Tipo do Aditivo" }, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-xs font-semibold bg-white", disabled: contract.contrato_base?, data: { contract_form_target: "additiveTermSelect" } %>
         <% if contract.errors[:additive_term_type].any? %>
           <p class="mt-1 text-sm text-red-600"><%= contract.errors[:additive_term_type].first %></p>
         <% end %>
@@ -72,38 +72,38 @@
   </div>
 </div>
 
-<div class="bg-white shadow overflow-visible sm:rounded-lg mb-8 border border-gray-100">
-  <div class="bg-gray-50 px-4 py-5 sm:px-6 border-b border-gray-200">
-    <h3 class="text-lg leading-6 font-semibold text-gray-900">Valores e Vigência</h3>
-    <p class="mt-1 max-w-2xl text-sm text-gray-700">Prazos e execuções financeiras.</p>
+<div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-visible mb-8">
+  <div class="bg-slate-50/50 px-6 py-4 border-b border-slate-100">
+    <h3 class="text-lg leading-6 font-semibold text-slate-900">Valores e Vigência</h3>
+    <p class="mt-1 max-w-2xl text-sm text-slate-700">Prazos e execuções financeiras.</p>
   </div>
   <div class="px-4 py-5 sm:p-6">
     <div class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
       <div class="sm:col-span-1">
-        <%= form.label :start_date, Contract.human_attribute_name(:start_date), class: "block text-sm font-medium text-gray-700" %>
-        <%= form.date_field :start_date, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
+        <%= form.label :start_date, Contract.human_attribute_name(:start_date), class: "block text-sm font-medium text-slate-700" %>
+        <%= form.date_field :start_date, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white" %>
         <% if contract.errors[:start_date].any? %>
           <p class="mt-1 text-sm text-red-600"><%= contract.errors[:start_date].first %></p>
         <% end %>
       </div>
 
       <div class="sm:col-span-1">
-        <%= form.label :end_date, Contract.human_attribute_name(:end_date), class: "block text-sm font-medium text-gray-700" %>
-        <%= form.date_field :end_date, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
+        <%= form.label :end_date, Contract.human_attribute_name(:end_date), class: "block text-sm font-medium text-slate-700" %>
+        <%= form.date_field :end_date, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white" %>
         <% if contract.errors[:end_date].any? %>
           <p class="mt-1 text-sm text-red-600"><%= contract.errors[:end_date].first %></p>
         <% end %>
       </div>
 
       <div class="sm:col-span-1">
-        <%= form.label :limit_date, Contract.human_attribute_name(:limit_date), class: "block text-sm font-medium text-gray-700" %>
-        <%= form.date_field :limit_date, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
+        <%= form.label :limit_date, Contract.human_attribute_name(:limit_date), class: "block text-sm font-medium text-slate-700" %>
+        <%= form.date_field :limit_date, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white" %>
       </div>
 
       <div class="sm:col-span-1">
-        <%= form.label :total_value, Contract.human_attribute_name(:total_value), class: "block text-sm font-medium text-gray-700" %>
+        <%= form.label :total_value, Contract.human_attribute_name(:total_value), class: "block text-sm font-medium text-slate-700" %>
         <div class="mt-1 relative rounded-md shadow-sm w-full">
-          <%= currency_field(form, :total_value, class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm font-semibold text-green-700 bg-white") %>
+          <%= currency_field(form, :total_value, class: "block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm font-semibold text-green-700 bg-white") %>
         </div>
         <% if contract.errors[:total_value].any? %>
           <p class="mt-1 text-sm text-red-600"><%= contract.errors[:total_value].first %></p>
@@ -111,10 +111,10 @@
       </div>
 
       <div class="sm:col-span-1">
-        <%= form.label :monthly_value, Contract.human_attribute_name(:monthly_value), class: "block text-sm font-medium text-gray-700" %>
+        <%= form.label :monthly_value, Contract.human_attribute_name(:monthly_value), class: "block text-sm font-medium text-slate-700" %>
         <div class="mt-1 relative rounded-md shadow-sm w-full">
           <%= currency_field(form, :monthly_value,
-class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white") %>
+class: "block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white") %>
         </div>
         <% if contract.errors[:monthly_value].any? %>
           <p class="mt-1 text-sm text-red-600"><%= contract.errors[:monthly_value].first %></p>
@@ -126,18 +126,18 @@ class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 
 
 
 
-<div class="bg-white shadow overflow-visible sm:rounded-lg mb-8 border border-gray-100" data-controller="nested-form">
-  <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+<div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-visible mb-8" data-controller="nested-form">
+  <div class="bg-slate-50/50 px-6 py-4 flex justify-between items-center border-b border-slate-100">
     <div>
-      <h3 class="text-lg leading-6 font-semibold text-gray-900">Membros da Gestão</h3>
-      <p class="mt-1 max-w-2xl text-sm text-gray-700">Equipe responsável por acompanhar e executar este contrato.</p>
+      <h3 class="text-lg leading-6 font-semibold text-slate-900">Membros da Gestão</h3>
+      <p class="mt-1 max-w-2xl text-sm text-slate-700">Equipe responsável por acompanhar e executar este contrato.</p>
     </div>
     <div>
       <button type="button" data-action="nested-form#add" class="btn-success text-xs px-3 py-1.5">Adicionar Membro</button>
     </div>
   </div>
 
-  <div class="px-4 py-5 sm:p-6 bg-gray-50/50">
+  <div class="px-4 py-5 sm:p-6 bg-slate-50/50">
     <template data-nested-form-target="template">
       <%= form.fields_for :management_team_members, ManagementTeamMember.new, child_index: "NEW_RECORD" do |member_fields| %>
         <%= render "contracts/management_team_member_fields", form: member_fields %>

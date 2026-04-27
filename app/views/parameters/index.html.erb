@@ -1,10 +1,10 @@
 <div class="space-y-6">
   <div class="flex justify-between items-center">
     <div>
-      <h1 class="text-2xl font-bold text-gray-900">
+      <h1 class="text-2xl font-bold text-slate-900">
         <%= controller_name == "parameters" ? "Parâmetros do Sistema" : @model_class.model_name.human.pluralize %>
       </h1>
-      <p class="text-sm text-gray-500 mt-1">
+      <p class="text-sm text-slate-500 mt-1">
         <%= controller_name == "parameters" ? "Configurações globais, tipos de recursos e tabelas de referência do sistema." : "Gerencie os registros de #{@model_class.model_name.human.pluralize.downcase}." %>
       </p>
     </div>

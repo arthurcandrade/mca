@@ -1,7 +1,7 @@
 <div class="w-full">
   <div class="sm:flex sm:items-center sm:justify-between mb-8">
     <div>
-      <h2 class="text-3xl font-bold text-gray-900">Colaboradores</h2>
+      <h2 class="text-3xl font-bold text-slate-900">Colaboradores</h2>
     </div>
     <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
       <% if policy(TeamMember).create? %>
@@ -14,26 +14,26 @@
              statuses: [ [ "Todos", "" ], [ "Ativo", "active" ], [ "Inativo", "inactive" ] ] %>
 
   <%= turbo_frame_tag "team_members" do %>
-    <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-200">
+    <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-gray-200">
-          <thead class="bg-gray-50">
+        <table class="min-w-full divide-y divide-slate-100">
+          <thead class="bg-slate-50/80">
             <tr>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <%= sort_link "name", "Nome", frame: "team_members" %>
               </th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <%= sort_link "registration", "Matrícula", frame: "team_members" %>
               </th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cargo / Departamento</th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">E-mail</th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Cargo / Departamento</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">E-mail</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <%= sort_link "status", "Status", frame: "team_members" %>
               </th>
               <th></th>
             </tr>
           </thead>
-          <tbody id="team_members_tbody" class="bg-white divide-y divide-gray-200">
+          <tbody id="team_members_tbody" class="bg-white divide-y divide-slate-100">
             <% if @team_members.any? %>
               <%= render @team_members %>
             <% else %>

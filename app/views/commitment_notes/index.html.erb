@@ -1,7 +1,7 @@
 <div class="w-full">
   <div class="sm:flex sm:items-center sm:justify-between mb-8">
     <div>
-      <h2 class="text-3xl font-bold text-gray-900">Notas de Empenho</h2>
+      <h2 class="text-3xl font-bold text-slate-900">Notas de Empenho</h2>
     </div>
     <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
       <% if policy(CommitmentNote).create? %>
@@ -16,32 +16,32 @@
              status_label: "Status do Contrato",
              statuses: [["Todos", ""], ["Vigente", "in_execution"], ["Não Vigente", "finished"]] do |f| %>
     <div class="w-full md:w-64">
-      <%= render "contracts/autocompleter", form: f, field_name: :contract_id, label_text: "Contrato", entered_value: @searched_contract&.object_name, selected_id: params[:contract_id], label_class: "block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1" %>
+      <%= render "contracts/autocompleter", form: f, field_name: :contract_id, label_text: "Contrato", entered_value: @searched_contract&.object_name, selected_id: params[:contract_id], label_class: "block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1" %>
     </div>
   <% end %>
 
   <%= turbo_frame_tag "commitment_notes" do %>
-    <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-200">
+    <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-gray-200">
-          <thead class="bg-gray-50">
+        <table class="min-w-full divide-y divide-slate-100">
+          <thead class="bg-slate-50/80">
             <tr>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <%= sort_link "process", CommitmentNote.human_attribute_name(:process), frame: "commitment_notes" %>
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <%= sort_link "document_number", CommitmentNote.human_attribute_name(:document_number), frame: "commitment_notes" %>
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 Recurso
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <%= sort_link "commited_value_cents", "Total Empenhado", frame: "commitment_notes" %>
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <%= sort_link "remaining_value_cents", "Total Disponível", frame: "commitment_notes" %>
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 Status
               </th>
               <th class="relative px-6 py-3 text-right">
@@ -49,7 +49,7 @@
               </th>
             </tr>
           </thead>
-          <tbody id="commitment_notes_tbody" class="bg-white divide-y divide-gray-200">
+          <tbody id="commitment_notes_tbody" class="bg-white divide-y divide-slate-100">
             <% if @commitment_notes.any? %>
               <%= render @commitment_notes %>
             <% else %>

@@ -1,17 +1,17 @@
-<tr id="<%= dom_id(contract) %>" class="hover:bg-gray-50 transition-colors">
+<tr id="<%= dom_id(contract) %>" class="hover:bg-slate-50 transition-colors">
   <td class="px-6 py-4 whitespace-nowrap">
-    <div class="text-sm text-gray-700 font-mono bg-gray-100 px-2 py-1 rounded inline-flex"><%= contract.process %></div>
+    <div class="text-sm text-slate-700 font-mono bg-slate-100 px-2 py-1 rounded inline-flex"><%= contract.process %></div>
   </td>
   <td class="px-6 py-4">
-    <div class="text-sm font-medium text-gray-900 leading-tight"><%= contract.object_name.truncate(80) %></div>
-    <div class="text-xs text-gray-700 mt-1"><%= contract.supplier.name %></div>
+    <div class="text-sm font-medium text-slate-900 leading-tight"><%= contract.object_name.truncate(80) %></div>
+    <div class="text-xs text-slate-700 mt-1"><%= contract.supplier.name %></div>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
     <%= contract.full_contract_type_name %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap">
-    <div class="text-sm font-medium text-gray-700"><%= humanized_money_with_symbol(contract.total_value) %></div>
-    <div class="text-xs text-gray-500">Pago: <%= humanized_money_with_symbol(contract.paid_value) %></div>
+    <div class="text-sm font-medium text-slate-700"><%= humanized_money_with_symbol(contract.total_value) %></div>
+    <div class="text-xs text-slate-500">Pago: <%= humanized_money_with_symbol(contract.paid_value) %></div>
   </td>
   <td class="px-6 py-4 whitespace-nowrap">
     <% if contract.active? %>

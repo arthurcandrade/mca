@@ -2,7 +2,7 @@
   <%= turbo_frame_tag dom_id(@contract) do %>
     <%= form_with model: [@supplier, @contract], class: "w-full space-y-6", data: { controller: "contract-form" } do |form| %>
       <div class="mb-6 flex justify-between items-center">
-        <h2 class="text-2xl font-bold text-gray-900">Visão Geral do Contrato</h2>
+        <h2 class="text-2xl font-bold text-slate-900">Visão Geral do Contrato</h2>
         <div class="flex space-x-3">
           <%= link_to "Cancelar", supplier_contract_path(@supplier, @contract), class: "btn-back", 
 data: { turbo_frame: dom_id(@contract) } %>

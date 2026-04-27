@@ -1,6 +1,6 @@
 <%= turbo_frame_tag dom_id(supplier) do %>
   <div class="mb-6 flex justify-between items-center">
-    <h2 class="text-2xl font-bold text-gray-900">Visão Geral do Fornecedor</h2>
+    <h2 class="text-2xl font-bold text-slate-900">Visão Geral do Fornecedor</h2>
     <div class="flex space-x-3">
 
       <%= link_to "Contatos", supplier_supplier_contacts_path(supplier), class: "btn-warning", data: { turbo_frame: "_top" } %>

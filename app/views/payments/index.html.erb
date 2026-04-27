@@ -9,7 +9,7 @@
 
     <div class="sm:flex sm:items-center sm:justify-between mb-8 mt-6">
       <div>
-        <h2 class="text-2xl font-bold text-gray-900">Pagamentos de <%= @contract.object_name %></h2>
+        <h2 class="text-2xl font-bold text-slate-900">Pagamentos de <%= @contract.object_name %></h2>
       </div>
       <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
         <button type="button" class="btn-success" onclick="showModal('new-payment-modal')">
@@ -20,12 +20,12 @@
 
     <%= render "shared/search_bar", path: contract_payments_path(@contract), frame: "payments", show_status: false do |f| %>
       <div class="w-full md:w-40">
-        <%= f.label :start_date, "Data Inicial Fatura", class: "block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1" %>
-        <%= f.date_field :start_date, value: params[:start_date], class: "block w-full py-2 px-3 border border-gray-300 rounded-md leading-5 bg-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all" %>
+        <%= f.label :start_date, "Data Inicial Fatura", class: "block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1" %>
+        <%= f.date_field :start_date, value: params[:start_date], class: "block w-full py-2 px-3 border border-slate-300 rounded-md leading-5 bg-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-all" %>
       </div>
       <div class="w-full md:w-40">
-        <%= f.label :end_date, "Data Final Fatura", class: "block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1" %>
-        <%= f.date_field :end_date, value: params[:end_date], class: "block w-full py-2 px-3 border border-gray-300 rounded-md leading-5 bg-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all" %>
+        <%= f.label :end_date, "Data Final Fatura", class: "block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1" %>
+        <%= f.date_field :end_date, value: params[:end_date], class: "block w-full py-2 px-3 border border-slate-300 rounded-md leading-5 bg-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-all" %>
       </div>
     <% end %>
 
@@ -36,7 +36,7 @@
   <% else %>
     <div class="sm:flex sm:items-center sm:justify-between mb-8">
       <div>
-        <h2 class="text-3xl font-bold text-gray-900">Pagamentos</h2>
+        <h2 class="text-3xl font-bold text-slate-900">Pagamentos</h2>
       </div>
     </div>
 
@@ -47,66 +47,66 @@
         %>
         <%= render "contracts/autocompleter", form: f, field_name: :contract_id, label_text: "Contrato",
                    selected_id: params[:contract_id], entered_value: entered_contract_name,
-                   label_class: "block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1" %>
+                   label_class: "block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1" %>
       </div>
       <div class="w-full md:w-40">
-        <%= f.label :start_date, "Data Inicial Fatura", class: "block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1" %>
-        <%= f.date_field :start_date, value: params[:start_date], class: "block w-full py-2 px-3 border border-gray-300 rounded-md leading-5 bg-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all" %>
+        <%= f.label :start_date, "Data Inicial Fatura", class: "block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1" %>
+        <%= f.date_field :start_date, value: params[:start_date], class: "block w-full py-2 px-3 border border-slate-300 rounded-md leading-5 bg-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-all" %>
       </div>
       <div class="w-full md:w-40">
-        <%= f.label :end_date, "Data Final Fatura", class: "block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1" %>
-        <%= f.date_field :end_date, value: params[:end_date], class: "block w-full py-2 px-3 border border-gray-300 rounded-md leading-5 bg-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all" %>
+        <%= f.label :end_date, "Data Final Fatura", class: "block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1" %>
+        <%= f.date_field :end_date, value: params[:end_date], class: "block w-full py-2 px-3 border border-slate-300 rounded-md leading-5 bg-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-all" %>
       </div>
     <% end %>
   <% end %>
 
   <%= turbo_frame_tag "payments" do %>
-    <div class="bg-white shadow-sm overflow-hidden sm:rounded-lg border border-gray-200">
+    <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-gray-200">
-          <thead class="bg-gray-50 border-b border-gray-200">
+        <table class="min-w-full divide-y divide-slate-100">
+          <thead class="bg-slate-50/80 border-b border-slate-200">
             <tr>
               <% unless @contract.present? %>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                   Contrato
                 </th>
               <% end %>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 Descrição
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 Faturas
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 Total
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <%= sort_link "created_at", "Data de Criação", frame: "payments" %>
               </th>
               <th></th>
             </tr>
           </thead>
-          <tbody class="bg-white divide-y divide-gray-200">
+          <tbody class="bg-white divide-y divide-slate-100">
             <% if @payments.any? %>
               <% @payments.each do |payment| %>
-                <tr class="hover:bg-gray-50 transition-colors">
+                <tr class="hover:bg-slate-50 transition-colors">
                   <% unless @contract.present? %>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
                       <%= link_to payment.contract.object_name.truncate(60), [payment.contract.supplier, payment.contract],
 class: "hover:text-blue-600 font-medium", data: { turbo: false } %>
-                      <div class="text-xs text-gray-500"><%= payment.contract.supplier.name.truncate(60) %></div>
+                      <div class="text-xs text-slate-500"><%= payment.contract.supplier.name.truncate(60) %></div>
                     </td>
                   <% end %>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900">
                     <%= payment.description || "Sem descrição" %>
                   </td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
                     <%= payment.invoices.count %>
                   </td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
                     <%= humanized_money_with_symbol(payment.invoices_total_paid_value) %>
                   </td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
                     <%= l payment.created_at.to_date %>
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">

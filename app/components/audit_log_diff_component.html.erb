@@ -1,19 +1,19 @@
 <div class="space-y-2">
   <% if @diffs.empty? %>
-    <p class="text-sm text-gray-400 italic">Nenhuma alteração registrada em campos monitorados.</p>
+    <p class="text-sm text-slate-400 italic">Nenhuma alteração registrada em campos monitorados.</p>
   <% else %>
-    <table class="w-full text-sm text-left align-middle border border-gray-100 rounded-lg overflow-hidden">
-      <thead class="bg-gray-50 text-gray-500 font-medium">
+    <table class="w-full text-sm text-left align-middle border border-slate-100 rounded-xl overflow-hidden">
+      <thead class="bg-slate-50/80 text-slate-500 font-medium">
         <tr>
           <th class="px-3 py-2">Campo</th>
           <th class="px-3 py-2 w-2/5">Antes</th>
           <th class="px-3 py-2 w-2/5">Depois</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-gray-100">
+      <tbody class="divide-y divide-slate-100">
         <% @diffs.each do |diff| %>
-          <tr class="hover:bg-gray-50 transition-colors">
-            <td class="px-3 py-2 font-mono text-xs text-blue-600 font-semibold"><%= diff[:key] %></td>
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="px-3 py-2 font-mono text-xs text-indigo-600 font-semibold"><%= diff[:key] %></td>
             <td class="px-3 py-2 font-mono text-xs text-red-700 bg-red-50/50 break-all"><%= diff[:before].nil? ? "<vazio>" : format_value(diff[:before]) %></td>
             <td class="px-3 py-2 font-mono text-xs text-green-700 bg-green-50/50 break-all"><%= diff[:after].nil? ? "<vazio>" : format_value(diff[:after]) %></td>
           </tr>

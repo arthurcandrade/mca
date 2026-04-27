@@ -1,5 +1,5 @@
 <%= turbo_frame_tag params[:frame_id] || "contract_plans_list" do %>
-<ul class="divide-y divide-gray-100 max-h-60 overflow-y-auto bg-white rounded-md border border-gray-100 shadow-sm">
+<ul class="divide-y divide-slate-100 max-h-60 overflow-y-auto bg-white rounded-md border border-slate-100 shadow-sm">
   <% @contract_plans.each do |plan| %>
     <li class="px-4 py-3 hover:bg-blue-50/50 transition-colors cursor-pointer flex justify-between items-center group"
         data-action="click->selectable-list#select"
@@ -9,18 +9,18 @@
         data-description="<%= plan.description %>">
 
       <div class="truncate pr-4">
-        <div class="text-sm font-medium text-gray-900 group-hover:text-blue-700 transition-colors truncate"><%= plan.title %></div>
-        <div class="text-xs text-gray-500 truncate"><%= plan.department.name rescue nil %> • <%= plan.process %></div>
+        <div class="text-sm font-medium text-slate-900 group-hover:text-blue-700 transition-colors truncate"><%= plan.title %></div>
+        <div class="text-xs text-slate-500 truncate"><%= plan.department.name rescue nil %> • <%= plan.process %></div>
       </div>
 
-      <div class="text-xs font-semibold text-gray-700 whitespace-nowrap">
+      <div class="text-xs font-semibold text-slate-700 whitespace-nowrap">
         <%= humanized_money_with_symbol(plan.estimated_value) %>
       </div>
     </li>
   <% end %>
 
   <% if @contract_plans.empty? %>
-    <li class="p-4 text-center text-sm text-gray-700">
+    <li class="p-4 text-center text-sm text-slate-700">
       Nenhum PCA encontrado.
     </li>
   <% end %>

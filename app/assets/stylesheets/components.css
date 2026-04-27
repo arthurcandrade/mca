@@ -11,7 +11,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 0.375rem;
+  border-radius: 0.5rem;
   padding: 0.375rem 0.75rem;
   font-size: 0.875rem;
   font-weight: 600;
@@ -38,15 +38,15 @@
 /* Specific Colors overrides using Rings for shadow outlining */
 .btn-edit,
 .btn-primary {
-  background-color: #2563eb;
+  background-color: #4f46e5;
   color: #ffffff;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 }
 
 .btn-edit:hover,
 .btn-primary:hover {
-  background-color: #1d4ed8;
-  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2), 0 4px 6px -2px rgba(37, 99, 235, 0.1);
+  background-color: #4338ca;
+  box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.2), 0 4px 6px -2px rgba(79, 70, 229, 0.1);
   transform: translateY(-1px);
 }
 
@@ -98,23 +98,25 @@
 }
 
 .btn-back {
-  background-color: #f9fafb;
-  color: #374151;
-  box-shadow: inset 0 0 0 1px rgba(55, 65, 81, 0.1);
+  background-color: #f8fafc;
+  color: #334155;
+  box-shadow: inset 0 0 0 1px rgba(51, 65, 85, 0.15);
 }
 
 .btn-back:hover {
-  background-color: #f3f4f6;
+  background-color: #f1f5f9;
   transform: translateY(-1px);
 }
 
 /* Global Tables Design */
 .table-container {
   background-color: #ffffff;
-  border-radius: 0.5rem;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   overflow: hidden;
-  border: 1px solid #e5e7eb;
+  border: none;
+  outline: 1px solid #e2e8f0;
+  outline-offset: -1px;
   overflow-x: auto;
 }
 
@@ -124,17 +126,18 @@
 }
 
 .modern-table thead {
-  background-color: #f9fafb;
-  border-bottom: 1px solid #e5e7eb;
+  background-color: rgba(248, 250, 252, 0.8);
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .modern-table th {
-  padding: 1rem 1.5rem;
+  padding: 0.75rem 1.5rem;
   text-align: left;
   font-size: 0.75rem;
-  font-weight: 600;
-  color: #6b7280;
+  font-weight: 700;
+  color: #64748b;
   text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .modern-table tbody {
@@ -142,15 +145,17 @@
 }
 
 .modern-table tbody tr {
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid #f1f5f9;
   transition: background-color 150ms;
 }
 
 .modern-table tbody tr:hover {
-  background-color: #eff6ff80;
+  background-color: rgba(248, 250, 252, 0.5);
 }
 
 .modern-table td {
   padding: 1rem 1.5rem;
   white-space: nowrap;
+  font-size: 0.875rem;
+  color: #475569;
 }

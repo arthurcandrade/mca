@@ -6,11 +6,11 @@
 <div class="w-full">
   <%= render "suppliers/supplier_show", supplier: @supplier %>
 
-  <div class="mt-8 bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100">
-    <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+  <div class="mt-8 bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
+    <div class="bg-slate-50/50 px-6 py-4 flex justify-between items-center border-b border-slate-100">
       <div>
-        <h2 class="text-lg leading-6 font-semibold text-gray-900">Contratos</h2>
-        <p class="mt-1 max-w-2xl text-sm text-gray-700">Histórico de contratos firmados com este fornecedor.</p>
+        <h2 class="text-lg leading-6 font-semibold text-slate-900">Contratos</h2>
+        <p class="mt-1 max-w-2xl text-sm text-slate-700">Histórico de contratos firmados com este fornecedor.</p>
       </div>
       <div>
         <% if policy(Contract).create? %>

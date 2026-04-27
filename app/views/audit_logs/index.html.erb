@@ -1,7 +1,7 @@
 <div class="w-full">
   <div class="sm:flex sm:items-center sm:justify-between mb-8">
     <div>
-      <h2 class="text-3xl font-bold text-gray-900">Auditoria de Logs</h2>
+      <h2 class="text-3xl font-bold text-slate-900">Auditoria de Logs</h2>
     </div>
     <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
       <% if policy(:audit_log).purge? %>
@@ -15,49 +15,49 @@
 
   <%= render "shared/search_bar", path: audit_logs_path, frame: "audit_logs_list", show_search_field: false, show_status: false do |f| %>
     <div class="flex-grow w-full flex-1 md:max-w-xs">
-      <%= f.label :item_type, 'Entidade', class: "block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1" %>
+      <%= f.label :item_type, 'Entidade', class: "block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1" %>
       <%= f.select :item_type,
                    options_for_select(AuditLog.distinct.pluck(:item_type).compact.sort_by { |t| t.classify.constantize.model_name.human rescue t.classify }.map { |t| [(t.classify.constantize.model_name.human rescue t.classify), t] }, params[:item_type]),
                    { include_blank: 'Todos' },
-                   class: "block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %>
+                   class: "block w-full py-2 px-3 border border-slate-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" %>
     </div>
 
     <div class="flex-grow w-full flex-1 md:max-w-xs">
       <% entered_user_name = User.find_by(id: params[:user_id])&.name %>
       <%= render "users/autocompleter", form: f, field_name: :user_id, label_text: "Usuário",
                  selected_id: params[:user_id], entered_value: entered_user_name,
-                 label_class: "block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1" %>
+                 label_class: "block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1" %>
     </div>
 
     <div class="flex-grow w-full flex-1 md:max-w-xs">
-      <%= f.label :start_date, 'Data Inicial', class: "block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1" %>
-      <%= f.date_field :start_date, value: params[:start_date], class: "block w-full py-2 px-3 border border-gray-300 rounded-md leading-5 bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all" %>
+      <%= f.label :start_date, 'Data Inicial', class: "block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1" %>
+      <%= f.date_field :start_date, value: params[:start_date], class: "block w-full py-2 px-3 border border-slate-300 rounded-md leading-5 bg-white focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-all" %>
     </div>
 
     <div class="flex-grow w-full flex-1 md:max-w-xs">
-      <%= f.label :end_date, 'Data Final', class: "block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1" %>
-      <%= f.date_field :end_date, value: params[:end_date], class: "block w-full py-2 px-3 border border-gray-300 rounded-md leading-5 bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all" %>
+      <%= f.label :end_date, 'Data Final', class: "block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1" %>
+      <%= f.date_field :end_date, value: params[:end_date], class: "block w-full py-2 px-3 border border-slate-300 rounded-md leading-5 bg-white focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-all" %>
     </div>
   <% end %>
 
   <%= turbo_frame_tag "audit_logs_list" do %>
-    <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-200">
+    <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-gray-200">
-          <thead class="bg-gray-50">
+        <table class="min-w-full divide-y divide-slate-100">
+          <thead class="bg-slate-50/80">
             <tr>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data e Hora</th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ação</th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Entidade</th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Usuário</th>
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Data e Hora</th>
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Ação</th>
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Entidade</th>
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Usuário</th>
               <th></th>
             </tr>
           </thead>
-          <tbody class="bg-white divide-y divide-gray-200">
+          <tbody class="bg-white divide-y divide-slate-100">
             <% if @audit_logs.any? %>
               <% @audit_logs.each do |log| %>
-                <tr class="hover:bg-gray-50 transition-colors">
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                <tr class="hover:bg-slate-50 transition-colors">
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900">
                     <%= l(log.created_at, format: :long) %>
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap">
@@ -65,22 +65,22 @@
             when "INSERT" then "bg-green-100 text-green-800 ring-green-600/20"
             when "UPDATE" then "bg-blue-100 text-blue-800 ring-blue-600/20"
             when "DELETE" then "bg-red-100 text-red-800 ring-red-600/10"
-                       else "bg-gray-100 text-gray-800 ring-gray-600/20"
+                       else "bg-slate-100 text-slate-800 ring-slate-600/20"
                        end %>
                     <span class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset <%= bg_color %>"><%= log.event %></span>
                   </td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                    <span class="font-semibold text-gray-900"><%= log.item_type.classify.constantize.model_name.human rescue log.item_type.classify %></span>
-                    <span class="text-xs font-normal text-gray-500">#<%= log.item_id %></span>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">
+                    <span class="font-semibold text-slate-900"><%= log.item_type.classify.constantize.model_name.human rescue log.item_type.classify %></span>
+                    <span class="text-xs font-normal text-slate-500">#<%= log.item_id %></span>
                     <% if parents = log.parent_resources %>
                       <% parents.each do |parent| %>
-                        <div class="text-xs text-gray-500 mt-1">
+                        <div class="text-xs text-slate-500 mt-1">
                           ↳ <%= parent.class.model_name.human rescue parent.class.name %>: <span class="font-medium"><%= parent.respond_to?(:name) ? parent.name : "##{parent.id}" %></span>
                         </div>
                       <% end %>
                     <% end %>
                   </td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm font-normal text-gray-900">
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-normal text-slate-900">
                     <%= log.user.present? ? "#{log.user&.name} (#{log.user&.registration})" : "Server" %>
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
@@ -182,7 +182,7 @@ data: { turbo_frame: "audit_logs_list" } %>
             <% end %>
           </div>
         <% else %>
-          <p class="text-gray-500 italic text-sm">Nenhum dado capturado nesta operação.</p>
+          <p class="text-slate-500 italic text-sm">Nenhum dado capturado nesta operação.</p>
         <% end %>
       <% end %>
     <% end %>
@@ -200,14 +200,14 @@ data: { turbo_frame: "audit_logs_list" } %>
          data-controller="modal"
          data-modal-target="container">
 
-      <div class="fixed inset-0 bg-gray-900/75 transition-opacity"
+      <div class="fixed inset-0 bg-slate-900/75 transition-opacity"
            aria-hidden="true"
            data-action="click->modal#hide"></div>
 
       <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
-        <div class="relative transform overflow-visible rounded-xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg border border-gray-200">
-          <div class="bg-gray-50 px-4 py-3 sm:px-6 border-b border-gray-100 flex justify-between items-center rounded-t-xl">
-            <h3 class="text-base font-semibold leading-6 text-gray-900" id="modal-title">Confirmar Limpeza de Logs</h3>
+        <div class="relative transform overflow-visible rounded-xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg border border-slate-200">
+          <div class="bg-slate-50 px-4 py-3 sm:px-6 border-b border-slate-100 flex justify-between items-center rounded-t-xl">
+            <h3 class="text-base font-semibold leading-6 text-slate-900" id="modal-title">Confirmar Limpeza de Logs</h3>
           </div>
 
           <div class="px-4 py-5 sm:p-6">
@@ -219,15 +219,15 @@ data: { turbo_frame: "audit_logs_list" } %>
               </div>
               <div class="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left w-full">
                 <div class="mt-2">
-                  <p class="text-sm text-gray-900 mb-4">
+                  <p class="text-sm text-slate-900 mb-4">
                     Selecione abaixo o ano limite. Todos os logs de auditoria ANTERIORES ao ano selecionado serão apagados do sistema irreversivelmente.
                   </p>
 
                   <%= form_with(url: purge_audit_logs_path, method: :post, id: "purgeForm", class: "flex items-center gap-3",
 data: { modal_target: "form" }) do |f| %>
-                    <%= f.label :cutoff_year, "Ano de Corte:", class: "font-semibold text-sm text-gray-900" %>
+                    <%= f.label :cutoff_year, "Ano de Corte:", class: "font-semibold text-sm text-slate-900" %>
                     <%= f.number_field :cutoff_year, value: Date.current.year - 5, min: 2000, max: Date.current.year,
-class: "block w-24 py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" %>
+class: "block w-24 py-2 px-3 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" %>
                   <% end %>
                 </div>
               </div>
@@ -235,7 +235,7 @@ class: "block w-24 py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:o
           </div>
 
           <!-- Footer -->
-          <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 border-t border-gray-100 rounded-b-xl">
+          <div class="bg-slate-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 border-t border-slate-100 rounded-b-xl">
             <button type="submit" form="purgeForm" class="btn-danger sm:ml-3">Limpar Logs</button>
             <button type="button" data-action="click->modal#hide" class="btn-back">Cancelar</button>
           </div>

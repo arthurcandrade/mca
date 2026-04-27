@@ -1,6 +1,6 @@
 <%= turbo_frame_tag dom_id(commitment_note) do %>
   <div class="mb-6 flex justify-between items-center">
-    <h2 class="text-2xl font-bold text-gray-900">Visão Geral da Nota de Empenho</h2>
+    <h2 class="text-2xl font-bold text-slate-900">Visão Geral da Nota de Empenho</h2>
     <div class="flex space-x-3">
       <% if commitment_note&.contract.present? %>
         <%= link_to "Contrato", supplier_contract_path(commitment_note.contract.supplier, commitment_note.contract), class: "btn-warning", data: { turbo: false } %>
@@ -13,14 +13,14 @@
 
   <% if commitment_note.nil? %>
     <div class="text-center py-12">
-      <p class="text-gray-700 text-lg">Nota de Empenho não encontrada</p>
+      <p class="text-slate-700 text-lg">Nota de Empenho não encontrada</p>
     </div>
   <% else %>
     <% if params[:supplier_id].present? && @contract %>
-      <div class="mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
-        <h3 class="text-sm font-semibold text-gray-900 mb-2">Informações do Contrato Referência</h3>
-        <p class="text-sm text-gray-600">Fornecedor: <span class="font-medium text-gray-900"><%= @supplier.name %></span></p>
-        <p class="text-sm text-gray-600">Objeto: <span class="font-medium text-gray-900"><%= @contract.object_name %></span></p>
+      <div class="mb-6 p-4 bg-slate-50 rounded-lg border border-slate-200">
+        <h3 class="text-sm font-semibold text-slate-900 mb-2">Informações do Contrato Referência</h3>
+        <p class="text-sm text-slate-600">Fornecedor: <span class="font-medium text-slate-900"><%= @supplier.name %></span></p>
+        <p class="text-sm text-slate-600">Objeto: <span class="font-medium text-slate-900"><%= @contract.object_name %></span></p>
       </div>
     <% end %>
 
@@ -28,11 +28,11 @@
   <% end %>
 
   <% if commitment_note&.payments&.any? %>
-    <div class="mt-8 bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100">
-      <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+    <div class="mt-8 bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
+      <div class="bg-slate-50/50 px-6 py-4 flex justify-between items-center border-b border-slate-100">
         <div>
-          <h2 class="text-lg leading-6 font-semibold text-gray-900">Pagamentos Associados</h2>
-          <p class="mt-1 max-w-2xl text-sm text-gray-700">Histórico de pagamentos vinculados a este empenho.</p>
+          <h2 class="text-lg leading-6 font-semibold text-slate-900">Pagamentos Associados</h2>
+          <p class="mt-1 max-w-2xl text-sm text-slate-700">Histórico de pagamentos vinculados a este empenho.</p>
         </div>
       </div>
       <div>

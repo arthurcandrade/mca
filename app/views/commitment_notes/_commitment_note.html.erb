@@ -1,17 +1,17 @@
-<tr id="<%= dom_id(commitment_note) %>" class="hover:bg-gray-50 transition-colors">
-  <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-600">
-    <span class="bg-gray-100 px-2 py-1 rounded"><%= commitment_note.process.presence || "-" %></span>
+<tr id="<%= dom_id(commitment_note) %>" class="hover:bg-slate-50 transition-colors">
+  <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-slate-600">
+    <span class="bg-slate-100 px-2 py-1 rounded"><%= commitment_note.process.presence || "-" %></span>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900">
     <%= commitment_note.document_number %>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
     <%= commitment_note.financial_resource_type.name %>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 text-left font-medium">
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700 text-left font-medium">
     <%= humanized_money_with_symbol(commitment_note.commited_value) %>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 text-left font-medium">
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700 text-left font-medium">
     <%= humanized_money_with_symbol(commitment_note.remaining_value) %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap">
@@ -20,7 +20,7 @@
     <% elsif commitment_note.contract.present? %>
       <span class="inline-flex items-center rounded-md bg-red-50 px-2 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/10">Não Vigente</span>
     <% else %>
-      <span class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-700 ring-1 ring-inset ring-gray-600/10">Sem Vinculação</span>
+      <span class="inline-flex items-center rounded-md bg-slate-50 px-2 py-1 text-xs font-medium text-slate-700 ring-1 ring-inset ring-slate-600/10">Sem Vinculação</span>
     <% end %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">

@@ -16,18 +16,18 @@
         </thead>
         <tbody id="payments_tbody">
           <% payments.each_with_index do |payment, index| %>
-            <tr id="<%= dom_id(payment) %>" class="hover:bg-gray-50">
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">#<%= index + 1 %></td>
+            <tr id="<%= dom_id(payment) %>" class="hover:bg-slate-50">
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900">#<%= index + 1 %></td>
               <% unless local_assigns[:hide_contract] %>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
                   <%= link_to payment.contract.object_name.truncate(60), [payment.contract.supplier, payment.contract],
   class: "hover:text-blue-600", data: { turbo: false } %>
-                  <div class="text-xs text-gray-500"><%= payment.contract.supplier.name.truncate(60) %></div>
+                  <div class="text-xs text-slate-500"><%= payment.contract.supplier.name.truncate(60) %></div>
                 </td>
               <% end %>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-left text-gray-900"><%= payment.description %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-left text-gray-700"><%= payment.invoices.count %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-left text-gray-700"><%= humanized_money_with_symbol(payment.invoices_total_paid_value) %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-left text-slate-900"><%= payment.description %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-left text-slate-700"><%= payment.invoices.count %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-left text-slate-700"><%= humanized_money_with_symbol(payment.invoices_total_paid_value) %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm flex space-x-2">
                 <% if show_delete_action %>
                   <%= link_to "Visualizar", [ payment.contract.supplier, payment.contract, payment ], class: "btn-view", data: { turbo_frame: "_top" } %>
@@ -51,6 +51,6 @@
       </table>
     </div>
   <% else %>
-    <p class="text-gray-700 text-center py-8 px-4">Nenhum pagamento cadastrado.</p>
+    <p class="text-slate-700 text-center py-8 px-4">Nenhum pagamento cadastrado.</p>
   <% end %>
 </div>

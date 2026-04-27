@@ -1,6 +1,6 @@
 <div class="w-full">
   <div class="mb-6 flex justify-between items-center">
-    <h2 class="text-2xl font-bold text-gray-900">Visão Geral do Pagamento</h2>
+    <h2 class="text-2xl font-bold text-slate-900">Visão Geral do Pagamento</h2>
     <div class="flex space-x-3">
       <% if policy(payment).update? %>
         <button type="button" class="btn-primary" onclick="showModal('edit-payment-modal')">
@@ -12,11 +12,11 @@
 
   <%= render "payments/payment_details", payment: payment %>
 
-  <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100">
-    <div class="bg-gray-50 px-4 py-5 sm:px-6 border-b border-gray-200 flex justify-between items-center">
+  <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
+    <div class="bg-slate-50/50 px-6 py-4 border-b border-slate-100 flex justify-between items-center">
       <div>
-        <h3 class="text-lg leading-6 font-semibold text-gray-900"><%= Invoice.model_name.human.pluralize %></h3>
-        <p class="mt-1 max-w-2xl text-sm text-gray-700">Relatórios de faturas relacionadas a este pagamento.</p>
+        <h3 class="text-lg leading-6 font-semibold text-slate-900"><%= Invoice.model_name.human.pluralize %></h3>
+        <p class="mt-1 max-w-2xl text-sm text-slate-700">Relatórios de faturas relacionadas a este pagamento.</p>
       </div>
       <% if policy(Invoice).create? %>
         <button type="button"

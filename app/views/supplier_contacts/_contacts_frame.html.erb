@@ -1,31 +1,31 @@
-<div class="bg-white shadow-sm overflow-hidden sm:rounded-lg border border-gray-200">
+<div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
   <div class="overflow-x-auto">
-    <table class="min-w-full divide-y divide-gray-200">
-      <thead class="bg-gray-50 border-b border-gray-200">
+    <table class="min-w-full divide-y divide-slate-100">
+      <thead class="bg-slate-50/80 border-b border-slate-200">
         <tr>
-          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+          <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
             <%= SupplierContact.human_attribute_name(:name) %>
           </th>
-          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+          <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
             <%= SupplierContact.human_attribute_name(:position) %>
           </th>
-          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+          <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
             <%= SupplierContact.human_attribute_name(:phone_number) %>
           </th>
-          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+          <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
             <%= SupplierContact.human_attribute_name(:email_address) %>
           </th>
           <th></th>
         </tr>
       </thead>
-      <tbody id="supplier_contacts_tbody" class="bg-white divide-y divide-gray-200">
+      <tbody id="supplier_contacts_tbody" class="bg-white divide-y divide-slate-100">
         <% if supplier_contacts.any? %>
           <% supplier_contacts.each do |contact| %>
-            <tr id="<%= dom_id(contact) %>" class="hover:bg-gray-50 transition-colors">
-              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><%= contact.name %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= contact.position %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= format_phone(contact.phone_number) %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= contact.email_address %></td>
+            <tr id="<%= dom_id(contact) %>" class="hover:bg-slate-50 transition-colors">
+              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900"><%= contact.name %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700"><%= contact.position %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700"><%= format_phone(contact.phone_number) %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700"><%= contact.email_address %></td>
               <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                 <div class="flex justify-end gap-2">
                   <% if policy(contact).update? %>

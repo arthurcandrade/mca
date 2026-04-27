@@ -13,11 +13,11 @@
         </thead>
         <tbody id="supplier_contacts_tbody">
           <% supplier_contacts.each do |contact| %>
-            <tr id="<%= dom_id(contact) %>" class="hover:bg-gray-50">
-              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><%= contact.name %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= contact.position %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= format_phone(contact.phone_number) %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><%= contact.email_address %></td>
+            <tr id="<%= dom_id(contact) %>" class="hover:bg-slate-50">
+              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900"><%= contact.name %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700"><%= contact.position %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700"><%= format_phone(contact.phone_number) %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700"><%= contact.email_address %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm font-medium flex space-x-2">
                 <% if policy(contact).update? %>
                   <button type="button"
@@ -56,6 +56,6 @@ show: modal_contact.errors.any? && modal_contact.persisted? do %>
       <% end %>
     </div>
   <% else %>
-    <p class="text-gray-700 text-center py-8">Nenhum contato cadastrado para este fornecedor.</p>
+    <p class="text-slate-700 text-center py-8">Nenhum contato cadastrado para este fornecedor.</p>
   <% end %>
 </div>

@@ -1,7 +1,7 @@
 <div class="w-full">
   <div class="sm:flex sm:items-center sm:justify-between mb-8">
     <div>
-      <h2 class="text-3xl font-bold text-gray-900">Planos de Contratação</h2>
+      <h2 class="text-3xl font-bold text-slate-900">Planos de Contratação</h2>
     </div>
     <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
       <% if policy(ContractPlan).create? %>
@@ -15,41 +15,41 @@
   <%= render "shared/search_bar", path: contract_plans_path, frame: "contract_plans",
              statuses: [["Todos", ""], ["Andamento", "status_andamento"], ["Sobrestado", "status_sobrestado"], ["Gestão", "status_gestao"], ["Arquivo", "status_arquivo"]] do |f| %>
     <div class="w-full md:w-32">
-      <%= f.label :pca_year, "Ano", class: "block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1" %>
+      <%= f.label :pca_year, "Ano", class: "block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1" %>
       <%= f.select :pca_year, options_for_select(ContractPlan.distinct.pluck(:pca_year).compact.sort.reverse, params[:pca_year]),
                    { include_blank: "Todos" },
-                   class: "block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" %>
+                   class: "block w-full py-2 px-3 border border-slate-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" %>
     </div>
   <% end %>
 
   <%= turbo_frame_tag "contract_plans" do %>
-    <div class="bg-white shadow-sm overflow-hidden sm:rounded-lg border border-gray-200">
+    <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-gray-200">
-          <thead class="bg-gray-50 border-b border-gray-200">
+        <table class="min-w-full divide-y divide-slate-100">
+          <thead class="bg-slate-50/80 border-b border-slate-200">
             <tr>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <%= sort_link "process", ContractPlan.human_attribute_name(:process), frame: "contract_plans" %>
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <%= sort_link "pca_code", ContractPlan.human_attribute_name(:pca_code), frame: "contract_plans" %>
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <%= sort_link "object_name", ContractPlan.human_attribute_name(:object_name), frame: "contract_plans" %>
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <%= ContractPlan.human_attribute_name(:department_id) %>
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <%= ContractPlan.human_attribute_name(:status) %>
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <%= sort_link "estimated_value_cents", ContractPlan.human_attribute_name(:estimated_value), frame: "contract_plans" %>
               </th>
               <th></th>
             </tr>
           </thead>
-          <tbody id="contract_plans_tbody" class="bg-white divide-y divide-gray-200">
+          <tbody id="contract_plans_tbody" class="bg-white divide-y divide-slate-100">
             <% if @contract_plans.any? %>
               <%= render partial: "contract_plan", collection: @contract_plans, as: :plan %>
             <% else %>

@@ -1,16 +1,16 @@
 <div data-controller="collapsible" class="w-full">
-  <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+  <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden flex flex-col">
     <div id="<%= @model_name %>-header"
-         class="px-4 py-3 border-b border-gray-200 flex justify-between items-center bg-gray-50 flex-none cursor-pointer hover:bg-gray-100 transition-colors"
+         class="px-4 py-3 border-b border-slate-200 flex justify-between items-center bg-slate-50/50 flex-none cursor-pointer hover:bg-slate-100 transition-colors"
          data-action="click->collapsible#toggle">
       <div class="flex items-center space-x-2">
         <svg xmlns="http://www.w3.org/2000/svg"
-             class="h-5 w-5 text-gray-400 transition-transform duration-300"
+             class="h-5 w-5 text-slate-400 transition-transform duration-300"
              fill="none" viewBox="0 0 24 24" stroke="currentColor"
              data-collapsible-target="icon">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
         </svg>
-        <h2 class="text-lg font-semibold text-gray-800"><%= @title %></h2>
+        <h2 class="text-lg font-semibold text-slate-800"><%= @title %></h2>
       </div>
 
       <div class="flex space-x-2">
@@ -41,7 +41,7 @@
       <div class="overflow-hidden">
         <div class="overflow-auto min-h-0 flex-1 max-h-[38rem]">
           <table class="modern-table relative">
-            <thead class="sticky top-0 z-10 shadow-sm bg-gray-50">
+            <thead class="sticky top-0 z-10 shadow-sm bg-slate-50/80">
               <tr>
                 <th><%= @model_class.human_attribute_name(:name) %></th>
                 <th class="text-left w-24">Ações</th>
@@ -54,8 +54,8 @@
             </tbody>
           </table>
 
-          <div id="<%= @model_name.pluralize %>_empty" class="empty-state-wrapper text-center py-6 border-t border-gray-100">
-            <p class="text-sm text-gray-700">Nenhum registro encontrado.</p>
+          <div id="<%= @model_name.pluralize %>_empty" class="empty-state-wrapper text-center py-6 border-t border-slate-100">
+            <p class="text-sm text-slate-600">Nenhum registro encontrado.</p>
           </div>
         </div>
       </div>

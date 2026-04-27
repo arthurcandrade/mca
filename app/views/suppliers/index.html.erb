@@ -1,7 +1,7 @@
 <div class="w-full">
   <div class="sm:flex sm:items-center sm:justify-between mb-8">
     <div>
-      <h2 class="text-3xl font-bold text-gray-900">Fornecedores</h2>
+      <h2 class="text-3xl font-bold text-slate-900">Fornecedores</h2>
     </div>
     <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
       <% if policy(Supplier).create? %>
@@ -15,24 +15,24 @@
   <%= render "shared/search_bar", path: suppliers_path, frame: "suppliers" %>
 
   <%= turbo_frame_tag "suppliers" do %>
-    <div class="bg-white shadow-sm overflow-hidden sm:rounded-lg border border-gray-200">
+    <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-gray-200">
-          <thead class="bg-gray-50 border-b border-gray-200">
+        <table class="min-w-full divide-y divide-slate-100">
+          <thead class="bg-slate-50/80 border-b border-slate-200">
             <tr>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <%= sort_link "name", Supplier.human_attribute_name(:name), frame: "suppliers" %>
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <%= sort_link "document_identifier", Supplier.human_attribute_name(:document_identifier), frame: "suppliers" %>
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 Status
               </th>
               <th></th>
             </tr>
           </thead>
-          <tbody id="suppliers_tbody" class="bg-white divide-y divide-gray-200">
+          <tbody id="suppliers_tbody" class="bg-white divide-y divide-slate-100">
             <% if @suppliers.any? %>
               <%= render @suppliers %>
             <% else %>

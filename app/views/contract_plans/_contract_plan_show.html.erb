@@ -1,6 +1,6 @@
 <%= turbo_frame_tag dom_id(contract_plan) do %>
 <div class="mb-6 flex justify-between items-center">
-  <h2 class="text-2xl font-bold text-gray-900">Visão Geral do Plano de Contratação</h2>
+  <h2 class="text-2xl font-bold text-slate-900">Visão Geral do Plano de Contratação</h2>
   <div class="flex space-x-3">
 
     <% if contract_plan.contracts.any? %>
@@ -25,11 +25,11 @@ class: "btn-warning", data: { turbo_frame: "_top" } %>
 
 <%= render "contract_plan_details", contract_plan: contract_plan %>
 
-<div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8 border border-gray-100">
-  <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+<div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden mb-8">
+  <div class="bg-slate-50/50 px-6 py-4 flex justify-between items-center border-b border-slate-100">
     <div>
-      <h3 class="text-lg leading-6 font-semibold text-gray-900">Membros do Planejamento</h3>
-      <p class="mt-1 max-w-2xl text-sm text-gray-700">Equipe designada para a fase de planejamento da contratação.</p>
+      <h3 class="text-lg leading-6 font-semibold text-slate-900">Membros do Planejamento</h3>
+      <p class="mt-1 max-w-2xl text-sm text-slate-700">Equipe designada para a fase de planejamento da contratação.</p>
     </div>
   </div>
   <div>
@@ -48,10 +48,10 @@ class: "btn-warning", data: { turbo_frame: "_top" } %>
           <tbody>
             <% contract_plan.planning_team_members.reject(&:new_record?).each do |member| %>
               <tr>
-                <td class="text-sm text-gray-900"><%= member.plan_role.humanize %></td>
-                <td class="text-sm text-gray-900"><%= member.team_member.name %> (<%= member.team_member.registration %>)</td>
-                <td class="text-sm text-gray-700"><%= [ member.team_member.job_title&.name, member.team_member.department&.name ].compact.join(" / ").presence || "-" %></td>
-                <td class="text-sm text-gray-700"><%= member.team_member.email %></td>
+                <td class="text-sm text-slate-900"><%= member.plan_role.humanize %></td>
+                <td class="text-sm text-slate-900"><%= member.team_member.name %> (<%= member.team_member.registration %>)</td>
+                <td class="text-sm text-slate-700"><%= [ member.team_member.job_title&.name, member.team_member.department&.name ].compact.join(" / ").presence || "-" %></td>
+                <td class="text-sm text-slate-700"><%= member.team_member.email %></td>
                 <td>
                   <% if member.team_member.active? %>
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Ativo</span>
@@ -65,7 +65,7 @@ class: "btn-warning", data: { turbo_frame: "_top" } %>
         </table>
       </div>
     <% else %>
-      <p class="text-sm text-gray-500 px-4 py-5 sm:p-6">Nenhum membro do planejamento atribuído.</p>
+      <p class="text-sm text-slate-500 px-4 py-5 sm:p-6">Nenhum membro do planejamento atribuído.</p>
     <% end %>
   </div>
 </div>

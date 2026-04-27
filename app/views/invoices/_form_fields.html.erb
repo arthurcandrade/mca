@@ -1,24 +1,24 @@
-<div class="bg-white shadow overflow-visible sm:rounded-lg mb-8 border border-gray-100">
-  <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+<div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-visible mb-8">
+  <div class="bg-slate-50/50 px-6 py-4 flex justify-between items-center border-b border-slate-100">
     <div>
-      <h3 class="text-lg leading-6 font-semibold text-gray-900">Detalhes da Fatura</h3>
-      <p class="mt-1 max-w-2xl text-sm text-gray-700">Informações principais e valores.</p>
+      <h3 class="text-lg leading-6 font-semibold text-slate-900">Detalhes da Fatura</h3>
+      <p class="mt-1 max-w-2xl text-sm text-slate-700">Informações principais e valores.</p>
     </div>
   </div>
 
   <div class="px-4 py-5 sm:p-6">
     <div class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
       <div class="sm:col-span-2">
-        <%= form.label :identification, Invoice.human_attribute_name(:identification), class: "block text-sm font-medium text-gray-700" %>
-        <%= form.text_field :identification, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 tracking-wide text-sm bg-white" %>
+        <%= form.label :identification, Invoice.human_attribute_name(:identification), class: "block text-sm font-medium text-slate-700" %>
+        <%= form.text_field :identification, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 tracking-wide text-sm bg-white" %>
         <% if invoice.errors[:identification].any? %>
           <p class="mt-1 text-sm text-red-600"><%= invoice.errors[:identification].first %></p>
         <% end %>
       </div>
 
       <div class="sm:col-span-2">
-        <%= form.label :reference_month, Invoice.human_attribute_name(:reference_month), class: "block text-sm font-medium text-gray-700" %>
-        <%= form.select :reference_month, Invoice.reference_months.keys.map { |k| [k.capitalize, k] }, { prompt: "Selecione o Mês" }, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
+        <%= form.label :reference_month, Invoice.human_attribute_name(:reference_month), class: "block text-sm font-medium text-slate-700" %>
+        <%= form.select :reference_month, Invoice.reference_months.keys.map { |k| [k.capitalize, k] }, { prompt: "Selecione o Mês" }, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white" %>
         <% if invoice.errors[:reference_month].any? %>
           <p class="mt-1 text-sm text-red-600"><%= invoice.errors[:reference_month].first %></p>
         <% end %>
@@ -27,26 +27,26 @@
   </div>
 </div>
 
-<div class="bg-white shadow overflow-visible sm:rounded-lg border border-gray-100">
-  <div class="bg-gray-50 px-4 py-5 sm:px-6 border-b border-gray-200">
-    <h3 class="text-lg leading-6 font-semibold text-gray-900">Período de Execução</h3>
-    <p class="mt-1 max-w-2xl text-sm text-gray-700">Datas de referência.</p>
+<div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-visible">
+  <div class="bg-slate-50/50 px-6 py-4 border-b border-slate-100">
+    <h3 class="text-lg leading-6 font-semibold text-slate-900">Período de Execução</h3>
+    <p class="mt-1 max-w-2xl text-sm text-slate-700">Datas de referência.</p>
   </div>
 
   <div class="px-4 py-5 sm:p-6">
     <div class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
       <div class="sm:col-span-2">
-        <%= form.label :start_date, Invoice.human_attribute_name(:start_date), class: "block text-sm font-medium text-gray-700" %>
-        <%= form.date_field :start_date, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
+        <%= form.label :start_date, Invoice.human_attribute_name(:start_date), class: "block text-sm font-medium text-slate-700" %>
+        <%= form.date_field :start_date, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white" %>
         <% if invoice.errors[:start_date].any? %>
           <p class="mt-1 text-sm text-red-600"><%= invoice.errors[:start_date].first %></p>
         <% end %>
       </div>
 
       <div class="sm:col-span-2">
-        <%= form.label :end_date, Invoice.human_attribute_name(:end_date), class: "block text-sm font-medium text-gray-700" %>
+        <%= form.label :end_date, Invoice.human_attribute_name(:end_date), class: "block text-sm font-medium text-slate-700" %>
         <%= form.date_field :end_date,
-class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm bg-white" %>
+class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white" %>
         <% if invoice.errors[:end_date].any? %>
           <p class="mt-1 text-sm text-red-600"><%= invoice.errors[:end_date].first %></p>
         <% end %>
@@ -55,18 +55,18 @@ class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue
   </div>
 </div>
 
-<div class="bg-white shadow overflow-visible sm:rounded-lg mb-8 border border-gray-100" data-controller="nested-form">
-  <div class="bg-gray-50 px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200">
+<div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-visible mb-8" data-controller="nested-form">
+  <div class="bg-slate-50/50 px-6 py-4 flex justify-between items-center border-b border-slate-100">
     <div>
-      <h3 class="text-lg leading-6 font-semibold text-gray-900">Notas de Empenho</h3>
-      <p class="mt-1 max-w-2xl text-sm text-gray-700">Valores utilizados das Notas de Empenho nesta fatura.</p>
+      <h3 class="text-lg leading-6 font-semibold text-slate-900">Notas de Empenho</h3>
+      <p class="mt-1 max-w-2xl text-sm text-slate-700">Valores utilizados das Notas de Empenho nesta fatura.</p>
     </div>
     <div>
       <button type="button" data-action="nested-form#add" class="btn-success text-xs px-3 py-1.5">Adicionar Nota</button>
     </div>
   </div>
 
-  <div class="px-4 py-5 sm:p-6 bg-gray-50/50">
+  <div class="px-4 py-5 sm:p-6 bg-slate-50/50">
     <template data-nested-form-target="template">
       <%= form.fields_for :invoice_commitment_notes, InvoiceCommitmentNote.new, child_index: "NEW_RECORD" do |note_fields| %>
         <%= render "invoices/invoice_commitment_note_fields", form: note_fields %>

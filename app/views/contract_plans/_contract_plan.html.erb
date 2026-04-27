@@ -1,16 +1,16 @@
-<tr id="<%= dom_id(plan) %>" class="hover:bg-gray-50 transition-colors">
-  <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-700">
-    <span class="bg-gray-100 px-2 py-1 rounded"><%= plan.process.presence || "-" %></span>
+<tr id="<%= dom_id(plan) %>" class="hover:bg-slate-50 transition-colors">
+  <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-slate-700">
+    <span class="bg-slate-100 px-2 py-1 rounded"><%= plan.process.presence || "-" %></span>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-700">
+  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-700">
     <%= plan.pca_code && plan.pca_year ? "#{plan.pca_code}/#{plan.pca_year}" : "-" %>
   </td>
   <td class="px-6 py-4">
-    <div class="text-sm font-medium text-gray-900 line-clamp-2" title="<%= plan.object_name %>">
+    <div class="text-sm font-medium text-slate-900 line-clamp-2" title="<%= plan.object_name %>">
       <%= plan.object_name %>
     </div>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
     <%= plan.department&.name || "-" %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap">
@@ -18,7 +18,7 @@
       <%= I18n.t("activerecord.attributes.contract_plan.statuses.#{plan.status}") %>
     </span>
   </td>
-  <td class="px-6 py-4 whitespace-nowrap text-left text-sm font-medium text-gray-700">
+  <td class="px-6 py-4 whitespace-nowrap text-left text-sm font-medium text-slate-700">
     <%= humanized_money_with_symbol(plan.estimated_value) %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">

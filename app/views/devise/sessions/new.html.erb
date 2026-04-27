@@ -1,7 +1,7 @@
-<div class="max-w-md w-full space-y-4 bg-[#fdfdfd] p-10 rounded-2xl shadow-xl border border-gray-100">
+<div class="max-w-md w-full space-y-4 bg-[#fdfdfd] p-10 rounded-2xl shadow-xl border border-slate-100">
   <div class="text-center">
     <%= image_tag "titled_logo.png", alt: "ARCA", class: "mx-auto h-64 w-auto object-contain" %>
-    <p class="mt-2 text-sm text-gray-500">
+    <p class="mt-2 text-sm text-slate-500">
       Acesse sua conta para continuar
     </p>
   </div>
@@ -9,12 +9,12 @@
   <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-6" }) do |f| %>
     <div class="space-y-4">
       <div>
-        <%= f.label :email, "E-mail", class: "block text-sm font-medium text-gray-700 mb-1" %>
-        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "appearance-none relative block w-full px-3 py-3 border border-gray-300 bg-gray-50 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-colors sm:text-sm", placeholder: "seu@email.com" %>
+        <%= f.label :email, "E-mail", class: "block text-sm font-medium text-slate-700 mb-1" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "appearance-none relative block w-full px-3 py-3 border border-slate-300 bg-slate-50 text-slate-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:bg-white transition-colors sm:text-sm", placeholder: "seu@email.com" %>
       </div>
       <div>
-        <%= f.label :password, "Senha", class: "block text-sm font-medium text-gray-700 mb-1" %>
-        <%= f.password_field :password, autocomplete: "current-password", class: "appearance-none relative block w-full px-3 py-3 border border-gray-300 bg-gray-50 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-colors sm:text-sm", placeholder: "••••••••" %>
+        <%= f.label :password, "Senha", class: "block text-sm font-medium text-slate-700 mb-1" %>
+        <%= f.password_field :password, autocomplete: "current-password", class: "appearance-none relative block w-full px-3 py-3 border border-slate-300 bg-slate-50 text-slate-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:bg-white transition-colors sm:text-sm", placeholder: "••••••••" %>
       </div>
     </div>
 
@@ -22,8 +22,8 @@
       <% if devise_mapping.rememberable? %>
         <div class="flex items-center">
           <%= f.check_box :remember_me,
-class: "h-4 w-4 text-blue-600 focus:ring-2 focus:ring-blue-500 border-gray-300 rounded cursor-pointer" %>
-          <%= f.label :remember_me, "Manter conectado", class: "ml-2 block text-sm text-gray-700 cursor-pointer" %>
+class: "h-4 w-4 text-blue-600 focus:ring-2 focus:ring-indigo-500 border-slate-300 rounded cursor-pointer" %>
+          <%= f.label :remember_me, "Manter conectado", class: "ml-2 block text-sm text-slate-700 cursor-pointer" %>
         </div>
       <% end %>
 
@@ -38,7 +38,7 @@ class: "group relative w-full flex justify-center py-3 px-4 border border-transp
   <% end %>
 
   <% if !user_signed_in? %>
-  <div class="mt-6 text-center text-sm text-gray-500">
+  <div class="mt-6 text-center text-sm text-slate-500">
     Problemas para acessar? Entre em contato com um Administrador.
   </div>
   <% end %>

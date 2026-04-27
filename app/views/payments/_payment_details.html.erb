@@ -1,25 +1,25 @@
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start mb-8">
-  <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100 h-full">
-    <div class="bg-gray-50 px-4 py-5 sm:px-6 border-b border-gray-200">
-      <h3 class="text-lg leading-6 font-semibold text-gray-900">Detalhes do Pagamento</h3>
-      <p class="mt-1 max-w-2xl text-sm text-gray-700">Informações principais associadas à liquidação.</p>
+  <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden h-full">
+    <div class="bg-slate-50/50 px-6 py-4 border-b border-slate-100">
+      <h3 class="text-lg leading-6 font-semibold text-slate-900">Detalhes do Pagamento</h3>
+      <p class="mt-1 max-w-2xl text-sm text-slate-700">Informações principais associadas à liquidação.</p>
     </div>
     <div class="px-4 py-5 sm:p-6">
       <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
         <div class="sm:col-span-2">
-          <dt class="text-sm font-medium text-gray-700"><%= Payment.human_attribute_name(:description) %></dt>
-          <dd class="mt-1 text-sm text-gray-900"><%= payment.description %></dd>
+          <dt class="text-sm font-medium text-slate-700"><%= Payment.human_attribute_name(:description) %></dt>
+          <dd class="mt-1 text-sm text-slate-900"><%= payment.description %></dd>
         </div>
         <div class="sm:col-span-2" id="payment-total">
           <%= render "payments/payment_total", payment: payment %>
         </div>
         <div class="sm:col-span-1">
-          <dt class="text-sm font-medium text-gray-700"><%= Payment.human_attribute_name(:created_at) %></dt>
-          <dd class="mt-1 text-sm text-gray-900"><%= payment.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>
+          <dt class="text-sm font-medium text-slate-700"><%= Payment.human_attribute_name(:created_at) %></dt>
+          <dd class="mt-1 text-sm text-slate-900"><%= payment.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>
         </div>
         <div class="sm:col-span-1">
-          <dt class="text-sm font-medium text-gray-700"><%= Payment.human_attribute_name(:updated_at) %></dt>
-          <dd class="mt-1 text-sm text-gray-900 flex items-center">
+          <dt class="text-sm font-medium text-slate-700"><%= Payment.human_attribute_name(:updated_at) %></dt>
+          <dd class="mt-1 text-sm text-slate-900 flex items-center">
             <%= payment.updated_at.strftime("%d/%m/%Y às %H:%M") %>
             <%= render_audit_log_link(payment) %>
           </dd>
@@ -28,10 +28,10 @@
     </div>
   </div>
 
-  <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-gray-100 h-full">
-    <div class="bg-gray-50 px-4 py-5 sm:px-6 border-b border-gray-200">
-      <h3 class="text-lg leading-6 font-semibold text-gray-900"><%= I18n.t("activerecord.models.commitment_note", count: 2) %></h3>
-      <p class="mt-1 max-w-2xl text-sm text-gray-700">Vínculos orçamentários do pagamento através das faturas.</p>
+  <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden h-full">
+    <div class="bg-slate-50/50 px-6 py-4 border-b border-slate-100">
+      <h3 class="text-lg leading-6 font-semibold text-slate-900"><%= I18n.t("activerecord.models.commitment_note", count: 2) %></h3>
+      <p class="mt-1 max-w-2xl text-sm text-slate-700">Vínculos orçamentários do pagamento através das faturas.</p>
     </div>
     <div id="commitment-note-content">
       <%= render "payments/commitment_notes_list", payment: payment %>

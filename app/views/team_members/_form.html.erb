@@ -3,49 +3,49 @@
     <%= hidden_field_tag :return_to, params[:return_to] %>
     <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-2">
       <div class="sm:col-span-2">
-        <%= form.label :name, class: "block text-sm font-medium text-gray-700" %>
-        <%= form.text_field :name, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" %>
+        <%= form.label :name, class: "block text-sm font-medium text-slate-700" %>
+        <%= form.text_field :name, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
         <% if team_member.errors[:name].any? %>
           <p class="mt-1 text-sm text-red-600"><%= team_member.errors[:name].first %></p>
         <% end %>
       </div>
 
       <div class="sm:col-span-1">
-        <%= form.label :registration, class: "block text-sm font-medium text-gray-700" %>
-        <%= form.text_field :registration, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" %>
+        <%= form.label :registration, class: "block text-sm font-medium text-slate-700" %>
+        <%= form.text_field :registration, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
         <% if team_member.errors[:registration].any? %>
           <p class="mt-1 text-sm text-red-600"><%= team_member.errors[:registration].first %></p>
         <% end %>
       </div>
 
       <div class="sm:col-span-1">
-        <%= form.label :email, class: "block text-sm font-medium text-gray-700" %>
-        <%= form.email_field :email, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" %>
+        <%= form.label :email, class: "block text-sm font-medium text-slate-700" %>
+        <%= form.email_field :email, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
         <% if team_member.errors[:email].any? %>
           <p class="mt-1 text-sm text-red-600"><%= team_member.errors[:email].first %></p>
         <% end %>
       </div>
 
       <div class="sm:col-span-1">
-        <%= form.label :job_title_id, class: "block text-sm font-medium text-gray-700" %>
+        <%= form.label :job_title_id, class: "block text-sm font-medium text-slate-700" %>
         <%= form.collection_select :job_title_id, JobTitle.where(active: true).order(:name), :id, :name,
-  { prompt: "Selecione o cargo" }, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" %>
+  { prompt: "Selecione o cargo" }, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
         <% if team_member.errors[:job_title_id].any? %>
           <p class="mt-1 text-sm text-red-600"><%= team_member.errors[:job_title_id].first %></p>
         <% end %>
       </div>
 
       <div class="sm:col-span-1">
-        <%= form.label :department_id, class: "block text-sm font-medium text-gray-700" %>
+        <%= form.label :department_id, class: "block text-sm font-medium text-slate-700" %>
         <%= form.collection_select :department_id, Department.where(active: true).order(:name), :id, :name,
-  { prompt: "Selecione a unidade" }, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" %>
+  { prompt: "Selecione a unidade" }, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
         <% if team_member.errors[:department_id].any? %>
           <p class="mt-1 text-sm text-red-600"><%= team_member.errors[:department_id].first %></p>
         <% end %>
       </div>
     </div>
 
-    <div class="flex justify-end pt-5 border-t border-gray-200 mt-6 space-x-3">
+    <div class="flex justify-end pt-5 border-t border-slate-200 mt-6 space-x-3">
       <% if turbo_frame_request? && params[:return_to].blank? %>
         <button type="button" onclick="hideModal('team-member-modal')" class="btn-back">Cancelar</button>
       <% else %>
