@@ -1,0 +1,180 @@
+<%# Sidebar Navigation – Desktop: fixed visible | Mobile: hidden, toggled via sidebar-toggle controller %>
+
+<aside id="app-sidebar"
+       class="fixed inset-y-0 left-0 w-64 bg-slate-900 border-r border-slate-800 flex flex-col z-40
+              transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out"
+       data-sidebar-toggle-target="sidebar">
+
+  <%# ── Logo ── %>
+  <div class="flex items-center gap-4 px-5 py-5 border-b border-slate-800">
+    <%= image_tag "logo.png", alt: "ARCA", class: "w-11 h-11 object-contain flex-shrink-0" %>
+    <div class="min-w-0">
+      <span class="block text-lg font-bold text-white tracking-tight leading-tight">ARCA</span>
+      <span class="block text-[10px] font-medium text-slate-400 leading-tight">Ambiente de Registro de Contratos e Aquisições</span>
+    </div>
+  </div>
+
+  <%# ── Navigation (scrolls if too tall) ── %>
+  <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+
+    <%# ── Planejamento (Accordion – default OPEN) ── %>
+    <div data-controller="collapsible" data-collapsible-expanded-value="true">
+      <button class="w-full flex items-center justify-between px-3 py-2.5 text-sm font-semibold text-slate-100 rounded-lg hover:bg-slate-800 transition-colors group"
+              data-action="click->collapsible#toggle">
+        <span class="flex items-center gap-3">
+          <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+          Planejamento
+        </span>
+        <svg class="w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" data-collapsible-target="icon">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <div class="grid transition-all duration-300 ease-in-out grid-rows-[0fr] opacity-0" data-collapsible-target="content">
+        <div class="overflow-hidden">
+          <div class="mt-1 ml-4 pl-4 border-l border-slate-700/60 space-y-0.5">
+            <%= link_to "Planos de Contratação", contract_plans_path, class: "block px-3 py-2 text-sm text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white transition-colors" %>
+            <%= link_to sampa_path, target: "_blank", rel: "noopener", class: "block px-3 py-2 text-sm text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white transition-colors" do %>
+              SAMPA
+              <svg class="inline w-3 h-3 ml-1 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+            <% end %>
+            <% @grouped_external_services&.fetch("planning", [])&.each do |service| %>
+              <%= link_to service.url, target: "_blank", rel: "noopener", class: "block px-3 py-2 text-sm text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white transition-colors" do %>
+                <%= service.name %>
+                <svg class="inline w-3 h-3 ml-1 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <%# ── Execução (Accordion – default OPEN) ── %>
+    <div data-controller="collapsible" data-collapsible-expanded-value="true">
+      <button class="w-full flex items-center justify-between px-3 py-2.5 text-sm font-semibold text-slate-100 rounded-lg hover:bg-slate-800 transition-colors group"
+              data-action="click->collapsible#toggle">
+        <span class="flex items-center gap-3">
+          <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+          </svg>
+          Execução
+        </span>
+        <svg class="w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" data-collapsible-target="icon">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <div class="grid transition-all duration-300 ease-in-out grid-rows-[0fr] opacity-0" data-collapsible-target="content">
+        <div class="overflow-hidden">
+          <div class="mt-1 ml-4 pl-4 border-l border-slate-700/60 space-y-0.5">
+            <%= link_to "Fornecedores", suppliers_path, class: "block px-3 py-2 text-sm text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white transition-colors" %>
+            <%= link_to "Contratos", contracts_path, class: "block px-3 py-2 text-sm text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white transition-colors" %>
+            <%= link_to "Pagamentos", payments_path, class: "block px-3 py-2 text-sm text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white transition-colors" %>
+            <%= link_to "Notas de Empenho", commitment_notes_path, class: "block px-3 py-2 text-sm text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white transition-colors" %>
+            <% @grouped_external_services&.fetch("execution", [])&.each do |service| %>
+              <%= link_to service.url, target: "_blank", rel: "noopener", class: "block px-3 py-2 text-sm text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white transition-colors" do %>
+                <%= service.name %>
+                <svg class="inline w-3 h-3 ml-1 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <%# ── Externo (Accordion, condicional – default OPEN) ── %>
+    <% if @grouped_external_services&.key?("other") && @grouped_external_services["other"].any? %>
+      <div data-controller="collapsible" data-collapsible-expanded-value="true">
+        <button class="w-full flex items-center justify-between px-3 py-2.5 text-sm font-semibold text-slate-100 rounded-lg hover:bg-slate-800 transition-colors group"
+                data-action="click->collapsible#toggle">
+          <span class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+            Externo
+          </span>
+          <svg class="w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" data-collapsible-target="icon">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div class="grid transition-all duration-300 ease-in-out grid-rows-[0fr] opacity-0" data-collapsible-target="content">
+          <div class="overflow-hidden">
+            <div class="mt-1 ml-4 pl-4 border-l border-slate-700/60 space-y-0.5">
+              <% @grouped_external_services["other"].each do |service| %>
+                <%= link_to service.url, target: "_blank", rel: "noopener", class: "block px-3 py-2 text-sm text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white transition-colors" do %>
+                  <%= service.name %>
+                  <svg class="inline w-3 h-3 ml-1 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                <% end %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </nav>
+
+  <%# ── User Profile (pinned to bottom) + Admin dropdown upward ── %>
+  <div class="relative border-t border-slate-800 p-3" data-controller="dropdown">
+    <button class="w-full flex items-center gap-3 px-2 py-2.5 rounded-lg hover:bg-slate-800 transition-colors group focus:outline-none"
+            data-action="click->dropdown#toggle">
+      <div class="w-10 h-10 rounded-lg bg-indigo-600 flex items-center justify-center text-sm font-bold text-white shadow-sm flex-shrink-0">
+        <%= current_user.name.first(2).upcase rescue "US" %>
+      </div>
+      <div class="flex-1 text-left min-w-0">
+        <div class="text-sm font-semibold text-slate-100 leading-tight truncate"><%= current_user.name %></div>
+        <div class="text-xs text-slate-400 font-medium leading-tight truncate"><%= current_user.registration %></div>
+      </div>
+      <svg class="w-4 h-4 text-slate-400 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" data-dropdown-target="icon">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+      </svg>
+    </button>
+
+    <%# Dropdown opens UPWARD – overlays nav area %>
+    <div class="absolute left-3 right-3 bottom-full mb-2 opacity-0 invisible transition-all duration-200 origin-bottom z-50"
+         data-dropdown-target="menu">
+      <div class="rounded-xl shadow-lg bg-slate-800 ring-1 ring-slate-700 py-2 max-h-[50vh] overflow-y-auto">
+        <p class="px-4 pb-1.5 pt-1 text-[11px] font-semibold text-slate-500 uppercase tracking-widest">Administração</p>
+
+        <%= link_to profile_path, class: "flex items-center gap-3 px-4 py-2 text-sm text-slate-200 hover:bg-slate-700 hover:text-white transition-colors" do %>
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+          Meu Perfil
+        <% end %>
+
+        <% if policy(:user).index? %>
+          <%= link_to users_path, class: "flex items-center gap-3 px-4 py-2 text-sm text-slate-200 hover:bg-slate-700 hover:text-white transition-colors" do %>
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+            Usuários
+          <% end %>
+        <% end %>
+
+        <% if policy(:team_member).index? %>
+          <%= link_to team_members_path, class: "flex items-center gap-3 px-4 py-2 text-sm text-slate-200 hover:bg-slate-700 hover:text-white transition-colors" do %>
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+            Colaboradores
+          <% end %>
+        <% end %>
+
+        <% if policy(:audit_log).index? %>
+          <%= link_to audit_logs_path, class: "flex items-center gap-3 px-4 py-2 text-sm text-slate-200 hover:bg-slate-700 hover:text-white transition-colors" do %>
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+            Auditoria de Logs
+          <% end %>
+        <% end %>
+
+        <% if policy(:parameter).index? %>
+          <%= link_to parameters_path, class: "flex items-center gap-3 px-4 py-2 text-sm text-slate-200 hover:bg-slate-700 hover:text-white transition-colors" do %>
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+            Parâmetros do Sistema
+          <% end %>
+        <% end %>
+
+        <div class="border-t border-slate-700 my-1.5"></div>
+        <%= button_to "Sair", destroy_user_session_path, method: :delete,
+            class: "flex items-center gap-3 w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-slate-700 hover:text-red-300 transition-colors" %>
+      </div>
+    </div>
+  </div>
+</aside>

@@ -18,25 +18,51 @@
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
 
-  <body class="bg-slate-50 text-slate-900 antialiased font-sans min-h-screen">
+  <body class="bg-slate-50 text-slate-900 antialiased font-sans min-h-screen flex flex-col md:flex-row"
+        data-controller="sidebar-toggle">
+
     <% if user_signed_in? %>
-      <%= render "layouts/header" %>
+      <%# ── Mobile Top Bar ── %>
+      <header class="sticky top-0 z-30 flex items-center justify-between bg-slate-900 px-4 py-3 md:hidden">
+        <div class="flex items-center gap-3">
+          <%= image_tag "logo.png", alt: "ARCA", class: "w-8 h-8 object-contain" %>
+          <span class="text-base font-bold text-white tracking-tight">ARCA</span>
+        </div>
+        <button class="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors focus:outline-none"
+                data-action="click->sidebar-toggle#open"
+                aria-label="Abrir menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </header>
+
+      <%# ── Mobile Overlay ── %>
+      <div class="fixed inset-0 bg-slate-900/80 z-30 hidden md:hidden"
+           data-sidebar-toggle-target="overlay"
+           data-action="click->sidebar-toggle#close"></div>
+
+      <%# ── Sidebar ── %>
+      <%= render "layouts/sidebar" %>
     <% end %>
 
-    <div id="flash-messages" class="fixed top-4 right-4 z-50 space-y-2">
-      <% flash.each do |flash_type, message| %>
-        <%= render(FlashComponent.new(type: flash_type, message: message)) %>
+    <%# ── Main Content Area ── %>
+    <div class="<%= user_signed_in? ? "flex-1 flex flex-col min-w-0 md:ml-64 transition-all duration-300" : "" %>">
+      <div id="flash-messages" class="fixed top-4 right-4 z-50 space-y-2">
+        <% flash.each do |flash_type, message| %>
+          <%= render(FlashComponent.new(type: flash_type, message: message)) %>
+        <% end %>
+      </div>
+
+      <main class="<%= user_signed_in? ? "w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-8" : "flex items-center justify-center min-h-screen py-12 px-4 sm:px-6 lg:px-8" %>">
+        <%= yield %>
+      </main>
+
+      <% if user_signed_in? %>
+        <%= render "shared/delete_modal" %>
       <% end %>
+
+      <%= turbo_frame_tag "remote_modal" %>
     </div>
-
-    <main class="<%= user_signed_in? ? "w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-8" : "flex items-center justify-center min-h-screen py-12 px-4 sm:px-6 lg:px-8" %>">
-      <%= yield %>
-    </main>
-
-    <% if user_signed_in? %>
-      <%= render "shared/delete_modal" %>
-    <% end %>
-
-    <%= turbo_frame_tag "remote_modal" %>
   </body>
 </html>
