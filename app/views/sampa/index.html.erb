@@ -248,10 +248,14 @@ function renderBoard(data) {
                 displayDate = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
             }
 
-            const pendencia = (item["Pendência"] || '').replace(/"/g, '&quot;');
+            const pendenciaRaw = item["Pendência"];
+            const pendenciaClean = (pendenciaRaw && pendenciaRaw !== 'None' && pendenciaRaw !== 'null') ? String(pendenciaRaw).trim() : '';
+            const pendencia = pendenciaClean.replace(/"/g, '&quot;');
+            const tooltipAttr = pendencia ? `data-tooltip="${pendencia}"` : '';
+            const tooltipClasses = pendencia ? "hover:after:content-[attr(data-tooltip)] hover:after:absolute hover:after:bottom-full hover:after:left-1/2 hover:after:-translate-x-1/2 hover:after:bg-black hover:after:text-white hover:after:px-3 hover:after:py-2 hover:after:rounded hover:after:text-[0.9rem] hover:after:font-normal hover:after:z-[9999] hover:after:w-max hover:after:max-w-[250px] hover:after:text-center hover:after:pointer-events-none hover:after:shadow-lg hover:after:mb-2 hover:after:leading-tight hover:after:whitespace-normal hover:after:break-words hover:before:content-[''] hover:before:absolute hover:before:bottom-full hover:before:left-1/2 hover:before:-translate-x-1/2 hover:before:border-8 hover:before:border-transparent hover:before:border-t-black hover:before:z-[9999] hover:before:-mb-[2px]" : "";
 
             cardEl.innerHTML = `
-                <div class="px-2 pt-1 flex justify-between items-center relative hover:after:content-[attr(data-tooltip)] hover:after:absolute hover:after:bottom-full hover:after:left-1/2 hover:after:-translate-x-1/2 hover:after:bg-black hover:after:text-white hover:after:px-3 hover:after:py-2 hover:after:rounded hover:after:text-[0.9rem] hover:after:font-normal hover:after:z-[9999] hover:after:w-max hover:after:max-w-[250px] hover:after:text-center hover:after:pointer-events-none hover:after:shadow-lg hover:after:mb-2 hover:after:leading-tight hover:after:whitespace-normal hover:after:break-words hover:before:content-[''] hover:before:absolute hover:before:bottom-full hover:before:left-1/2 hover:before:-translate-x-1/2 hover:before:border-8 hover:before:border-transparent hover:before:border-t-black hover:before:z-[9999] hover:before:-mb-[2px]" data-tooltip="${pendencia}">
+                <div class="px-2 pt-1 flex justify-between items-center relative ${tooltipClasses}" ${tooltipAttr}>
                     <div class="leading-tight">${procHtml}</div>
                     ${duracao ? `<span class="text-[0.84rem] font-semibold opacity-90">${duracao}</span>` : ''}
                 </div>
