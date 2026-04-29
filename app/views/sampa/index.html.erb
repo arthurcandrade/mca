@@ -28,7 +28,7 @@
             50%, 100% { background-color: var(--tone); color: #ffffff; }
         }
         .blink-bg {
-            animation: blink-bg 1.2s infinite;
+            animation: blink-bg 1.5s infinite;
         }
         .atividade-item-progress:not(.completed) {
             background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.15) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.15) 75%, transparent 75%, transparent);
@@ -204,11 +204,11 @@ function renderBoard(data) {
             const tipo = item["Tipo"] || "indefinido";
 
             const cardTypeClasses = {
-                'contratacao': { cls: 'bg-green-100 border-green-200 text-green-800 dark:bg-green-950 dark:border-green-800 dark:text-green-100', tone: '#166534' },
-                'prorrogacao': { cls: 'bg-yellow-100 border-yellow-200 text-yellow-800 dark:bg-yellow-950 dark:border-yellow-800 dark:text-yellow-100', tone: '#854d0e' },
-                'aditivo': { cls: 'bg-blue-100 border-blue-200 text-blue-800 dark:bg-blue-950 dark:border-blue-800 dark:text-blue-100', tone: '#1e40af' },
-                'outro': { cls: 'bg-red-100 border-red-200 text-red-800 dark:bg-red-950 dark:border-red-800 dark:text-red-100', tone: '#991b1b' },
-                'indefinido': { cls: 'bg-white border-gray-200 text-gray-800 dark:bg-slate-800 dark:border-slate-600 dark:text-slate-100', tone: '#1f2937' }
+                'contratacao': { cls: 'bg-green-100 border-green-200 text-green-800 dark:bg-green-950 dark:border-green-800 dark:text-green-100', tone: '#15803d' },
+                'prorrogacao': { cls: 'bg-yellow-100 border-yellow-200 text-yellow-800 dark:bg-yellow-950 dark:border-yellow-800 dark:text-yellow-100', tone: '#a16207' },
+                'aditivo': { cls: 'bg-blue-100 border-blue-200 text-blue-800 dark:bg-blue-950 dark:border-blue-800 dark:text-blue-100', tone: '#1d4ed8' },
+                'outro': { cls: 'bg-red-100 border-red-200 text-red-800 dark:bg-red-950 dark:border-red-800 dark:text-red-100', tone: '#b91c1c' },
+                'indefinido': { cls: 'bg-white border-gray-200 text-gray-800 dark:bg-slate-800 dark:border-slate-600 dark:text-slate-100', tone: '#64748b' }
             };
 
             const typeData = cardTypeClasses[tipo] || cardTypeClasses['indefinido'];
@@ -261,7 +261,7 @@ function renderBoard(data) {
                     </div>
                     <div class="shrink-0 flex flex-col items-end gap-1 pb-1">
                         <span class="text-[0.72rem] opacity-80 leading-none">${displayDate}</span>
-                        <span class="text-[0.78rem] px-1 rounded border border-current whitespace-nowrap inline-block ${mesmaEtapaBlink}">
+                        <span class="text-[0.78rem] px-1 rounded border whitespace-nowrap inline-block ${mesmaEtapaBlink}" style="border-color: var(--tone)">
                             ${mesmaEtapaText}
                         </span>
                     </div>
