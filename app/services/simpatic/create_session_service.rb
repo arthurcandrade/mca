@@ -45,7 +45,7 @@ module Simpatic
     def handle_success(response)
       token = JSON.parse(response.body)["token"]
       if token.present?
-        Result.new(success?: true, value: { url: "#{simpatic_service.url.chomp('/')}/?token=#{token}" })
+        Result.new(success?: true, value: { url: "#{simpatic_page.url.chomp('/')}/?token=#{token}" })
       else
         Result.new(success?: false, error: "Token inválido retornado pelo SIMPATIC.")
       end
@@ -54,11 +54,17 @@ module Simpatic
     def simpatic_service
       return @simpatic_service if defined?(@simpatic_service)
 
-      @simpatic_service = ExternalService.find_by(slug: :simpatic)
+      @simpatic_service = ExternalService.find_by(slug: :simpatic_service)
+    end
+
+    def simpatic_page
+      return @simpatic_page if defined?(@simpatic_page)
+
+      @simpatic_page = ExternalService.find_by(slug: :simpatic)
     end
 
     def request_session
-      uri = URI(simpatic_service.url)
+      uri = URI("#{simpatic_service.url}/arca/session")
       http = build_http(uri)
       request = build_request(uri)
       http.request(request)
