@@ -45,7 +45,7 @@ module Simpatic
     def handle_success(response)
       token = JSON.parse(response.body)["token"]
       if token.present?
-        Result.new(success?: true, value: { url: "#{simpatic_page.url.chomp('/')}/?token=#{token}" })
+        Result.new(success?: true, value: { url: "#{simpatic_page.url.chomp('/')}/arca/session/#{token}" })
       else
         Result.new(success?: false, error: "Token inválido retornado pelo SIMPATIC.")
       end

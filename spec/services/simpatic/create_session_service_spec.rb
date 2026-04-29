@@ -46,7 +46,7 @@ RSpec.describe Simpatic::CreateSessionService do
       it "returns a success with the URL", :aggregate_failures do
         result = service.call
         expect(result.success?).to be true
-        expect(result.value[:url]).to eq("#{simpatic_page_url}/?token=abc123token")
+        expect(result.value[:url]).to eq("#{simpatic_page_url}/arca/session/abc123token")
       end
 
       it "sends the correct payload", :aggregate_failures do
