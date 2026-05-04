@@ -14,7 +14,7 @@
     <div class="text-xs text-slate-500">Pago: <%= humanized_money_with_symbol(contract.paid_value) %></div>
   </td>
   <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
-    <%= contract.end_date %>
+    <%= contract.end_date&.strftime("%d/%m/%Y") %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap">
     <%= render(Contracts::StatusBadgeComponent.new(contract: contract)) %>
