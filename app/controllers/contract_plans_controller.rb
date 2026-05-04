@@ -56,6 +56,21 @@ class ContractPlansController < ApplicationController
 
   private
 
+  def apply_listing_filters(relation)
+    scope = super
+    scope = scope.where(step: params[:step]) if params[:step].present?
+    scope = scope.where(pca_year: params[:pca_year]) if params[:pca_year].present?
+    scope
+  end
+
+  def apply_sorting(relation)
+    if params[:sort].blank?
+      relation.order(pca_year: :desc, pca_code: :desc)
+    else
+      super
+    end
+  end
+
   def respond_to_create_success
     respond_to do |format|
       format.html { redirect_to @contract_plan, notice: t(".success") }

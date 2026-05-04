@@ -54,7 +54,8 @@
   <div class="flex gap-2 h-[38px] items-center">
     <%= link_to "Limpar", path,
                 class: "btn-back flex-none w-[120px] h-full flex items-center justify-center text-center whitespace-nowrap px-0",
-                data: { turbo_frame: frame } %>
+                data: { turbo_frame: frame },
+                onclick: "this.closest('form').querySelectorAll('input[type=text], select').forEach(el => el.value = '');" %>
 
     <button type="submit" class="btn-primary flex-none w-[120px] h-full flex items-center justify-center whitespace-nowrap px-0 cursor-pointer">
       Filtrar

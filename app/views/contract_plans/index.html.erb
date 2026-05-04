@@ -20,6 +20,12 @@
                    { include_blank: "Todos" },
                    class: "block w-full py-2 px-3 border border-slate-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" %>
     </div>
+    <div class="w-full md:w-64">
+      <%= f.label :step, ContractPlan.human_attribute_name(:step), class: "block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1" %>
+      <%= f.select :step, options_for_select(ContractPlan.steps.keys.map { |k| [I18n.t("activerecord.attributes.contract_plan.steps.#{k}"), k] }, params[:step]),
+                   { include_blank: "Todas" },
+                   class: "block w-full py-2 px-3 border border-slate-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" %>
+    </div>
   <% end %>
 
   <%= turbo_frame_tag "contract_plans" do %>
