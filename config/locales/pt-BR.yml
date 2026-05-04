@@ -67,6 +67,7 @@ pt-BR:
         monthly_value: "Valor Mensal Estimado"
         notice_number: "Número do Edital"
         process: "PROAD"
+        status: "Status"
         created_at: "Criado em"
         updated_at: "Atualizado em"
       contract_type:
@@ -508,6 +509,10 @@ pt-BR:
       additive_term_type:
         prorrogacao_vigencia: "Prorrogação de Vigência"
         reajuste_contratual: "Reajuste Contratual"
+      status:
+        expiring: "Vencendo"
+        active: "Vigente"
+        finished: "Encerrado"
 
   # Configurações de formato brasileiro
   number:

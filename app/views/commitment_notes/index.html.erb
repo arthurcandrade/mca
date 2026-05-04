@@ -14,7 +14,7 @@
 
   <%= render "shared/search_bar", path: commitment_notes_path, frame: "commitment_notes",
              status_label: "Status do Contrato",
-             statuses: [["Todos", ""], ["Vigente", "in_execution"], ["Não Vigente", "finished"]] do |f| %>
+             statuses: [["Todos", ""], ["Vigente", "in_execution"], ["Vencendo (até 60 dias)", "expiring"], ["Encerrado", "finished"]] do |f| %>
     <div class="w-full md:w-64">
       <%= render "contracts/autocompleter", form: f, field_name: :contract_id, label_text: "Contrato", entered_value: @searched_contract&.object_name, selected_id: params[:contract_id], label_class: "block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1" %>
     </div>
@@ -42,7 +42,7 @@
                 <%= sort_link "remaining_value_cents", "Total Disponível", frame: "commitment_notes" %>
               </th>
               <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                Status
+                Status do Contrato
               </th>
               <th class="relative px-6 py-3 text-right">
                 <span class="sr-only">Ações</span>

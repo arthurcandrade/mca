@@ -38,6 +38,7 @@ class Contract < ApplicationRecord
   validate :total_value_greater_than_monthly_value
 
   scope :in_execution, -> { where("CURRENT_DATE BETWEEN contracts.start_date AND contracts.end_date") }
+  scope :expiring, -> { where("CURRENT_DATE BETWEEN (contracts.end_date - INTERVAL '60 days') AND contracts.end_date") }
   scope :finished, -> { where("CURRENT_DATE > contracts.end_date") }
 
   scope :ordered_by_active_and_process, lambda {
@@ -58,6 +59,28 @@ class Contract < ApplicationRecord
     return false unless start_date && end_date
 
     Date.current.between?(start_date, end_date)
+  end
+
+  def expiring?
+    return false unless end_date
+
+    Date.current.between?(end_date - 60.days, end_date)
+  end
+
+  def finished?
+    return false unless end_date
+
+    Date.current > end_date
+  end
+
+  def status
+    if expiring?
+      :expiring
+    elsif active?
+      :active
+    else
+      :finished
+    end
   end
 
   def full_contract_type_name

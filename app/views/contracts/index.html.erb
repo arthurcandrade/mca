@@ -6,7 +6,7 @@
   </div>
 
   <%= render "shared/search_bar", path: contracts_path, frame: "contracts",
-             statuses: [["Todos", ""], ["Vigente", "in_execution"], ["Não Vigente", "finished"]] %>
+             statuses: [["Todos", ""], ["Vigente", "in_execution"], ["Vencendo (até 60 dias)", "expiring"], ["Encerrado", "finished"]] %>
 
   <%= turbo_frame_tag "contracts" do %>
     <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
@@ -21,13 +21,16 @@
                 <%= sort_link "object_name", Contract.human_attribute_name(:object_name), frame: "contracts" %>
               </th>
               <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                Tipo
+                <%= sort_link "contract_type", Contract.human_attribute_name(:contract_type), frame: "contracts" %>
               </th>
               <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <%= sort_link "total_value_cents", Contract.human_attribute_name(:total_value), frame: "contracts" %>
               </th>
               <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                Status
+                <%= sort_link "end_date", Contract.human_attribute_name(:end_date), frame: "contracts" %>
+              </th>
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                <%= sort_link "status", Contract.human_attribute_name(:status), frame: "contracts" %>
               </th>
               <th></th>
             </tr>

@@ -59,6 +59,68 @@ RSpec.describe Contract, type: :model do
     end
   end
 
+  describe "#expiring?" do
+    let(:contract) { build(:contract) }
+
+    it "returns true if end date is within the next 60 days" do
+      contract.end_date = Date.current + 30.days
+      expect(contract.expiring?).to be true
+    end
+
+    it "returns true on the end date" do
+      contract.end_date = Date.current
+      expect(contract.expiring?).to be true
+    end
+
+    it "returns false if end date is more than 60 days away" do
+      contract.end_date = Date.current + 61.days
+      expect(contract.expiring?).to be false
+    end
+
+    it "returns false if end date has passed" do
+      contract.end_date = Date.current - 1.day
+      expect(contract.expiring?).to be false
+    end
+  end
+
+  describe "#finished?" do
+    let(:contract) { build(:contract) }
+
+    it "returns true if end date is in the past" do
+      contract.end_date = Date.current - 1.day
+      expect(contract.finished?).to be true
+    end
+
+    it "returns false if end date is today" do
+      contract.end_date = Date.current
+      expect(contract.finished?).to be false
+    end
+
+    it "returns false if end date is in the future" do
+      contract.end_date = Date.current + 1.day
+      expect(contract.finished?).to be false
+    end
+  end
+
+  describe "#status" do
+    let(:contract) { build(:contract) }
+
+    it "returns :expiring when expiring" do
+      allow(contract).to receive(:expiring?).and_return(true)
+      expect(contract.status).to eq(:expiring)
+    end
+
+    it "returns :active when active but not expiring" do
+      allow(contract).to receive_messages(expiring?: false, active?: true)
+      expect(contract.status).to eq(:active)
+    end
+
+    it "returns :finished when neither active nor expiring" do
+      allow(contract).to receive_messages(expiring?: false, active?: false)
+      expect(contract.status).to eq(:finished)
+    end
+  end
+
   describe "#full_contract_type_name" do
     let(:contract) { build(:contract) }
 
@@ -134,6 +196,15 @@ RSpec.describe Contract, type: :model do
       it "returns only contracts in execution" do
         expect(described_class.in_execution).to include(active_contract)
         expect(described_class.in_execution).not_to include(finished_contract)
+      end
+    end
+
+    describe ".expiring" do
+      let!(:expiring_contract) { create(:contract, start_date: 1.year.ago, end_date: 30.days.from_now) }
+
+      it "returns only expiring contracts" do
+        expect(described_class.expiring).to include(expiring_contract)
+        expect(described_class.expiring).not_to include(finished_contract)
       end
     end
 

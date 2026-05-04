@@ -15,10 +15,8 @@
     <%= humanized_money_with_symbol(commitment_note.remaining_value) %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap">
-    <% if commitment_note.contract&.active? %>
-      <span class="inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20">Vigente</span>
-    <% elsif commitment_note.contract.present? %>
-      <span class="inline-flex items-center rounded-md bg-red-50 px-2 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/10">Não Vigente</span>
+    <% if commitment_note.contract.present? %>
+      <%= render(Contracts::StatusBadgeComponent.new(contract: commitment_note.contract)) %>
     <% else %>
       <span class="inline-flex items-center rounded-md bg-slate-50 px-2 py-1 text-xs font-medium text-slate-700 ring-1 ring-inset ring-slate-600/10">Sem Vinculação</span>
     <% end %>
