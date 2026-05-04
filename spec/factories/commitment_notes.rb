@@ -11,7 +11,7 @@ FactoryBot.define do
     sequence(:expense_nature) { |n| "NATUREZA#{format('%03d', n)}" }
     sequence(:nature_description) { |n| "Descrição da Natureza #{n}" }
     process { "PROC#{rand(1000..9999)}" } # Added based on validation requirements
-    financial_resource_type
+    financial_resource_type { "custeio" }
     contract
   end
 end

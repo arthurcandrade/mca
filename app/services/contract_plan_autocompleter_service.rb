@@ -7,7 +7,7 @@ class ContractPlanAutocompleterService
 
   def call
     ContractPlan.where.missing(:contracts)
-                .includes(:department, :contract_type, :financial_resource_type)
+                .includes(:department, :contract_type)
                 .search(@query)
                 .limit(10)
   end

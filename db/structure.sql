@@ -216,8 +216,8 @@ CREATE TABLE public.commitment_notes (
     updated_at timestamp(6) without time zone NOT NULL,
     process character varying,
     nature_description character varying,
-    financial_resource_type_id bigint,
-    contract_id bigint
+    contract_id bigint,
+    financial_resource_type integer
 );
 
 
@@ -296,7 +296,6 @@ CREATE TABLE public.contract_plans (
     status integer DEFAULT 0,
     contract_model integer DEFAULT 0,
     step integer DEFAULT 0,
-    financial_resource_type_id bigint NOT NULL,
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL,
     loa_reference character varying(64),
@@ -310,7 +309,8 @@ CREATE TABLE public.contract_plans (
     tr_step_range integer,
     am_step integer,
     am_step_range integer,
-    step_updated_at timestamp(6) without time zone
+    step_updated_at timestamp(6) without time zone,
+    financial_resource_type integer
 );
 
 
@@ -475,38 +475,6 @@ CREATE SEQUENCE public.external_services_id_seq
 --
 
 ALTER SEQUENCE public.external_services_id_seq OWNED BY public.external_services.id;
-
-
---
--- Name: financial_resource_types; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.financial_resource_types (
-    id bigint NOT NULL,
-    name character varying,
-    active boolean DEFAULT true,
-    created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
-);
-
-
---
--- Name: financial_resource_types_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.financial_resource_types_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: financial_resource_types_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.financial_resource_types_id_seq OWNED BY public.financial_resource_types.id;
 
 
 --
@@ -1008,13 +976,6 @@ ALTER TABLE ONLY public.external_services ALTER COLUMN id SET DEFAULT nextval('p
 
 
 --
--- Name: financial_resource_types id; Type: DEFAULT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.financial_resource_types ALTER COLUMN id SET DEFAULT nextval('public.financial_resource_types_id_seq'::regclass);
-
-
---
 -- Name: invoice_commitment_notes id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -1192,14 +1153,6 @@ ALTER TABLE ONLY public.departments
 
 ALTER TABLE ONLY public.external_services
     ADD CONSTRAINT external_services_pkey PRIMARY KEY (id);
-
-
---
--- Name: financial_resource_types financial_resource_types_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.financial_resource_types
-    ADD CONSTRAINT financial_resource_types_pkey PRIMARY KEY (id);
 
 
 --
@@ -1405,13 +1358,6 @@ CREATE UNIQUE INDEX index_commitment_notes_on_document_number ON public.commitme
 
 
 --
--- Name: index_commitment_notes_on_financial_resource_type_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_commitment_notes_on_financial_resource_type_id ON public.commitment_notes USING btree (financial_resource_type_id);
-
-
---
 -- Name: index_contract_plans_on_contract_type_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -1423,13 +1369,6 @@ CREATE INDEX index_contract_plans_on_contract_type_id ON public.contract_plans U
 --
 
 CREATE INDEX index_contract_plans_on_department_id ON public.contract_plans USING btree (department_id);
-
-
---
--- Name: index_contract_plans_on_financial_resource_type_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_contract_plans_on_financial_resource_type_id ON public.contract_plans USING btree (financial_resource_type_id);
 
 
 --
@@ -1755,13 +1694,6 @@ CREATE TRIGGER audit_trigger_external_services AFTER INSERT OR DELETE OR UPDATE 
 
 
 --
--- Name: financial_resource_types audit_trigger_financial_resource_types; Type: TRIGGER; Schema: public; Owner: -
---
-
-CREATE TRIGGER audit_trigger_financial_resource_types AFTER INSERT OR DELETE OR UPDATE ON public.financial_resource_types FOR EACH ROW EXECUTE FUNCTION public.fn_audit_record_change();
-
-
---
 -- Name: invoice_commitment_notes audit_trigger_invoice_commitment_notes; Type: TRIGGER; Schema: public; Owner: -
 --
 
@@ -1867,14 +1799,6 @@ ALTER TABLE ONLY public.commitment_notes
 
 ALTER TABLE ONLY public.contracts
     ADD CONSTRAINT fk_rails_1f8a9dfdaa FOREIGN KEY (supplier_id) REFERENCES public.suppliers(id);
-
-
---
--- Name: commitment_notes fk_rails_3d8b4874f6; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.commitment_notes
-    ADD CONSTRAINT fk_rails_3d8b4874f6 FOREIGN KEY (financial_resource_type_id) REFERENCES public.financial_resource_types(id);
 
 
 --
@@ -2020,6 +1944,7 @@ ALTER TABLE ONLY public.contract_plans
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260504140727'),
 ('20260415180759'),
 ('20260410203840'),
 ('20260408230256'),

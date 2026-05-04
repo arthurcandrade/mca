@@ -94,7 +94,7 @@ class CommitmentNotesController < ApplicationController
   end
 
   def render_index
-    @commitment_notes = policy_scope(CommitmentNote).includes(:contract, :financial_resource_type)
+    @commitment_notes = policy_scope(CommitmentNote).includes(:contract)
     @commitment_notes = apply_listing_filters(@commitment_notes)
     @commitment_notes = @commitment_notes.where(contract_id: params[:contract_id]) if params[:contract_id].present?
     @commitment_notes = paginate(@commitment_notes)
@@ -169,7 +169,7 @@ class CommitmentNotesController < ApplicationController
   end
 
   def prepare_index_data
-    @commitment_notes = policy_scope(CommitmentNote).includes(:financial_resource_type, :contract)
+    @commitment_notes = policy_scope(CommitmentNote).includes(:contract)
     @commitment_notes = apply_listing_filters(@commitment_notes)
     @commitment_notes = @commitment_notes.where(contract_id: params[:contract_id]) if params[:contract_id].present?
     @commitment_notes = paginate(@commitment_notes)
@@ -181,8 +181,7 @@ class CommitmentNotesController < ApplicationController
       { commitment_note_id: params[:commitment_note_id] }
     else
       params.expect(commitment_note: %i[process source_number action_identifier document_number
-                                        reference compressed_allocation commited_value expense_nature
-                                        nature_description financial_resource_type_id contract_id])
+                                        nature_description financial_resource_type contract_id])
     end
   end
 end

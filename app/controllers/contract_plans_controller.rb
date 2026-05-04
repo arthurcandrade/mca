@@ -7,7 +7,7 @@ class ContractPlansController < ApplicationController
 
   def index
     authorize ContractPlan
-    @contract_plans = policy_scope(ContractPlan).includes(:department, :contract_type, :financial_resource_type)
+    @contract_plans = policy_scope(ContractPlan).includes(:department, :contract_type)
     @contract_plans = apply_listing_filters(@contract_plans)
 
     if params[:purpose] == "select"
@@ -70,7 +70,7 @@ class ContractPlansController < ApplicationController
   end
 
   def load_contract_plans
-    @contract_plans = policy_scope(ContractPlan).includes(:department, :contract_type, :financial_resource_type)
+    @contract_plans = policy_scope(ContractPlan).includes(:department, :contract_type)
     @contract_plans = apply_listing_filters(@contract_plans)
     @contract_plans = paginate(@contract_plans)
   end
@@ -97,7 +97,7 @@ class ContractPlansController < ApplicationController
       :estimated_value, :priority_level, :estimated_date,
       :pendency_description, :local_description, :contract_type_id,
       :registration_date, :status, :contract_model,
-      :step, :financial_resource_type_id,
+      :step, :financial_resource_type,
       *step_fields,
       planning_team_members_attributes: %i[id team_member_id plan_role _destroy]
     )

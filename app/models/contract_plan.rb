@@ -4,8 +4,6 @@ class ContractPlan < ApplicationRecord
   belongs_to :department
   belongs_to :contract_type, optional: true
 
-  belongs_to :financial_resource_type
-
   has_many :planning_team_members, lambda {
     order(:plan_role, :team_member_id)
   }, dependent: :destroy, inverse_of: :contract_plan
@@ -13,6 +11,7 @@ class ContractPlan < ApplicationRecord
 
   has_many :contracts, dependent: :restrict_with_error
 
+  enum :financial_resource_type, { custeio: 1, investimento: 2 }
   enum :priority_level, { indefinido: 0, baixo: 1, medio: 2, alto: 3 }
   enum :status, { indefinido: 0, andamento: 1, sobrestado: 2, gestao: 3, arquivo: 4 }, prefix: true
   enum :contract_model, { indefinido: 0, contratacao: 1, prorrogacao: 2, aditivo: 3, outro: 4 }, prefix: true
@@ -55,7 +54,8 @@ class ContractPlan < ApplicationRecord
     )
   }
 
-  validates :pca_code, format: { with: /\A\d+\z/, message: :invalid }, presence: true, length: { maximum: 4 }
+  validates :pca_code, format: { with: /\A\d+\z/, message: :invalid }, presence: true, length: { maximum: 4 },
+                       uniqueness: { scope: :pca_year, message: :taken }
   validates :pca_year, format: { with: /\A\d+\z/, message: :invalid }, presence: true, length: { maximum: 4 }
   validates :process, length: { maximum: 16 }
   validates :object_name, presence: true, length: { maximum: 80 }

@@ -8,7 +8,7 @@
 
       <div class="truncate pr-4">
         <div class="text-sm font-medium text-slate-900 group-hover:text-blue-700 transition-colors truncate"><%= note.to_label %></div>
-        <div class="text-xs text-slate-500 truncate"><%= note.financial_resource_type.name %> • <%= note.process %></div>
+        <div class="text-xs text-slate-500 truncate"><%= I18n.t("activerecord.attributes.commitment_note.financial_resource_types.#{note.financial_resource_type}") if note.financial_resource_type %> • <%= note.process %></div>
       </div>
       <div class="text-xs font-semibold text-slate-700 whitespace-nowrap">
         <%= humanized_money_with_symbol(note.remaining_value) %>

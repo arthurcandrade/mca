@@ -61,7 +61,6 @@ class ParametersController < ApplicationController
     @contract_types = ContractType.order(:name)
     @contract_management_roles = ContractManagementRole.order(:name)
     @job_titles = JobTitle.order(:name)
-    @financial_resource_types = FinancialResourceType.order(:name)
   end
 
   def index_specific_parameter
@@ -80,7 +79,7 @@ class ParametersController < ApplicationController
 
   def redirect_to_parameters_with_notice
     status_pt = @record.active? ? "ativado" : "desativado"
-    prefix = @model_class == FinancialResourceType ? "Tipo de Recurso Financeiro" : @model_class.model_name.human
+    prefix = @model_class.model_name.human
     redirect_to parameters_path, notice: "#{prefix} #{status_pt} com sucesso."
   end
 

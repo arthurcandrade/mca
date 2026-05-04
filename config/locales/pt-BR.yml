@@ -123,7 +123,10 @@ pt-BR:
         justification: "Justificativa"
         loa_reference: "Alinhamento com a LOA"
         estimated_value: "Valor Estimado"
-        financial_resource_type_id: "Recurso Financeiro"
+        financial_resource_type: "Recurso Financeiro"
+        financial_resource_types:
+          custeio: "Custeio"
+          investimento: "Investimento"
         contract_model: "Modelo de Contrato"
         estimated_date: "Data Estimada"
         status: "Status de Planejamento"
@@ -207,7 +210,10 @@ pt-BR:
         reserved_value: "Valor Reservado"
         expense_nature: "Código"
         nature_description: "Descrição da Natureza"
-        financial_resource_type_id: "Recurso Financeiro"
+        financial_resource_type: "Recurso Financeiro"
+        financial_resource_types:
+          custeio: "Custeio"
+          investimento: "Investimento"
       department:
         name: "Nome"
         active: "Ativo"

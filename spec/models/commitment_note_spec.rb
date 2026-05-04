@@ -33,7 +33,7 @@ RSpec.describe CommitmentNote, type: :model do
   end
 
   describe "associations" do
-    it { is_expected.to belong_to(:financial_resource_type) }
+    it { is_expected.to define_enum_for(:financial_resource_type).with_values(custeio: 1, investimento: 2) }
     it { is_expected.to belong_to(:contract) }
     it { is_expected.to have_many(:invoice_commitment_notes).dependent(:destroy) }
     it { is_expected.to have_many(:invoices).through(:invoice_commitment_notes) }

@@ -1,11 +1,12 @@
 # frozen_string_literal: true
 
 class CommitmentNote < ApplicationRecord
-  belongs_to :financial_resource_type
   belongs_to :contract
   has_many :invoice_commitment_notes, dependent: :destroy
   has_many :invoices, through: :invoice_commitment_notes
   has_many :payments, through: :invoices
+
+  enum :financial_resource_type, { custeio: 1, investimento: 2 }
 
   validates :process, presence: true, length: { maximum: 16 }
   validates :source_number, presence: true, length: { maximum: 64 }

@@ -66,8 +66,8 @@
         </div>
 
         <div class="sm:col-span-1">
-          <%= form.label :financial_resource_type_id, ContractPlan.human_attribute_name(:financial_resource_type_id), class: "block text-sm font-medium text-slate-700" %>
-          <%= form.collection_select :financial_resource_type_id, FinancialResourceType.where(active: true).order(:name), :id, :name, { prompt: "Selecione" }, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white" %>
+          <%= form.label :financial_resource_type, ContractPlan.human_attribute_name(:financial_resource_type), class: "block text-sm font-medium text-slate-700" %>
+          <%= form.select :financial_resource_type, ContractPlan.financial_resource_types.keys.map { |k| [I18n.t("activerecord.attributes.contract_plan.financial_resource_types.#{k}"), k] }, { prompt: "Selecione" }, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white" %>
           <% if contract_plan.errors[:financial_resource_type].any? %><p class="mt-1 text-sm text-red-600"><%= contract_plan.errors[:financial_resource_type].first %></p><% end %>
         </div>
 

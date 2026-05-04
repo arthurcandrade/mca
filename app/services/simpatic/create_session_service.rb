@@ -115,8 +115,14 @@ module Simpatic
         valor_estimado: formatted_estimated_value,
         modelo: contract_model_i18n,
         data_prevista: formatted_estimated_date,
-        investimento_custeio: contract_plan.financial_resource_type&.name
+        investimento_custeio: financial_resource_type_i18n
       }
+    end
+
+    def financial_resource_type_i18n
+      return nil unless contract_plan.financial_resource_type
+
+      I18n.t("activerecord.attributes.contract_plan.financial_resource_types.#{contract_plan.financial_resource_type}")
     end
 
     def formatted_estimated_value

@@ -14,7 +14,7 @@ RSpec.describe ContractPlan, type: :model do
         contract_model: "contratacao",
         status: "andamento",
         step: "planejamento_diligencia",
-        financial_resource_type: build(:financial_resource_type)
+        financial_resource_type: "custeio"
       }
     end
 

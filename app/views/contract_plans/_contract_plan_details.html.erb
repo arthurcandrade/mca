@@ -49,8 +49,8 @@
       </div>
 
       <div class="sm:col-span-1">
-        <dt class="text-sm font-medium text-slate-700"><%= ContractPlan.human_attribute_name(:financial_resource_type_id) %></dt>
-        <dd class="mt-1 text-sm text-slate-900"><%= contract_plan.financial_resource_type&.name %></dd>
+        <dt class="text-sm font-medium text-slate-700"><%= ContractPlan.human_attribute_name(:financial_resource_type) %></dt>
+        <dd class="mt-1 text-sm text-slate-900"><%= I18n.t("activerecord.attributes.contract_plan.financial_resource_types.#{contract_plan.financial_resource_type}") if contract_plan.financial_resource_type %></dd>
       </div>
 
       <div class="sm:col-span-1">

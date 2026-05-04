@@ -6,7 +6,7 @@
     <%= commitment_note.document_number %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
-    <%= commitment_note.financial_resource_type.name %>
+    <%= I18n.t("activerecord.attributes.commitment_note.financial_resource_types.#{commitment_note.financial_resource_type}") if commitment_note.financial_resource_type %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700 text-left font-medium">
     <%= humanized_money_with_symbol(commitment_note.commited_value) %>

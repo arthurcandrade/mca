@@ -5,8 +5,8 @@
       <dd class="text-sm text-slate-900"><%= payment.commitment_note.document_number %></dd>
     </div>
     <div>
-      <dt class="text-sm font-medium text-slate-700"><%= CommitmentNote.human_attribute_name(:financial_resource_type_id) %></dt>
-      <dd class="text-sm text-slate-900"><%= payment.commitment_note.financial_resource_type.name %></dd>
+      <dt class="text-sm font-medium text-slate-700"><%= CommitmentNote.human_attribute_name(:financial_resource_type) %></dt>
+      <dd class="text-sm text-slate-900"><%= I18n.t("activerecord.attributes.commitment_note.financial_resource_types.#{payment.commitment_note.financial_resource_type}") if payment.commitment_note.financial_resource_type %></dd>
     </div>
     <div>
       <dt class="text-sm font-medium text-slate-700"><%= CommitmentNote.human_attribute_name(:source_number) %></dt>
