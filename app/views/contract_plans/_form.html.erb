@@ -21,15 +21,15 @@
         </div>
 
         <div class="sm:col-span-7">
-          <%= form.label :description, ContractPlan.human_attribute_name(:description), class: "block text-sm font-medium text-slate-700" %>
-          <%= form.text_area :description, rows: 3, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-slate-50 p-3 border-slate-200" %>
-          <% if contract_plan.errors[:description].any? %><p class="mt-1 text-sm text-red-600"><%= contract_plan.errors[:description].first %></p><% end %>
-        </div>
-
-        <div class="sm:col-span-7">
           <%= form.label :justification, ContractPlan.human_attribute_name(:justification), class: "block text-sm font-medium text-slate-700" %>
           <%= form.text_area :justification, rows: 3, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-slate-50 p-3 border-slate-200" %>
           <% if contract_plan.errors[:justification].any? %><p class="mt-1 text-sm text-red-600"><%= contract_plan.errors[:justification].first %></p><% end %>
+        </div>
+
+        <div class="sm:col-span-7">
+          <%= form.label :description, ContractPlan.human_attribute_name(:description), class: "block text-sm font-medium text-slate-700" %>
+          <%= form.text_area :description, rows: 3, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-slate-50 p-3 border-slate-200" %>
+          <% if contract_plan.errors[:description].any? %><p class="mt-1 text-sm text-red-600"><%= contract_plan.errors[:description].first %></p><% end %>
         </div>
 
         <div class="sm:col-span-7">
