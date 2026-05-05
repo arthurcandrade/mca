@@ -230,7 +230,7 @@ function renderBoard(data) {
             if (processoOriginal) {
                 procHtml = String(processoOriginal).trim().split(/\s+/).map(sp => {
                     const url = `https://proad-v2.tjgo.jus.br/proad/processo/cadastro?id=${encodeURIComponent(sp)}`;
-                    return `<a href="${url}" target="_blank" class="no-underline hover:underline font-bold text-inherit text-[1.4rem]">${sp}</a>`;
+                    return `<a href="${url}" target="_blank" class="no-underline hover:opacity-80 font-bold text-inherit text-[1.4rem]">${sp}</a>`;
                 }).join('<br>');
             }
 
