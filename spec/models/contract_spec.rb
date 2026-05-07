@@ -223,7 +223,7 @@ RSpec.describe Contract, type: :model do
       contract.additive_term_type = "prorrogacao_vigencia"
       contract.base_contract = create(:contract, contract_type: "contrato_base")
       expect(contract).not_to be_valid
-      expect(contract.errors[:contract_type]).to include("não pode ser alterado para Aditivo pois possui termos aditivos vinculados a ele")
+      expect(contract.errors[:contract_type]).to include("não pode ser alterado pois possui Termo Aditivo vinculado")
     end
   end
 
