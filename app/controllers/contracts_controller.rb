@@ -6,10 +6,11 @@ class ContractsController < ApplicationController
   before_action :set_supplier
   before_action :set_contract, only: %i[show edit update destroy]
 
-  def index
+  def index # rubocop:disable Metrics/AbcSize
     authorize Contract
     @contracts = policy_scope(Contract).includes(:supplier)
     @contracts = @contracts.where(supplier_id: @supplier.id) if @supplier
+    @contracts = @contracts.where(contract_type: params[:contract_type]) if params[:contract_type].present?
 
     @contracts = apply_listing_filters(@contracts)
     @contracts = paginate(@contracts)
@@ -64,7 +65,8 @@ class ContractsController < ApplicationController
 
   def render_create_failure
     @contract.management_team_members.build if @contract.management_team_members.empty?
-    render :new, status: :unprocessable_content
+    @new_contract = @contract
+    render "suppliers/show", status: :unprocessable_content
   end
 
   private
@@ -81,7 +83,7 @@ class ContractsController < ApplicationController
     params.require(:contract).permit(
       :start_date, :end_date, :contract_type, :object_name, :description,
       :total_value, :process, :notice_number, :limit_date, :monthly_value,
-      :additive_term_type, :contract_plan_id,
+      :additive_term_type, :contract_plan_id, :base_contract_id,
       management_team_members_attributes: %i[id team_member_id contract_management_role_id _destroy]
     )
   end

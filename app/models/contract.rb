@@ -3,6 +3,10 @@
 class Contract < ApplicationRecord
   belongs_to :supplier
   belongs_to :contract_plan, optional: true
+  belongs_to :base_contract, class_name: "Contract", optional: true
+  has_many :additive_contracts, class_name: "Contract", foreign_key: "base_contract_id",
+                                dependent: :nullify, inverse_of: :base_contract
+
   has_many :management_team_members, lambda {
     order(:contract_management_role_id, :team_member_id)
   }, dependent: :destroy, inverse_of: :contract
@@ -12,8 +16,7 @@ class Contract < ApplicationRecord
   has_many :invoices, through: :payments
 
   enum :contract_type, {
-    contrato_base: 1, aditivo_1: 2, aditivo_2: 3, aditivo_3: 4, aditivo_4: 5,
-    aditivo_5: 6, aditivo_6: 7, aditivo_7: 8, aditivo_8: 9, aditivo_9: 10, aditivo_10: 11
+    contrato_base: 1, aditivo: 2
   }
 
   enum :additive_term_type, {
@@ -32,10 +35,15 @@ class Contract < ApplicationRecord
   validates :notice_number, presence: true, length: { maximum: 16 }
   validates :total_value, presence: true, numericality: { greater_than: 0 }
   validates :monthly_value, numericality: { greater_than: 0 }, allow_nil: true
+  validates :base_contract_id, presence: true, unless: :contrato_base?
+  validates :contract_plan_id, uniqueness: true, allow_nil: true
 
   validate :end_date_after_start_date
   validate :additive_term_type_presence
   validate :total_value_greater_than_monthly_value
+  validate :prevent_type_change_with_additives
+
+  after_save :set_self_as_base_contract, if: -> { contrato_base? && base_contract_id != id }
 
   scope :in_execution, -> { where("CURRENT_DATE BETWEEN contracts.start_date AND contracts.end_date") }
   scope :expiring, -> { where("CURRENT_DATE BETWEEN (contracts.end_date - INTERVAL '60 days') AND contracts.end_date") }
@@ -114,5 +122,15 @@ class Contract < ApplicationRecord
     return unless total_value_cents.positive? && monthly_value_cents.positive? && monthly_value > total_value
 
     errors.add(:monthly_value, :too_high)
+  end
+
+  def prevent_type_change_with_additives
+    return unless contract_type_changed? && !contrato_base? && additive_contracts.where.not(id: id).exists?
+
+    errors.add(:contract_type, :cannot_change_type_with_additives)
+  end
+
+  def set_self_as_base_contract
+    update_column(:base_contract_id, id) # rubocop:disable Rails/SkipsModelValidations
   end
 end

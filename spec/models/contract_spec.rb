@@ -12,8 +12,7 @@ RSpec.describe Contract, type: :model do
 
     it {
       expect(contract).to define_enum_for(:contract_type).with_values(
-        contrato_base: 1, aditivo_1: 2, aditivo_2: 3, aditivo_3: 4, aditivo_4: 5,
-        aditivo_5: 6, aditivo_6: 7, aditivo_7: 8, aditivo_8: 9, aditivo_9: 10, aditivo_10: 11
+        contrato_base: 1, aditivo: 2
       )
     }
 
@@ -32,6 +31,24 @@ RSpec.describe Contract, type: :model do
 
     it { is_expected.to validate_presence_of(:process) }
     it { is_expected.to validate_length_of(:process).is_at_most(16) }
+
+    describe "uniqueness of contract_plan_id" do
+      it "does not allow two contracts to have the same contract_plan_id" do
+        contract_plan = create(:contract_plan)
+        create(:contract, contract_plan: contract_plan)
+        new_contract = build(:contract, contract_plan: contract_plan)
+
+        expect(new_contract).not_to be_valid
+        expect(new_contract.errors[:contract_plan_id]).to include("já está em uso")
+      end
+
+      it "allows multiple contracts to have nil contract_plan_id" do
+        create(:contract, contract_plan: nil)
+        new_contract = build(:contract, contract_plan: nil)
+
+        expect(new_contract).to be_valid
+      end
+    end
   end
 
   describe "#active?" do
@@ -131,10 +148,10 @@ RSpec.describe Contract, type: :model do
     end
 
     it "returns the concatenated description when it is an additive term" do
-      contract.contract_type = "aditivo_1"
+      contract.contract_type = "aditivo"
       contract.additive_term_type = "prorrogacao_vigencia"
 
-      expected_base = I18n.t("enums.contract.contract_type.aditivo_1")
+      expected_base = I18n.t("enums.contract.contract_type.aditivo")
       expected_complement = I18n.t("enums.contract.additive_term_type.prorrogacao_vigencia")
 
       expect(contract.full_contract_type_name).to eq("#{expected_base} - #{expected_complement}")
@@ -158,13 +175,14 @@ RSpec.describe Contract, type: :model do
     end
 
     it "is valid when additive has an additive_term_type" do
-      contract.contract_type = "aditivo_1"
+      contract.contract_type = "aditivo"
       contract.additive_term_type = "reajuste_contratual"
+      contract.base_contract = create(:contract, contract_type: "contrato_base")
       expect(contract).to be_valid
     end
 
     it "is invalid when additive lacks an additive_term_type" do
-      contract.contract_type = "aditivo_2"
+      contract.contract_type = "aditivo"
       contract.additive_term_type = nil
       expect(contract).not_to be_valid
       expect(contract.errors[:additive_term_type]).to include("deve ser informado para Termos Aditivos")
@@ -185,6 +203,27 @@ RSpec.describe Contract, type: :model do
       contract.monthly_value = 6000
       expect(contract).not_to be_valid
       expect(contract.errors[:monthly_value]).to include("não pode ser maior que o valor total")
+    end
+  end
+
+  describe "#prevent_type_change_with_additives" do
+    let(:contract) { create(:contract, contract_type: "contrato_base") }
+
+    it "is valid if it is a base contract and becomes an additive without other additives" do
+      contract.contract_type = "aditivo"
+      contract.additive_term_type = "prorrogacao_vigencia"
+      # it needs to belong to a base contract since it became an additive
+      contract.base_contract = create(:contract, contract_type: "contrato_base")
+      expect(contract).to be_valid
+    end
+
+    it "is invalid if it is a base contract, becomes an additive, and has other additives linked to it" do
+      create(:contract, contract_type: "aditivo", additive_term_type: "prorrogacao_vigencia", base_contract: contract)
+      contract.contract_type = "aditivo"
+      contract.additive_term_type = "prorrogacao_vigencia"
+      contract.base_contract = create(:contract, contract_type: "contrato_base")
+      expect(contract).not_to be_valid
+      expect(contract.errors[:contract_type]).to include("não pode ser alterado para Aditivo pois possui termos aditivos vinculados a ele")
     end
   end
 
@@ -236,6 +275,21 @@ RSpec.describe Contract, type: :model do
   describe "associations" do
     it { is_expected.to belong_to(:supplier) }
     it { is_expected.to belong_to(:contract_plan).optional }
+    it { is_expected.to belong_to(:base_contract).class_name("Contract").optional }
+    it { is_expected.to have_many(:additive_contracts).class_name("Contract").with_foreign_key("base_contract_id").dependent(:nullify) }
     it { is_expected.to have_many(:payments) }
+  end
+
+  describe "base_contract behavior" do
+    it "requires base_contract_id when not a base contract" do
+      contract = build(:contract, contract_type: "aditivo", base_contract_id: nil)
+      expect(contract).not_to be_valid
+      expect(contract.errors[:base_contract_id]).to include("não pode ficar em branco")
+    end
+
+    it "sets base_contract_id to itself when saved as a base contract" do
+      contract = create(:contract, contract_type: "contrato_base")
+      expect(contract.base_contract_id).to eq(contract.id)
+    end
   end
 end

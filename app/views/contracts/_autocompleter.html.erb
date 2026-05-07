@@ -1,6 +1,7 @@
 <%
   unique_frame_id = local_assigns[:frame_id] || "contracts_list_#{SecureRandom.hex(4)}"
   label_class = local_assigns.fetch(:label_class, "block text-sm font-medium text-slate-700")
+  search_url = local_assigns[:search_url] || contracts_path(purpose: "select", frame_id: unique_frame_id)
 %>
 <div data-controller="selectable-list" class="relative">
   <%= form.label field_name, label_text, class: label_class %>
@@ -16,12 +17,12 @@
             data-selectable-list-target="display"
             data-action="focus->selectable-list#showDropdown input->search-form#search blur->selectable-list#hideDropdown"
             data-controller="search-form"
-            data-search-form-url-value="<%= contracts_path(purpose: "select", frame_id: unique_frame_id) %>"
+            data-search-form-url-value="<%= search_url %>"
             data-search-form-frame-value="<%= unique_frame_id %>">
 
       <div class="absolute z-10 w-full bg-white shadow-lg rounded-md border border-slate-200 mt-1 hidden max-h-60 overflow-y-auto"
            data-selectable-list-target="dropdown">
-        <%= turbo_frame_tag unique_frame_id, src: contracts_path(purpose: "select", frame_id: unique_frame_id) do %>
+        <%= turbo_frame_tag unique_frame_id, src: search_url do %>
             <div class="text-center text-sm text-slate-700 py-4">
             Digite para buscar...
             </div>

@@ -387,7 +387,8 @@ CREATE TABLE public.contracts (
     description text,
     contract_plan_id bigint,
     additive_term_type integer,
-    contract_type integer DEFAULT 1
+    contract_type integer DEFAULT 1,
+    base_contract_id bigint
 );
 
 
@@ -1372,10 +1373,17 @@ CREATE INDEX index_contract_plans_on_department_id ON public.contract_plans USIN
 
 
 --
--- Name: index_contracts_on_contract_plan_id; Type: INDEX; Schema: public; Owner: -
+-- Name: index_contracts_on_base_contract_id; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX index_contracts_on_contract_plan_id ON public.contracts USING btree (contract_plan_id);
+CREATE INDEX index_contracts_on_base_contract_id ON public.contracts USING btree (base_contract_id);
+
+
+--
+-- Name: index_contracts_on_contract_plan_id_unique; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_contracts_on_contract_plan_id_unique ON public.contracts USING btree (contract_plan_id);
 
 
 --
@@ -1890,6 +1898,14 @@ ALTER TABLE ONLY public.supplier_addresses
 
 
 --
+-- Name: contracts fk_rails_c4cb6f447f; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.contracts
+    ADD CONSTRAINT fk_rails_c4cb6f447f FOREIGN KEY (base_contract_id) REFERENCES public.contracts(id);
+
+
+--
 -- Name: supplier_contacts fk_rails_c927780bfd; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -1944,6 +1960,8 @@ ALTER TABLE ONLY public.contract_plans
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260507201944'),
+('20260507200127'),
 ('20260504140727'),
 ('20260415180759'),
 ('20260410203840'),

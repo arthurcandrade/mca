@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["objectName", "description", "additiveTermContainer", "additiveTermSelect"]
+  static targets = ["objectName", "description", "additiveTermContainer", "additiveTermSelect", "baseContractContainer"]
 
   connect() {
     this.toggleAdditiveTermType()
@@ -34,9 +34,21 @@ export default class extends Controller {
       this.additiveTermContainerTarget.style.display = 'none'
       this.additiveTermSelectTarget.value = ''
       this.additiveTermSelectTarget.disabled = true
+      
+      if (this.hasBaseContractContainerTarget) {
+        this.baseContractContainerTarget.style.display = 'none'
+        const baseInput = this.baseContractContainerTarget.querySelector('input[type="hidden"]')
+        const baseDisplay = this.baseContractContainerTarget.querySelector('input[type="text"]')
+        if (baseInput) baseInput.value = ''
+        if (baseDisplay) baseDisplay.value = ''
+      }
     } else {
       this.additiveTermContainerTarget.style.display = 'block'
       this.additiveTermSelectTarget.disabled = false
+      
+      if (this.hasBaseContractContainerTarget) {
+        this.baseContractContainerTarget.style.display = 'block'
+      }
     }
   }
 }
