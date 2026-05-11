@@ -3,7 +3,7 @@
   unique_frame_id = local_assigns[:frame_id] || "commitment_notes_list_#{SecureRandom.hex(4)}"
 %>
 <div data-controller="selectable-list" class="relative">
-  <%= form.label field_name, "Nota de Empenho", class: "block text-sm font-medium text-slate-700" %>
+  <%= form.label field_name, "Empenho", class: "block text-sm font-medium text-slate-700" %>
 
   <%= form.hidden_field field_name, value: local_assigns[:selected_id], data: { selectable_list_target: "input" } %>
 

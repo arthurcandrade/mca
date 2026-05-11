@@ -4,11 +4,11 @@
     { name: @supplier.name.truncate(40), url: @supplier },
     { name: @contract.object_name.truncate(40), url: [@supplier, @contract] },
     { name: "Pagamento", url: [@supplier, @contract, @payment] },
-    { name: "Nota de Empenho" }
+    { name: "Empenho" }
   ])) %>
 <% else %>
   <%= render(BreadcrumbComponent.new(breadcrumbs: [
-    { name: "Notas de Empenho", url: commitment_notes_path },
+    { name: "Empenhos", url: commitment_notes_path },
     { name: @commitment_note.document_number.to_s }
   ])) %>
 <% end %>

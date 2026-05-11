@@ -81,7 +81,7 @@
             <%= link_to "Fornecedores", suppliers_path, class: "block px-3 py-2 text-sm text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white transition-colors" %>
             <%= link_to "Contratos", contracts_path, class: "block px-3 py-2 text-sm text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white transition-colors" %>
             <%= link_to "Pagamentos", payments_path, class: "block px-3 py-2 text-sm text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white transition-colors" %>
-            <%= link_to "Notas de Empenho", commitment_notes_path, class: "block px-3 py-2 text-sm text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white transition-colors" %>
+            <%= link_to "Empenhos", commitment_notes_path, class: "block px-3 py-2 text-sm text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white transition-colors" %>
             <% @grouped_external_services&.fetch("execution", [])&.each do |service| %>
               <%= link_to service.url, target: "_blank", rel: "noopener", class: "block px-3 py-2 text-sm text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white transition-colors" do %>
                 <%= service.name %>

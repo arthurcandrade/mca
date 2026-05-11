@@ -6,7 +6,7 @@
         <%= render "commitment_notes/autocompleter",
             form: form,
             field_name: :commitment_note_id,
-            label_text: "Nota de Empenho",
+            label_text: "Empenho",
             entered_value: form.object.commitment_note&.to_label,
             selected_id: form.object.commitment_note_id,
             contract_id: @contract&.id %>

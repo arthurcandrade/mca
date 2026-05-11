@@ -1,6 +1,6 @@
 <%= turbo_frame_tag dom_id(commitment_note) do %>
   <div class="mb-6 flex justify-between items-center">
-    <h2 class="text-2xl font-bold text-slate-900">Visão Geral da Nota de Empenho</h2>
+    <h2 class="text-2xl font-bold text-slate-900">Visão Geral do Empenho</h2>
     <div class="flex space-x-3">
       <% if commitment_note&.contract.present? %>
         <%= link_to "Contrato", supplier_contract_path(commitment_note.contract.supplier, commitment_note.contract), class: "btn-warning", data: { turbo: false } %>
@@ -13,7 +13,7 @@
 
   <% if commitment_note.nil? %>
     <div class="text-center py-12">
-      <p class="text-slate-700 text-lg">Nota de Empenho não encontrada</p>
+      <p class="text-slate-700 text-lg">Empenho não encontrado</p>
     </div>
   <% else %>
     <% if params[:supplier_id].present? && @contract %>

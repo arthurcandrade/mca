@@ -5,4 +5,4 @@ locals: { commitment_note: @commitment_note } %>
   <div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>
 <% end %>
 <%= turbo_stream.append "flash-messages",
-render(FlashComponent.new(type: "notice", message: "Nota de Empenho criada com sucesso.")) %>
+render(FlashComponent.new(type: "notice", message: "Empenho criado com sucesso.")) %>

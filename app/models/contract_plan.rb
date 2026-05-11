@@ -59,7 +59,7 @@ class ContractPlan < ApplicationRecord
   validates :pca_year, format: { with: /\A\d+\z/, message: :invalid }, presence: true, length: { maximum: 4 }
   validates :process, length: { maximum: 16 }
   validates :object_name, presence: true, length: { maximum: 80 }
-  validates :description, length: { maximum: 1024 }
+  validates :description, presence: true, length: { maximum: 1024 }
   validates :justification, presence: true, length: { maximum: 1024 }
   validates :estimated_date, presence: true
   validates :pendency_description, length: { maximum: 128 }

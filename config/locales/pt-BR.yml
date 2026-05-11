@@ -21,8 +21,8 @@ pt-BR:
         one: "Fatura"
         other: "Faturas"
       commitment_note:
-        one: "Nota de Empenho"
-        other: "Notas de Empenho"
+        one: "Empenho"
+        other: "Empenhos"
       department: "Departamento"
       contract_type: "Tipo de Contratação"
       contract_management_role: "Papel na Gestão do Contrato"
@@ -35,7 +35,7 @@ pt-BR:
       team_member: "Colaborador"
       management_team_member: "Membro da Gestão"
       planning_team_member: "Membro do Planejamento"
-      invoice_commitment_note: "Nota de Empenho da Fatura"
+      invoice_commitment_note: "Empenho da Fatura"
       external_service:
         one: "Serviço Externo"
         other: "Serviços Externos"
@@ -65,7 +65,7 @@ pt-BR:
         end_date: "Data de Término"
         limit_date: "Data Limite"
         total_value: "Valor Total"
-        monthly_value: "Valor Mensal Estimado"
+        monthly_value: "Valor Mensal"
         notice_number: "Número do Edital"
         process: "PROAD"
         status: "Status"
@@ -119,9 +119,9 @@ pt-BR:
         pca_code: "PCA"
         pca_year: "PCA (Ano)"
         process: "PROAD"
-        object_name: "Objeto"
+        object_name: "Objeto (Resumido)"
         department_id: "Departamento"
-        description: "Descrição da Demanda"
+        description: "Demanda"
         justification: "Justificativa"
         loa_reference: "Alinhamento com a LOA"
         estimated_value: "Valor Estimado"
@@ -188,11 +188,11 @@ pt-BR:
       payment:
         created_at: "Criado em"
         updated_at: "Atualizado em"
-        commitment_note: "Nota de Empenho"
+        commitment_note: "Empenho"
         invoice: "Fatura"
         description: "Descrição"
       invoice_commitment_note:
-        commitment_note_id: "Nota de Empenho"
+        commitment_note_id: "Empenho"
         used_value: "Valor Utilizado"
       invoice:
         identification: "Identificação da Fatura"
@@ -240,7 +240,7 @@ pt-BR:
         accepted: "deve ser aceito"
         already_linked: "já está vinculada a esta fatura"
         different_contract: "não pode pertencer a um contrato diferente"
-        greater_than_remaining: "não pode ser maior que o total disponível da nota de empenho"
+        greater_than_remaining: "não pode ser maior que o total disponível do empenho"
         after_start_date: "deve ser posterior à data de início"
         too_long: "é muito longo (máximo: %{count} caracteres)"
         too_short: "é muito curto (mínimo: %{count} caracteres)"
@@ -390,9 +390,6 @@ pt-BR:
           attributes:
             identification:
               blank: "A identificação da fatura é obrigatória"
-            paid_value:
-              blank: "O valor pago é obrigatório"
-              greater_than: "O valor pago deve ser maior que zero"
             end_date:
               after_start_date: "deve ser posterior à data de início"
         invoice_commitment_note:
@@ -408,13 +405,13 @@ pt-BR:
 
   commitment_notes:
     create:
-      success: "Nota de Empenho criada com sucesso."
+      success: "Empenho criado com sucesso."
     update:
-      success: "Nota de Empenho atualizada com sucesso."
+      success: "Empenho atualizado com sucesso."
     destroy:
-      success: "Nota de Empenho removida com sucesso."
+      success: "Empenho removido com sucesso."
     update:
-      associated: "Nota de Empenho associada com sucesso."
+      associated: "Empenho associado com sucesso."
   contracts:
     create:
       success: "Contrato criado com sucesso."
@@ -489,7 +486,7 @@ pt-BR:
     messages:
       already_linked: "já está vinculada a esta fatura"
       different_contract: "não pode pertencer a um contrato diferente do pagamento da fatura"
-      greater_than_remaining: "não pode ser maior que o total disponível da nota de empenho"
+      greater_than_remaining: "não pode ser maior que o total disponível do empenho"
       invalid_cnpj: "CNPJ inválido"
       timeout: "Tempo de resposta esgotado. Tente novamente."
       search_error: "Erro ao consultar CNPJ"

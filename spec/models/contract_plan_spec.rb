@@ -24,6 +24,12 @@ RSpec.describe ContractPlan, type: :model do
       expect(plan.errors[:object_name]).to be_present
     end
 
+    it "validates presence of description" do
+      plan = build(:contract_plan, valid_attributes.merge(description: nil))
+      expect(plan).not_to be_valid
+      expect(plan.errors[:description]).to be_present
+    end
+
     it "validates length of object_name" do
       plan_short = build(:contract_plan, valid_attributes.merge(object_name: "a"))
       expect(plan_short).to be_valid

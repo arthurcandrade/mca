@@ -1,12 +1,12 @@
 <div class="w-full">
   <div class="sm:flex sm:items-center sm:justify-between mb-8">
     <div>
-      <h2 class="text-3xl font-bold text-slate-900">Notas de Empenho</h2>
+      <h2 class="text-3xl font-bold text-slate-900">Empenhos</h2>
     </div>
     <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
       <% if policy(CommitmentNote).create? %>
         <button onclick="showModal('new-commitment-note-modal')" class="btn-success">
-          Nova Nota de Empenho
+          Novo Empenho
         </button>
       <% end %>
     </div>
@@ -55,7 +55,7 @@
             <% else %>
               <tr id="commitment-notes-empty-state">
                 <td colspan="7">
-                  <%= render "shared/empty_state", title: "Nenhuma nota de empenho encontrada" %>
+                  <%= render "shared/empty_state", title: "Nenhum empenho encontrado" %>
                 </td>
               </tr>
             <% end %>
@@ -68,15 +68,15 @@
   <% end %>
 </div>
 
-<%= render "shared/ui_modal", id: "new-commitment-note-modal", title: "Nova Nota de Empenho", max_width: "sm:max-w-7xl",
+<%= render "shared/ui_modal", id: "new-commitment-note-modal", title: "Novo Empenho", max_width: "sm:max-w-7xl",
 show: @commitment_note&.errors&.any? && @commitment_note&.new_record? do %>
-  <%= render "form", commitment_note: @commitment_note || CommitmentNote.new, submit_text: "Criar Nota de Empenho" %>
+  <%= render "form", commitment_note: @commitment_note || CommitmentNote.new, submit_text: "Criar Empenho" %>
 <% end %>
 
 <% @commitment_notes.each do |note| %>
   <% modal_note = @commitment_note&.id == note.id ? @commitment_note : note %>
-  <%= render "shared/ui_modal", id: "edit-commitment-note-modal-#{note.id}", title: "Editar Nota de Empenho",
+  <%= render "shared/ui_modal", id: "edit-commitment-note-modal-#{note.id}", title: "Editar Empenho",
 max_width: "sm:max-w-7xl", show: modal_note.errors.any? && modal_note.persisted? do %>
-    <%= render "form", commitment_note: modal_note, submit_text: "Atualizar Nota de Empenho" %>
+    <%= render "form", commitment_note: modal_note, submit_text: "Atualizar Empenho" %>
   <% end %>
 <% end %>
