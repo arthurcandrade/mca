@@ -38,7 +38,7 @@ class PaymentsController < ApplicationController
     if @payment.save
       redirect_to contract_payments_path(@contract), notice: t(".success")
     else
-      @payments = apply_listing_filters(@contract.payments.includes(:supplier))
+      @payments = apply_listing_filters(@contract.payments.includes(contract: :supplier))
       @payments = paginate(@payments)
       render :index, status: :unprocessable_content
     end
@@ -80,7 +80,7 @@ class PaymentsController < ApplicationController
   end
 
   def payment_params
-    params.expect(payment: [ :description ])
+    params.expect(payment: %i[description start_date end_date reference_month process dispatch notice_date])
   end
 
   def filter_by_invoice_dates(query)
@@ -88,9 +88,8 @@ class PaymentsController < ApplicationController
     end_dt = params[:end_date]
     return query if start_dt.blank? && end_dt.blank?
 
-    query = query.joins(:invoices)
-    query = query.where(invoices: { start_date: start_dt.. }) if start_dt.present?
-    query = query.where(invoices: { end_date: ..end_dt }) if end_dt.present?
-    query.distinct
+    query = query.where(start_date: start_dt..) if start_dt.present?
+    query = query.where(end_date: ..end_dt) if end_dt.present?
+    query
   end
 end

@@ -14,11 +14,6 @@
       </div>
 
       <div class="sm:col-span-2">
-        <dt class="text-sm font-medium text-slate-700"><%= Invoice.human_attribute_name(:reference_month) %></dt>
-        <dd class="mt-1 text-sm font-medium text-slate-900 uppercase"><%= invoice.reference_month.presence || "—" %></dd>
-      </div>
-
-      <div class="sm:col-span-2">
         <dt class="text-sm font-medium text-slate-700"><%= Invoice.human_attribute_name(:paid_value) %></dt>
         <dd class="mt-1 text-lg font-bold text-green-700"><%= humanized_money_with_symbol(invoice.paid_value) %></dd>
       </div>
@@ -29,27 +24,11 @@
 <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
   <div class="bg-slate-50/50 px-6 py-4 border-b border-slate-100">
     <h3 class="text-lg leading-6 font-semibold text-slate-900">Período de Execução</h3>
-    <p class="mt-1 max-w-2xl text-sm text-slate-700">Datas de referência.</p>
+    <p class="mt-1 max-w-2xl text-sm text-slate-700">Datas de registro.</p>
   </div>
 
   <div class="px-4 py-5 sm:p-6">
     <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="sm:col-span-4">
-        <dt class="text-sm font-medium text-slate-700">Período</dt>
-        <dd class="mt-1 text-sm font-medium text-slate-700 bg-slate-50 rounded-md p-3 border border-slate-100 inline-block">
-          <%= distance_of_time_in_words(invoice.start_date, invoice.end_date) %>
-        </dd>
-      </div>
-      <div class="sm:col-span-2">
-        <dt class="text-sm font-medium text-slate-700"><%= Invoice.human_attribute_name(:start_date) %></dt>
-        <dd class="mt-1 text-sm font-mono text-slate-900"><%= invoice.start_date.strftime("%d/%m/%Y") %></dd>
-      </div>
-
-      <div class="sm:col-span-2">
-        <dt class="text-sm font-medium text-slate-700"><%= Invoice.human_attribute_name(:end_date) %></dt>
-        <dd class="mt-1 text-sm font-mono text-slate-900"><%= invoice.end_date.strftime("%d/%m/%Y") %></dd>
-      </div>
-
       <div class="sm:col-span-4">
         <dt class="text-sm font-medium text-slate-700">Criada em</dt>
         <dd class="mt-1 text-sm text-slate-900"><%= invoice.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>

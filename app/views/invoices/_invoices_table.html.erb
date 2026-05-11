@@ -6,8 +6,6 @@
           <tr>
             <th>#</th>
             <th><%= Invoice.human_attribute_name(:identification) %></th>
-            <th>Período</th>
-            <th><%= Invoice.human_attribute_name(:reference_month) %></th>
             <th><%= Invoice.human_attribute_name(:paid_value) %></th>
             <th><%= I18n.t("activerecord.models.commitment_note", count: 2) %> (Valor Utilizado)</th>
             <th class="text-left w-32">Ações</th>
@@ -18,8 +16,6 @@
             <tr id="<%= dom_id(invoice) %>" class="hover:bg-slate-50">
               <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900"><%= index + 1 %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900"><%= invoice.identification %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700"><%= invoice.start_date.strftime("%d/%m/%Y") %> - <%= invoice.end_date.strftime("%d/%m/%Y") %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700"><%= invoice.reference_month.capitalize %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700"><%= humanized_money_with_symbol(invoice.paid_value) %></td>
               <td class="px-6 py-4 text-sm text-slate-700">
                 <% if invoice.invoice_commitment_notes.any? %>

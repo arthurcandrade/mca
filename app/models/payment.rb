@@ -13,9 +13,27 @@ class Payment < ApplicationRecord
     where("description ILIKE :q", q: "%#{query}%")
   }
 
+  enum :reference_month, {
+    janeiro: 1, fevereiro: 2, marco: 3, abril: 4, maio: 5, junho: 6,
+    julho: 7, agosto: 8, setembro: 9, outubro: 10, novembro: 11, dezembro: 12
+  }
+
   validates :description, presence: true, length: { maximum: 80 }
+  validates :start_date, presence: true
+  validates :end_date, presence: true
+  validates :reference_month, presence: true
+
+  validate :end_date_after_start_date
 
   def invoices_total_paid_value
     Money.new(invoice_commitment_notes.sum(:used_value_cents), "BRL")
+  end
+
+  private
+
+  def end_date_after_start_date
+    return unless start_date && end_date
+
+    errors.add(:end_date, :after_start_date) if end_date < start_date
   end
 end

@@ -1,11 +1,9 @@
-<div class="w-full">
+<%= turbo_frame_tag dom_id(payment) do %>
   <div class="mb-6 flex justify-between items-center">
     <h2 class="text-2xl font-bold text-slate-900">Visão Geral do Pagamento</h2>
     <div class="flex space-x-3">
       <% if policy(payment).update? %>
-        <button type="button" class="btn-primary" onclick="showModal('edit-payment-modal')">
-          Editar
-        </button>
+        <%= link_to "Editar", edit_supplier_contract_payment_path(payment.contract.supplier, payment.contract, payment), class: "btn-primary" %>
       <% end %>
     </div>
   </div>
@@ -49,7 +47,4 @@
   <% end %>
   </div>
 
-  <%= render "shared/ui_modal", id: "edit-payment-modal", title: "Editar Pagamento", max_width: "sm:max-w-2xl", show: payment.errors.any? do %>
-    <%= render "payments/form", payment: payment, submit_text: "Atualizar" %>
-  <% end %>
-</div>
+<% end %>

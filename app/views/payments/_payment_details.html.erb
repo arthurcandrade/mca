@@ -5,12 +5,36 @@
       <p class="mt-1 max-w-2xl text-sm text-slate-700">Informações principais associadas à liquidação.</p>
     </div>
     <div class="px-4 py-5 sm:p-6">
-      <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
-        <div class="sm:col-span-2">
+      <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-3">
+        <div class="sm:col-span-3">
           <dt class="text-sm font-medium text-slate-700"><%= Payment.human_attribute_name(:description) %></dt>
           <dd class="mt-1 text-sm text-slate-900"><%= payment.description %></dd>
         </div>
-        <div class="sm:col-span-2" id="payment-total">
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-slate-700"><%= Payment.human_attribute_name(:start_date) %></dt>
+          <dd class="mt-1 text-sm text-slate-900"><%= payment.start_date&.strftime("%d/%m/%Y") %></dd>
+        </div>
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-slate-700"><%= Payment.human_attribute_name(:end_date) %></dt>
+          <dd class="mt-1 text-sm text-slate-900"><%= payment.end_date&.strftime("%d/%m/%Y") %></dd>
+        </div>
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-slate-700"><%= Payment.human_attribute_name(:reference_month) %></dt>
+          <dd class="mt-1 text-sm font-medium text-slate-900"><%= payment.reference_month.present? ? I18n.t("enums.payment.reference_month.#{payment.reference_month}") : "" %></dd>
+        </div>
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-slate-700"><%= Payment.human_attribute_name(:process) %></dt>
+          <dd class="mt-1 text-sm font-semibold text-slate-900 bg-slate-100 uppercase tracking-wide inline-flex px-2 py-1 rounded"><%= payment.process %></dd>
+        </div>
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-slate-700"><%= Payment.human_attribute_name(:dispatch) %></dt>
+          <dd class="mt-1 text-sm text-slate-900"><%= payment.dispatch %></dd>
+        </div>
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-slate-700"><%= Payment.human_attribute_name(:notice_date) %></dt>
+          <dd class="mt-1 text-sm text-slate-900"><%= payment.notice_date&.strftime("%d/%m/%Y") %></dd>
+        </div>
+        <div class="sm:col-span-1" id="payment-total">
           <%= render "payments/payment_total", payment: payment %>
         </div>
         <div class="sm:col-span-1">

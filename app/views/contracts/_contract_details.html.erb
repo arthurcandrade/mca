@@ -37,28 +37,35 @@
       </div>
 
       <div class="sm:col-span-1">
+        <dt class="text-sm font-medium text-slate-700"><%= Contract.human_attribute_name(:start_date) %></dt>
+        <dd class="mt-1 text-sm text-slate-900"><%= contract.start_date&.strftime("%d/%m/%Y") %></dd>
+      </div>
+
+      <div class="sm:col-span-1">
+        <dt class="text-sm font-medium text-slate-700"><%= Contract.human_attribute_name(:end_date) %></dt>
+        <dd class="mt-1 text-sm text-slate-900"><%= contract.end_date&.strftime("%d/%m/%Y") %></dd>
+      </div>
+
+      <div class="sm:col-span-1">
+        <dt class="text-sm font-medium text-slate-700"><%= Contract.human_attribute_name(:limit_date) %></dt>
+        <dd class="mt-1 text-sm text-slate-900"><%= contract.limit_date&.strftime("%d/%m/%Y") %></dd>
+      </div>
+
+      <div class="sm:col-span-1"></div>
+
+      <div class="sm:col-span-1">
         <dt class="text-sm font-medium text-slate-700"><%= Contract.human_attribute_name(:total_value) %></dt>
         <dd class="mt-1 text-sm font-semibold text-green-700"><%= humanized_money_with_symbol(contract.total_value) %></dd>
       </div>
 
       <div class="sm:col-span-1">
-        <dt class="text-sm font-medium text-slate-700"><%= I18n.t("activerecord.attributes.invoice.paid_value") || "Valor Pago" %></dt>
-        <dd class="mt-1 text-sm font-semibold text-blue-700"><%= humanized_money_with_symbol(contract.paid_value) %></dd>
-      </div>
-
-      <div class="sm:col-span-2">
         <dt class="text-sm font-medium text-slate-700"><%= Contract.human_attribute_name(:monthly_value) %></dt>
         <dd class="mt-1 text-sm text-slate-900"><%= humanized_money_with_symbol(contract.monthly_value) %></dd>
       </div>
 
-      <div class="sm:col-span-1">
-        <dt class="text-sm font-medium text-slate-700">Período de Vigência</dt>
-        <dd class="mt-1 text-sm text-slate-900"><%= contract.start_date&.strftime("%d/%m/%Y") %> a <%= contract.end_date&.strftime("%d/%m/%Y") %></dd>
-      </div>
-
-      <div class="sm:col-span-3">
-        <dt class="text-sm font-medium text-slate-700"><%= Contract.human_attribute_name(:limit_date) %></dt>
-        <dd class="mt-1 text-sm text-slate-900"><%= contract.limit_date&.strftime("%d/%m/%Y") %></dd>
+      <div class="sm:col-span-2">
+        <dt class="text-sm font-medium text-slate-700"><%= I18n.t("activerecord.attributes.invoice.paid_value") || "Valor Pago" %></dt>
+        <dd class="mt-1 text-sm font-semibold text-blue-700"><%= humanized_money_with_symbol(contract.paid_value) %></dd>
       </div>
 
       <div class="sm:col-span-1">

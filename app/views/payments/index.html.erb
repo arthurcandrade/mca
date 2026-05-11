@@ -20,11 +20,11 @@
 
     <%= render "shared/search_bar", path: contract_payments_path(@contract), frame: "payments", show_status: false do |f| %>
       <div class="w-full md:w-40">
-        <%= f.label :start_date, "Data Inicial Fatura", class: "block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1" %>
+        <%= f.label :start_date, "Data Inicial", class: "block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1" %>
         <%= f.date_field :start_date, value: params[:start_date], class: "block w-full py-2 px-3 border border-slate-300 rounded-md leading-5 bg-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-all" %>
       </div>
       <div class="w-full md:w-40">
-        <%= f.label :end_date, "Data Final Fatura", class: "block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1" %>
+        <%= f.label :end_date, "Data Final", class: "block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1" %>
         <%= f.date_field :end_date, value: params[:end_date], class: "block w-full py-2 px-3 border border-slate-300 rounded-md leading-5 bg-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-all" %>
       </div>
     <% end %>
@@ -50,11 +50,11 @@
                    label_class: "block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1" %>
       </div>
       <div class="w-full md:w-40">
-        <%= f.label :start_date, "Data Inicial Fatura", class: "block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1" %>
+        <%= f.label :start_date, "Data Inicial", class: "block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1" %>
         <%= f.date_field :start_date, value: params[:start_date], class: "block w-full py-2 px-3 border border-slate-300 rounded-md leading-5 bg-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-all" %>
       </div>
       <div class="w-full md:w-40">
-        <%= f.label :end_date, "Data Final Fatura", class: "block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1" %>
+        <%= f.label :end_date, "Data Final", class: "block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1" %>
         <%= f.date_field :end_date, value: params[:end_date], class: "block w-full py-2 px-3 border border-slate-300 rounded-md leading-5 bg-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-all" %>
       </div>
     <% end %>
@@ -81,7 +81,13 @@
                 Total
               </th>
               <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                <%= sort_link "created_at", "Data de Criação", frame: "payments" %>
+                Período
+              </th>
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                Referência
+              </th>
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                Dias
               </th>
               <th></th>
             </tr>
@@ -107,7 +113,13 @@ class: "hover:text-blue-600 font-medium", data: { turbo: false } %>
                     <%= humanized_money_with_symbol(payment.invoices_total_paid_value) %>
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
-                    <%= l payment.created_at.to_date %>
+                    <%= payment.start_date&.strftime("%d/%m/%Y") %> - <%= payment.end_date&.strftime("%d/%m/%Y") %>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
+                    <%= payment.reference_month&.capitalize || "-" %>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
+                    <%= payment.start_date && payment.end_date ? (payment.end_date - payment.start_date).to_i : "-" %>
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                     <%= link_to "Visualizar", [ payment.contract.supplier, payment.contract, payment ], class: "btn-view",

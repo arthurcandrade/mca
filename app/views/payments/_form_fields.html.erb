@@ -1,0 +1,57 @@
+<div class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-3">
+  <div class="sm:col-span-3">
+    <%= form.label :description, "Descrição", class: "block text-sm font-medium text-slate-700" %>
+    <%= form.text_field :description, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white" %>
+    <% if payment.errors[:description].any? %>
+      <p class="mt-1 text-sm text-red-600"><%= payment.errors[:description].first %></p>
+    <% end %>
+  </div>
+
+  <div class="sm:col-span-1">
+    <%= form.label :start_date, Payment.human_attribute_name(:start_date), class: "block text-sm font-medium text-slate-700" %>
+    <%= form.date_field :start_date, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white" %>
+    <% if payment.errors[:start_date].any? %>
+      <p class="mt-1 text-sm text-red-600"><%= payment.errors[:start_date].first %></p>
+    <% end %>
+  </div>
+
+  <div class="sm:col-span-1">
+    <%= form.label :end_date, Payment.human_attribute_name(:end_date), class: "block text-sm font-medium text-slate-700" %>
+    <%= form.date_field :end_date, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white" %>
+    <% if payment.errors[:end_date].any? %>
+      <p class="mt-1 text-sm text-red-600"><%= payment.errors[:end_date].first %></p>
+    <% end %>
+  </div>
+
+  <div class="sm:col-span-1">
+    <%= form.label :reference_month, Payment.human_attribute_name(:reference_month), class: "block text-sm font-medium text-slate-700" %>
+    <%= form.select :reference_month, Payment.reference_months.keys.map { |k| [I18n.t("enums.payment.reference_month.#{k}"), k] }, { prompt: "Selecione o Mês" }, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white" %>
+    <% if payment.errors[:reference_month].any? %>
+      <p class="mt-1 text-sm text-red-600"><%= payment.errors[:reference_month].first %></p>
+    <% end %>
+  </div>
+
+  <div class="sm:col-span-1">
+    <%= form.label :process, Payment.human_attribute_name(:process), class: "block text-sm font-medium text-slate-700" %>
+    <%= form.text_field :process, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm font-semibold uppercase tracking-wide bg-white" %>
+    <% if payment.errors[:process].any? %>
+      <p class="mt-1 text-sm text-red-600"><%= payment.errors[:process].first %></p>
+    <% end %>
+  </div>
+
+  <div class="sm:col-span-1">
+    <%= form.label :dispatch, Payment.human_attribute_name(:dispatch), class: "block text-sm font-medium text-slate-700" %>
+    <%= form.text_field :dispatch, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white" %>
+    <% if payment.errors[:dispatch].any? %>
+      <p class="mt-1 text-sm text-red-600"><%= payment.errors[:dispatch].first %></p>
+    <% end %>
+  </div>
+
+  <div class="sm:col-span-1">
+    <%= form.label :notice_date, Payment.human_attribute_name(:notice_date), class: "block text-sm font-medium text-slate-700" %>
+    <%= form.date_field :notice_date, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white" %>
+    <% if payment.errors[:notice_date].any? %>
+      <p class="mt-1 text-sm text-red-600"><%= payment.errors[:notice_date].first %></p>
+    <% end %>
+  </div>
+</div>

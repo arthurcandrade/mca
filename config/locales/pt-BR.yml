@@ -191,15 +191,18 @@ pt-BR:
         commitment_note: "Empenho"
         invoice: "Fatura"
         description: "Descrição"
+        start_date: "Data de Início"
+        end_date: "Data de Término"
+        reference_month: "Referência"
+        process: "Processo"
+        dispatch: "Despacho"
+        notice_date: "Data de Autuação"
       invoice_commitment_note:
         commitment_note_id: "Empenho"
         used_value: "Valor Utilizado"
       invoice:
         identification: "Identificação da Fatura"
-        start_date: "Data de Início"
-        end_date: "Data de Fim"
         paid_value: "Valor Pago"
-        reference_month: "Referência"
       commitment_note:
         contract_id: "Contrato"
         process: "PROAD"
@@ -386,12 +389,21 @@ pt-BR:
               blank: "A data prevista é obrigatória"
             end_date:
               after_start_date: "deve ser posterior à data de início"
+        payment:
+          attributes:
+            description:
+              blank: "A descrição é obrigatória"
+            start_date:
+              blank: "A data de início é obrigatória"
+            end_date:
+              blank: "A data de fim é obrigatória"
+              after_start_date: "deve ser posterior à data de início"
+            reference_month:
+              blank: "A referência é obrigatória"
         invoice:
           attributes:
             identification:
               blank: "A identificação da fatura é obrigatória"
-            end_date:
-              after_start_date: "deve ser posterior à data de início"
         invoice_commitment_note:
           attributes:
             commitment_note_id:
@@ -493,6 +505,20 @@ pt-BR:
       not_found: "CNPJ não encontrado"
 
   enums:
+    payment:
+      reference_month:
+        janeiro: "Janeiro"
+        fevereiro: "Fevereiro"
+        marco: "Março"
+        abril: "Abril"
+        maio: "Maio"
+        junho: "Junho"
+        julho: "Julho"
+        agosto: "Agosto"
+        setembro: "Setembro"
+        outubro: "Outubro"
+        novembro: "Novembro"
+        dezembro: "Dezembro"
     contract:
       contract_type:
         contrato_base: "Contrato Base"

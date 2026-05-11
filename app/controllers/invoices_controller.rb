@@ -65,7 +65,7 @@ class InvoicesController < ApplicationController
 
   def invoice_params
     params.require(:invoice).permit(
-      :identification, :start_date, :end_date, :paid_value, :reference_month,
+      :identification, :paid_value,
       invoice_commitment_notes_attributes: %i[id commitment_note_id used_value _destroy]
     )
   end

@@ -1,0 +1,51 @@
+<div class="w-full">
+  <%= turbo_frame_tag dom_id(@payment) do %>
+    <%= form_with model: [@supplier, @contract, @payment], class: "space-y-6" do |form| %>
+      <div class="mb-6 flex justify-between items-center">
+        <h2 class="text-2xl font-bold text-slate-900">Visão Geral do Pagamento</h2>
+        <div class="flex space-x-3">
+          <%= link_to "Cancelar", [@supplier, @contract, @payment], class: "btn-back" %>
+          <%= form.submit "Atualizar", class: "btn-success" %>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start mb-8">
+        <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden h-full">
+          <div class="bg-slate-50/50 px-6 py-4 flex justify-between items-center border-b border-slate-100">
+            <div>
+              <h3 class="text-lg leading-6 font-semibold text-slate-900">Detalhes do Pagamento</h3>
+              <p class="mt-1 max-w-2xl text-sm text-slate-700">Informações principais associadas à liquidação.</p>
+            </div>
+          </div>
+          <div class="px-4 py-5 sm:p-6">
+            <%= render "form_fields", form: form, payment: @payment %>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden h-full">
+          <div class="bg-slate-50/50 px-6 py-4 border-b border-slate-100">
+            <h3 class="text-lg leading-6 font-semibold text-slate-900"><%= I18n.t("activerecord.models.commitment_note", count: 2) %></h3>
+            <p class="mt-1 max-w-2xl text-sm text-slate-700">Vínculos orçamentários do pagamento através das faturas.</p>
+          </div>
+          <div id="commitment-note-content">
+            <%= render "payments/commitment_notes_list", payment: @payment %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden mt-8">
+      <div class="bg-slate-50/50 px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+        <div>
+          <h3 class="text-lg leading-6 font-semibold text-slate-900"><%= Invoice.model_name.human.pluralize %></h3>
+          <p class="mt-1 max-w-2xl text-sm text-slate-700">Relatórios de faturas relacionadas a este pagamento.</p>
+        </div>
+      </div>
+      <div>
+        <div id="invoices-container">
+          <%= render "invoices/invoices_table", invoices: @payment.invoices.reject(&:new_record?) %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

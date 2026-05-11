@@ -68,23 +68,23 @@
         <% end %>
       </div>
 
-      <div class="sm:col-span-4 <%= 'hidden' if contract.contrato_base? %>"
-           id="base_contract_container_<%= contract.id || "new" %>"
-           data-contract-form-target="baseContractContainer">
-        <% base_contract_frame_id = "base_contract_list_#{contract.id || SecureRandom.hex(4)}" %>
-        <%= render "contracts/autocompleter",
-            form: form,
-            field_name: :base_contract_id,
-            label_text: Contract.human_attribute_name(:base_contract_id),
-            selected_id: contract.base_contract_id,
-            entered_value: contract.base_contract&.object_name,
-            frame_id: base_contract_frame_id,
-            search_url: supplier_contracts_path(@supplier, purpose: "select", contract_type: "contrato_base", frame_id: base_contract_frame_id)
-        %>
-        <% if contract.errors[:base_contract_id].any? %>
-          <p class="mt-1 text-sm text-red-600"><%= contract.errors[:base_contract_id].first %></p>
+      <div class="sm:col-span-1">
+        <%= form.label :start_date, Contract.human_attribute_name(:start_date), class: "block text-sm font-medium text-slate-700" %>
+        <%= form.date_field :start_date, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white" %>
+        <% if contract.errors[:start_date].any? %>
+          <p class="mt-1 text-sm text-red-600"><%= contract.errors[:start_date].first %></p>
         <% end %>
       </div>
+
+      <div class="sm:col-span-1">
+        <%= form.label :end_date, Contract.human_attribute_name(:end_date), class: "block text-sm font-medium text-slate-700" %>
+        <%= form.date_field :end_date, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white" %>
+        <% if contract.errors[:end_date].any? %>
+          <p class="mt-1 text-sm text-red-600"><%= contract.errors[:end_date].first %></p>
+        <% end %>
+      </div>
+
+      <div class="sm:col-span-2"></div>
 
       <div class="sm:col-span-1">
         <%= form.label :total_value, Contract.human_attribute_name(:total_value), class: "block text-sm font-medium text-slate-700" %>
@@ -107,21 +107,21 @@ class: "block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-5
         <% end %>
       </div>
 
-      <div class="sm:col-span-2"></div>
-
-      <div class="sm:col-span-1">
-        <%= form.label :start_date, Contract.human_attribute_name(:start_date), class: "block text-sm font-medium text-slate-700" %>
-        <%= form.date_field :start_date, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white" %>
-        <% if contract.errors[:start_date].any? %>
-          <p class="mt-1 text-sm text-red-600"><%= contract.errors[:start_date].first %></p>
-        <% end %>
-      </div>
-
-      <div class="sm:col-span-1">
-        <%= form.label :end_date, Contract.human_attribute_name(:end_date), class: "block text-sm font-medium text-slate-700" %>
-        <%= form.date_field :end_date, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white" %>
-        <% if contract.errors[:end_date].any? %>
-          <p class="mt-1 text-sm text-red-600"><%= contract.errors[:end_date].first %></p>
+      <div class="sm:col-span-4 <%= 'hidden' if contract.contrato_base? %>"
+           id="base_contract_container_<%= contract.id || "new" %>"
+           data-contract-form-target="baseContractContainer">
+        <% base_contract_frame_id = "base_contract_list_#{contract.id || SecureRandom.hex(4)}" %>
+        <%= render "contracts/autocompleter",
+            form: form,
+            field_name: :base_contract_id,
+            label_text: Contract.human_attribute_name(:base_contract_id),
+            selected_id: contract.base_contract_id,
+            entered_value: contract.base_contract&.object_name,
+            frame_id: base_contract_frame_id,
+            search_url: supplier_contracts_path(@supplier, purpose: "select", contract_type: "contrato_base", frame_id: base_contract_frame_id)
+        %>
+        <% if contract.errors[:base_contract_id].any? %>
+          <p class="mt-1 text-sm text-red-600"><%= contract.errors[:base_contract_id].first %></p>
         <% end %>
       </div>
     </div>
