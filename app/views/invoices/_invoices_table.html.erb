@@ -6,8 +6,10 @@
           <tr>
             <th>#</th>
             <th><%= Invoice.human_attribute_name(:identification) %></th>
+            <th><%= Invoice.human_attribute_name(:due_date) %></th>
             <th><%= Invoice.human_attribute_name(:paid_value) %></th>
             <th><%= I18n.t("activerecord.models.commitment_note", count: 2) %> (Valor Utilizado)</th>
+            <th><%= Invoice.human_attribute_name(:status) %></th>
             <th class="text-left w-32">Ações</th>
           </tr>
         </thead>
@@ -16,6 +18,7 @@
             <tr id="<%= dom_id(invoice) %>" class="hover:bg-slate-50">
               <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900"><%= index + 1 %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900"><%= invoice.identification %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700"><%= invoice.due_date&.strftime("%d/%m/%Y") %></td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700"><%= humanized_money_with_symbol(invoice.paid_value) %></td>
               <td class="px-6 py-4 text-sm text-slate-700">
                 <% if invoice.invoice_commitment_notes.any? %>
@@ -27,6 +30,19 @@
                 <% else %>
                   <span class="text-slate-400 italic">Nenhuma</span>
                 <% end %>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <%
+                  badge_classes = {
+                    overdue: "bg-red-50 text-red-700 ring-red-600/10",
+                    pending: "bg-yellow-50 text-yellow-700 ring-yellow-600/20",
+                    paid: "bg-green-50 text-green-700 ring-green-600/20"
+                  }
+                  badge_class = badge_classes[invoice.computed_status]
+                %>
+                <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium ring-1 ring-inset <%= badge_class %>">
+                  <%= I18n.t("enums.invoice.status.#{invoice.computed_status}") %>
+                </span>
               </td>
               <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                 <div class="flex items-center space-x-3 w-[120px] justify-end flex-shrink-0">

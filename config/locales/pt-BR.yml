@@ -203,6 +203,8 @@ pt-BR:
       invoice:
         identification: "Identificação da Fatura"
         paid_value: "Valor Pago"
+        due_date: "Vencimento Fatura"
+        status: "Status"
       commitment_note:
         contract_id: "Contrato"
         process: "PROAD"
@@ -519,6 +521,11 @@ pt-BR:
         outubro: "Outubro"
         novembro: "Novembro"
         dezembro: "Dezembro"
+    invoice:
+      status:
+        pending: "Pendente"
+        paid: "Paga"
+        overdue: "Vencida"
     contract:
       contract_type:
         contrato_base: "Contrato Base"

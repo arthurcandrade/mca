@@ -521,7 +521,9 @@ CREATE TABLE public.invoices (
     payment_id bigint NOT NULL,
     identification character varying,
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    due_date date,
+    status integer DEFAULT 1
 );
 
 
@@ -1963,6 +1965,7 @@ ALTER TABLE ONLY public.contract_plans
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260512172423'),
 ('20260511202023'),
 ('20260507201944'),
 ('20260507200127'),
