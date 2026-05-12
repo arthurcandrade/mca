@@ -42,7 +42,9 @@ class Contract < ApplicationRecord
   validate :additive_term_type_presence
   validate :total_value_greater_than_monthly_value
   validate :prevent_type_change_with_additives
+  validate :limit_date_after_start_date
 
+  before_validation :set_limit_date
   after_save :set_self_as_base_contract, if: -> { contrato_base? && base_contract_id != id }
 
   scope :in_execution, -> { where("CURRENT_DATE BETWEEN contracts.start_date AND contracts.end_date") }
@@ -130,7 +132,23 @@ class Contract < ApplicationRecord
     errors.add(:contract_type, :cannot_change_type_with_additives)
   end
 
+  def limit_date_after_start_date
+    return unless limit_date && start_date && limit_date < start_date
+
+    errors.add(:limit_date, :exceeded)
+  end
+
   def set_self_as_base_contract
     update_column(:base_contract_id, id) # rubocop:disable Rails/SkipsModelValidations
+  end
+
+  def set_limit_date
+    return unless start_date
+
+    self.limit_date = if contrato_base?
+                        start_date + 120.months
+                      else
+                        base_contract&.limit_date
+                      end
   end
 end

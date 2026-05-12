@@ -122,6 +122,8 @@ class: "block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-5
         %>
         <% if contract.errors[:base_contract_id].any? %>
           <p class="mt-1 text-sm text-red-600"><%= contract.errors[:base_contract_id].first %></p>
+        <% elsif contract.errors[:limit_date].any? %>
+          <p class="mt-1 text-sm text-red-600"><%= contract.errors[:limit_date].first %></p>
         <% end %>
       </div>
     </div>

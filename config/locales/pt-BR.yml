@@ -319,6 +319,8 @@ pt-BR:
             additive_term_type:
               invalid_for_base: "não deve ser preenchido para Contrato Base"
               required_for_additive: "deve ser informado para Termos Aditivos"
+            limit_date:
+              exceeded: "Data limite deve ser posterior à data de início do aditivo"
         commitment_note:
           attributes:
             document_number:
