@@ -16,13 +16,13 @@ RSpec.describe "Payments", type: :request do
     it "returns a successful response" do
       get payments_path
       expect(response).to have_http_status(:success)
-      expect(response.body).to include(first_payment.description)
+      expect(response.body).to include(first_payment.process)
     end
 
-    it "filters by search query" do
-      get payments_path, params: { q: first_payment.description }
-      expect(response.body).to include(first_payment.description)
-      expect(response.body).not_to include(second_payment.description)
+    it "filters by search query (process)" do
+      get payments_path, params: { q: first_payment.process }
+      expect(response.body).to include(first_payment.process)
+      expect(response.body).not_to include(second_payment.process)
     end
 
     it "filters by contract_id" do
@@ -30,7 +30,7 @@ RSpec.describe "Payments", type: :request do
       create(:payment, contract: other_contract, description: "OTHER-PAY")
 
       get payments_path, params: { contract_id: contract.id }
-      expect(response.body).to include(first_payment.description)
+      expect(response.body).to include(first_payment.process)
       expect(response.body).not_to include("OTHER-PAY")
     end
   end

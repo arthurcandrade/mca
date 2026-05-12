@@ -10,7 +10,7 @@ class Payment < ApplicationRecord
   scope :search, lambda { |query|
     return all if query.blank?
 
-    where("description ILIKE :q", q: "%#{query}%")
+    where("description ILIKE :q or process ILIKE :q", q: "%#{query}%")
   }
 
   enum :reference_month, {
@@ -22,6 +22,7 @@ class Payment < ApplicationRecord
   validates :start_date, presence: true
   validates :end_date, presence: true
   validates :reference_month, presence: true
+  validates :process, format: { with: /\A\d+\z/ }, length: { maximum: 16 }, allow_blank: true
 
   validate :end_date_after_start_date
 

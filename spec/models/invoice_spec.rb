@@ -10,8 +10,6 @@ RSpec.describe Invoice, type: :model do
     it { is_expected.to validate_uniqueness_of(:identification) }
     it { is_expected.to validate_length_of(:identification).is_at_most(64) }
     it { is_expected.to validate_presence_of(:due_date) }
-    it { is_expected.to validate_presence_of(:status) }
-    it { is_expected.to define_enum_for(:status).with_values(pending: 1, paid: 2) }
   end
 
   describe "associations" do
@@ -32,58 +30,6 @@ RSpec.describe Invoice, type: :model do
       create(:invoice_commitment_note, invoice: invoice, commitment_note: second_note, used_value: 250)
 
       expect(invoice.reload.paid_value).to eq(Money.from_amount(350))
-    end
-  end
-
-  describe "#computed_status" do
-    let(:payment) { build(:payment, notice_date: notice_date) }
-    let(:invoice) { build(:invoice, payment: payment, status: status, due_date: due_date) }
-    let(:notice_date) { Date.current }
-    let(:due_date) { notice_date + 1.day }
-    let(:status) { :pending }
-
-    context "when status is pending" do
-      context "when due_date is after payment notice_date" do
-        let(:due_date) { notice_date + 1.day }
-
-        it "returns :overdue" do
-          expect(invoice.computed_status).to eq(:overdue)
-        end
-      end
-
-      context "when due_date is on or before payment notice_date" do
-        let(:due_date) { notice_date }
-
-        it "returns :pending" do
-          expect(invoice.computed_status).to eq(:pending)
-        end
-      end
-
-      context "when payment notice_date is nil" do
-        let(:notice_date) { nil }
-        let(:due_date) { Date.current - 1.day }
-
-        it "returns :pending" do
-          expect(invoice.computed_status).to eq(:pending)
-        end
-      end
-
-      context "when due_date is nil" do
-        let(:due_date) { nil }
-
-        it "returns :pending" do
-          expect(invoice.computed_status).to eq(:pending)
-        end
-      end
-    end
-
-    context "when status is paid" do
-      let(:status) { :paid }
-      let(:due_date) { notice_date - 1.day }
-
-      it "returns :paid even if overdue" do
-        expect(invoice.computed_status).to eq(:paid)
-      end
     end
   end
 end

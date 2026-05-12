@@ -57,7 +57,7 @@ class ContractPlan < ApplicationRecord
   validates :pca_code, format: { with: /\A\d+\z/, message: :invalid }, presence: true, length: { maximum: 4 },
                        uniqueness: { scope: :pca_year, message: :taken }
   validates :pca_year, format: { with: /\A\d+\z/, message: :invalid }, presence: true, length: { maximum: 4 }
-  validates :process, length: { maximum: 16 }
+  validates :process, format: { with: /\A\d+\z/ }, length: { maximum: 16 }, allow_blank: true
   validates :object_name, presence: true, length: { maximum: 80 }
   validates :description, presence: true, length: { maximum: 1024 }
   validates :justification, presence: true, length: { maximum: 1024 }

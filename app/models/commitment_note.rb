@@ -8,7 +8,7 @@ class CommitmentNote < ApplicationRecord
 
   enum :financial_resource_type, { custeio: 1, investimento: 2 }
 
-  validates :process, presence: true, length: { maximum: 16 }
+  validates :process, presence: true, format: { with: /\A\d+\z/ }, length: { maximum: 16 }
   validates :source_number, presence: true, length: { maximum: 64 }
   validates :action_identifier, presence: true, length: { maximum: 64 }
   validates :document_number, presence: true, uniqueness: true, length: { maximum: 64 }

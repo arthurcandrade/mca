@@ -20,7 +20,7 @@ RSpec.describe "Contracts Management", type: :system do
     it "displays base contract info correctly" do
       sign_in admin
       base_contract = create(:contract, contract_type: :contrato_base, additive_term_type: nil,
-                                        object_name: "Standard Contract", process: "1234/2024")
+                                        object_name: "Standard Contract", process: "12342024")
 
       visit contracts_path
 
@@ -35,7 +35,7 @@ RSpec.describe "Contracts Management", type: :system do
       base_contract = create(:contract, contract_type: :contrato_base)
       additive_contract = create(:contract, contract_type: :aditivo, additive_term_type: :prorrogacao_vigencia,
                                             base_contract: base_contract,
-                                            object_name: "Additive Contract", process: "5678/2024")
+                                            object_name: "Additive Contract", process: "56782024")
 
       visit contracts_path
 

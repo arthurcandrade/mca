@@ -61,6 +61,17 @@ RSpec.describe ContractPlan, type: :model do
       expect(plan).not_to be_valid
     end
 
+    it "validates format of process" do
+      plan_valid = build(:contract_plan, valid_attributes.merge(process: "123456"))
+      expect(plan_valid).to be_valid
+
+      plan_invalid = build(:contract_plan, valid_attributes.merge(process: "123-456"))
+      expect(plan_invalid).not_to be_valid
+
+      plan_alpha = build(:contract_plan, valid_attributes.merge(process: "abc"))
+      expect(plan_alpha).not_to be_valid
+    end
+
     it "requires new mandatory modal fields" do
       plan = described_class.new
       expect(plan).not_to be_valid
@@ -78,10 +89,10 @@ RSpec.describe ContractPlan, type: :model do
 
   describe ".search" do
     let!(:plan_a) do
-      create(:contract_plan, pca_code: "100", pca_year: "2025", process: "PROC001", object_name: "Computadores")
+      create(:contract_plan, pca_code: "100", pca_year: "2025", process: "001", object_name: "Computadores")
     end
     let!(:plan_b) do
-      create(:contract_plan, pca_code: "200", pca_year: "2026", process: "PROC002", object_name: "Cadeiras")
+      create(:contract_plan, pca_code: "200", pca_year: "2026", process: "002", object_name: "Cadeiras")
     end
 
     it "finds by pca_code" do
@@ -95,8 +106,8 @@ RSpec.describe ContractPlan, type: :model do
     end
 
     it "finds by process" do
-      expect(described_class.search("PROC001")).to include(plan_a)
-      expect(described_class.search("PROC001")).not_to include(plan_b)
+      expect(described_class.search("001")).to include(plan_a)
+      expect(described_class.search("001")).not_to include(plan_b)
     end
 
     it "finds by object_name ignoring case" do

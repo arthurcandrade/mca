@@ -25,6 +25,11 @@ RSpec.describe Payment, type: :model do
       expect(payment).not_to be_valid
       expect(payment.errors[:end_date]).to include("deve ser posterior à data de início")
     end
+
+    it { is_expected.to validate_length_of(:process).is_at_most(16) }
+    it { is_expected.to allow_value("123456").for(:process) }
+    it { is_expected.not_to allow_value("123-456").for(:process) }
+    it { is_expected.not_to allow_value("abc").for(:process) }
   end
 
   describe "associations" do

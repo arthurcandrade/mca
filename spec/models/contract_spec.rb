@@ -31,6 +31,9 @@ RSpec.describe Contract, type: :model do
 
     it { is_expected.to validate_presence_of(:process) }
     it { is_expected.to validate_length_of(:process).is_at_most(16) }
+    it { is_expected.to allow_value("123456").for(:process) }
+    it { is_expected.not_to allow_value("123-456").for(:process) }
+    it { is_expected.not_to allow_value("abc").for(:process) }
 
     describe "uniqueness of contract_plan_id" do
       it "does not allow two contracts to have the same contract_plan_id" do
@@ -254,7 +257,7 @@ RSpec.describe Contract, type: :model do
       end
 
       it "returns contracts matching the process number" do
-        contract = create(:contract, process: "123/2024")
+        contract = create(:contract, process: "1232024")
         expect(described_class.search("123")).to include(contract)
       end
     end

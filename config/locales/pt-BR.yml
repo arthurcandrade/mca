@@ -194,7 +194,7 @@ pt-BR:
         start_date: "Data de Início"
         end_date: "Data de Término"
         reference_month: "Referência"
-        process: "Processo"
+        process: "PROAD"
         dispatch: "Despacho"
         notice_date: "Data de Autuação"
       invoice_commitment_note:
@@ -203,8 +203,7 @@ pt-BR:
       invoice:
         identification: "Identificação da Fatura"
         paid_value: "Valor Pago"
-        due_date: "Vencimento Fatura"
-        status: "Status"
+        due_date: "Vencimento da Fatura"
       commitment_note:
         contract_id: "Contrato"
         process: "PROAD"
@@ -521,11 +520,6 @@ pt-BR:
         outubro: "Outubro"
         novembro: "Novembro"
         dezembro: "Dezembro"
-    invoice:
-      status:
-        pending: "Pendente"
-        paid: "Paga"
-        overdue: "Vencida"
     contract:
       contract_type:
         contrato_base: "Contrato Base"
