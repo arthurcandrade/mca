@@ -19,7 +19,7 @@ class Invoice < ApplicationRecord
   end
 
   def computed_status
-    return :overdue if pending? && due_date.present? && payment&.notice_date.present? && due_date < payment.notice_date
+    return :overdue if pending? && due_date.present? && payment&.notice_date.present? && payment.notice_date < due_date
 
     status.to_sym
   end

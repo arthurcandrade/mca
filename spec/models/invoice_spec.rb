@@ -43,15 +43,15 @@ RSpec.describe Invoice, type: :model do
     let(:status) { :pending }
 
     context "when status is pending" do
-      context "when due_date is before payment notice_date" do
-        let(:due_date) { notice_date - 1.day }
+      context "when due_date is after payment notice_date" do
+        let(:due_date) { notice_date + 1.day }
 
         it "returns :overdue" do
           expect(invoice.computed_status).to eq(:overdue)
         end
       end
 
-      context "when due_date is on or after payment notice_date" do
+      context "when due_date is on or before payment notice_date" do
         let(:due_date) { notice_date }
 
         it "returns :pending" do
