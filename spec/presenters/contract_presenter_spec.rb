@@ -23,8 +23,6 @@ RSpec.describe ContractPresenter, type: :presenter do
   let(:additive_presenter) { described_class.new(additive_contract) }
 
   before do
-    # Force the base contract to self-reference as per the model callback
-    base_contract.update_column(:base_contract_id, base_contract.id)
     additive_contract # ensures it is created
   end
 
@@ -44,16 +42,16 @@ RSpec.describe ContractPresenter, type: :presenter do
   end
 
   describe "payment and balance calculations" do
-    let(:payment_base) { create(:payment, contract: base_contract) }
-    let(:payment_additive) { create(:payment, contract: additive_contract) }
-
-    let(:cn_base) { create(:commitment_note, contract: base_contract, commited_value_cents: 40_000_00) }
-    let(:cn_additive) { create(:commitment_note, contract: additive_contract, commited_value_cents: 20_000_00) }
-
-    let(:invoice_base) { create(:invoice, payment: payment_base) }
-    let(:invoice_additive) { create(:invoice, payment: payment_additive) }
-
     before do
+      payment_base = create(:payment, contract: base_contract)
+      payment_additive = create(:payment, contract: additive_contract)
+
+      cn_base = create(:commitment_note, contract: base_contract, commited_value_cents: 40_000_00)
+      cn_additive = create(:commitment_note, contract: additive_contract, commited_value_cents: 20_000_00)
+
+      invoice_base = create(:invoice, payment: payment_base)
+      invoice_additive = create(:invoice, payment: payment_additive)
+
       create(:invoice_commitment_note, invoice: invoice_base, commitment_note: cn_base, used_value_cents: 10_000_00)
       create(:invoice_commitment_note, invoice: invoice_additive, commitment_note: cn_additive, used_value_cents: 5_000_00)
     end
@@ -105,7 +103,7 @@ RSpec.describe ContractPresenter, type: :presenter do
       end
 
       it "returns 0.0 if total value is 0" do
-        base_contract.update_column(:total_value_cents, 0)
+        allow(base_contract).to receive(:total_value_cents).and_return(0)
         expect(presenter.current_execution_percentage).to eq(0.0)
       end
     end
@@ -117,8 +115,7 @@ RSpec.describe ContractPresenter, type: :presenter do
       end
 
       it "returns 0.0 if global value is 0" do
-        base_contract.update_column(:total_value_cents, 0)
-        additive_contract.update_column(:total_value_cents, 0)
+        allow(presenter).to receive(:current_value).and_return(Money.new(0, "BRL"))
         expect(presenter.global_execution_percentage).to eq(0.0)
       end
     end

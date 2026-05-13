@@ -14,10 +14,10 @@ data: { turbo_frame: "_top" } %>
   </div>
 
   <div class="flex flex-col xl:flex-row gap-6 mb-8 items-stretch">
-    <div class="w-full xl:w-3/5">
+    <div class="w-full xl:w-1/2">
       <%= render "contract_details", contract: contract %>
     </div>
-    <div class="w-full xl:w-2/5">
+    <div class="w-full xl:w-1/2">
       <%= render "contract_financials", presenter: ContractPresenter.new(contract) %>
     </div>
   </div>

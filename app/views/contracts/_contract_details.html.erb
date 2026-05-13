@@ -63,6 +63,8 @@
         <dd class="mt-1 text-sm text-slate-900"><%= humanized_money_with_symbol(contract.monthly_value) %></dd>
       </div>
 
+      <div class="sm:col-span-2"></div>
+
       <div class="sm:col-span-1">
         <dt class="text-sm font-medium text-slate-700"><%= Contract.human_attribute_name(:created_at) %></dt>
         <dd class="mt-1 text-sm text-slate-900"><%= contract.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>

@@ -1,6 +1,6 @@
 <% if contract.persisted? %>
   <div class="flex flex-col xl:flex-row gap-6 mb-8 items-stretch">
-    <div class="w-full xl:w-3/5">
+    <div class="w-full xl:w-1/2">
       <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-visible h-full"
            data-controller="contract-form">
 <% else %>
@@ -75,7 +75,7 @@
         <% end %>
       </div>
 
-      <div class="sm:col-span-1">
+      <div class="sm:col-span-2">
         <%= form.label :start_date, Contract.human_attribute_name(:start_date), class: "block text-sm font-medium text-slate-700" %>
         <%= form.date_field :start_date, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white" %>
         <% if contract.errors[:start_date].any? %>
@@ -83,7 +83,7 @@
         <% end %>
       </div>
 
-      <div class="sm:col-span-1">
+      <div class="sm:col-span-2">
         <%= form.label :end_date, Contract.human_attribute_name(:end_date), class: "block text-sm font-medium text-slate-700" %>
         <%= form.date_field :end_date, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm bg-white" %>
         <% if contract.errors[:end_date].any? %>
@@ -91,7 +91,7 @@
         <% end %>
       </div>
 
-      <div class="sm:col-span-1">
+      <div class="sm:col-span-2">
         <%= form.label :total_value, Contract.human_attribute_name(:total_value), class: "block text-sm font-medium text-slate-700" %>
         <div class="mt-1 relative rounded-md shadow-sm w-full">
           <%= currency_field(form, :total_value, class: "block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm font-semibold text-green-700 bg-white") %>
@@ -101,7 +101,7 @@
         <% end %>
       </div>
 
-      <div class="sm:col-span-1">
+      <div class="sm:col-span-2">
         <%= form.label :monthly_value, Contract.human_attribute_name(:monthly_value), class: "block text-sm font-medium text-slate-700" %>
         <div class="mt-1 relative rounded-md shadow-sm w-full">
           <%= currency_field(form, :monthly_value,
@@ -136,7 +136,7 @@ class: "block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-5
 </div>
 <% if contract.persisted? %>
     </div>
-    <div class="w-full xl:w-2/5">
+    <div class="w-full xl:w-1/2">
       <%= render "contracts/contract_financials", presenter: ContractPresenter.new(contract) %>
     </div>
   </div>

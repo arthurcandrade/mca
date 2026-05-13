@@ -6,19 +6,13 @@ class ContractsController < ApplicationController
   before_action :set_supplier
   before_action :set_contract, only: %i[show edit update destroy]
 
-  def index # rubocop:disable Metrics/AbcSize
+  def index
     authorize Contract
-    @contracts = policy_scope(Contract).includes(:supplier)
-    @contracts = @contracts.where(supplier_id: @supplier.id) if @supplier
-    @contracts = @contracts.where(contract_type: params[:contract_type]) if params[:contract_type].present?
-
+    @contracts = fetch_contracts
     @contracts = apply_listing_filters(@contracts)
     @contracts = paginate(@contracts)
 
-    return unless params[:purpose] == "select"
-
-    render partial: "contracts/select_results",
-           locals: { contracts: @contracts, frame_id: params[:frame_id], query: params[:q] }
+    render_select_results if params[:purpose] == "select"
   end
 
   def show
@@ -70,6 +64,18 @@ class ContractsController < ApplicationController
   end
 
   private
+
+  def fetch_contracts
+    contracts = policy_scope(Contract).includes(:supplier)
+    contracts = contracts.where(supplier_id: @supplier.id) if @supplier
+    contracts = contracts.where(contract_type: params[:contract_type]) if params[:contract_type].present?
+    contracts
+  end
+
+  def render_select_results
+    render partial: "contracts/select_results",
+           locals: { contracts: @contracts, frame_id: params[:frame_id], query: params[:q] }
+  end
 
   def set_supplier
     @supplier = Supplier.find(params[:supplier_id]) if params[:supplier_id]
