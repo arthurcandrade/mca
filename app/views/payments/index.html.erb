@@ -29,7 +29,7 @@
       </div>
     <% end %>
 
-    <%= render "shared/ui_modal", id: "new-payment-modal", title: "Novo Pagamento", max_width: "sm:max-w-2xl", show: @payment&.errors&.any? do %>
+    <%= render "shared/ui_modal", id: "new-payment-modal", title: "Novo Pagamento para #{@contract.object_name}", max_width: "sm:max-w-2xl", show: @payment&.errors&.any? do %>
       <%= render "payments/form", payment: @payment, submit_text: "Salvar" %>
     <% end %>
 
@@ -110,7 +110,7 @@ class: "hover:text-blue-600 font-medium", data: { turbo: false } %>
                     </td>
                   <% end %>
                   <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
-                    <%= payment.start_date&.strftime("%d/%m/%Y") %> - <%= payment.end_date&.strftime("%d/%m/%Y") %>
+                    <%= payment.start_date&.strftime("%d/%m/%Y") %> a <%= payment.end_date&.strftime("%d/%m/%Y") %>
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
                     <%= payment.start_date && payment.end_date ? (payment.end_date - payment.start_date).to_i : "-" %>
