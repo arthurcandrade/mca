@@ -14,6 +14,7 @@ class Contract < ApplicationRecord
 
   has_many :payments, dependent: :destroy
   has_many :invoices, through: :payments
+  has_many :commitment_notes, dependent: :destroy
 
   enum :contract_type, {
     contrato_base: 1, aditivo: 2

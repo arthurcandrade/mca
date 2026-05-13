@@ -1,5 +1,12 @@
-<div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-visible mb-8"
-     data-controller="contract-form">
+<% if contract.persisted? %>
+  <div class="flex flex-col xl:flex-row gap-6 mb-8 items-stretch">
+    <div class="w-full xl:w-3/5">
+      <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-visible h-full"
+           data-controller="contract-form">
+<% else %>
+  <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-visible mb-8"
+       data-controller="contract-form">
+<% end %>
   <div class="bg-slate-50/50 px-6 py-4 flex justify-between items-center border-b border-slate-100">
     <div>
       <h3 class="text-lg leading-6 font-semibold text-slate-900">Detalhes do Contrato</h3>
@@ -84,8 +91,6 @@
         <% end %>
       </div>
 
-      <div class="sm:col-span-2"></div>
-
       <div class="sm:col-span-1">
         <%= form.label :total_value, Contract.human_attribute_name(:total_value), class: "block text-sm font-medium text-slate-700" %>
         <div class="mt-1 relative rounded-md shadow-sm w-full">
@@ -129,6 +134,13 @@ class: "block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-5
     </div>
   </div>
 </div>
+<% if contract.persisted? %>
+    </div>
+    <div class="w-full xl:w-2/5">
+      <%= render "contracts/contract_financials", presenter: ContractPresenter.new(contract) %>
+    </div>
+  </div>
+<% end %>
 
 <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-visible mb-8" data-controller="nested-form">
   <div class="bg-slate-50/50 px-6 py-4 flex justify-between items-center border-b border-slate-100">

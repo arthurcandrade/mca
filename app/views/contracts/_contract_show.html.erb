@@ -13,9 +13,16 @@ data: { turbo_frame: "_top" } %>
     </div>
   </div>
 
-  <%= render "contract_details", contract: contract %>
+  <div class="flex flex-col xl:flex-row gap-6 mb-8 items-stretch">
+    <div class="w-full xl:w-3/5">
+      <%= render "contract_details", contract: contract %>
+    </div>
+    <div class="w-full xl:w-2/5">
+      <%= render "contract_financials", presenter: ContractPresenter.new(contract) %>
+    </div>
+  </div>
 
-  <div class="mt-8 bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
+  <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
     <div class="bg-slate-50/50 px-6 py-4 flex justify-between items-center border-b border-slate-100">
       <div>
         <h2 class="text-lg leading-6 font-semibold text-slate-900">Membros da Gestão</h2>

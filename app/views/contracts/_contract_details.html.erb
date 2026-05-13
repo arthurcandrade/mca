@@ -1,4 +1,4 @@
-<div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden mb-8">
+<div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden h-full">
   <div class="bg-slate-50/50 px-6 py-4 flex justify-between items-center border-b border-slate-100">
     <div>
       <h3 class="text-lg leading-6 font-semibold text-slate-900">Detalhes do Contrato</h3>
@@ -61,11 +61,6 @@
       <div class="sm:col-span-1">
         <dt class="text-sm font-medium text-slate-700"><%= Contract.human_attribute_name(:monthly_value) %></dt>
         <dd class="mt-1 text-sm text-slate-900"><%= humanized_money_with_symbol(contract.monthly_value) %></dd>
-      </div>
-
-      <div class="sm:col-span-2">
-        <dt class="text-sm font-medium text-slate-700"><%= I18n.t("activerecord.attributes.invoice.paid_value") || "Valor Pago" %></dt>
-        <dd class="mt-1 text-sm font-semibold text-blue-700"><%= humanized_money_with_symbol(contract.paid_value) %></dd>
       </div>
 
       <div class="sm:col-span-1">

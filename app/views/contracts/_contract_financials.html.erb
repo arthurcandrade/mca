@@ -1,0 +1,72 @@
+<div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden h-full flex flex-col">
+  <div class="bg-slate-50/50 px-6 py-4 border-b border-slate-100 flex-shrink-0">
+    <h3 class="text-lg leading-6 font-semibold text-slate-900">Estatísticas Financeiras</h3>
+    <p class="mt-1 max-w-2xl text-sm text-slate-700">Valores e execução em tempo real.</p>
+  </div>
+
+  <div class="p-6 flex-1 flex flex-col space-y-8">
+    <div class="grid grid-cols-2 gap-4">
+      <% cards = [
+        { label: "Valor Atual", value: humanized_money_with_symbol(presenter.current_value), tooltip: "Soma do valor do contrato base com seus aditivos." },
+        { label: "Valor Inicial", value: humanized_money_with_symbol(presenter.initial_value), tooltip: "Valor original do contrato base." },
+        { label: "Pago Atual", value: humanized_money_with_symbol(presenter.current_paid_value), tooltip: "Total de pagamentos efetuados apenas neste contrato." },
+        { label: "Pago Acumulado", value: humanized_money_with_symbol(presenter.accumulated_paid_value), tooltip: "Total de pagamentos efetuados em todos os contratos (base e aditivos)." },
+        { label: "Saldo Atual", value: humanized_money_with_symbol(presenter.current_balance), tooltip: "Valor total deste contrato menos o Valor Pago Atual." },
+        { label: "Saldo Disponível", value: humanized_money_with_symbol(presenter.available_balance), tooltip: "Saldo Atual menos o valor reservado em empenhos não executados." }
+      ] %>
+
+      <% cards.each do |card| %>
+        <div class="bg-slate-50 rounded-lg p-4 relative border border-slate-100 flex flex-col items-center justify-center">
+          <div class="absolute top-2 right-2" data-controller="tooltip">
+            <button type="button" class="text-slate-400 hover:text-slate-600 focus:outline-none flex items-center justify-center" aria-label="Informação adicional" data-action="mouseenter->tooltip#show mouseleave->tooltip#hide focus->tooltip#show blur->tooltip#hide">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zM12 8.25h.008v.008H12V8.25z" />
+              </svg>
+            </button>
+
+            <!-- Tooltip Popup -->
+            <div data-tooltip-target="content" class="absolute z-10 invisible opacity-0 scale-95 transition-all duration-200 transform bottom-full right-0 mb-2 w-56 p-3 bg-slate-800 text-white text-sm rounded-md shadow-lg pointer-events-none text-center origin-bottom-right">
+              <%= card[:tooltip] %>
+              <div class="absolute w-3 h-3 bg-slate-800 transform rotate-45 right-1.5 -bottom-1.5"></div>
+            </div>
+          </div>
+
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 text-center"><%= card[:label] %></span>
+          <div class="text-xl font-bold text-slate-900 text-center"><%= card[:value] %></div>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="grid grid-cols-2 gap-8 mt-auto border-t border-slate-100 pt-8">
+      <% gauges = [
+        { label: "Execução Atual", percentage: presenter.current_execution_percentage, color: "#3b82f6" },
+        { label: "Execução Global", percentage: presenter.global_execution_percentage, color: "#8b5cf6" }
+      ] %>
+
+      <% gauges.each do |gauge| %>
+        <div class="flex flex-col items-center w-full">
+          <div class="relative w-full aspect-[2/1] overflow-hidden mb-3 max-w-[240px]">
+            <!-- Background track -->
+            <svg viewBox="0 0 100 50" class="absolute top-0 left-0 w-full h-full">
+              <path d="M 10 45 A 40 40 0 0 1 90 45" fill="none" stroke="#e2e8f0" stroke-width="10" />
+            </svg>
+
+            <!-- Progress track -->
+            <svg viewBox="0 0 100 50" class="absolute top-0 left-0 w-full h-full">
+              <% dasharray = 125.66 # Pi * radius 40 %>
+              <% dashoffset = dasharray * (1 - ([gauge[:percentage], 100].min / 100.0)) %>
+              <% dashoffset = 0 if dashoffset.negative? %>
+              <path d="M 10 45 A 40 40 0 0 1 90 45" fill="none" stroke="<%= gauge[:color] %>" stroke-width="10"
+                    stroke-dasharray="<%= dasharray %>" stroke-dashoffset="<%= dashoffset %>" style="transition: stroke-dashoffset 1s ease-in-out;" />
+            </svg>
+
+            <div class="absolute bottom-0 left-0 w-full text-center pb-2">
+              <span class="text-3xl font-extrabold text-slate-800"><%= number_with_precision(gauge[:percentage], precision: 1) %>%</span>
+            </div>
+          </div>
+          <span class="text-sm font-semibold text-slate-600 uppercase tracking-wide text-center block"><%= gauge[:label] %></span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
