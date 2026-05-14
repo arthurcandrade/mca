@@ -1,49 +1,83 @@
 <div id="payments_list">
   <% if payments.any? %>
     <div class="table-container border-0 shadow-none rounded-none">
-      <table class="modern-table">
-        <thead>
+      <table class="min-w-full divide-y divide-slate-100">
+        <thead class="bg-slate-50/80 border-b border-slate-200">
           <tr>
-            <th>#</th>
+            <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <%= Payment.human_attribute_name(:process) %>
+            </th>
             <% unless local_assigns[:hide_contract] %>
-              <th><%= Contract.model_name.human %></th>
+              <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                <%= Contract.model_name.human %>
+              </th>
             <% end %>
-            <th><%= Payment.human_attribute_name(:description) %></th>
-            <th><%= Invoice.model_name.human.pluralize %></th>
-            <th>Total</th>
-            <th class="w-32">Ações</th>
+            <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              Período
+            </th>
+            <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              Dias
+            </th>
+            <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              Referência
+            </th>
+            <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <%= Payment.human_attribute_name(:notice_date) %>
+            </th>
+            <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <%= Invoice.model_name.human.pluralize %>
+            </th>
+            <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              Total das Faturas
+            </th>
+            <th></th>
           </tr>
         </thead>
-        <tbody id="payments_tbody">
+        <tbody id="payments_tbody" class="bg-white divide-y divide-slate-100">
           <% payments.each_with_index do |payment, index| %>
-            <tr id="<%= dom_id(payment) %>" class="hover:bg-slate-50">
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900">#<%= index + 1 %></td>
+            <tr id="<%= dom_id(payment) %>" class="hover:bg-slate-50 transition-colors">
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="text-sm text-slate-700 font-mono bg-slate-100 px-2 py-1 rounded inline-flex"><%= payment.process %></div>
+              </td>
               <% unless local_assigns[:hide_contract] %>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
                   <%= link_to payment.contract.object_name.truncate(60), [payment.contract.supplier, payment.contract],
-  class: "hover:text-blue-600", data: { turbo: false } %>
+  class: "hover:text-blue-600 font-medium", data: { turbo: false } %>
                   <div class="text-xs text-slate-500"><%= payment.contract.supplier.name.truncate(60) %></div>
                 </td>
               <% end %>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-left text-slate-900"><%= payment.description %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-left text-slate-700"><%= payment.invoices.count %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-left text-slate-700"><%= humanized_money_with_symbol(payment.invoices_total_paid_value) %></td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm flex space-x-2">
-                <% if show_delete_action %>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
+                <%= payment.start_date&.strftime("%d/%m/%Y") %> a <%= payment.end_date&.strftime("%d/%m/%Y") %>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
+                <%= payment.start_date && payment.end_date ? (payment.end_date - payment.start_date).to_i : "-" %>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
+                <%= I18n.t("enums.payment.reference_month.#{payment.reference_month}") if payment.reference_month.present? %>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
+                <%= payment.notice_date&.strftime("%d/%m/%Y") %>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
+                <%= payment.invoices.count %>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
+                <%= humanized_money_with_symbol(payment.invoices_total_paid_value) %>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                <div class="flex justify-end space-x-2">
                   <%= link_to "Visualizar", [ payment.contract.supplier, payment.contract, payment ], class: "btn-view", data: { turbo_frame: "_top" } %>
-                  <% if policy(payment).destroy? %>
+                  <% if show_delete_action && policy(payment).destroy? %>
                     <button type="button"
                             class="btn-delete"
                             onclick="showModal(this.dataset.modalIdParam, { url: this.dataset.modalUrlParam, message: this.dataset.modalMessageParam })"
                             data-modal-id-param="deleteModal"
                             data-modal-url-param="<%= supplier_contract_payment_path(payment.contract.supplier, payment.contract, payment) %>"
-                            data-modal-message-param="Tem certeza que deseja excluir o Pagamento #<%= index + 1 %>?">
+                            data-modal-message-param="Tem certeza que deseja excluir o Pagamento <%= payment.process %>?">
                       Excluir
                     </button>
                   <% end %>
-                <% else %>
-                  <%= link_to "Visualizar", [ payment.contract.supplier, payment.contract, payment ], class: "btn-view", data: { turbo_frame: "_top" } %>
-                <% end %>
+                </div>
               </td>
             </tr>
           <% end %>

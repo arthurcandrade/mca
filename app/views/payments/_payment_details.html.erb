@@ -24,7 +24,7 @@
         </div>
         <div class="sm:col-span-1">
           <dt class="text-sm font-medium text-slate-700"><%= Payment.human_attribute_name(:process) %></dt>
-          <dd class="mt-1 text-sm font-semibold text-slate-900 bg-slate-100 uppercase tracking-wide inline-flex px-2 py-1 rounded"><%= payment.process %></dd>
+          <dd class="mt-1"><div class="text-sm text-slate-700 font-mono bg-slate-100 px-2 py-1 rounded inline-flex"><%= payment.process %></div></dd>
         </div>
         <div class="sm:col-span-1">
           <dt class="text-sm font-medium text-slate-700"><%= Payment.human_attribute_name(:dispatch) %></dt>

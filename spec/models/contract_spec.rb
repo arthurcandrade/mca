@@ -234,18 +234,6 @@ RSpec.describe Contract, type: :model do
       end
     end
 
-    describe ".ordered_by_active_and_process" do
-      it "orders by active status and then by process descending" do
-        c1 = create(:contract, start_date: 1.month.ago, end_date: 1.month.from_now, process: "10")
-        c2 = create(:contract, start_date: 1.month.ago, end_date: 1.month.from_now, process: "20")
-        c3 = create(:contract, start_date: 1.year.ago, end_date: 6.months.ago, process: "30")
-
-        results = described_class.ordered_by_active_and_process.to_a
-        expect(results.index(c2)).to be < results.index(c1)
-        expect(results.index(c1)).to be < results.index(c3)
-      end
-    end
-
     describe ".search" do
       it "returns contracts matching the object name" do
         c = create(:contract, object_name: "Limpeza")

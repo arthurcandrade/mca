@@ -11,7 +11,7 @@
       <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
         <div class="sm:col-span-2">
           <dt class="text-sm font-medium text-slate-700"><%= Supplier.human_attribute_name(:document_identifier) %></dt>
-          <dd class="mt-1 text-sm font-semibold text-slate-900 bg-slate-100 tracking-wide inline-flex px-2 py-1 rounded"><%= supplier.formatted_document_identifier %></dd>
+          <dd class="mt-1 text-sm text-slate-900 bg-slate-100 tracking-wide inline-flex px-2 py-1 rounded"><%= supplier.formatted_document_identifier %></dd>
         </div>
 
         <div class="sm:col-span-2">
@@ -53,7 +53,7 @@
         <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-3">
           <div class="sm:col-span-1">
             <dt class="text-sm font-medium text-slate-700"><%= SupplierAddress.human_attribute_name(:postal_code) %></dt>
-            <dd class="mt-1 text-sm font-semibold text-slate-900 tracking-wide"><%= supplier.supplier_address.formatted_postal_code %></dd>
+            <dd class="mt-1 text-sm text-slate-900 tracking-wide"><%= supplier.supplier_address.formatted_postal_code %></dd>
           </div>
 
           <div class="sm:col-span-1">

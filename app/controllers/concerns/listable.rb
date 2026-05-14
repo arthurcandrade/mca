@@ -66,14 +66,11 @@ module Listable
 
   def valid_sort_column?(relation, column)
     relation.model.column_names.include?(column) ||
-      relation.respond_to?(:ordered_by_active_and_process) ||
       relation.respond_to?(:ordered_by_active_and_name)
   end
 
   def apply_status_sorting(relation)
-    if relation.respond_to?(:ordered_by_active_and_process)
-      relation.ordered_by_active_and_process
-    elsif relation.respond_to?(:ordered_by_active_and_name)
+    if relation.respond_to?(:ordered_by_active_and_name)
       relation.ordered_by_active_and_name
     else
       relation

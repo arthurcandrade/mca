@@ -17,7 +17,7 @@
             <div class="relative sm:w-[calc(50%-0.375rem)]">
               <%= form.text_field :document_identifier,
                   value: supplier.formatted_document_identifier || supplier.document_identifier,
-                  class: "block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm font-semibold tracking-wide bg-white pr-10",
+                  class: "block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm tracking-wide bg-white pr-10",
                   data: { controller: "cnpj-mask", action: "input->cnpj-search#SearchCnpj" } %>
 
               <div data-cnpj-search-target="loader" class="hidden absolute inset-y-0 right-0 py-2 pr-3 flex items-center pointer-events-none">
@@ -81,7 +81,7 @@
             <%= address_form.label :postal_code, SupplierAddress.human_attribute_name(:postal_code), class: "block text-sm font-medium text-slate-700" %>
             <%= address_form.text_field :postal_code,
                 value: address_form.object.formatted_postal_code || address_form.object.postal_code,
-                class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm font-semibold tracking-wide",
+                class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm tracking-wide",
                 data: { controller: "cep-mask", cnpj_search_target: "postalCode" } %>
             <% if address_form.object.errors[:postal_code].any? %>
               <p class="mt-1 text-sm text-red-600"><%= address_form.object.errors[:postal_code].first %></p>

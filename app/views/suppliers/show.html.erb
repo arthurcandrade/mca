@@ -25,7 +25,7 @@
 
     <div>
       <%= render partial: "contracts/list",
-locals: { contracts: @supplier.contracts.ordered_by_active_and_process.reject(&:new_record?) } %>
+locals: { contracts: @supplier.contracts.order(:id).reject(&:new_record?) } %>
     </div>
   </div>
 

@@ -33,7 +33,7 @@
 
   <div class="sm:col-span-1">
     <%= form.label :process, Payment.human_attribute_name(:process), class: "block text-sm font-medium text-slate-700" %>
-    <%= form.text_field :process, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm font-semibold uppercase tracking-wide bg-white" %>
+    <%= form.text_field :process, class: "mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm uppercase tracking-wide bg-white" %>
     <% if payment.errors[:process].any? %>
       <p class="mt-1 text-sm text-red-600"><%= payment.errors[:process].first %></p>
     <% end %>

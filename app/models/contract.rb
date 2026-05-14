@@ -52,10 +52,6 @@ class Contract < ApplicationRecord
   scope :expiring, -> { where("CURRENT_DATE BETWEEN (contracts.end_date - INTERVAL '60 days') AND contracts.end_date") }
   scope :finished, -> { where("CURRENT_DATE > contracts.end_date") }
 
-  scope :ordered_by_active_and_process, lambda {
-    order(Arel.sql("CASE WHEN CURRENT_DATE BETWEEN start_date AND end_date THEN 0 ELSE 1 END"), process: :desc)
-  }
-
   scope :search, lambda { |query|
     return all if query.blank?
 

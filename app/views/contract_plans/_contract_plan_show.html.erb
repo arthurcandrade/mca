@@ -54,9 +54,9 @@ class: "btn-warning", data: { turbo_frame: "_top" } %>
                 <td class="text-sm text-slate-700"><%= member.team_member.email %></td>
                 <td>
                   <% if member.team_member.active? %>
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Ativo</span>
+                    <span class="inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20">Ativo</span>
                   <% else %>
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">Inativo</span>
+                    <span class="inline-flex items-center rounded-md bg-red-50 px-2 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/10">Inativo</span>
                   <% end %>
                 </td>
               </tr>

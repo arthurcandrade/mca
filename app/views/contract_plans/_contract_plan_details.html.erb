@@ -5,7 +5,7 @@
       <p class="mt-1 max-w-2xl text-sm text-slate-700">Informações centrais definidas na origem da demanda.</p>
     </div>
     <div>
-      <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border <%= priority_level_badge_class(contract_plan.priority_level) %>">
+      <span class="<%= priority_level_badge_class(contract_plan.priority_level) %>">
         Prioridade: <%= contract_plan.priority_level ? I18n.t("activerecord.attributes.contract_plan.priority_levels.#{contract_plan.priority_level}") : "N/A" %>
       </span>
     </div>
@@ -35,7 +35,7 @@
 
       <div class="sm:col-span-1">
         <dt class="text-sm font-medium text-slate-700"><%= ContractPlan.human_attribute_name(:process) %></dt>
-        <dd class="mt-1 text-sm font-semibold text-slate-900 bg-slate-100 uppercase tracking-wide inline-flex px-2 py-1 rounded"><%= contract_plan.process %></dd>
+        <dd class="mt-1"><div class="text-sm text-slate-700 font-mono bg-slate-100 px-2 py-1 rounded inline-flex"><%= contract_plan.process %></div></dd>
       </div>
 
       <div class="sm:col-span-1">
@@ -56,7 +56,7 @@
       <div class="sm:col-span-1">
         <dt class="text-sm font-medium text-slate-700"><%= ContractPlan.human_attribute_name(:contract_model) %></dt>
         <dd class="mt-1">
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold border <%= contract_model_badge_class(contract_plan.contract_model) %>">
+            <span class="<%= contract_model_badge_class(contract_plan.contract_model) %>">
             <%= contract_plan.contract_model ? I18n.t("activerecord.attributes.contract_plan.contract_models.#{contract_plan.contract_model}") : "" %>
           </span>
         </dd>
@@ -99,7 +99,7 @@
           <div class="sm:col-span-1">
             <dt class="text-sm font-medium text-slate-700"><%= ContractPlan.human_attribute_name(:step) %></dt>
             <dd class="mt-1">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold border <%= step_badge_class(contract_plan.step) %>">
+                <span class="<%= step_badge_class(contract_plan.step) %>">
                 <%= contract_plan.step ? I18n.t("activerecord.attributes.contract_plan.steps.#{contract_plan.step}") : "-" %>
               </span>
             </dd>
@@ -108,7 +108,7 @@
           <div class="sm:col-span-1">
             <dt class="text-sm font-medium text-slate-700"><%= ContractPlan.human_attribute_name(:status) %></dt>
             <dd class="mt-1">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold border <%= status_badge_class(contract_plan.status) %>">
+                <span class="<%= status_badge_class(contract_plan.status) %>">
                 <%= contract_plan.status ? I18n.t("activerecord.attributes.contract_plan.statuses.#{contract_plan.status}") : "-" %>
               </span>
             </dd>

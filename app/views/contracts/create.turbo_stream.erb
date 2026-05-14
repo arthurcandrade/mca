@@ -1,5 +1,5 @@
 <%= turbo_stream.replace "supplier_contracts_list", partial: "contracts/list", 
-locals: { contracts: @supplier.contracts.ordered_by_active_and_process.reject(&:new_record?) } %>
+locals: { contracts: @supplier.contracts.order(:id).reject(&:new_record?) } %>
 <%= turbo_stream.append "flash-messages" do %>
   <div data-controller="event-dispatcher" data-event-dispatcher-name-value="modal:hide-all"></div>
 <% end %>
