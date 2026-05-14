@@ -212,18 +212,19 @@ RSpec.describe Contract, type: :model do
     let!(:active_contract) { create(:contract, start_date: 1.month.ago, end_date: 4.months.from_now) }
     let!(:finished_contract) { create(:contract, start_date: 2.months.ago, end_date: 1.month.ago) }
     let!(:expiring_contract) { create(:contract, start_date: 1.year.ago, end_date: 30.days.from_now) }
+    let!(:future_contract) { create(:contract, start_date: 1.month.from_now, end_date: 45.days.from_now) }
 
     describe ".in_execution" do
       it "returns only contracts in execution" do
         expect(described_class.in_execution).to include(active_contract, expiring_contract)
-        expect(described_class.in_execution).not_to include(finished_contract)
+        expect(described_class.in_execution).not_to include(finished_contract, future_contract)
       end
     end
 
     describe ".expiring" do
       it "returns only expiring contracts" do
         expect(described_class.expiring).to include(expiring_contract)
-        expect(described_class.expiring).not_to include(active_contract, finished_contract)
+        expect(described_class.expiring).not_to include(active_contract, finished_contract, future_contract)
       end
     end
 

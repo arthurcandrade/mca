@@ -36,6 +36,7 @@ module Listable
       "inactive" => :inactive,
       "in_execution" => :in_execution,
       "finished" => :finished,
+      "expiring" => :expiring,
       "status_andamento" => :status_andamento,
       "status_sobrestado" => :status_sobrestado,
       "status_gestao" => :status_gestao,

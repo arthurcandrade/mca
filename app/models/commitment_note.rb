@@ -30,6 +30,10 @@ class CommitmentNote < ApplicationRecord
     joins(:contract).merge(Contract.finished).distinct
   }
 
+  scope :expiring, lambda {
+    joins(:contract).merge(Contract.expiring).distinct
+  }
+
   validate :reserved_value_cannot_be_greater_than_commited_value
 
   monetize :commited_value_cents

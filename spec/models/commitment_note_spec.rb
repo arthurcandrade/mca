@@ -45,14 +45,16 @@ RSpec.describe CommitmentNote, type: :model do
 
   describe "scopes" do
     let(:supplier) { create(:supplier) }
-    let(:active_contract) { create(:contract, supplier: supplier, start_date: 1.month.ago, end_date: 1.month.from_now) }
+    let(:active_contract) { create(:contract, supplier: supplier, start_date: 1.month.ago, end_date: 4.months.from_now) }
     let(:finished_contract) { create(:contract, supplier: supplier, start_date: 2.months.ago, end_date: 1.month.ago) }
+    let(:expiring_contract) { create(:contract, supplier: supplier, start_date: 1.year.ago, end_date: 30.days.from_now) }
     let!(:note_active) { create(:commitment_note, contract: active_contract) }
     let!(:note_finished) { create(:commitment_note, contract: finished_contract) }
+    let!(:note_expiring) { create(:commitment_note, contract: expiring_contract) }
 
     describe ".in_execution" do
       it "includes notes linked to active contracts" do
-        expect(described_class.in_execution).to include(note_active)
+        expect(described_class.in_execution).to include(note_active, note_expiring)
       end
 
       it "excludes notes linked to finished contracts" do
@@ -66,7 +68,17 @@ RSpec.describe CommitmentNote, type: :model do
       end
 
       it "excludes notes linked to active contracts" do
-        expect(described_class.finished).not_to include(note_active)
+        expect(described_class.finished).not_to include(note_active, note_expiring)
+      end
+    end
+
+    describe ".expiring" do
+      it "includes notes linked to expiring contracts" do
+        expect(described_class.expiring).to include(note_expiring)
+      end
+
+      it "excludes notes linked to active or finished contracts" do
+        expect(described_class.expiring).not_to include(note_active, note_finished)
       end
     end
 

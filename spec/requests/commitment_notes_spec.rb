@@ -54,4 +54,32 @@ RSpec.describe "CommitmentNotes", type: :request do
       expect(note_record.compressed_allocation).to eq("DOT-123")
     end
   end
+
+  describe "GET /commitment_notes" do
+    let!(:active_contract) { create(:contract, object_name: "Active", start_date: 1.month.ago, end_date: 4.months.from_now) }
+    let!(:expiring_contract) { create(:contract, object_name: "Expiring", start_date: 1.year.ago, end_date: 30.days.from_now) }
+    let!(:finished_contract) { create(:contract, object_name: "Finished", start_date: 2.months.ago, end_date: 1.month.ago) }
+
+    let!(:note_active) { create(:commitment_note, contract: active_contract, document_number: "NOTE-ACTIVE") }
+    let!(:note_expiring) { create(:commitment_note, contract: expiring_contract, document_number: "NOTE-EXPIRING") }
+    let!(:note_finished) { create(:commitment_note, contract: finished_contract, document_number: "NOTE-FINISHED") }
+
+    it "filters by status (in_execution)" do
+      get commitment_notes_path, params: { status: "in_execution" }
+      expect(response.body).to include("NOTE-ACTIVE", "NOTE-EXPIRING")
+      expect(response.body).not_to include("NOTE-FINISHED")
+    end
+
+    it "filters by status (expiring)" do
+      get commitment_notes_path, params: { status: "expiring" }
+      expect(response.body).to include("NOTE-EXPIRING")
+      expect(response.body).not_to include("NOTE-ACTIVE", "NOTE-FINISHED")
+    end
+
+    it "filters by status (finished)" do
+      get commitment_notes_path, params: { status: "finished" }
+      expect(response.body).to include("NOTE-FINISHED")
+      expect(response.body).not_to include("NOTE-ACTIVE", "NOTE-EXPIRING")
+    end
+  end
 end

@@ -49,7 +49,7 @@ class Contract < ApplicationRecord
   after_save :set_self_as_base_contract, if: -> { contrato_base? && base_contract_id != id }
 
   scope :in_execution, -> { where("CURRENT_DATE BETWEEN contracts.start_date AND contracts.end_date") }
-  scope :expiring, -> { where("CURRENT_DATE BETWEEN (contracts.end_date - INTERVAL '60 days') AND contracts.end_date") }
+  scope :expiring, -> { in_execution.where("CURRENT_DATE >= (contracts.end_date - INTERVAL '60 days')") }
   scope :finished, -> { where("CURRENT_DATE > contracts.end_date") }
 
   scope :search, lambda { |query|
@@ -69,9 +69,7 @@ class Contract < ApplicationRecord
   end
 
   def expiring?
-    return false unless end_date
-
-    Date.current.between?(end_date - 60.days, end_date)
+    active? && Date.current >= (end_date - 60.days)
   end
 
   def finished?
