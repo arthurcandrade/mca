@@ -9,12 +9,12 @@ class CommitmentNote < ApplicationRecord
   enum :financial_resource_type, { custeio: 1, investimento: 2 }
 
   validates :process, presence: true, format: { with: /\A\d+\z/ }, length: { maximum: 16 }
-  validates :source_number, presence: true, length: { maximum: 64 }
-  validates :action_identifier, presence: true, length: { maximum: 64 }
-  validates :document_number, presence: true, uniqueness: true, length: { maximum: 64 }
+  validates :source_number, presence: true, length: { maximum: 50 }
+  validates :action_identifier, presence: true, length: { maximum: 50 }
+  validates :document_number, presence: true, uniqueness: true, length: { maximum: 50 }
   validates :commited_value, presence: true, numericality: { greater_than: 0 }
-  validates :expense_nature, presence: true, length: { maximum: 64 }
-  validates :nature_description, presence: true, length: { maximum: 64 }
+  validates :expense_nature, presence: true, length: { maximum: 50 }
+  validates :nature_description, presence: true, length: { maximum: 50 }
 
   scope :search, lambda { |query|
     return all if query.blank?

@@ -7,9 +7,9 @@ class TeamMember < ApplicationRecord
   has_many :management_team_members, dependent: :destroy
   has_many :planning_team_members, dependent: :destroy
 
-  validates :name, presence: true
-  validates :registration, presence: true, uniqueness: true
-  validates :email, presence: true, uniqueness: true, format: { with: URI::MailTo::EMAIL_REGEXP, message: :invalid_email }
+  validates :name, presence: true, length: { maximum: 100 }
+  validates :registration, presence: true, uniqueness: true, length: { maximum: 20 }
+  validates :email, presence: true, uniqueness: true, length: { maximum: 100 }, format: { with: URI::MailTo::EMAIL_REGEXP }
   scope :search, lambda { |query|
     return all if query.blank?
 

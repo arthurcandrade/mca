@@ -9,9 +9,9 @@ class User < ApplicationRecord
   has_many :assignments, dependent: :destroy
   has_many :roles, through: :assignments
 
-  validates :name, presence: true
-  validates :registration, presence: true, uniqueness: true
-  validates :email, format: { with: URI::MailTo::EMAIL_REGEXP, message: :invalid_email }
+  validates :name, presence: true, length: { maximum: 100 }
+  validates :registration, presence: true, uniqueness: true, length: { maximum: 16 }
+  validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP, message: :invalid_email }
 
   def role?(role_slug)
     roles.exists?(slug: role_slug)

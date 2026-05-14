@@ -8,7 +8,7 @@ class Invoice < ApplicationRecord
 
   accepts_nested_attributes_for :invoice_commitment_notes, allow_destroy: true
 
-  validates :identification, presence: true, uniqueness: true, length: { maximum: 64 }
+  validates :identification, presence: true, uniqueness: true, length: { maximum: 50 }
   validates :due_date, presence: true
 
   def paid_value

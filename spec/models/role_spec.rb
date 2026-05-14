@@ -15,5 +15,7 @@ RSpec.describe Role, type: :model do
     it { is_expected.to validate_presence_of(:slug) }
 
     it { is_expected.to validate_uniqueness_of(:slug) }
+    it { is_expected.to validate_length_of(:name).is_at_most(20) }
+    it { is_expected.to validate_length_of(:slug).is_at_most(20) }
   end
 end

@@ -31,7 +31,7 @@ class Contract < ApplicationRecord
   validates :end_date, presence: true
   validates :contract_type, presence: true
   validates :object_name, presence: true, length: { maximum: 80 }
-  validates :description, presence: true, length: { maximum: 1024 }
+  validates :description, presence: true, length: { maximum: 500 }
   validates :process, presence: true, format: { with: /\A\d+\z/ }, length: { maximum: 16 }
   validates :notice_number, presence: true, length: { maximum: 16 }
   validates :total_value, presence: true, numericality: { greater_than: 0 }

@@ -17,6 +17,8 @@ RSpec.describe User, type: :model do
 
     it { is_expected.to validate_uniqueness_of(:registration) }
     it { is_expected.to validate_uniqueness_of(:email).case_insensitive }
+    it { is_expected.to validate_length_of(:name).is_at_most(100) }
+    it { is_expected.to validate_length_of(:registration).is_at_most(16) }
 
     it "is valid with a @tjgo.jus.br email" do
       user = build(:user, email: "valid.user@tjgo.jus.br")

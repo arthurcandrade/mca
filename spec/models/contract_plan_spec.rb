@@ -30,13 +30,9 @@ RSpec.describe ContractPlan, type: :model do
       expect(plan.errors[:description]).to be_present
     end
 
-    it "validates length of object_name" do
-      plan_short = build(:contract_plan, valid_attributes.merge(object_name: "a"))
-      expect(plan_short).to be_valid
-
-      plan_long = build(:contract_plan, valid_attributes.merge(object_name: "a" * 81))
-      expect(plan_long).not_to be_valid
-    end
+    it { is_expected.to validate_length_of(:object_name).is_at_most(50) }
+    it { is_expected.to validate_length_of(:description).is_at_most(100) }
+    it { is_expected.to validate_length_of(:justification).is_at_most(500) }
 
     it "validates numericality of estimated_value" do
       plan = build(:contract_plan, valid_attributes.merge(estimated_value: 0))

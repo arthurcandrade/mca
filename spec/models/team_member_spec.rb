@@ -39,6 +39,10 @@ RSpec.describe TeamMember, type: :model do
       expect(member).not_to be_valid
       expect(member.errors[:email]).to include("já está em uso")
     end
+
+    it { is_expected.to validate_length_of(:name).is_at_most(100) }
+    it { is_expected.to validate_length_of(:registration).is_at_most(20) }
+    it { is_expected.to validate_length_of(:email).is_at_most(100) }
   end
 
   describe "associations" do

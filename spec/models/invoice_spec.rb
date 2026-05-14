@@ -8,7 +8,7 @@ RSpec.describe Invoice, type: :model do
 
     it { is_expected.to validate_presence_of(:identification) }
     it { is_expected.to validate_uniqueness_of(:identification) }
-    it { is_expected.to validate_length_of(:identification).is_at_most(64) }
+    it { is_expected.to validate_length_of(:identification).is_at_most(50) }
     it { is_expected.to validate_presence_of(:due_date) }
   end
 

@@ -28,7 +28,8 @@ class SupplierContactsController < ApplicationController
     if @supplier_contact.save
       render_turbo_flash(t(".success"))
     else
-      render_turbo_flash(nil, @supplier_contact.errors.full_messages.to_sentence)
+      prepare_contacts_data
+      render :index, status: :unprocessable_content
     end
   end
 
@@ -37,7 +38,8 @@ class SupplierContactsController < ApplicationController
     if @supplier_contact.update(supplier_contact_params)
       render_turbo_flash(t(".success"))
     else
-      render_turbo_flash(nil, @supplier_contact.errors.full_messages.to_sentence)
+      prepare_contacts_data
+      render :index, status: :unprocessable_content
     end
   end
 

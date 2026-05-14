@@ -13,16 +13,16 @@ RSpec.describe CommitmentNote, type: :model do
     it { is_expected.to validate_uniqueness_of(:document_number) }
     it { is_expected.to validate_numericality_of(:commited_value).is_greater_than(0) }
     it { is_expected.to validate_presence_of(:expense_nature) }
-    it { is_expected.to validate_length_of(:expense_nature).is_at_most(64) }
+    it { is_expected.to validate_length_of(:expense_nature).is_at_most(50) }
     it { is_expected.to validate_presence_of(:nature_description) }
-    it { is_expected.to validate_length_of(:nature_description).is_at_most(64) }
+    it { is_expected.to validate_length_of(:nature_description).is_at_most(50) }
     it { is_expected.to validate_length_of(:process).is_at_most(16) }
     it { is_expected.to allow_value("123456").for(:process) }
     it { is_expected.not_to allow_value("123-456").for(:process) }
     it { is_expected.not_to allow_value("abc").for(:process) }
-    it { is_expected.to validate_length_of(:source_number).is_at_most(64) }
-    it { is_expected.to validate_length_of(:action_identifier).is_at_most(64) }
-    it { is_expected.to validate_length_of(:document_number).is_at_most(64) }
+    it { is_expected.to validate_length_of(:source_number).is_at_most(50) }
+    it { is_expected.to validate_length_of(:action_identifier).is_at_most(50) }
+    it { is_expected.to validate_length_of(:document_number).is_at_most(50) }
 
     context "with custom validations" do
       it "validates that reserved_value cannot be greater than commited_value" do
