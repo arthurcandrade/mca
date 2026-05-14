@@ -6,7 +6,7 @@
     <%= team_member.registration %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700 text-left">
-    <%= [team_member.job_title&.name, team_member.department&.name].compact.join(" / ").presence || "-" %>
+    <%= [team_member.job_title&.name, team_member.department&.name].compact.join(" / ").presence %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
     <%= team_member.email %>

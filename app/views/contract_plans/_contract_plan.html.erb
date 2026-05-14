@@ -1,6 +1,6 @@
 <tr id="<%= dom_id(plan) %>" class="hover:bg-slate-50 transition-colors">
   <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-slate-700">
-    <span class="bg-slate-100 px-2 py-1 rounded"><%= plan.process.presence || "-" %></span>
+    <span class="bg-slate-100 px-2 py-1 rounded"><%= plan.process.presence %></span>
   </td>
   <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-700">
     <%= plan.pca_code && plan.pca_year ? "#{plan.pca_code}/#{plan.pca_year}" : "-" %>
@@ -11,7 +11,7 @@
     </div>
   </td>
   <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
-    <%= plan.department&.name || "-" %>
+    <%= plan.department&.name %>
   </td>
   <td class="px-6 py-4 whitespace-nowrap">
     <span class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset <%= status_badge_class(plan.status) %>">

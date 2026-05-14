@@ -50,7 +50,7 @@ class: "btn-warning", data: { turbo_frame: "_top" } %>
               <tr>
                 <td class="text-sm text-slate-900"><%= member.plan_role.humanize %></td>
                 <td class="text-sm text-slate-900"><%= member.team_member.name %> (<%= member.team_member.registration %>)</td>
-                <td class="text-sm text-slate-700"><%= [ member.team_member.job_title&.name, member.team_member.department&.name ].compact.join(" / ").presence || "-" %></td>
+                <td class="text-sm text-slate-700"><%= [ member.team_member.job_title&.name, member.team_member.department&.name ].compact.join(" / ").presence %></td>
                 <td class="text-sm text-slate-700"><%= member.team_member.email %></td>
                 <td>
                   <% if member.team_member.active? %>
