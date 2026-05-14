@@ -44,6 +44,8 @@ class ContractPlan < ApplicationRecord
   attribute :am_step, :integer, default: 0
   attribute :am_step_range, :integer, default: 3
 
+  scope :by_department, ->(department_id) { where(department_id: department_id) }
+
   scope :search, lambda { |query|
     return all if query.blank?
 

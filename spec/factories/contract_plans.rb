@@ -2,7 +2,7 @@
 
 FactoryBot.define do
   factory :contract_plan do
-    pca_code { "123" }
+    sequence(:pca_code) { |n| n.to_s.rjust(4, "0") }
     pca_year { "2026" }
     object_name { "Test Object" }
     process { "001" }

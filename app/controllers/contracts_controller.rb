@@ -66,6 +66,12 @@ class ContractsController < ApplicationController
 
   private
 
+  def apply_listing_filters(relation)
+    filtered = super
+    filtered = filtered.by_department(params[:department_id]) if params[:department_id].present?
+    filtered
+  end
+
   def fetch_contracts
     contracts = policy_scope(Contract).includes(:supplier)
     contracts = contracts.where(supplier_id: @supplier.id) if @supplier

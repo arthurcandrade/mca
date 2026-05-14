@@ -66,20 +66,20 @@ RSpec.describe "CommitmentNotes", type: :request do
 
     it "filters by status (in_execution)" do
       get commitment_notes_path, params: { status: "in_execution" }
-      expect(response.body).to include("NOTE-ACTIVE", "NOTE-EXPIRING")
-      expect(response.body).not_to include("NOTE-FINISHED")
+      expect(response.body).to include(note_active.document_number, note_expiring.document_number)
+      expect(response.body).not_to include(note_finished.document_number)
     end
 
     it "filters by status (expiring)" do
       get commitment_notes_path, params: { status: "expiring" }
-      expect(response.body).to include("NOTE-EXPIRING")
-      expect(response.body).not_to include("NOTE-ACTIVE", "NOTE-FINISHED")
+      expect(response.body).to include(note_expiring.document_number)
+      expect(response.body).not_to include(note_active.document_number, note_finished.document_number)
     end
 
     it "filters by status (finished)" do
       get commitment_notes_path, params: { status: "finished" }
-      expect(response.body).to include("NOTE-FINISHED")
-      expect(response.body).not_to include("NOTE-ACTIVE", "NOTE-EXPIRING")
+      expect(response.body).to include(note_finished.document_number)
+      expect(response.body).not_to include(note_active.document_number, note_expiring.document_number)
     end
   end
 end

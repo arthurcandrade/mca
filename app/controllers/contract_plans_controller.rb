@@ -57,10 +57,19 @@ class ContractPlansController < ApplicationController
   private
 
   def apply_listing_filters(relation)
-    scope = super
-    scope = scope.where(step: params[:step]) if params[:step].present?
-    scope = scope.where(pca_year: params[:pca_year]) if params[:pca_year].present?
-    scope
+    filtered = super
+    apply_pca_filters(filtered)
+  end
+
+  def apply_pca_filters(relation)
+    relation = relation.by_department(params[:department_id]) if params[:department_id].present?
+    apply_step_and_year_filters(relation)
+  end
+
+  def apply_step_and_year_filters(relation)
+    relation = relation.where(step: params[:step]) if params[:step].present?
+    relation = relation.where(pca_year: params[:pca_year]) if params[:pca_year].present?
+    relation
   end
 
   def apply_sorting(relation)

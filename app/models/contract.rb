@@ -51,6 +51,9 @@ class Contract < ApplicationRecord
   scope :in_execution, -> { where("CURRENT_DATE BETWEEN contracts.start_date AND contracts.end_date") }
   scope :expiring, -> { in_execution.where("CURRENT_DATE >= (contracts.end_date - INTERVAL '60 days')") }
   scope :finished, -> { where("CURRENT_DATE > contracts.end_date") }
+  scope :by_department, lambda { |department_id|
+    joins(:contract_plan).where(contract_plans: { department_id: department_id })
+  }
 
   scope :search, lambda { |query|
     return all if query.blank?
