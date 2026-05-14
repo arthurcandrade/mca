@@ -10,4 +10,16 @@ class PaymentPolicy < ApplicationPolicy
   def index?
     true
   end
+
+  def create?
+    user.role?("analyst") || user.role?("manager") || user.role?("admin")
+  end
+
+  def update?
+    create?
+  end
+
+  def destroy?
+    user.role?("admin")
+  end
 end

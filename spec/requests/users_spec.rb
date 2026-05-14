@@ -43,20 +43,48 @@ RSpec.describe "Users request", type: :request do
       expect(response).to redirect_to(users_path)
     end
 
-    it "allows admin to activate" do
+    it "allows admin to activate (HTML)" do
       sign_in users[:admin]
       target_user.update(active: false)
       patch activate_user_path(target_user)
       expect(response).to redirect_to(users_path)
       expect(target_user.reload.active).to be true
     end
+
+    it "allows admin to activate (Turbo Stream)" do
+      sign_in users[:admin]
+      target_user.update(active: false)
+      patch activate_user_path(target_user, format: :turbo_stream)
+
+      expect(response).to have_http_status(:success)
+      expect(response.media_type).to eq("text/vnd.turbo-stream.html")
+      expect(target_user.reload.active).to be true
+    end
+
+    it "returns correct Turbo Stream tags on activation" do
+      sign_in users[:admin]
+      target_user.update(active: false)
+      patch activate_user_path(target_user, format: :turbo_stream)
+
+      expect(response.body).to include("turbo-stream")
+      expect(response.body).to include("replace")
+      expect(response.body).to include("flash-messages")
+    end
   end
 
   describe "PATCH /deactivate" do
-    it "allows admin to deactivate other user" do
+    it "allows admin to deactivate other user (HTML)" do
       sign_in users[:admin]
       patch deactivate_user_path(target_user)
       expect(response).to redirect_to(users_path)
+      expect(target_user.reload.active).to be false
+    end
+
+    it "allows admin to deactivate other user (Turbo Stream)" do
+      sign_in users[:admin]
+      patch deactivate_user_path(target_user, format: :turbo_stream)
+      expect(response).to have_http_status(:success)
+      expect(response.media_type).to eq("text/vnd.turbo-stream.html")
       expect(target_user.reload.active).to be false
     end
 

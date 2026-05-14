@@ -181,7 +181,9 @@ class CommitmentNotesController < ApplicationController
       { commitment_note_id: params[:commitment_note_id] }
     else
       params.expect(commitment_note: %i[process source_number action_identifier document_number
-                                        nature_description financial_resource_type contract_id])
+                                        nature_description financial_resource_type contract_id
+                                        commited_value commited_value_cents commited_value_currency
+                                        reference expense_nature compressed_allocation])
     end
   end
 end

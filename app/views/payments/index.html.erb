@@ -11,11 +11,13 @@
       <div>
         <h2 class="text-2xl font-bold text-slate-900">Pagamentos de <%= @contract.object_name %></h2>
       </div>
-      <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
-        <button type="button" class="btn-success" onclick="showModal('new-payment-modal')">
-          Adicionar Pagamento
-        </button>
-      </div>
+      <% if policy(Payment).create? %>
+        <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
+          <button type="button" class="btn-success" onclick="showModal('new-payment-modal')">
+            Adicionar Pagamento
+          </button>
+        </div>
+      <% end %>
     </div>
 
     <%= render "shared/search_bar", path: contract_payments_path(@contract), frame: "payments", show_status: false do |f| %>

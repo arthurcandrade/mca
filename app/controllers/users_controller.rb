@@ -23,7 +23,7 @@ class UsersController < ApplicationController
     initialize_user_with_password
     if @user.save
       assign_roles
-      respond_to_save_success(users_path, t(".create_success"))
+      respond_with_user_update(t(".create_success"), replace: false, prepend: true)
     else
       handle_create_failure
     end
@@ -31,7 +31,7 @@ class UsersController < ApplicationController
 
   def update
     if @user.update(user_params)
-      respond_to_save_success(users_path, t(".success"))
+      respond_with_user_update(t(".success"))
     else
       handle_create_failure
     end
@@ -39,45 +39,57 @@ class UsersController < ApplicationController
 
   def activate
     if @user.role?("admin") && !current_user.role?("admin")
-      redirect_to_on_failure(t(".cannot_activate_admin"))
+      respond_with_user_update(t(".cannot_activate_admin"), type: :alert, replace: false)
     else
       @user.update(active: true)
-      redirect_to users_path, notice: t(".activated")
+      respond_with_user_update(t(".activated"))
     end
   end
 
   def deactivate
     if @user == current_user
-      redirect_to_on_failure(t(".cannot_deactivate_self"))
+      respond_with_user_update(t(".cannot_deactivate_self"), type: :alert, replace: false)
     elsif @user.role?("admin") && !current_user.role?("admin")
-      redirect_to_on_failure(t(".cannot_deactivate_admin"))
+      respond_with_user_update(t(".cannot_deactivate_admin"), type: :alert, replace: false)
     else
       @user.update(active: false)
-      redirect_to users_path, notice: t(".deactivated")
+      respond_with_user_update(t(".deactivated"))
     end
   end
 
   def reset_password
     prefix = @user.email.split("@").first
     if @user.update(password: prefix, password_confirmation: prefix)
-      redirect_to users_path, notice: t(".password_reset_success", prefix: prefix)
+      respond_with_user_update(t(".password_reset_success", prefix: prefix))
     else
-      redirect_to users_path, alert: t(".password_reset_error")
+      respond_with_user_update(t(".password_reset_error"), type: :alert, replace: false)
     end
   end
 
   private
 
-  def redirect_to_on_failure(message)
-    redirect_to users_path, alert: message
-  end
-
-  def respond_to_save_success(path, notice)
+  def respond_with_user_update(message, type: :notice, path: users_path, replace: true, prepend: false)
+    flash.now[type] = message
     respond_to do |format|
-      format.html { redirect_to path, notice: notice }
-      format.turbo_stream
+      format.html { redirect_to path, type => message }
+      format.turbo_stream { render turbo_stream: build_user_update_streams(replace, prepend) }
     end
   end
+
+  # rubocop:disable Metrics/AbcSize
+  def build_user_update_streams(replace, prepend)
+    streams = [ turbo_stream.update("flash-messages", partial: "shared/flash_messages") ]
+    streams << turbo_stream.replace(@user) if replace && @user&.persisted?
+
+    if prepend && @user&.persisted?
+      streams << turbo_stream.prepend("users_tbody", @user)
+      streams << turbo_stream.remove("users-empty-state")
+    end
+
+    streams << turbo_stream.append("flash-messages", view_context.content_tag(:script, "hideAllModals()"))
+    streams
+  end
+  # rubocop:enable Metrics/AbcSize
 
   def handle_create_failure
     prepare_index_data
