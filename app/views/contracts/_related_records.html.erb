@@ -1,0 +1,58 @@
+<div class="mt-8 bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
+  <div class="bg-slate-50/50 px-6 py-4 flex justify-between items-center border-b border-slate-100">
+    <div>
+      <h2 class="text-lg leading-6 font-semibold text-slate-900"><%= CommitmentNote.model_name.human.pluralize %></h2>
+      <p class="mt-1 max-w-2xl text-sm text-slate-700">Empenhos associados a este contrato.</p>
+    </div>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="min-w-full divide-y divide-slate-100">
+      <thead class="bg-slate-50/80">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            <%= CommitmentNote.human_attribute_name(:process) %>
+          </th>
+          <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            <%= CommitmentNote.human_attribute_name(:document_number) %>
+          </th>
+          <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            Recurso
+          </th>
+          <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            Total Empenhado
+          </th>
+          <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            Total Disponível
+          </th>
+
+          <th class="relative px-6 py-3 text-right">
+            <span class="sr-only">Ações</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-slate-100">
+        <% if @commitment_notes_by_contract&.any? %>
+          <%= render partial: "commitment_notes/commitment_note", collection: @commitment_notes_by_contract, locals: { hide_contract_context: true } %>
+        <% else %>
+          <tr>
+            <td colspan="6">
+              <%= render "shared/empty_state", title: "Nenhum empenho encontrado" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="mt-8 bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
+  <div class="bg-slate-50/50 px-6 py-4 flex justify-between items-center border-b border-slate-100">
+    <div>
+      <h2 class="text-lg leading-6 font-semibold text-slate-900">Vigências</h2>
+      <p class="mt-1 max-w-2xl text-sm text-slate-700">Contrato base e todos os aditivos associados.</p>
+    </div>
+  </div>
+  <div>
+    <%= render partial: "contracts/list", locals: { contracts: @contracts_by_validity } %>
+  </div>
+</div>

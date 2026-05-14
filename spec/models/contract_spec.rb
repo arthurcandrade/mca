@@ -82,7 +82,7 @@ RSpec.describe Contract, type: :model do
         contract.start_date = Date.current
         contract.end_date = Date.current - 1.day
         expect(contract).not_to be_valid
-        expect(contract.errors[:end_date]).to include("deve ser posterior à data de início")
+        expect(contract.errors[:end_date]).to include("deve ser posterior à data inicial")
       end
     end
 
@@ -95,7 +95,7 @@ RSpec.describe Contract, type: :model do
 
         contract.errors.clear
         contract.send(:limit_date_after_start_date)
-        expect(contract.errors[:limit_date]).to include("Data limite deve ser posterior à data de início do aditivo")
+        expect(contract.errors[:limit_date]).to include("Data limite deve ser posterior à data inicial do aditivo")
       end
     end
 

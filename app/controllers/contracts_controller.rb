@@ -5,6 +5,7 @@ class ContractsController < ApplicationController
 
   before_action :set_supplier
   before_action :set_contract, only: %i[show edit update destroy]
+  before_action :set_related_records, only: %i[show edit update]
 
   def index
     authorize Contract
@@ -83,6 +84,11 @@ class ContractsController < ApplicationController
 
   def set_contract
     @contract = @supplier.contracts.find(params[:id])
+  end
+
+  def set_related_records
+    @contracts_by_validity = Contract.where(base_contract_id: @contract.base_contract_id).order(:id)
+    @commitment_notes_by_contract = CommitmentNote.where(contract_id: @contract.id).order(:id)
   end
 
   def contract_params

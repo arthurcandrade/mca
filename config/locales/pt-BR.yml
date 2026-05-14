@@ -61,8 +61,8 @@ pt-BR:
         supplier_id: "Fornecedor"
         object_name: "Objeto"
         description: "Descrição"
-        start_date: "Data de Início"
-        end_date: "Data de Término"
+        start_date: "Data Inicial"
+        end_date: "Data Final"
         limit_date: "Data Limite"
         total_value: "Valor Total"
         monthly_value: "Valor Mensal"
@@ -191,8 +191,8 @@ pt-BR:
         commitment_note: "Empenho"
         invoice: "Fatura"
         description: "Descrição"
-        start_date: "Data de Início"
-        end_date: "Data de Término"
+        start_date: "Data Inicial"
+        end_date: "Data Final"
         reference_month: "Referência"
         process: "PROAD"
         dispatch: "Despacho"
@@ -245,7 +245,7 @@ pt-BR:
         already_linked: "já está vinculada a esta fatura"
         different_contract: "não pode pertencer a um contrato diferente"
         greater_than_remaining: "não pode ser maior que o total disponível do empenho"
-        after_start_date: "deve ser posterior à data de início"
+        after_start_date: "deve ser posterior à data inicial"
         too_long: "é muito longo (máximo: %{count} caracteres)"
         too_short: "é muito curto (mínimo: %{count} caracteres)"
         wrong_length: "não possui o tamanho esperado (%{count} caracteres)"
@@ -304,7 +304,7 @@ pt-BR:
             object_name:
               blank: "O objeto do contrato é obrigatório"
             start_date:
-              blank: "A data de início é obrigatória"
+              blank: "A data inicial é obrigatória"
             total_value:
               blank: "O valor total é obrigatório"
               greater_than: "O valor total deve ser maior que zero"
@@ -312,15 +312,15 @@ pt-BR:
               too_high: "não pode ser maior que o valor total"
               greater_than: "O valor mensal deve ser maior que zero"
             end_date:
-              blank: "A data de fim é obrigatória"
-              after_start_date: "deve ser posterior à data de início"
+              blank: "A data final é obrigatória"
+              after_start_date: "deve ser posterior à data inicial"
             contract_type:
               cannot_change_type_with_additives: "não pode ser alterado pois possui Termo Aditivo vinculado"
             additive_term_type:
               invalid_for_base: "não deve ser preenchido para Contrato Base"
               required_for_additive: "deve ser informado para Termos Aditivos"
             limit_date:
-              exceeded: "Data limite deve ser posterior à data de início do aditivo"
+              exceeded: "Data limite deve ser posterior à data inicial do aditivo"
         commitment_note:
           attributes:
             document_number:
@@ -391,16 +391,16 @@ pt-BR:
             estimated_date:
               blank: "A data prevista é obrigatória"
             end_date:
-              after_start_date: "deve ser posterior à data de início"
+              after_start_date: "deve ser posterior à data inicial"
         payment:
           attributes:
             description:
               blank: "A descrição é obrigatória"
             start_date:
-              blank: "A data de início é obrigatória"
+              blank: "A data inicial é obrigatória"
             end_date:
-              blank: "A data de fim é obrigatória"
-              after_start_date: "deve ser posterior à data de início"
+              blank: "A data final é obrigatória"
+              after_start_date: "deve ser posterior à data inicial"
             reference_month:
               blank: "A referência é obrigatória"
         invoice:

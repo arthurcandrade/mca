@@ -1,13 +1,11 @@
 <%#
   Optional locals:
   - title: String (default "Nenhum registro encontrado")
-  - description: String (default "Tente ajustar seus filtros ou pesquisar por outro termo.")
   - icon_class: Tailwind classes for the icon color (default "text-slate-300")
 %>
 
 <%
   title = local_assigns.fetch(:title, "Nenhum registro encontrado")
-  description = local_assigns.fetch(:description, "Tente ajustar seus filtros ou pesquisar por outro termo.")
   icon_class = local_assigns.fetch(:icon_class, "text-slate-300")
 %>
 
@@ -18,5 +16,4 @@
     </svg>
   </div>
   <h3 class="text-lg font-medium text-slate-900"><%= title %></h3>
-  <p class="mt-1 text-sm text-slate-500 text-center max-w-xs"><%= description %></p>
 </div>

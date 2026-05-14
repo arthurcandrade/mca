@@ -23,7 +23,7 @@ RSpec.describe Payment, type: :model do
       payment.start_date = Date.current
       payment.end_date = Date.current - 1.day
       expect(payment).not_to be_valid
-      expect(payment.errors[:end_date]).to include("deve ser posterior à data de início")
+      expect(payment.errors[:end_date]).to include("deve ser posterior à data inicial")
     end
 
     it { is_expected.to validate_length_of(:process).is_at_most(16) }

@@ -34,8 +34,7 @@
 
       <% if user.active? %>
         <% if user != current_user && policy(user).deactivate? %>
-          <%= button_to "Desativar", deactivate_user_path(user), method: :patch, form: { class: "inline" }, class: "btn-warning",
-data: { turbo_confirm: "Tem certeza?" } %>
+          <%= button_to "Desativar", deactivate_user_path(user), method: :patch, form: { class: "inline" }, class: "btn-warning" %>
         <% end %>
       <% else %>
         <% if policy(user).activate? %>
