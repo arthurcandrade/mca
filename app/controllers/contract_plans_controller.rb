@@ -10,10 +10,7 @@ class ContractPlansController < ApplicationController
     @contract_plans = policy_scope(ContractPlan).includes(:department, :contract_type)
     @contract_plans = apply_listing_filters(@contract_plans)
 
-    if params[:purpose] == "select"
-      render partial: "autocompleter_results", locals: { contract_plans: @contract_plans, frame_id: params[:frame_id] }
-      return
-    end
+    return if render_select_results
 
     @contract_plans = paginate(@contract_plans)
     @contract_plan = ContractPlan.new(pca_year: Time.current.year)
@@ -130,5 +127,16 @@ class ContractPlansController < ApplicationController
   def step_fields
     %i[dod_step dod_step_range etp_step etp_step_range ar_step ar_step_range
        tr_step tr_step_range am_step am_step_range]
+  end
+
+  def render_select_results
+    return unless params[:purpose] == "select"
+
+    @contract_plans = @contract_plans.available(params[:current_contract_id])
+    render partial: "select_results", locals: {
+      contract_plans: @contract_plans,
+      frame_id: params[:frame_id],
+      query: params[:q]
+    }
   end
 end

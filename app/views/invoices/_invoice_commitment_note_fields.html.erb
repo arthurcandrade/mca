@@ -3,13 +3,15 @@
     <div class="flex-grow grid grid-cols-1 gap-6 sm:grid-cols-2">
       <!-- Commitment Note Selection -->
       <div class="sm:col-span-1 rounded-md relative pb-1">
-        <%= render "commitment_notes/autocompleter",
+        <%= render "shared/autocompleter",
             form: form,
             field_name: :commitment_note_id,
             label_text: "Empenho",
+            placeholder: "Buscar empenho pelo número ou processo...",
             entered_value: form.object.commitment_note&.to_label,
             selected_id: form.object.commitment_note_id,
-            contract_id: @contract&.id %>
+            search_path: commitment_notes_path,
+            extra_params: { contract_id: @contract&.id } %>
 
         <% if form.object.errors[:commitment_note].any? %>
           <p class="mt-1 text-sm text-red-600"><%= form.object.errors[:commitment_note].first %></p>

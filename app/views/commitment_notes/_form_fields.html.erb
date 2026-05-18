@@ -10,7 +10,15 @@
     <div class="px-4 py-5 sm:p-6">
       <div class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
         <div class="sm:col-span-2">
-          <%= render "contracts/autocompleter", form: form, field_name: :contract_id, label_text: CommitmentNote.human_attribute_name(:contract_id), entered_value: commitment_note.contract&.object_name, selected_id: commitment_note.contract_id %>
+          <%= render "shared/autocompleter",
+              form: form,
+              field_name: :contract_id,
+              label_text: CommitmentNote.human_attribute_name(:contract_id),
+              placeholder: "Buscar contrato por objeto ou fornecedor...",
+              entered_value: commitment_note.contract&.object_name,
+              selected_id: commitment_note.contract_id,
+              search_path: contracts_path,
+              extra_params: { status: "in_execution" } %>
           <% if commitment_note.errors[:contract_id].any? || commitment_note.errors[:contract].any? %>
             <p class="mt-1 text-sm text-red-600"><%= commitment_note.errors[:contract].first || commitment_note.errors[:contract_id].first %></p>
           <% end %>

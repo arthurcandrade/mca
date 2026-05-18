@@ -1,26 +1,37 @@
 <%
-  unique_frame_id = local_assigns[:frame_id] || "contracts_list_#{SecureRandom.hex(4)}"
+  unique_frame_id = local_assigns[:frame_id] || "autocomplete_#{SecureRandom.hex(4)}"
+
+  uri = URI.parse(search_path)
+  query_params = URI.decode_www_form(uri.query || "")
+  query_params << %w[purpose select]
+  query_params << ["frame_id", unique_frame_id]
+  local_assigns[:extra_params]&.each { |k, v| query_params << [k.to_s, v.to_s] }
+  uri.query = URI.encode_www_form(query_params)
+  search_url = uri.to_s
+
   label_class = local_assigns.fetch(:label_class, "block text-sm font-medium text-slate-700")
-  search_url = local_assigns[:search_url] || contracts_path(purpose: "select", frame_id: unique_frame_id)
+  input_class = local_assigns.fetch(:input_class, "block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm")
 %>
 <div data-controller="selectable-list" class="relative">
-  <%= form.label field_name, label_text, class: label_class %>
+  <% if local_assigns[:label_text].present? %>
+    <%= form.label field_name, label_text, class: label_class %>
+  <% end %>
 
   <%= form.hidden_field field_name, value: local_assigns[:selected_id], data: { selectable_list_target: "input" } %>
 
   <div class="relative mt-1">
       <input type="text"
-            class="block w-full py-2 px-3 border border-slate-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-            placeholder="Buscar por objeto ou processo..."
+            class="<%= input_class %>"
+            placeholder="<%= local_assigns[:placeholder] %>"
             autocomplete="off"
-            value="<%= entered_value %>"
+            value="<%= local_assigns[:entered_value] %>"
             data-selectable-list-target="display"
             data-action="focus->selectable-list#showDropdown input->search-form#search blur->selectable-list#hideDropdown"
             data-controller="search-form"
             data-search-form-url-value="<%= search_url %>"
             data-search-form-frame-value="<%= unique_frame_id %>">
 
-      <div class="absolute z-10 w-full bg-white shadow-lg rounded-md border border-slate-200 mt-1 hidden max-h-60 overflow-y-auto"
+      <div class="absolute z-[100] w-full bg-white shadow-lg rounded-md border border-slate-200 mt-1 hidden"
            data-selectable-list-target="dropdown">
         <%= turbo_frame_tag unique_frame_id, src: search_url do %>
             <div class="text-center text-sm text-slate-700 py-4">

@@ -9,6 +9,7 @@ export default class extends Controller {
 
   autofill(event) {
     const { dataset } = event.detail
+    if (!dataset.id) return
 
     if (this.hasObjectNameTarget && dataset.objectName) {
       this.objectNameTarget.value = dataset.objectName

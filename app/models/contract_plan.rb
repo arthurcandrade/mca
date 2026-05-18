@@ -45,6 +45,9 @@ class ContractPlan < ApplicationRecord
   attribute :am_step_range, :integer, default: 3
 
   scope :by_department, ->(department_id) { where(department_id: department_id) }
+  scope :available, lambda { |current_contract_id = nil|
+    left_outer_joins(:contracts).where(contracts: { id: [ nil, current_contract_id ] })
+  }
 
   scope :search, lambda { |query|
     return all if query.blank?

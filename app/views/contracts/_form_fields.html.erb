@@ -17,11 +17,15 @@
   <div class="px-4 py-5 sm:p-6">
     <div class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
       <div class="sm:col-span-4" data-action="selectable-list:selected->contract-form#autofill">
-        <%= render "contract_plans/autocompleter",
+        <%= render "shared/autocompleter",
             form: form,
             field_name: :contract_plan_id,
+            label_text: ContractPlan.model_name.human,
+            placeholder: "Buscar por PCA, Processo ou Objeto...",
             selected_id: contract.contract_plan_id,
-            entered_value: contract.contract_plan&.title
+            entered_value: contract.contract_plan&.title,
+            search_path: contract_plans_path,
+            extra_params: { current_contract_id: contract.id }
         %>
         <% if contract.errors[:contract_plan_id].any? %>
           <p class="mt-1 text-sm text-red-600"><%= contract.errors[:contract_plan_id].first %></p>
@@ -115,15 +119,15 @@ class: "block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-5
       <div class="sm:col-span-4 <%= 'hidden' if contract.contrato_base? %>"
            id="base_contract_container_<%= contract.id || "new" %>"
            data-contract-form-target="baseContractContainer">
-        <% base_contract_frame_id = "base_contract_list_#{contract.id || SecureRandom.hex(4)}" %>
-        <%= render "contracts/autocompleter",
+        <%= render "shared/autocompleter",
             form: form,
             field_name: :base_contract_id,
             label_text: Contract.human_attribute_name(:base_contract_id),
+            placeholder: "Buscar por Objeto ou Fornecedor...",
             selected_id: contract.base_contract_id,
             entered_value: contract.base_contract&.object_name,
-            frame_id: base_contract_frame_id,
-            search_url: supplier_contracts_path(@supplier, purpose: "select", contract_type: "contrato_base", frame_id: base_contract_frame_id)
+            search_path: supplier_contracts_path(@supplier),
+            extra_params: { contract_type: "contrato_base", allow_clear: true }
         %>
         <% if contract.errors[:base_contract_id].any? %>
           <p class="mt-1 text-sm text-red-600"><%= contract.errors[:base_contract_id].first %></p>

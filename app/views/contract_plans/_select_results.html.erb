@@ -1,7 +1,16 @@
 <%= turbo_frame_tag frame_id do %>
   <div class="max-h-60 overflow-y-auto">
-    <% if contract_plans.any? %>
-      <ul class="divide-y divide-slate-100">
+    <ul class="divide-y divide-slate-100">
+      <li>
+        <button type="button"
+                class="w-full text-left px-4 py-2 hover:bg-red-50 text-red-600 transition-colors"
+                data-id=""
+                data-label=""
+                data-action="click->selectable-list#select">
+          <span class="text-sm font-medium italic">Nenhum / Remover</span>
+        </button>
+      </li>
+      <% if contract_plans.any? %>
         <% contract_plans.each do |plan| %>
           <li>
             <button type="button"
@@ -23,11 +32,11 @@
             </button>
           </li>
         <% end %>
-      </ul>
-    <% else %>
-      <div class="px-4 py-6 text-center">
-        <p class="text-sm text-slate-500 italic">Nenhum plano encontrado...</p>
-      </div>
-    <% end %>
+      <% else %>
+        <li class="text-center text-sm text-slate-700 py-4">
+          Nenhum plano de contratação encontrado<% if query.present? %> para "<%= query %>"<% end %>
+        </li>
+      <% end %>
+    </ul>
   </div>
 <% end %>

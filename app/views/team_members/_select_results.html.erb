@@ -1,6 +1,6 @@
 <%= turbo_frame_tag frame_id do %>
-  <% if team_members.any? %>
-    <ul class="divide-y divide-slate-100 max-h-60 overflow-y-auto bg-white rounded-md border border-slate-100 shadow-sm">
+  <ul class="divide-y divide-slate-100 max-h-60 overflow-y-auto bg-white rounded-md border border-slate-100 shadow-sm">
+    <% if team_members.any? %>
       <% team_members.each do |tm| %>
         <li class="px-4 py-3 hover:bg-blue-50/50 transition-colors cursor-pointer flex justify-between items-center group"
             data-action="mousedown->selectable-list#select"
@@ -12,16 +12,10 @@
           </div>
         </li>
       <% end %>
-    </ul>
-  <% else %>
-    <div class="py-4 px-3 text-sm text-center text-slate-500">
-      <% if query.present? %>
-        <p>Nenhum colaborador encontrado com <strong>"<%= query %>"</strong>.</p>
-
-      <% else %>
-        <p>Nenhum colaborador cadastrado ainda.</p>
-
-      <% end %>
-    </div>
-  <% end %>
+    <% else %>
+      <li class="text-center text-sm text-slate-700 py-4">
+        Nenhum colaborador encontrado<% if query.present? %> para "<%= query %>"<% end %>
+      </li>
+    <% end %>
+  </ul>
 <% end %>

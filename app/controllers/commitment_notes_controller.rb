@@ -90,7 +90,7 @@ class CommitmentNotesController < ApplicationController
 
   def render_autocompleter
     @commitment_notes = CommitmentNoteAutocompleterService.new(params[:q], contract_id: params[:contract_id]).call
-    render partial: "list_for_select", locals: { commitment_notes: @commitment_notes }
+    render partial: "select_results", locals: { commitment_notes: @commitment_notes, query: params[:q] }
   end
 
   def render_index

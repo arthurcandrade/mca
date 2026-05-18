@@ -1,6 +1,6 @@
 <%= turbo_frame_tag frame_id do %>
-  <% if users.any? %>
-    <ul class="max-h-60 overflow-y-auto">
+  <ul class="max-h-60 overflow-y-auto">
+    <% if users.any? %>
       <% users.each do |user| %>
         <li>
           <button type="button"
@@ -15,10 +15,10 @@
           </button>
         </li>
       <% end %>
-    </ul>
-  <% else %>
-    <div class="text-center text-sm text-slate-700 py-4">
-      Nenhum usuário encontrado<% if query.present? %> para "<%= query %>"<% end %>
-    </div>
-  <% end %>
+    <% else %>
+      <li class="text-center text-sm text-slate-700 py-4">
+        Nenhum usuário encontrado<% if query.present? %> para "<%= query %>"<% end %>
+      </li>
+    <% end %>
+  </ul>
 <% end %>
