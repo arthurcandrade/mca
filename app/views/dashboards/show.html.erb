@@ -9,7 +9,7 @@
   <section class="grid grid-cols-1 lg:grid-cols-12 gap-6" aria-label="Indicadores de Desempenho e Financeiros">
 
     <div class="lg:col-span-4 bg-white rounded-xl shadow-sm ring-1 ring-slate-200 p-6 flex flex-col justify-center relative overflow-hidden">
-      <h2 class="text-sm font-bold text-slate-700 uppercase tracking-wider">PCA Anual <%= Date.current.year %></h2>
+      <h2 class="text-sm font-bold text-slate-700 uppercase tracking-wider">PCA <%= Date.current.year %></h2>
       <div class="mt-4 flex items-baseline gap-2">
         <span class="text-5xl font-extrabold text-slate-900 tracking-tight"><%= @dashboard.pca_completion_percentage %>%</span>
         <span class="text-2xl font-medium text-gray-700">concluído</span>
@@ -52,7 +52,7 @@
 
   <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6" aria-label="Painéis de Acompanhamento Detalhado">
 
-    <div class="flex flex-col h-[calc(100vh-21rem)] min-h-[400px] bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
+    <div class="flex flex-col h-[380px] md:h-[400px] xl:h-[calc(100vh-24.5rem)] xl:min-h-[350px] bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
         <h3 class="text-base font-bold text-slate-800">Contratos em Execução</h3>
         <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium ring-1 ring-inset bg-blue-50 text-blue-700 ring-blue-600/20">Ativos</span>
@@ -66,7 +66,7 @@
       </turbo-frame>
     </div>
 
-    <div class="flex flex-col h-[calc(100vh-21rem)] min-h-[400px] bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
+    <div class="flex flex-col h-[380px] md:h-[400px] xl:h-[calc(100vh-24.5rem)] xl:min-h-[350px] bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
         <h3 class="text-base font-bold text-slate-800">Contratos Vencendo</h3>
         <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium ring-1 ring-inset bg-red-50 text-red-700 ring-red-600/10">Atenção</span>
@@ -79,7 +79,7 @@
       </turbo-frame>
     </div>
 
-    <div class="flex flex-col h-[calc(100vh-21rem)] min-h-[400px] bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
+    <div class="flex flex-col h-[380px] md:h-[400px] xl:h-[calc(100vh-24.5rem)] xl:min-h-[350px] bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
         <h3 class="text-base font-bold text-slate-800">Novas Contratações</h3>
         <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium ring-1 ring-inset bg-green-50 text-green-700 ring-green-600/20">Recentes</span>
@@ -91,7 +91,7 @@
       </turbo-frame>
     </div>
 
-    <div class="flex flex-col h-[calc(100vh-21rem)] min-h-[400px] bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
+    <div class="flex flex-col h-[380px] md:h-[400px] xl:h-[calc(100vh-24.5rem)] xl:min-h-[350px] bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
         <h3 class="text-base font-bold text-slate-800">Planejamentos por Previsão</h3>
         <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium ring-1 ring-inset bg-yellow-50 text-yellow-700 ring-yellow-600/20">Cronograma</span>

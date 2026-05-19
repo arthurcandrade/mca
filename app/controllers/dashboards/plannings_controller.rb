@@ -5,7 +5,7 @@ module Dashboards
     def index
       @plannings = ContractPlan.where.not(status: %i[gestao arquivo])
                                .includes(:department)
-                               .order(estimated_date: :desc)
+                               .order(:estimated_date)
       render layout: false
     end
   end

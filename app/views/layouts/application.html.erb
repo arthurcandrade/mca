@@ -50,11 +50,11 @@
 
     <%# ── Main Content Area ── %>
     <div class="<%= user_signed_in? ? "flex-1 flex flex-col min-w-0 md:ml-64 group-data-[sidebar-collapsed=true]/body:md:ml-6 transition-all duration-300" : "flex-1 flex items-center justify-center" %>">
-      <div id="flash-messages" class="fixed top-4 right-4 z-50 space-y-2">
+      <div id="flash-messages" class="fixed bottom-4 right-4 z-50 space-y-2">
         <%= render "shared/flash_messages" %>
       </div>
 
-      <main class="<%= user_signed_in? ? "w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-8" : "py-12 px-4 sm:px-6 lg:px-8" %>">
+      <main class="<%= user_signed_in? ? "w-full max-w-[1600px] 2xl:max-w-[1750px] group-data-[sidebar-collapsed=true]/body:max-w-[1850px] group-data-[sidebar-collapsed=true]/body:2xl:max-w-[2100px] transition-all duration-300 mx-auto px-4 sm:px-6 lg:px-8 py-8" : "py-12 px-4 sm:px-6 lg:px-8" %>">
         <%= yield %>
       </main>
 
