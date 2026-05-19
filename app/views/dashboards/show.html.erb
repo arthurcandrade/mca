@@ -1,0 +1,108 @@
+<div class="space-y-8" data-turbo-track="reload">
+
+  <header class="flex flex-col md:flex-row md:items-center md:justify-between border-b border-gray-200 pb-5">
+    <div>
+      <h1 class="text-3xl font-bold tracking-tight text-gray-900">Página Inicial</h1>
+    </div>
+  </header>
+
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-6" aria-label="Indicadores de Desempenho e Financeiros">
+
+    <div class="lg:col-span-4 bg-white rounded-xl shadow-sm ring-1 ring-slate-200 p-6 flex flex-col justify-center relative overflow-hidden">
+      <h2 class="text-sm font-bold text-slate-700 uppercase tracking-wider">PCA Anual <%= Date.current.year %></h2>
+      <div class="mt-4 flex items-baseline gap-2">
+        <span class="text-5xl font-extrabold text-slate-900 tracking-tight"><%= @dashboard.pca_completion_percentage %>%</span>
+        <span class="text-2xl font-medium text-gray-700">concluído</span>
+      </div>
+
+      <div class="mt-5 w-full bg-slate-100 rounded-full h-3" role="progressbar" aria-valuenow="<%= @dashboard.pca_completion_percentage %>" aria-valuemin="0" aria-valuemax="100">
+        <div class="bg-indigo-600 h-3 rounded-full transition-all duration-500" style="width: <%= @dashboard.pca_completion_percentage %>%"></div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-8 bg-white rounded-xl shadow-sm ring-1 ring-slate-200 p-4 flex flex-col">
+      <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 flex-1">
+        <%= render Dashboard::MetricCardComponent.new(
+          title: "Contratos em Execução",
+          value: @dashboard.active_contracts_count,
+          icon: "document",
+          tooltip: "Total de contratos com vigência ativa na data atual."
+        ) %>
+        <%= render Dashboard::MetricCardComponent.new(
+          title: "Total Empenhado",
+          value: humanized_money_with_symbol(@dashboard.total_committed),
+          icon: "currency",
+          tooltip: "Soma de todos os empenhos vinculados a contratos em execução."
+        ) %>
+        <%= render Dashboard::MetricCardComponent.new(
+          title: "Valor Total Pago",
+          value: humanized_money_with_symbol(@dashboard.total_paid),
+          icon: "currency",
+          tooltip: "Total de notas fiscais liquidadas em contratos em execução."
+        ) %>
+        <%= render Dashboard::MetricCardComponent.new(
+          title: "Valor Disponível",
+          value: humanized_money_with_symbol(@dashboard.total_available),
+          icon: "currency",
+          tooltip: "Total Empenhado menos o Valor Total Pago."
+        ) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6" aria-label="Painéis de Acompanhamento Detalhado">
+
+    <div class="flex flex-col h-[calc(100vh-21rem)] min-h-[400px] bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-800">Contratos em Execução</h3>
+        <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium ring-1 ring-inset bg-blue-50 text-blue-700 ring-blue-600/20">Ativos</span>
+      </div>
+      <turbo-frame id="dashboard_active_contracts" src="<%= dashboards_active_contracts_path %>" loading="lazy" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <div class="animate-pulse space-y-3">
+          <div class="h-20 bg-slate-100 rounded-lg w-full"></div>
+          <div class="h-20 bg-slate-100 rounded-lg w-full"></div>
+          <div class="h-20 bg-slate-100 rounded-lg w-full"></div>
+        </div>
+      </turbo-frame>
+    </div>
+
+    <div class="flex flex-col h-[calc(100vh-21rem)] min-h-[400px] bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-800">Contratos Vencendo</h3>
+        <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium ring-1 ring-inset bg-red-50 text-red-700 ring-red-600/10">Atenção</span>
+      </div>
+      <turbo-frame id="dashboard_expiring_contracts" src="<%= dashboards_expiring_contracts_path %>" loading="lazy" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <div class="animate-pulse space-y-3">
+          <div class="h-20 bg-slate-100 rounded-lg w-full"></div>
+          <div class="h-20 bg-slate-100 rounded-lg w-full"></div>
+        </div>
+      </turbo-frame>
+    </div>
+
+    <div class="flex flex-col h-[calc(100vh-21rem)] min-h-[400px] bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-800">Novas Contratações</h3>
+        <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium ring-1 ring-inset bg-green-50 text-green-700 ring-green-600/20">Recentes</span>
+      </div>
+      <turbo-frame id="dashboard_new_contracts" src="<%= dashboards_new_contracts_path %>" loading="lazy" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <div class="animate-pulse space-y-3">
+          <div class="h-20 bg-slate-100 rounded-lg w-full"></div>
+        </div>
+      </turbo-frame>
+    </div>
+
+    <div class="flex flex-col h-[calc(100vh-21rem)] min-h-[400px] bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-800">Planejamentos por Previsão</h3>
+        <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium ring-1 ring-inset bg-yellow-50 text-yellow-700 ring-yellow-600/20">Cronograma</span>
+      </div>
+      <turbo-frame id="dashboard_plannings" src="<%= dashboards_plannings_path %>" loading="lazy" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <div class="animate-pulse space-y-3">
+          <div class="h-20 bg-slate-100 rounded-lg w-full"></div>
+          <div class="h-20 bg-slate-100 rounded-lg w-full"></div>
+        </div>
+      </turbo-frame>
+    </div>
+
+  </section>
+</div>

@@ -1,0 +1,22 @@
+<%= turbo_frame_tag "dashboard_expiring_contracts" do %>
+  <% if @contracts.any? %>
+    <% @contracts.each do |contract| %>
+      <div class="p-4 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg transition duration-150 flex gap-3">
+        <div class="flex-1 min-w-0 space-y-1">
+          <span class="text-sm font-bold text-slate-900 leading-tight block"><%= contract.object_name.truncate(50) %></span>
+          <p class="text-sm text-slate-600 truncate"><%= contract.supplier.name %></p>
+          <p class="text-xs text-slate-600 truncate"><%= contract.contract_plan&.department&.name %></p>
+          <div class="flex flex-col text-xs text-slate-600 gap-0.5">
+            <span>Início: <span class="font-medium"><%= contract.start_date&.strftime("%d/%m/%Y") %></span></span>
+            <span>Término: <span class="font-medium"><%= contract.end_date&.strftime("%d/%m/%Y") %></span></span>
+          </div>
+        </div>
+        <div class="flex items-end flex-shrink-0">
+          <%= link_to "Visualizar", [contract.supplier, contract], class: "btn-view text-xs", data: { turbo_frame: "_top" } %>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <%= render "shared/empty_state", title: "Nenhum contrato vencendo nos próximos 60 dias." %>
+  <% end %>
+<% end %>

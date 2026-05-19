@@ -26,6 +26,18 @@
   <%# ── Navigation (scrolls if too tall) ── %>
   <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
 
+    <%# ── Página Inicial ── %>
+    <%= link_to root_path,
+                class: "flex items-center gap-3 px-3 py-2.5 text-sm font-semibold rounded-lg transition-colors text-slate-300 hover:bg-slate-800 hover:text-white}",
+                aria: { current: current_page?(root_path) ? "page" : nil } do %>
+      <svg class="w-5 h-5 <%= current_page?(root_path) ? 'text-white' : 'text-slate-400' %>" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+      </svg>
+      Página Inicial
+    <% end %>
+
+    <div class="my-3 border-t border-slate-800"></div>
+
     <%# ── Planejamento (Accordion – default OPEN) ── %>
     <div data-controller="collapsible" data-collapsible-expanded-value="true">
       <button class="w-full flex items-center justify-between px-3 py-2.5 text-sm font-semibold text-slate-100 rounded-lg hover:bg-slate-800 transition-colors group"
