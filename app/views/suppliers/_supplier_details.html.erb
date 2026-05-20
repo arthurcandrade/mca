@@ -11,17 +11,17 @@
       <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
         <div class="sm:col-span-2">
           <dt class="text-sm font-medium text-slate-700"><%= Supplier.human_attribute_name(:document_identifier) %></dt>
-          <dd class="mt-1 text-sm text-slate-900 bg-slate-100 tracking-wide inline-flex px-2 py-1 rounded"><%= supplier.formatted_document_identifier %></dd>
+          <dd class="mt-1 text-sm text-slate-700 bg-slate-50 tracking-wide inline-flex px-2 py-1 rounded-md p-3 border border-slate-100"><%= supplier.formatted_document_identifier %></dd>
         </div>
 
         <div class="sm:col-span-2">
           <dt class="text-sm font-medium text-slate-700"><%= Supplier.human_attribute_name(:name) %></dt>
-          <dd class="mt-1 text-base font-medium text-slate-900"><%= supplier.name %></dd>
+          <dd class="mt-1 text-sm text-slate-700 bg-slate-50 rounded-md p-3 border border-slate-100"><%= supplier.name %></dd>
         </div>
 
         <div class="sm:col-span-2">
           <dt class="text-sm font-medium text-slate-700"><%= Supplier.human_attribute_name(:trade) %></dt>
-          <dd class="mt-1 text-sm text-slate-900"><%= supplier.trade.presence %></dd>
+          <dd class="mt-1 text-sm text-slate-700 bg-slate-50 rounded-md p-3 border border-slate-100"><%= supplier.trade.presence %></dd>
         </div>
 
         <div class="sm:col-span-1">
@@ -53,32 +53,32 @@
         <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-3">
           <div class="sm:col-span-1">
             <dt class="text-sm font-medium text-slate-700"><%= SupplierAddress.human_attribute_name(:postal_code) %></dt>
-            <dd class="mt-1 text-sm text-slate-900 tracking-wide"><%= supplier.supplier_address.formatted_postal_code %></dd>
+            <dd class="mt-1 text-sm text-slate-700 bg-slate-50 rounded-md p-3 border border-slate-100 tracking-wide"><%= supplier.supplier_address.formatted_postal_code %></dd>
           </div>
 
           <div class="sm:col-span-1">
             <dt class="text-sm font-medium text-slate-700"><%= SupplierAddress.human_attribute_name(:state) %></dt>
-            <dd class="mt-1 text-sm text-slate-900 uppercase"><%= supplier.supplier_address.state %></dd>
+            <dd class="mt-1 text-sm text-slate-700 bg-slate-50 rounded-md p-3 border border-slate-100 uppercase"><%= supplier.supplier_address.state %></dd>
           </div>
 
           <div class="sm:col-span-1">
             <dt class="text-sm font-medium text-slate-700"><%= SupplierAddress.human_attribute_name(:city) %></dt>
-            <dd class="mt-1 text-sm text-slate-900"><%= supplier.supplier_address.city %></dd>
+            <dd class="mt-1 text-sm text-slate-700 bg-slate-50 rounded-md p-3 border border-slate-100"><%= supplier.supplier_address.city %></dd>
           </div>
 
           <div class="sm:col-span-3">
             <dt class="text-sm font-medium text-slate-700"><%= SupplierAddress.human_attribute_name(:district) %></dt>
-            <dd class="mt-1 text-sm text-slate-900"><%= supplier.supplier_address.district %></dd>
+            <dd class="mt-1 text-sm text-slate-700 bg-slate-50 rounded-md p-3 border border-slate-100"><%= supplier.supplier_address.district %></dd>
           </div>
 
           <div class="sm:col-span-3">
             <dt class="text-sm font-medium text-slate-700"><%= SupplierAddress.human_attribute_name(:street_address) %></dt>
-            <dd class="mt-1 text-base font-medium text-slate-900"><%= supplier.supplier_address.street_address %></dd>
+            <dd class="mt-1 text-sm text-slate-700 bg-slate-50 rounded-md p-3 border border-slate-100"><%= supplier.supplier_address.street_address %></dd>
           </div>
 
           <div class="sm:col-span-3">
             <dt class="text-sm font-medium text-slate-700"><%= SupplierAddress.human_attribute_name(:complement) %></dt>
-            <dd class="mt-1 text-sm text-slate-900"><%= supplier.supplier_address.complement.presence %></dd>
+            <dd class="mt-1 text-sm text-slate-700 bg-slate-50 rounded-md p-3 border border-slate-100"><%= supplier.supplier_address.complement.presence %></dd>
           </div>
         </dl>
       </div>
