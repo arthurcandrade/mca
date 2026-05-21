@@ -28,7 +28,7 @@
         </div>
         <div class="sm:col-span-1">
           <dt class="text-sm font-medium text-slate-700"><%= Payment.human_attribute_name(:dispatch) %></dt>
-          <dd class="mt-1 text-sm text-slate-900"><%= payment.dispatch %></dd>
+          <dd class="mt-1"><div class="text-sm text-slate-700 font-mono bg-slate-100 px-2 py-1 rounded inline-flex"><%= payment.dispatch %></div></dd>
         </div>
         <div class="sm:col-span-1">
           <dt class="text-sm font-medium text-slate-700"><%= Payment.human_attribute_name(:notice_date) %></dt>

@@ -40,7 +40,7 @@
 
       <div class="sm:col-span-1">
         <dt class="text-sm font-medium text-slate-700"><%= ContractPlan.human_attribute_name(:pca_code) %></dt>
-        <dd class="mt-1 text-sm text-slate-900"><%= "#{contract_plan.pca_code}/#{contract_plan.pca_year}" if contract_plan.pca_code.present? %></dd>
+        <dd class="mt-1"><div class="text-sm text-slate-700 font-mono bg-slate-100 px-2 py-1 rounded inline-flex"><%= "#{contract_plan.pca_code}/#{contract_plan.pca_year}" if contract_plan.pca_code.present? %></div></dd>
       </div>
 
       <div class="sm:col-span-1">
