@@ -61,15 +61,6 @@ end
 end
 
 %w[
-  Custeio
-  Investimento
-].each do |name|
-  FinancialResourceType.find_or_create_by!(name: name) do |record|
-    record.active = true
-  end
-end
-
-%w[
   CITEC
   NT
   CSTI

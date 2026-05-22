@@ -14,12 +14,18 @@ services:
     restart: unless-stopped
     environment:
       - RAILS_ENV=production
+      - RAILS_LOG_TO_STDOUT=true
       - RAILS_SERVE_STATIC_FILES=true
       - DB_HOST=${DB_HOST:-host.docker.internal}
-      - ARCA_DATABASE_USERNAME=${ARCA_DATABASE_USERNAME:-arca}
-      - ARCA_DATABASE_PASSWORD=${ARCA_DATABASE_PASSWORD}
+      - MCA_DATABASE_USERNAME=${MCA_DATABASE_USERNAME:-mca}
+      - MCA_DATABASE_PASSWORD=${MCA_DATABASE_PASSWORD}
       - RAILS_MASTER_KEY=${RAILS_MASTER_KEY}
       - SOLID_QUEUE_IN_PUMA=true
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "3"
     volumes:
       - storage:/rails/storage
 

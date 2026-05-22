@@ -22,7 +22,7 @@ default: &default
 
 development:
   <<: *default
-  database: arca_development
+  database: mca_development
   username: <%= ENV['DATABASE_USERNAME'] || 'postgres' %>
   password: <%= ENV['DATABASE_PASSWORD'] || 'postgres' %>
   host: <%= ENV['DATABASE_HOST'] || 'localhost' %>
@@ -51,7 +51,7 @@ development:
 # Do not set this db to the same as development or production.
 test:
   <<: *default
-  database: arca_test
+  database: mca_test
   username: <%= ENV['DATABASE_USERNAME'] || 'postgres' %>
   password: <%= ENV['DATABASE_PASSWORD'] || 'postgres' %>
   host: <%= ENV['DATABASE_HOST'] || 'localhost' %>
@@ -80,19 +80,19 @@ test:
 production:
   primary: &primary_production
     <<: *default
-    database: arca_production
-    username: <%= ENV.fetch("ARCA_DATABASE_USERNAME", "arca") %>
-    password: <%= ENV["ARCA_DATABASE_PASSWORD"] %>
+    database: mca_production
+    username: <%= ENV.fetch("MCA_DATABASE_USERNAME", "mca") %>
+    password: <%= ENV["MCA_DATABASE_PASSWORD"] %>
     host: <%= ENV.fetch("DB_HOST", "localhost") %>
   cache:
     <<: *primary_production
-    database: arca_production_cache
+    database: mca_production_cache
     migrations_paths: db/cache_migrate
   queue:
     <<: *primary_production
-    database: arca_production_queue
+    database: mca_production_queue
     migrations_paths: db/queue_migrate
   cable:
     <<: *primary_production
-    database: arca_production_cable
+    database: mca_production_cable
     migrations_paths: db/cable_migrate

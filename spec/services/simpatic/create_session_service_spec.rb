@@ -39,20 +39,20 @@ RSpec.describe Simpatic::CreateSessionService do
       let(:response_body) { { token: "abc123token" }.to_json }
 
       before do
-        stub_request(:post, "#{simpatic_service_url}/arca/session")
+        stub_request(:post, "#{simpatic_service_url}/mca/session")
           .to_return(status: 200, body: response_body, headers: { "Content-Type" => "application/json" })
       end
 
       it "returns a success with the URL", :aggregate_failures do
         result = service.call
         expect(result.success?).to be true
-        expect(result.value[:url]).to eq("#{simpatic_page_url}/arca/session/abc123token")
+        expect(result.value[:url]).to eq("#{simpatic_page_url}/mca/session/abc123token")
       end
 
       it "sends the correct payload", :aggregate_failures do
         service.call
 
-        expect(WebMock).to(have_requested(:post, "#{simpatic_service_url}/arca/session").with do |req|
+        expect(WebMock).to(have_requested(:post, "#{simpatic_service_url}/mca/session").with do |req|
           payload = JSON.parse(req.body)
           expect(payload["id"]).to eq(contract_plan.id)
           expect(payload["user_id"]).to eq(user.id)
@@ -69,7 +69,7 @@ RSpec.describe Simpatic::CreateSessionService do
 
     context "with a failed request" do
       before do
-        stub_request(:post, "#{simpatic_service_url}/arca/session")
+        stub_request(:post, "#{simpatic_service_url}/mca/session")
           .to_return(status: 422, body: { error: "Invalid data" }.to_json)
       end
 

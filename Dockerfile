@@ -2,8 +2,8 @@
 # check=error=true
 
 # This Dockerfile is designed for production, not development. Use with Kamal or build'n'run by hand:
-# docker build -t arca .
-# docker run -d -p 80:80 -e RAILS_MASTER_KEY=<value from config/master.key> --name arca arca
+# docker build -t mca .
+# docker run -d -p 80:80 -e RAILS_MASTER_KEY=<value from config/master.key> --name mca mca
 
 # For a containerized dev environment, see Dev Containers: https://guides.rubyonrails.org/getting_started_with_devcontainer.html
 
@@ -26,7 +26,9 @@ RUN apt-get update -qq && \
 ENV RAILS_ENV="production" \
     BUNDLE_DEPLOYMENT="1" \
     BUNDLE_PATH="/usr/local/bundle" \
-    BUNDLE_WITHOUT="development"
+    BUNDLE_WITHOUT="development:test" \
+    LD_PRELOAD="libjemalloc.so.2" \
+    MALLOC_CONF="dirty_decay_ms=1000,muzzy_decay_ms=0"
 
 # Throw-away build stage to reduce size of final image
 FROM base AS build
