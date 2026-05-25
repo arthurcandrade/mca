@@ -33,9 +33,9 @@ RSpec.describe "Team Members Management", type: :system do
 
       click_on "Salvar Colaborador"
 
-      expect(page).to have_content("Colaborador cadastrado com sucesso.")
-      expect(page).to have_content("João Silva")
-      expect(page).to have_content("MAT12345")
+      expect(page).to have_text("Colaborador cadastrado com sucesso.")
+      expect(page).to have_text("João Silva")
+      expect(page).to have_text("MAT12345")
     end
 
     it "allows a user to edit an existing team member" do
@@ -50,8 +50,8 @@ RSpec.describe "Team Members Management", type: :system do
       fill_in "Nome", with: "Maria da Silva Oliveira"
       click_on "Salvar Colaborador"
 
-      expect(page).to have_content("Colaborador atualizado com sucesso.")
-      expect(page).to have_content("Maria da Silva Oliveira")
+      expect(page).to have_text("Colaborador atualizado com sucesso.")
+      expect(page).to have_text("Maria da Silva Oliveira")
     end
   end
 
@@ -69,9 +69,9 @@ RSpec.describe "Team Members Management", type: :system do
         click_on "Desativar"
       end
 
-      expect(page).to have_content("Colaborador desativado com sucesso.")
+      expect(page).to have_text("Colaborador desativado com sucesso.")
       within "#team_member_#{team_member.id}" do
-        expect(page).to have_content("Inativo")
+        expect(page).to have_text("Inativo")
       end
     end
 
@@ -84,9 +84,9 @@ RSpec.describe "Team Members Management", type: :system do
         click_on "Ativar"
       end
 
-      expect(page).to have_content("Colaborador ativado com sucesso.")
+      expect(page).to have_text("Colaborador ativado com sucesso.")
       within "#team_member_#{team_member.id}" do
-        expect(page).to have_content("Ativo")
+        expect(page).to have_text("Ativo")
       end
     end
   end
