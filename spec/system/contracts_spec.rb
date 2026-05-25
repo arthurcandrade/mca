@@ -25,8 +25,8 @@ RSpec.describe "Contracts Management", type: :system do
       visit contracts_path
 
       within "#contract_#{base_contract.id}" do
-        expect(page).to have_content("Contrato Base")
-        expect(page).to have_no_content("Prorrogação de Vigência")
+        expect(page).to have_text("Contrato Base")
+        expect(page).to have_no_text("Prorrogação de Vigência")
       end
     end
 
@@ -40,8 +40,8 @@ RSpec.describe "Contracts Management", type: :system do
       visit contracts_path
 
       within "#contract_#{additive_contract.id}" do
-        expect(page).to have_content("Termo Aditivo")
-        expect(page).to have_content("Prorrogação de Vigência")
+        expect(page).to have_text("Termo Aditivo")
+        expect(page).to have_text("Prorrogação de Vigência")
       end
     end
   end

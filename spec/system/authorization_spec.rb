@@ -22,10 +22,10 @@ RSpec.describe "UI Authorization", type: :system do
       sign_in admin
       visit root_path
 
-      expect(page).to have_content("Parâmetros do Sistema")
-      expect(page).to have_content("Usuários")
-      expect(page).to have_content("Colaboradores")
-      expect(page).to have_content("Auditoria de Logs")
+      expect(page).to have_text("Parâmetros do Sistema")
+      expect(page).to have_text("Usuários")
+      expect(page).to have_text("Colaboradores")
+      expect(page).to have_text("Auditoria de Logs")
     end
 
     it "shows Usuários and Colaboradores but hides Parâmetros do Sistema and Auditoria de Logs for Manager", :aggregate_failures do
@@ -33,10 +33,10 @@ RSpec.describe "UI Authorization", type: :system do
       visit root_path
       expect(page).to have_current_path(root_path)
 
-      expect(page).to have_no_content("Parâmetros do Sistema")
-      expect(page).to have_content("Usuários")
-      expect(page).to have_content("Colaboradores")
-      expect(page).to have_no_content("Auditoria de Logs")
+      expect(page).to have_no_text("Parâmetros do Sistema")
+      expect(page).to have_text("Usuários")
+      expect(page).to have_text("Colaboradores")
+      expect(page).to have_no_text("Auditoria de Logs")
     end
 
     it "hides Usuários, Colaboradores, Parâmetros do Sistema and Auditoria de Logs for Analyst", :aggregate_failures do
@@ -44,10 +44,10 @@ RSpec.describe "UI Authorization", type: :system do
       visit root_path
       expect(page).to have_current_path(root_path)
 
-      expect(page).to have_no_content("Colaboradores")
-      expect(page).to have_no_content("Parâmetros do Sistema")
-      expect(page).to have_no_content("Usuários")
-      expect(page).to have_no_content("Auditoria de Logs")
+      expect(page).to have_no_text("Colaboradores")
+      expect(page).to have_no_text("Parâmetros do Sistema")
+      expect(page).to have_no_text("Usuários")
+      expect(page).to have_no_text("Auditoria de Logs")
     end
   end
 end
