@@ -89,4 +89,4 @@ gem "view_component"
 
 gem "pagy", "~> 43.5"
 
-gem "jwt", "~> 3.1"
+gem "jwt", "~> 3.2"
