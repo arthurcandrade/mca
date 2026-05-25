@@ -141,7 +141,7 @@ data: { turbo: false } %>
             <% else %>
               <tr>
                 <td colspan="<%= @contract.present? ? 7 : 8 %>">
-                  <%= render "shared/empty_state", title: "Nenhum pagamento encontrado" %>
+                  <%= render "shared/empty_state", title: "Nenhum pagamento encontrado." %>
                 </td>
               </tr>
             <% end %>
