@@ -7,16 +7,6 @@
       <%= link_to "Contrato", supplier_contract_path(contract_plan.contracts.first.supplier, contract_plan.contracts.first),
 class: "btn-warning", data: { turbo_frame: "_top" } %>
     <% end %>
-    <% if policy(contract_plan).open_in_simpatic? && ExternalService.find_by(slug: :simpatic)&.active? %>
-      <button
-        type="button"
-        class="btn-success"
-        data-controller="simpatic-launcher"
-        data-simpatic-launcher-url-value="<%= contract_plan_simpatic_sessions_path(contract_plan) %>"
-        data-action="click->simpatic-launcher#launch">
-        SIMPATIC
-      </button>
-    <% end %>
     <% if policy(contract_plan).update? %>
       <%= link_to "Editar", edit_contract_plan_path(contract_plan), class: "btn-primary" %>
     <% end %>
